@@ -10,6 +10,17 @@
 // reword it here too.
 export const posts = [
   {
+    slug: 'low-charging-vs-dissipative-materials',
+    category: 'Static Control',
+    title: 'Low-Charging vs Dissipative Materials',
+    excerpt: 'Learn why a resistance result does not prove low charging. Separate material chargeability, charge-flow evidence and the installed grounding path.',
+    date: 'November 29, 2026',
+    datePublished: '2026-11-29',
+    tags: ['Static Control', 'Material Properties', 'Chargeability'],
+    image: '/assets/img/blog/low-charging-dissipative-card-v1',
+    readTime: '3 min read',
+  },
+  {
     slug: 'surface-particle-sampling-recovery-blanks',
     category: 'Surface Cleaning',
     title: 'Surface Particle Sampling: Recovery Checks and Blanks',
