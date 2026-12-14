@@ -1,0 +1,105 @@
+---
+import { bulkRelaxation, percentText, secondsText } from '../lib/bulkRelaxation.mjs';
+
+const example = { permittivity: 30, conductivity: 10, elapsed: 3 };
+const start = bulkRelaxation(example.permittivity, example.conductivity, example.elapsed)!;
+---
+<div class="relax" id="relaxation-calculator" role="group" aria-labelledby="relax-label">
+  <h3 id="relax-label">Charge relaxation time calculator</h3>
+  <p id="relax-help">Use absolute permittivity in pF/m and bulk conductivity in pS/m. Both units carry the same factor of 10<sup>−12</sup>, so their ratio is in seconds. The example uses the values above.</p>
+  <div class="tool-controls" hidden>
+    <div class="inputs">
+      <label>Permittivity ε (pF/m)
+        <input type="number" min="0" step="any" required inputmode="decimal" value={example.permittivity} aria-describedby="relax-help" />
+      </label>
+      <label>Conductivity σ (pS/m)
+        <input type="number" min="0" step="any" required inputmode="decimal" value={example.conductivity} aria-describedby="relax-help" />
+      </label>
+      <label>Elapsed time (s)
+        <input type="number" min="0" step="any" required inputmode="decimal" value={example.elapsed} />
+      </label>
+    </div>
+    <button type="button">Reset example</button>
+  </div>
+  <noscript>The example shows the result after three seconds. Enable JavaScript to change the inputs.</noscript>
+  <div class="output" role="status" aria-atomic="true">
+    <div class="values">
+      <div>Time constant τ <strong data-tau>{secondsText(start.tau)}</strong></div>
+      <div>Time to 10% <strong data-ten>{secondsText(start.toTen)}</strong></div>
+      <div>Density remaining <strong data-remaining>{percentText(start.remaining, example.elapsed)}</strong></div>
+    </div>
+    <div class="track" aria-hidden="true"><span style={'width:' + start.remaining + '%'}></span></div>
+    <span class="error" hidden></span>
+  </div>
+  <p>The percentage describes local free charge density inside a uniform material. For the voltage on a moving film, use a <a href="#film-observation">surface potential test</a>. For an ionizing bar, check its <a href="#ionizer-result">plate decay report</a>.</p>
+</div>
+
+<script>
+  import { bulkRelaxation, percentText, secondsText } from '../lib/bulkRelaxation.mjs';
+
+  const box = document.querySelector<HTMLElement>('#relaxation-calculator');
+  if (box) {
+    const controls = box.querySelector<HTMLElement>('.tool-controls')!;
+    const inputs = Array.from(controls.querySelectorAll('input'));
+    const values = box.querySelector<HTMLElement>('.values')!;
+    const track = box.querySelector<HTMLElement>('.track')!;
+    const error = box.querySelector<HTMLElement>('.error')!;
+    const update = () => {
+      const [epsilon, sigma, t] = inputs.map((f, i) => {
+        const n = f.valueAsNumber;
+        const valid = f.validity.valid && Number.isFinite(n) && (i < 2 ? n > 0 : n >= 0);
+        f.setAttribute('aria-invalid', String(!valid));
+        return valid ? n : NaN;
+      });
+      const model = bulkRelaxation(epsilon, sigma, t);
+      values.hidden = track.hidden = !model;
+      error.hidden = !!model;
+      if (!model) {
+        error.textContent = !Number.isFinite(epsilon) || !Number.isFinite(sigma)
+          ? 'Use positive values for both material properties.'
+          : !Number.isFinite(t) ? 'Enter an elapsed time of zero or more seconds.'
+          : 'The ratio is outside the calculator’s numeric range. Check both units.';
+        return;
+      }
+      values.querySelector('[data-tau]')!.textContent = secondsText(model.tau);
+      values.querySelector('[data-ten]')!.textContent = secondsText(model.toTen);
+      values.querySelector('[data-remaining]')!.textContent = percentText(model.remaining, t);
+      track.querySelector('span')!.style.width = model.remaining + '%';
+    };
+    controls.addEventListener('input', update);
+    controls.querySelector('button')!.addEventListener('click', () => {
+      inputs.forEach(f => { f.value = f.defaultValue; });
+      update();
+    });
+    update();
+    controls.hidden = false;
+  }
+</script>
+
+<style>
+  .relax { border: 1px solid #cadfea; padding: clamp(16px, 3vw, 26px); background: #f5f9fb; border-radius: 12px; margin-block: 22px; }
+  .relax [hidden] { display: none !important; }
+  .relax h3 { margin: 0 0 12px; font-size: 21px; line-height: 1.3; color: #102b40; }
+  .relax p { margin: 0 0 15px; font-size: 15px; line-height: 1.65; color: #334e61; }
+  .relax p:last-child { margin: 15px 0 0; }
+  .relax a, .relax button { color: #075d7d; text-decoration: underline; text-underline-offset: 3px; }
+  .inputs, .values { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; align-items: end; }
+  .relax label, .relax button, .output { font-size: 14px; font-weight: 600; line-height: 1.5; }
+  .relax label { color: #183752; }
+  .relax input { display: block; background: white; margin-top: 6px; padding: 9px; width: 100%; min-width: 0; height: 44px; border: 1px solid #87a4bb; border-radius: 6px; color: #0b304a; font: inherit; font-size: 16px; }
+  .relax input[aria-invalid="true"] { border-color: #ad3617; background: #fff6f2; }
+  .relax button { appearance: none; background: transparent; padding: 10px 0; border: 0; cursor: pointer; }
+  .relax :focus-visible { outline: 3px solid #067ba0; outline-offset: 2px; }
+  .output { background: #0b3451; color: #cbe3ef; padding: 16px; border-radius: 8px; }
+  .values strong { display: block; color: #fff; font-size: 21px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .values div:last-child strong, .error { color: #ffdb70; }
+  .track { margin-top: 14px; height: 7px; border-radius: 5px; background: #476680; overflow: hidden; }
+  .track span { display: block; height: 100%; background: #ffcf46; }
+  @media (max-width: 660px) {
+    .inputs, .values { grid-template-columns: minmax(0,1fr); gap: 10px; }
+    .relax label { display: grid; grid-template-columns: minmax(0,1fr) 38%; gap: 8px; align-items: center; }
+    .relax input { margin: 0; }
+    .values div { display: flex; flex-wrap: wrap; gap: 2px 8px; justify-content: space-between; align-items: center; }
+    .values strong { font-size: 17px; }
+  }
+</style>

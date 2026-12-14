@@ -3,13 +3,17 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/surface-resistance-vs-surface-voltage';
-const title = 'Surface Resistance vs Surface Voltage: Reading Film Test Results';
-const seoTitle = 'Surface Resistance vs Surface Voltage on Film';
-const description = 'Distinguish a film resistance test from a static field or voltage reading. Learn which units, test conditions and report details belong with each result.';
+const title = 'Surface Resistance vs Surface Voltage on Film';
+const seoTitle = title;
+const description = 'Read a film test report in ohms, ohms per square and volts. Work through a 100 V example and download a sheet to compare lab results with static on the line.';
 const faqItems = [
   {
+    q: 'What is surface resistivity?',
+    a: 'Surface resistivity accounts for the geometry of the surface resistance test. A lab may report it in ohms per square or ohms. Look for the quantity name, electrode dimensions and calculation method before comparing two values.'
+  },
+  {
     q: 'Is resistance test voltage the same as residual static voltage?',
-    a: 'No. Applied test voltage and observed static voltage describe different electrical conditions.'
+    a: 'No. The tester supplies a voltage to measure current. A static reading describes the film at a particular place and time relative to a reference.'
   },
   {
     q: 'Can a surface resistance value be converted into surface voltage?',
@@ -21,11 +25,11 @@ const faqItems = [
   }
 ];
 const comparisonRows = [
-  ['Quantity and unit', 'Resistance or resistivity, as reported', 'Field or potential; actual display unit'],
+  ['Quantity and unit', 'Resistance or resistivity, as reported', 'Meter mode, sign and displayed unit'],
   ['Object measured', 'Specimen ID, face and surface state', 'Film ID, face and observed region'],
   ['Method and setup', 'Method, electrode geometry and support', 'Instrument, mode, reference and geometry'],
   ['Conditions', 'Test voltage, reading time and conditioning', 'Line state, event timing and environment'],
-  ['Result boundary', 'Reported value and method-specific criterion', 'Recorded indication and comparison limits']
+  ['Decision', 'Reported value and method-specific criterion', 'Recorded indication and comparison limits']
 ];
 ---
 
@@ -44,7 +48,7 @@ const comparisonRows = [
     image: base + '/assets/img/blog/surface-resistance-vs-voltage-v1.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-10-08', dateModified: '2026-10-08', mainEntityOfPage: url
+    datePublished: '2026-10-08', dateModified: '2026-12-14', mainEntityOfPage: url
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -58,24 +62,25 @@ const comparisonRows = [
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Surface Resistance vs Surface Voltage</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Film Testing</span><span class="blog-tag">Measurement Basics</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">A film certificate lists resistance in ohms. A line operator reports a static reading in volts. These results answer different questions. Before treating them as contradictory, identify what each instrument measured and what the test conditions allow you to conclude.</p>
-        <div class="post-info"><span>October 8, 2026</span><span>Shidike Technical Team</span><span>5 min read</span></div>
+        <p class="post-lead"><strong>Surface resistance</strong> describes how strongly a surface opposes current flowing between two electrodes. <strong>Surface voltage</strong> is the electric potential at the surface relative to a reference. A film can meet a resistance specification and still pick up charge when its liner peels away.</p>
+        <div class="post-info"><span>October 8, 2026</span><span>Updated December 14, 2026</span><span>Shidike Technical Team</span><span>5 min read</span></div>
       </div>
     </header>
 
     <div class="container post-col post-body">
+      <p>Reading a certificate? Start with the <a href="#test-voltage">100 V example</a> or <a href="#resistance-report">check the difference between Ω and Ω/□</a>. For a line investigation, use the <a href="#report-comparison">film measurement record</a>.</p>
       <picture class="post-figure">
         <source media="(max-width: 600px)" srcset="/assets/img/blog/surface-resistance-vs-voltage-v1-mobile.webp" type="image/webp" width="800" height="1400" />
         <source media="(max-width: 600px)" srcset="/assets/img/blog/surface-resistance-vs-voltage-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
         <source srcset="/assets/img/blog/surface-resistance-vs-voltage-v1.webp" type="image/webp" />
-        <img src="/assets/img/blog/surface-resistance-vs-voltage-v1.jpg" alt="Conceptual comparison of a contact-electrode resistance test and a noncontact static observation. Applied test voltage and current response belong to the resistance test; field and potential readings require their own units and setup." width="1600" height="1000" loading="lazy" decoding="async" />
+        <img src="/assets/img/blog/surface-resistance-vs-voltage-v1.jpg" alt="Conceptual comparison of a contact-electrode resistance test and a noncontact static observation. The tester supplies a voltage and measures current. The probe observes the film from a specified distance." width="1600" height="1000" loading="lazy" decoding="async" />
       </picture>
-      <p><em>Original conceptual measurement comparison. The contact arrangement and probe are illustrative, not a specified test fixture. No measured values, instrument performance or film-test results are shown.</em></p>
+      <p><em>The left and right setups illustrate different measurements. Follow the specified fixture and probe geometry for each instrument.</em></p>
 
       <section id="test-voltage">
-        <h2>The voltage in a resistance test is an input</h2>
-        <p>The resistance tester applies voltage and measures current through the selected electrode arrangement. Its applied voltage is not the film's pre-existing static voltage.</p>
-        <p>This distinction matters when a certificate contains both a voltage setting and an ohm result. Read the column headings before comparing either number with a handheld static reading.</p>
+        <h2>What does 100 V mean on a surface resistance report?</h2>
+        <p>Suppose a lab applies 100 V across a pair of surface electrodes and measures 5 nA at the specified reading time. Using the magnitude of the current, the resistance is <strong>R = V / I = 100 V / 0.000000005 A = 20 GΩ</strong>. The 100 V came from the tester.</p>
+        <p>Now suppose a noncontact instrument indicates +600 V just after the film separates from its liner. Comparing 600 with 100 would tell you nothing about compliance. Compare the 20 GΩ result with the material requirement under the same method. Check the +600 V reading against the process requirement at that station. These hypothetical readings illustrate how to read the two reports.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Different electrical quantities in film test records">
           <table>
             <thead><tr><th scope="col">Report item</th><th scope="col">Meaning</th></tr></thead>
@@ -83,43 +88,42 @@ const comparisonRows = [
               <tr><th scope="row">Test voltage · V</th><td>An applied condition of the resistance measurement.</td></tr>
               <tr><th scope="row">Resistance · Ω</th><td>The measured electrical response for the specified test arrangement.</td></tr>
               <tr><th scope="row">Potential · V</th><td>A voltage relative to a stated reference.</td></tr>
-              <tr><th scope="row">Field strength · V/m</th><td>An electric-field quantity, not interchangeable with potential.</td></tr>
+              <tr><th scope="row">Field strength · V/m</th><td>The local electric field. Keep the instrument’s reported units.</td></tr>
             </tbody>
           </table>
         </div>
       </section>
 
       <section id="resistance-report">
-        <h2>Keep the method with the resistance result</h2>
-        <p><a href="https://store.astm.org/d0257-14r21e01.html" target="_blank" rel="noopener noreferrer">ASTM D257</a> relates resistivity to resistance and geometry. Its public guidance identifies humidity, surface condition, applied voltage and electrification time as measurement factors. Keep the quantity and method clearly identified.</p>
-        <p>Its scope excludes moderately conductive materials. Ask your laboratory which method applies to your film.</p>
+        <h2>Surface resistance vs surface resistivity</h2>
+        <p>Resistance in ohms (Ω) depends on the electrode arrangement. Surface resistivity accounts for the length and width of the current path. A lab may label it Ω/□ (ohms per square) or simply Ω. The unit alone can leave the quantity ambiguous.</p>
+        <p>For example, the <a href="https://download.tek.com/document/1KW-61175-1_Measuring_Electrical_Resistivity_of_Insulating_Materials_Application_Note_082025.pdf#page=3">Keithley circular electrode example</a> uses the effective perimeter and gap to convert a measured resistance to surface resistivity. If two suppliers both quote 20 GΩ, ask each for the result label, fixture and geometry factor before comparing their films. Applying the factor twice would change a result the lab already converted.</p>
+        <p>For insulating films, <a href="https://store.astm.org/d0257-14r21e01.html">ASTM D257</a> explains how conditioning, humidity, surface contamination, applied voltage and the time before reading can affect the result. For a moderately conductive material, ask the lab which other method fits the application.</p>
       </section>
 
       <section id="static-observation">
-        <h2>Find out whether the static instrument reports field or potential</h2>
-        <p><a href="https://www.esda.org/esd-overview/esd-fundamentals/part-4-training-and-auditing/" target="_blank" rel="noopener noreferrer">EOS/ESD Association's instrumentation guidance</a> distinguishes resistance measurements from electrostatic field measurements. Many handheld field meters give a general charge indication and an approximate potential level. A display in volts does not mean every noncontact instrument measures in the same way.</p>
-        <p>Keep the instrument model, mode, displayed unit and specified measurement arrangement with the reading. A field value and a potential value are different quantities. Do not apply a universal field-times-distance conversion to an unspecified film-line geometry.</p>
-        <p>A <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=917109" target="_blank" rel="noopener noreferrer">NIST study of an electrostatic microprobe</a> illustrates the spatial issue. In that laboratory arrangement, increasing probe separation enlarged the sensed area and reduced spatial resolution; the mapped surfaces also showed nonuniform charge. Those results do not specify a handheld meter's working distance. They explain why the observed region and geometry belong with the result.</p>
-        <p>Treat a local observation as local. Record the face, position and line state rather than describing one reading as the condition of an entire roll. For a separate investigation of readings changing along a line, see <a href="/blog/static-returns-after-ionization">static returning after ionization</a>.</p>
+        <h2>How to compare surface voltage readings after a peel</h2>
+        <p>Start by checking the display mode. A field meter can estimate potential using an assumed working distance. The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-4-training-and-auditing/">EOS/ESD Association’s instrument guide</a> explains the difference. Record the sign and unit exactly as displayed. Keep a field reading in V/m separate from an indicated potential in V.</p>
+        <p>Imagine the first reading was taken over a grounded roller and the second over a free span. The backing changed, so the readings alone cannot tell you whether the film gained charge. Repeat at a marked position with the same face, backing, probe distance and line speed. See <a href="/blog/static-voltage-capacitance">how geometry affects a voltage reading</a>.</p>
+        <p>A <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=917109">NIST microprobe study</a> found that increasing probe separation enlarged the area sensed in its setup. Use the working distance specified for your own instrument and mark the exact strip of web you measured.</p>
       </section>
 
       <section id="report-comparison">
-        <h2>Read two reports without forcing them into one result</h2>
-        <p>Consider an illustrative document review, with no test values assumed: a supplier provides a resistance certificate with no conditioning details, while an operator provides a noncontact reading with no instrument mode or geometry. The missing context should be resolved before interpreting the reports together.</p>
-        <p>The following comparison is a reading aid, not a laboratory procedure. Ask for the original records, retain the units as written, and leave unknown fields unresolved.</p>
+        <h2>Film measurement record for the lab and the line</h2>
+        <p><a href="/downloads/film-resistance-and-voltage.csv" download><strong>Download the film measurement record (CSV)</strong></a>. Start a copy for each roll and face. Use the same sample ID in the lab record and the line log. Leave missing conditions marked as unknown.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Resistance certificate and static observation comparison">
           <table>
             <thead><tr><th scope="col">Read this field</th><th scope="col">Material test record</th><th scope="col">Static observation record</th></tr></thead>
             <tbody>{comparisonRows.map(row => <tr><th scope="row">{row[0]}</th><td>{row[1]}</td><td>{row[2]}</td></tr>)}</tbody>
           </table>
         </div>
-        <p>The appropriate review question is “What does each result establish?” An ohm value alone does not establish the film's present electrostatic voltage. A lower static indication alone does not demonstrate that the material's resistance has decreased.</p>
+        <p>If the lab result meets its specification but the web still attracts dust, check where charge reappears. A reading taken immediately after an ionizer can miss a downstream charging event. Record a second location separately and <a href="/blog/static-returns-after-ionization">trace the next roller or peel point</a>.</p>
       </section>
 
       <section id="ionizer-evaluation">
         <h2>Keep ionizer evaluation as a separate question</h2>
         <p>The public scope of <a href="https://webstore.iec.ch/en/publication/68397" target="_blank" rel="noopener noreferrer">IEC 61340-4-7:2025</a> addresses ionizer offset voltage and charge-neutralization decay time under specified conditions, with application-specific qualification and verification. A material certificate or spot reading does not replace that evaluation.</p>
-        <p>Keep the ionizer's offset result separate from the film's observed voltage. When reviewing equipment reports, use the <a href="/blog/comparing-ionizer-datasheets">ionizer datasheet comparison guide</a> for the test conditions that need to accompany the figures.</p>
+        <p>Keep the ionizer's offset result separate from the film's observed voltage. When reviewing equipment reports, use the <a href="/blog/comparing-ionizer-datasheets">ionizer datasheet comparison guide</a> for the test conditions. For a film that stays charged between operations, check <a href="/blog/charge-relaxation-time-ionizer-decay#film-observation">what to request from a materials lab</a>.</p>
       </section>
 
       <section id="faq"><h2>Frequently asked questions</h2><div class="faq-list">{faqItems.map(item => <details class="faq-item"><summary>{item.q}</summary><p>{item.a}</p></details>)}</div></section>
@@ -127,7 +131,7 @@ const comparisonRows = [
       <div class="post-cta">
         <h2>Discuss the static-control question on your film line</h2>
         <p>Share the material and process details together with the actual measurement records and instrument information. Our team can discuss the application and the information needed for an equipment review.</p>
-        <p><a class="send-cta" href="/products/static-eliminator">Explore Static Control Equipment &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Film%20Static%20Measurement%20Review">Discuss Your Film Measurements &rarr;</a></p>
+        <p><a class="send-cta" href="/products/static-eliminator">Explore Static Control Equipment &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Film%20Static%20Measurement%20Review#ct-form">Discuss Your Film Measurements &rarr;</a></p>
       </div>
     </div>
   </article>
@@ -181,6 +185,7 @@ const comparisonRows = [
       background: #f2f6f9; border: 1px solid var(--hairline); border-radius: 8px; padding: 14px;
     }
 
+    .post-body .table-wrap:focus-visible { outline: 2px solid var(--brand-ink); outline-offset: 3px; }
     .table-wrap { overflow-x: auto; margin: 0 0 20px; }
     .post-body table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
     .post-body th, .post-body td {
@@ -202,6 +207,9 @@ const comparisonRows = [
     .send-cta, .send-alt { display: inline-block; font-weight: 700; margin-right: 22px; }
     @media (max-width: 767px) {
       .post-body { padding-left: 16px; padding-right: 16px; }
+      .post-body th, .post-body td { padding: 9px 6px; overflow-wrap: anywhere; }
+      #report-comparison table { table-layout: fixed; }
+      #report-comparison th:first-child { width: 25%; }
     }
   </style>
 </Layout>

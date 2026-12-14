@@ -1,0 +1,144 @@
+---
+const groups = [
+  {
+    name: 'Static control',
+    items: [
+      {
+        title: 'Charge relaxation time',
+        text: 'Calculate the time constant and remaining charge density in a uniform material.',
+        href: '/blog/charge-relaxation-time-ionizer-decay#relaxation-calculator',
+        action: 'Open calculator',
+      },
+      {
+        title: 'Ionizing blower bench check',
+        text: 'Compare positive and negative decay times at each work position.',
+        href: '/products/static-eliminator/ionizing-air-blowers#bench-check',
+        file: '/downloads/ionizing-blower-bench-check.csv',
+      },
+      {
+        title: 'Ionizer maintenance log',
+        text: 'Connect a service event with the verification result and follow-up decision.',
+        href: '/blog/ionizer-maintenance-records#maintenance-record',
+        file: '/downloads/ionizer-maintenance-record.csv',
+      },
+    ],
+  },
+  {
+    name: 'Film and web handling',
+    items: [
+      {
+        title: 'Web cleaning trial',
+        text: 'Record the web path and compare particle counts and surface marks before and after cleaning.',
+        href: '/guides/what-is-web-cleaning#validation',
+        file: '/downloads/web-cleaning-trial-record.pdf',
+      },
+      {
+        title: 'Web cleaning downtime',
+        text: 'Compare two measured adhesive refresh intervals for the same roll-fed job.',
+        href: '/products/cleaning-machine/contact-cleaning-machine#roll-planner',
+        action: 'Open calculator',
+      },
+      {
+        title: 'Film resistance and voltage',
+        text: 'Compare a lab certificate with static readings from the same roll and face.',
+        href: '/blog/surface-resistance-vs-surface-voltage#report-comparison',
+        file: '/downloads/film-resistance-and-voltage.csv',
+      },
+    ],
+  },
+  {
+    name: 'Circuit boards',
+    items: [
+      {
+        title: 'Bare PCB before printing',
+        text: 'Check for loose particles at the cleaner inlet, exit and solder paste printer.',
+        href: '/products/cleaning-machine/smt-cleaner#board-trial',
+        file: '/downloads/bare-pcb-cleaning-trial-record.pdf',
+      },
+      {
+        title: 'Rigid PCB inspection',
+        text: 'Track both faces by zone to locate particle pickup and new marks after transfer.',
+        href: '/products/cleaning-machine/pcb-cleaner#panel-trial',
+        file: '/downloads/rigid-pcb-face-check.csv',
+      },
+      {
+        title: 'Flexible circuit cleaner selection',
+        text: 'Compare board thickness and line speed with the four-axis and eight-axis ranges.',
+        href: '/products/cleaning-machine#fpc-selection',
+        action: 'Check ranges',
+      },
+    ],
+  },
+];
+---
+<section class="trial-library" id="tools" aria-labelledby="trial-heading">
+  <div class="container rx-wrap">
+    <div class="rx-grid-head">
+      <div>
+        <p class="rx-eyebrow">Production line tools</p>
+        <h2 id="trial-heading">Trial sheets and calculators</h2>
+      </div>
+      <p class="rx-grid-lead">Open a guide for the test setup. Save the blank PDF or CSV to record results on your own device.</p>
+    </div>
+    <div class="trial-columns">
+      {groups.map(group => (
+        <div class="trial-group">
+          <h3>{group.name}</h3>
+          <ul>
+            {group.items.map(item => (
+              <li>
+                <h4>{item.title}</h4>
+                <p>{item.text}</p>
+                <div class="trial-actions">
+                  {item.file ? (
+                    <>
+                      <a class="trial-download" href={item.file} download aria-label={'Download ' + item.title + ' (' + item.file.split('.').pop()?.toUpperCase() + ')'}>
+                        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4" />
+                        </svg>
+                        Download {item.file.endsWith('.pdf') ? 'PDF' : 'CSV'}
+                      </a>
+                      <a href={item.href} aria-label={'View setup for ' + item.title}>View setup</a>
+                    </>
+                  ) : (
+                    <a href={item.href} class="trial-open" aria-label={item.action + ' for ' + item.title}>{item.action} <span aria-hidden="true">→</span></a>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .trial-library { padding: 48px 0 0; background: #fff; }
+  .trial-library .rx-eyebrow { color: #006989; }
+  .trial-columns { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(18px,3vw,42px); }
+  .trial-group { display: grid; grid-template-rows: auto 1fr; }
+  .trial-group h3 { margin: 0; padding: 14px 0; border-top: 3px solid #049acb; color: #132f46; font-size: 19px; font-weight: 700; line-height: 1.4; }
+  .trial-group ul { display: grid; grid-template-rows: repeat(3,1fr); padding: 0; margin: 0; list-style: none; }
+  .trial-group li { display: flex; flex-direction: column; padding: 18px 0; border-top: 1px solid #dae4e9; margin: 0; }
+  .trial-group h4 { font-size: 17px; font-weight: 650; color: #102b3f; line-height: 1.35; margin: 0 0 7px; }
+  .trial-group p { font-size: 14px; line-height: 1.58; color: #465d6c; margin: 0 0 12px; }
+  .trial-actions { display: flex; align-items: center; gap: 4px 16px; flex-wrap: wrap; margin-top: auto; }
+  .trial-actions a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; color: #065e80; font-size: 14px; line-height: 1.4; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .trial-actions .trial-download, .trial-actions .trial-open { background: #e8f5fa; text-decoration: none; padding: 8px 12px; border-radius: 5px; }
+  .trial-actions .trial-open { background: #113953; color: white; }
+  .trial-actions a:hover { text-decoration: underline; }
+  .trial-actions a:focus-visible { outline: 3px solid #007ca3; outline-offset: 3px; }
+  @media (max-width: 940px) {
+    .trial-library { padding-top: 34px; }
+    .trial-columns { grid-template-columns: minmax(0,1fr); }
+    .trial-group ul { grid-template-rows: none; }
+    .trial-group li { display: grid; grid-template-columns: minmax(0,1fr) auto; column-gap: 20px; align-items: center; }
+    .trial-group p { margin: 0; }
+    .trial-actions { grid-column: 2; grid-row: 1 / 3; margin-top: 0; }
+  }
+  @media (max-width: 640px) {
+    .trial-group li { display: block; }
+    .trial-actions { margin-top: 12px; }
+    .trial-actions a { min-height: 44px; }
+  }
+</style>

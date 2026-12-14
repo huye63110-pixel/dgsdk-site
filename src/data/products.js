@@ -79,7 +79,7 @@ const sheetProducts = [
     name: 'LCM Module Cleaner', slug: 'lcm-cleaner', cat: 'Sheet & Board', code: 'LCM',
     url: canonical + '/lcm-cleaner', image: base + '/assets/img/cleaning-machine/lcm-cleaner.jpg',
     img: '/assets/img/cleaning-machine/lcm-cleaner',
-    specs: ['0.022–0.34 mm', 'Breakage <0.02 %', '0–50 m/min', 'Static <100 V']
+    specs: ['Adhesive roller', 'Sealed maglev drive', 'Variable speed', '220 V / 50 Hz']
   },
   {
     name: 'CCL Cleaning Machine', slug: 'ccl-cleaner', cat: 'Sheet & Board', code: 'ST-DT1340',

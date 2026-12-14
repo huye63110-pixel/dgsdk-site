@@ -34,7 +34,11 @@ standard model.
 Application-specific builds exist for PCB, FPC, CCL, SMT, polarizer, optical film,
 backlight panel, LCM module and roll material.
 
+- [LCM cleaning trial](https://www.dg-sdk.com/products/cleaning-machine/lcm-cleaner#module-trial): Check carrier clearance, roller contact and particles on an LCD module before bonding. The detection and recording rate does not establish line throughput.
+
 ## Guides and Reference
+
+- [Trial sheets and calculators](https://www.dg-sdk.com/resources#tools): Download film, PCB, ionizer and blower records. Check charge relaxation, web cleaning downtime and FPC cleaner ranges in the browser.
 
 - [Static Control Guides](https://www.dg-sdk.com/guides): Knowledge base index.
 - [What Is an Ionizing Bar](https://www.dg-sdk.com/guides/what-is-an-ionizing-bar): How corona discharge neutralises a charged surface, and when to use a bar.
@@ -69,7 +73,7 @@ backlight panel, LCM module and roll material.
 - [Water-Break Test vs Contact Angle](https://www.dg-sdk.com/blog/water-break-test-contact-angle-particle-cleanliness): Interpret wetting observations and particle-inspection records without treating one result as proof of every cleaning requirement.
 - [Relative Humidity and Static on Plastic Film](https://www.dg-sdk.com/blog/relative-humidity-static-plastic-film): Interpret RH with air temperature and material/process observations; distinguish equipment limits, test conditions and process acceptance without a universal humidity target.
 - [Reading a Surface Particle Inspection Report](https://www.dg-sdk.com/blog/surface-particle-inspection-report): Interpret counts, inspected area, size descriptors and reporting limits without treating arithmetic examples as cleaning performance data.
-- [Surface Resistance vs Surface Voltage: Reading Film Test Results](https://www.dg-sdk.com/blog/surface-resistance-vs-surface-voltage): Distinguish applied test voltage, material resistance and static field or potential observations when reading film test reports.
+- [Surface Resistance vs Surface Voltage on Film](https://www.dg-sdk.com/blog/surface-resistance-vs-surface-voltage): Read a film test report in ohms, ohms per square and volts. Work through a 100 V example and download a sheet to compare lab results with static on the line.
 - [Film Cleanliness Before Lamination](https://www.dg-sdk.com/blog/film-cleanliness-before-lamination): Track material sections, surface state and stop or transfer events with a proposed handover log; keep observations separate from process release decisions.
 - [Ionizing Bar Retrofit Planning](https://www.dg-sdk.com/blog/ionizing-bar-retrofit-planning): Prepare line drawings, material and access details, connection questions and an application verification plan with a proposed handover checklist.
 - [Cleaning Rollers and Adhesive Rolls](https://www.dg-sdk.com/blog/cleaning-roller-adhesive-roll-particle-transfer): Trace particle pickup and collection, distinguish downstream recontamination, and record a controlled comparison with a blank inspection log.

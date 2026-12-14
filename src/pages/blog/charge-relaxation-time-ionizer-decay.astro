@@ -1,4 +1,5 @@
 ---
+import BulkRelaxation from '../../components/BulkRelaxation.astro';
 import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
@@ -37,6 +38,7 @@ const description = 'Calculate charge relaxation time from permittivity and cond
       </div>
     </header>
     <div class="container post-col post-body">
+      <p>Have material data? <a href="#relaxation-calculator">Calculate the relaxation time and fraction remaining</a> for a uniform material.</p>
       <section id="test-choice">
         <h2>Which charge decay test should you request?</h2>
         <p>First identify what carries the charge. A film, a conductor touching the film and a test plate exposed to an ionizer can all give decay times in seconds. Each test answers a different question.</p>
@@ -61,6 +63,7 @@ const description = 'Calculate charge relaxation time from permittivity and cond
         <h3>Worked example with hypothetical material properties</h3>
         <p>Suppose ε is 3 × 10<sup>−11</sup> F/m and σ is 1 × 10<sup>−11</sup> S/m. Dividing gives <strong>τ = 3 seconds</strong>. After 3 seconds the fraction remaining is e<sup>−1</sup>, about 36.8%. After 6 seconds it is e<sup>−2</sup>, about 13.5%.</p>
         <p>How long would the same model take to reach 10%? Solving e<sup>−t/τ</sup> = 0.1 gives t = τ ln(10), about <strong>6.9 seconds</strong>. Even for this ideal material, the reported time depends on the endpoint.</p>
+        <BulkRelaxation />
       </section>
 
       <section id="redistribution">
