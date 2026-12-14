@@ -76,7 +76,7 @@
 .rx-btn:hover { background: var(--brand-hover, #22bdf3); }
 
 /* The two big cards on /resources */
-.rx-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+.rx-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 30px; }
 .rx-pair-card { display: flex; flex-direction: column; border: 1px solid #e3e8eb; border-radius: 4px; overflow: hidden; background: #fff; }
 .rx-pair-media { display: block; background: #eef2f4; }
 .rx-pair-media img { display: block; width: 100%; height: 210px; object-fit: cover; }
@@ -102,7 +102,7 @@
   .rx-crumb { padding-block: 18px 24px; }
   .rx-feature { padding-block: 40px 46px; }
   .rx-grid-section { padding-block: 44px 52px; }
-  .rx-tabs-inner { gap: 22px; }
+  .rx-tabs-inner { gap: 0 clamp(10px, 4vw, 22px); }
   .rx-cards { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .rx-cta { padding-block: 32px; }
 }

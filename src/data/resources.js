@@ -243,8 +243,8 @@ export const posts = [
   {
     slug: 'surface-resistance-vs-surface-voltage',
     category: 'Static Control',
-    title: 'Surface Resistance vs Surface Voltage: Reading Film Test Results',
-    excerpt: 'Separate applied test voltage, material resistance and noncontact static readings. Compare the units, methods and conditions in film measurement reports.',
+    title: 'Surface Resistance vs Surface Voltage on Film',
+    excerpt: 'Read a film test report in ohms, ohms per square and volts. Work through a 100 V example and download a sheet to compare lab results with static on the line.',
     date: 'October 8, 2026',
     datePublished: '2026-10-08',
     tags: ['Static Control', 'Film Testing', 'Measurement Basics'],

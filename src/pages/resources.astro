@@ -1,19 +1,13 @@
 ---
-// All Resources — the page the Resources nav item links to.
-//
-// This is an index, not new editorial: every entry here already exists at its
-// own URL, and the titles and blurbs are the ones those pages publish. /blog
-// and /guides keep their own listings and their own URLs; this page sits above
-// both so the nav item has somewhere to point.
+import TrialResources from '../components/TrialResources.astro';
 import Layout from '../layouts/Layout.astro';
 import ResourceIndex from '../components/ResourceIndex.astro';
-import { posts, guides, featuredPost, featuredGuide } from '../data/resources.js';
+import { posts, guides, featuredPost } from '../data/resources.js';
 
 const base = 'https://www.dg-sdk.com';
 const canonical = base + '/resources';
 
 const leadPost = posts.find((p) => p.slug === featuredPost) || posts[0];
-const leadGuide = guides.find((g) => g.href === featuredGuide) || guides[0];
 
 const breadcrumb = {
   '@context': 'https://schema.org',
@@ -26,8 +20,8 @@ const breadcrumb = {
 ---
 
 <Layout
-  title="Resources | Static Control & Surface Cleaning Knowledge Base | Shidike"
-  description="Technical guides and articles on static control and industrial surface cleaning: ESD basics, ionizing bar selection and mounting, web cleaning methods, and application notes by industry."
+  title="Static Control &amp; Cleaning Tools and Guides | Shidike"
+  description="Download ionizer logs and PCB and film trial sheets. Calculate charge relaxation time, compare web cleaning stops and check FPC cleaner ranges."
   canonical={canonical}
 >
   <link slot="head" rel="stylesheet" href="/css/resource-pages.css" />
@@ -35,8 +29,8 @@ const breadcrumb = {
 
   <ResourceIndex
     eyebrow="Resources"
-    heading="Insights for the production line."
-    lead="Read application-focused articles in the Blog, or explore the methods and fundamentals in Guides. Start with the material and the process you need to understand."
+    heading="Static control and surface cleaning resources"
+    lead="Choose a worksheet for your next line trial, run a calculation or read the guides behind each check."
     active="all"
     cta={{
       heading: 'Need documentation for a specific model?',
@@ -45,6 +39,8 @@ const breadcrumb = {
       href: '/contact',
     }}
   >
+    <TrialResources />
+
     <section class="rx-grid-section">
       <div class="container rx-wrap">
         <div class="rx-grid-head">
@@ -132,7 +128,7 @@ const breadcrumb = {
 </Layout>
 
 <style>
-  .rx-all { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px 56px; align-items: start; }
+  .rx-all { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 40px 56px; align-items: start; }
   .rx-all-col :global(.rx-rail li:first-child) { padding-top: 0; border-top: 0; }
   @media (max-width: 900px) {
     .rx-all { gap: 30px; }

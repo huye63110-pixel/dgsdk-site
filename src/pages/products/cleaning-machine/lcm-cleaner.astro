@@ -1,9 +1,36 @@
 ---
 import ProductLayout from '../../../layouts/ProductLayout.astro';
+
+const faqs = [
+  {
+    question: 'What can the LCM Series remove from an LCD module?',
+    answer: 'The adhesive roller lifts loose dry particles from surfaces approved for contact. If the defect is a fingerprint, adhesive residue or a particle trapped under a bonded layer, identify a separate process for that defect.'
+  },
+  {
+    question: 'How many LCD modules can the cleaner process per hour?',
+    answer: 'The quoted rate of up to one piece per second applies to detection and recording. To check production capacity, run the actual carrier and module spacing. Count the modules that pass inspection over a timed run, including normal loading and unloading.'
+  },
+  {
+    question: 'Does magnetic levitation mean the display stays untouched?',
+    answer: 'Magnetic levitation describes the drive. The cleaning roller still touches the exposed surface. Check the roller path and the support points against the module drawing before a trial.'
+  },
+  {
+    question: 'What dimensions do I need to check for a fit?',
+    answer: 'Provide the module length, width and thickness range, plus the overall height on its carrier. Mark raised parts, flexible tails and any edges that extend beyond the carrier. Confirm the available clearance and roller coverage on a drawing.'
+  },
+  {
+    question: 'Does the LCM cleaner include static control?',
+    answer: 'Yes. Record surface readings at the cleaner exit and again at the next station. Use the same instrument, face, distance and backing for both readings. Assess particle pickup separately.'
+  },
+  {
+    question: 'Which cleaner should I review for a loose polarizer or optical film?',
+    answer: 'Start with the polarizer cleaner for a separate polarizer sheet or the optical film cleaner for a large film sheet. For a layer already attached to an LCD module, review the assembled stack, exposed finish and carrier together.'
+  }
+];
 ---
 
-<ProductLayout title="LCM Module Cleaning Machine | LCD Module Industrial Cleaner | Shidike"
-  description="Industrial LCM module cleaning machine for liquid crystal module manufacturing. Precision surface cleaning before bonding, inspection, and final assembly stages."
+<ProductLayout title="LCM Module Cleaning Machine | LCD Module Dry Cleaning | Shidike"
+  description="Check whether an LCD module can tolerate adhesive roller cleaning. Review contact areas, carrier clearance and a particle inspection example before bonding."
   image="/assets/img/cleaning-machine/lcm-cleaner.jpg">
   <section class="product-detail-page">
     <div class="container">
@@ -31,9 +58,9 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
         <div class="product-summary">
           <h1>LCM Module Industrial Cleaning Machine</h1>
           <p class="product-short-desc">
-            LCM Series — industrial cleaning machine with fully sealed magnetic levitation patent
-            design, integrated static/particle elimination, and built-in inspection and recording
-            function (1 piece/second) for liquid crystal module production.
+            The LCM Series uses an adhesive roller to lift loose dust from an LCD module before bonding or inspection.
+            The exposed face must tolerate dry roller contact. If a protective liner is still in place, the roller
+            cleans the liner. Check <a href="#module-trial">how to inspect the face after peeling</a>.
           </p>
 
           <div class="product-actions">
@@ -43,63 +70,62 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
 
           <div class="product-highlights">
             <div class="highlight-item">
-              <h4>Quick Startup</h4>
-              <p>Ready to use immediately — fast product changeover for high-throughput LCM lines.</p>
+              <h4>Adhesive roller</h4>
+              <p>Confirm that the roller can reach the approved area without touching a raised connector.</p>
             </div>
             <div class="highlight-item">
-              <h4>Fully Sealed Maglev Design</h4>
-              <p>Patented fully sealed magnetic levitation prevents contamination from the drive system.</p>
+              <h4>Sealed magnetic levitation drive</h4>
+              <p>The enclosure separates the drive mechanism from the cleaning area.</p>
             </div>
             <div class="highlight-item">
-              <h4>Built-in Inspection Recording</h4>
-              <p>Integrated 1 piece/second measurement capability supports inline quality control.</p>
+              <h4>Detection and recording</h4>
+              <p>Rated up to one piece per second. Check the actual cleaning cycle with your module and carrier.</p>
             </div>
           </div>
         </div>
       </div>
 
       <section class="detail-block">
-        <h2>Product Description</h2>
+        <h2>Which surface needs cleaning?</h2>
         <p>
-          The LCM Module Industrial Cleaning Machine is designed for liquid crystal module assembly
-          and display manufacturing. It features quick startup capability — ready to use with fast
-          product changeover — making it ideal for high-throughput LCM production lines.
+          Trace the module from the last liner peel to the next bonding step. Identify the face that will meet
+          the adhesive. If the liner stays on through cleaning, inspect the newly exposed face after the peel.
+          A particle count on the discarded liner tells you little about the surface entering the bond.
         </p>
         <p>
-          The all-new magnetic levitation design is fully sealed (patented) to prevent contamination
-          from the drive system. Integrated static and particle elimination provides complete protection,
-          while professional sensors with precision speed control ensure consistent cleaning quality.
-          The built-in inspection and recording function supports 1 piece/second measurement for
-          inline quality control.
+          If the part still travels as a separate sheet, compare the
+          <a href="/products/cleaning-machine/polarizer-cleaner">polarizer cleaner</a> and
+          <a href="/products/cleaning-machine/optical-film-cleaner">large optical film cleaner</a>.
+          If a flex cable is already attached to the LCD module, include it in the clearance check.
+          For a bare flexible circuit before attachment, use the <a href="/products/cleaning-machine#fpc-selection">FPC cleaner comparison</a>.
         </p>
       </section>
 
       <section class="detail-block">
-        <h2>Product Features</h2>
+        <h2>What to mark on a module drawing</h2>
         <ul class="feature-list">
-          <li>Quick startup — ready to use, fast product changeover</li>
-          <li>All-new magnetic levitation drive design — smooth, stable operation</li>
-          <li>Fully sealed magnetic levitation patent design — prevents contamination</li>
-          <li>Integrated static/particle elimination (complete protection)</li>
-          <li>Professional sensors with precision speed control</li>
-          <li>Built-in inspection and recording function — 1 piece/second measurement capability</li>
+          <li>Show the direction of travel, the exposed coating and any liner still present.</li>
+          <li>Outline the area that needs cleaning and any areas where roller contact is prohibited.</li>
+          <li>Mark the support points under the module and the height of the assembly on its carrier.</li>
+          <li>Include protruding flex cables, raised connectors, clamps and unsupported edges.</li>
         </ul>
       </section>
 
-      <section class="detail-block">
-        <h2>Technical Advantages</h2>
+      <section class="detail-block" id="module-trial">
+        <h2>How to check an LCD module cleaning trial</h2>
+        <p>For a trial after liner removal, first confirm that the exposed finish allows contact. Agree on a particle size range, an allowable count and a separate limit for new surface marks. Photograph the same areas under fixed lighting and magnification at three points.</p>
         <div class="advantage-grid">
           <div class="advantage-card blue">
-            <h3>Sealed Drive</h3>
-            <p>Patented fully sealed magnetic levitation prevents internal contamination of modules.</p>
+            <h3>After the peel</h3>
+            <p>Identify the module and face. Record existing particles and marks in a centre area and near the bonding edge.</p>
           </div>
           <div class="advantage-card yellow">
-            <h3>Inline Inspection</h3>
-            <p>Built-in 1 piece/second inspection recording integrates quality control into the cleaning process.</p>
+            <h3>At the cleaner exit</h3>
+            <p>Recheck both areas. Look for missed edges, new streaks, coating lift or movement on the carrier.</p>
           </div>
           <div class="advantage-card green">
-            <h3>Full Protection</h3>
-            <p>Complete static and particle elimination protects every LCM module through the cleaning cycle.</p>
+            <h3>Before bonding</h3>
+            <p>Repeat the inspection after transfer. Record any handling or support changes since the exit check.</p>
           </div>
         </div>
       </section>
@@ -110,11 +136,11 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
           <table class="spec-table">
             <tr><td>Model</td><td>LCM Series</td></tr>
             <tr><td>Application</td><td>LCM (Liquid Crystal Module) Industrial Cleaning</td></tr>
-            <tr><td>Drive System</td><td>Magnetic Levitation (fully sealed patent design)</td></tr>
+            <tr><td>Drive System</td><td>Fully sealed magnetic levitation drive</td></tr>
             <tr><td>Cleaning Method</td><td>Adhesive roller with precision control</td></tr>
-            <tr><td>Detection &amp; Recording</td><td>Up to 1 piece/second</td></tr>
-            <tr><td>Static/Particle Control</td><td>Full protection system</td></tr>
-            <tr><td>Speed Control</td><td>Variable speed with professional sensors</td></tr>
+            <tr><td>Detection &amp; Recording</td><td>Up to 1 piece/second for recording. Confirm cleaning throughput in a line trial.</td></tr>
+            <tr><td>Static/Particle Control</td><td>Integrated static control and adhesive roller cleaning</td></tr>
+            <tr><td>Speed Control</td><td>Variable speed with sensor control</td></tr>
             <tr><td>Power Supply</td><td>220V / 50Hz</td></tr>
           </table>
         </div>
@@ -132,55 +158,38 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
 
 
       <section class="detail-block">
-        <h2>Application Scenarios</h2>
+        <h2>What the inspection results tell you</h2>
+        <p>In a hypothetical trial, the limit before bonding is three particles in a defined area. The same area has eight after peeling, two at the cleaner exit and five before bonding. The final count exceeds the limit by two. Keep the <a href="/blog/surface-particle-inspection-report#count-and-area">inspection area and size range</a> fixed when repeating the trial.</p>
         <div class="scenario-list">
           <div class="scenario-item">
-            <h3>LCM Pre-Bonding Surface Preparation</h3>
-            <p>Liquid crystal modules require clean, charge-free surfaces before polarizer lamination, FPC bonding, and backlight assembly. Any particle trapped between the polarizer and glass panel creates a permanent bright spot defect visible to the end user. The LCM Series cleaner removes particles and neutralizes static before each critical bonding step, reducing the defect rate at final inspection.</p>
+            <h3>The count rises during transfer</h3>
+            <p>In the example, the increase occurs between the exit and bonding station. Inspect the carrier and handling steps along that route. Use the paired images to check which particles appeared during transfer before changing the roller setting.</p>
           </div>
           <div class="scenario-item">
-            <h3>High-Throughput LCM Production Lines</h3>
-            <p>The LCM Series inspects and records at up to 1 piece per second. That is the detection and recording rate, not a machine throughput or a line takt figure &mdash; what the line achieves per hour is set by your conveyor speed, module size and station layout. The drive is a fully sealed magnetic levitation design, enclosed so the mechanism and the production environment stay separated. What that is worth in particle terms at your line speed is something to measure: we publish no counts for the drive.</p>
+            <h3>The centre improves but one edge stays dusty</h3>
+            <p>Overlay the affected area on the drawing. Check whether a clamp or raised part limits contact near that edge. Record the edge separately so that an acceptable centre count cannot mask it.</p>
           </div>
           <div class="scenario-item">
-            <h3>Pre-Final Assembly Quality Gate</h3>
-            <p>Before an LCM module is committed to final product assembly — whether in a smartphone, tablet, monitor, or industrial display — a final cleaning pass removes any contamination accumulated during the assembly process. The LCM Series provides this final contamination gate, supported by professional sensors for variable speed control that adapts to different module sizes and handling requirements.</p>
+            <h3>The particle count falls but a new streak appears</h3>
+            <p>Hold the sample for a finish review. Compare the streak with the incoming image and the path of the roller and supports. Confirm the surface acceptance criteria before continuing.</p>
           </div>
         </div>
       </section>
 
       <section class="detail-block">
-        <h2>Key Technology: Fully Sealed Magnetic Levitation Drive</h2>
-        <p>A drive that sheds wear particles into the cleaning path works against the machine’s own purpose. The LCM Series uses a fully sealed magnetic levitation drive with patent protection — that is the transport design the product literature specifies, and the sealed enclosure keeps the mechanism and the display-manufacturing environment separated. We do not publish the drive’s internal construction, measured particle counts, or a service-life comparison against other drive types, so if your process needs figures rather than a design name, ask and we will tell you what can be verified.</p>
+        <h2>Check the cycle at your required line speed</h2>
+        <p>The LCM Series has variable speed control and built-in inspection recording. During a product changeover, time the first accepted module separately from the steady run. Compare the number of accepted modules with the inspection records and note any transfer delays. The recording rate alone cannot predict output per hour.</p>
       </section>
 
       <section class="detail-block faq-block">
         <h2>Frequently Asked Questions</h2>
         <div class="faq-list">
-          <details class="faq-item">
-            <summary><h3 class="faq-question">What types of LCM modules can this machine clean?</h3></summary>
-            <p class="faq-answer">The LCM Series handles liquid crystal modules across a range of sizes used in smartphones, tablets, monitors, automotive displays, and industrial panels. Module size compatibility and cleaning width are configured to your production specification.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">What throughput can the LCM Series achieve?</h3></summary>
-            <p class="faq-answer">The LCM Series inspects and records at up to 1 piece per second, with professional sensors for speed control, making it suitable for high-volume display manufacturing production lines. Cleaning rate follows the line speed you set; it is not this figure.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">What is a 'fully sealed patent design' magnetic levitation drive?</h3></summary>
-            <p class="faq-answer">It is the transport design the LCM Series ships with: a magnetic levitation drive in a sealed enclosure that keeps the mechanism and the production environment apart. The intent is to stop the cleaning machine becoming a particle source itself, which matters in LCM manufacturing. We do not publish the drive’s internal construction or measured particle counts for it.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">Can the machine handle different LCM module thicknesses?</h3></summary>
-            <p class="faq-answer">Yes. The variable speed control system with professional sensors adapts to modules of different sizes and thicknesses. Specific accommodation ranges are confirmed during specification review.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">Does the LCM cleaner include static elimination?</h3></summary>
-            <p class="faq-answer">Yes. Full particle and static protection is integrated, neutralizing electrostatic charge on module surfaces simultaneously with particle removal to prevent re-contamination after cleaning.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">How is the LCM Series different from the optical film or polarizer cleaning machines?</h3></summary>
-            <p class="faq-answer">The LCM Series is optimized for rigid and semi-rigid liquid crystal module assemblies, with inspection and recording at up to 1 piece per second. The optical film cleaner handles large-format flexible film rolls and sheets, while the polarizer cleaner is specialized for precision cleaning of individual polarizer films before lamination. Contact us if you need help selecting the right machine for your specific substrate and process stage.</p>
-          </details>
+          {faqs.map(({ question, answer }) => (
+            <details class="faq-item">
+              <summary><h3 class="faq-question">{question}</h3></summary>
+              <p class="faq-answer">{answer}</p>
+            </details>
+          ))}
         </div>
       </section>
 
@@ -212,18 +221,13 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
     </div>
   </section>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type":"Question","name":"What types of LCM modules can this machine clean?","acceptedAnswer":{"@type":"Answer","text":"The LCM Series handles liquid crystal modules across a range of sizes used in smartphones, tablets, monitors, automotive displays, and industrial panels. Module size compatibility and cleaning width are configured to your production specification."}},
-    {"@type":"Question","name":"What throughput can the LCM Series achieve?","acceptedAnswer":{"@type":"Answer","text":"The LCM Series inspects and records at up to 1 piece per second, with professional sensors for speed control, making it suitable for high-volume display manufacturing production lines. Cleaning rate follows the line speed you set; it is not this figure."}},
-    {"@type":"Question","name":"What is a 'fully sealed patent design' magnetic levitation drive?","acceptedAnswer":{"@type":"Answer","text":"It is the transport design the LCM Series ships with: a magnetic levitation drive in a sealed enclosure that keeps the mechanism and the production environment apart. The intent is to stop the cleaning machine becoming a particle source itself, which matters in LCM manufacturing. We do not publish the drive’s internal construction or measured particle counts for it."}},
-    {"@type":"Question","name":"Can the machine handle different LCM module thicknesses?","acceptedAnswer":{"@type":"Answer","text":"Yes. The variable speed control system with professional sensors adapts to modules of different sizes and thicknesses. Specific accommodation ranges are confirmed during specification review."}},
-    {"@type":"Question","name":"Does the LCM cleaner include static elimination?","acceptedAnswer":{"@type":"Answer","text":"Yes. Full particle and static protection is integrated, neutralizing electrostatic charge on module surfaces simultaneously with particle removal to prevent re-contamination after cleaning."}},
-    {"@type":"Question","name":"How is the LCM Series different from the optical film or polarizer cleaning machines?","acceptedAnswer":{"@type":"Answer","text":"The LCM Series is optimized for rigid and semi-rigid liquid crystal module assemblies, with inspection and recording at up to 1 piece per second. The optical film cleaner handles large-format flexible film rolls and sheets, while the polarizer cleaner is specialized for precision cleaning of individual polarizer films before lamination. Contact us if you need help selecting the right machine for your specific substrate and process stage."}}
-  ]
-}
-</script>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(({ question, answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer }
+    }))
+  })} />
 </ProductLayout>

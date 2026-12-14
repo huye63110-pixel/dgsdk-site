@@ -1,0 +1,24 @@
+Record,Field,Your entry,Guidance
+Material,Roll or specimen ID,,Match the film lot to the certificate.
+Material,Face and coating,,Mark the exposed side and any liner.
+Material,Lab report ID and date,,Keep the full original record.
+Lab,Test method and version,,Record the method used by the lab.
+Lab,Conditioning and environment,,"Duration, temperature and relative humidity."
+Lab,Fixture and specimen support,,"Electrode geometry, gap and backing."
+Lab,Applied voltage (V),,Copy the tester setting.
+Lab,Electrification time (s),,Time from applying voltage to reading.
+Lab,Measured current and unit,,Record if available.
+Lab,Reported quantity,,Surface resistance or surface resistivity.
+Lab,Value and unit as reported,,Keep the original unit and exponent.
+Lab,Geometry correction,,Has the lab already applied it? Record factor if known.
+Lab,Material criterion and decision,,Record the source of the criterion.
+Line,Run ID and operator,,Include date and time.
+Line,Station and observed face,,Record position across web and distance from peel.
+Line,Backing and web path,,Identify the roller or free span.
+Line,Instrument ID and mode,,Indicate field or potential and the reference.
+Line,Probe distance and angle,,Include the distance unit.
+Line,Speed and time since separation,,Keep the original units.
+Line,Temperature and relative humidity,,Use conditions at the station.
+Line,Observed value with sign and unit,,Keep field and potential in separate records.
+Line,Process criterion and decision,,Use the criterion for this location and setup.
+Review,Missing details and next check,,Name an owner and follow-up date.
