@@ -112,7 +112,7 @@ export const posts = [
     slug: 'ionizing-bar-line-speed-travel-time',
     category: 'Static Control',
     title: 'Ionizing Bar Line Speed: Separate Web Width from Travel Time',
-    excerpt: 'Calculate web travel time from distance and line speed, distinguish it from transverse bar span, and see why the result does not establish ionizer performance.',
+    excerpt: 'Calculate web travel time at two line speeds. Enter the path length on your film line, compare the results and plan what to check during an ionizing bar trial.',
     date: 'November 8, 2026',
     datePublished: '2026-11-08',
     tags: ['Static Control', 'Ionizing Bars', 'Line Speed'],

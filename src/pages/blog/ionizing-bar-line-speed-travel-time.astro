@@ -1,11 +1,13 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 
+import WebTravelTime from '../../components/WebTravelTime.astro';
+
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/ionizing-bar-line-speed-travel-time';
 const title = 'Ionizing Bar Line Speed: Separate Web Width from Travel Time';
 const seoTitle = 'Ionizing Bar Line Speed: Web Width vs Travel Time';
-const description = 'Calculate web travel time from distance and line speed, distinguish it from transverse bar span, and see why the result does not establish ionizer performance.';
+const description = 'Calculate web travel time at two line speeds. Enter the path length on your film line, compare the results and plan what to check during an ionizing bar trial.';
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
@@ -23,7 +25,7 @@ const description = 'Calculate web travel time from distance and line speed, dis
     image: base + '/assets/img/blog/web-travel-time-v1.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-11-08', dateModified: '2026-11-08', mainEntityOfPage: url
+    datePublished: '2026-11-08', dateModified: '2026-12-14', mainEntityOfPage: url
   })} />
 
   <article class="post">
@@ -32,11 +34,12 @@ const description = 'Calculate web travel time from distance and line speed, dis
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Ionizing Bar Line Speed</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Ionizing Bars</span><span class="blog-tag">Line Speed</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">When reviewing an ionizing bar for moving film, separate two directions on the drawing: the span across the web and the distance along its travel. Only the second belongs in a travel-time calculation. A worked example shows what this calculation can tell you before an application trial.</p>
-        <div class="post-info"><span>November 8, 2026</span><span>Shidike Technical Team</span><span>4 min read</span></div>
+        <p class="post-lead">At 30 m/min, film travels 100 mm in 0.20 seconds. At 60 m/min it takes 0.10 seconds. To check your line, measure along the web path. The length of an ionizing bar across the web tells you a different dimension.</p>
+        <div class="post-info"><span>November 8, 2026</span><span>Updated December 14, 2026</span><span>Shidike Technical Team</span><span>4 min read</span></div>
       </div>
     </header>
     <div class="container post-col post-body">
+      <WebTravelTime />
       <picture class="post-figure">
         <source media="(max-width: 600px)" srcset="/assets/img/blog/web-travel-time-v1-mobile.webp" type="image/webp" width="800" height="1400" />
         <source media="(max-width: 600px)" srcset="/assets/img/blog/web-travel-time-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
@@ -57,7 +60,7 @@ const description = 'Calculate web travel time from distance and line speed, dis
         <p>For a material point moving at constant positive speed <em>v</em> over path length <em>L</em>:</p>
         <p class="formula">Travel time: t = L / v</p>
         <p>Use metres and metres per second to obtain seconds. If speed is reported in metres per minute, divide that speed by 60 first.</p>
-        <p><strong>Invented arithmetic example:</strong> choose an A–B path length of 0.10 m. At 30 m/min, the speed is 0.50 m/s, so the point travels from A to B in 0.20 s. These values are calculation inputs, not recommended dimensions or machine settings.</p>
+        <p>For example, a 100 mm path is 0.10 m. At 30 m/min the speed is 0.50 m/s, so the film covers that distance in 0.20 s. These are illustrative values.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Hypothetical constant-speed travel-time calculations">
           <table>
             <thead><tr><th scope="col">Example</th><th scope="col">Path L</th><th scope="col">Line speed</th><th scope="col">Converted speed</th><th scope="col">Time L / v</th></tr></thead>
@@ -80,13 +83,13 @@ const description = 'Calculate web travel time from distance and line speed, dis
 
       <section id="application-review">
         <h2>Use the calculation to clarify an equipment request</h2>
-        <p>Attach a marked drawing and a short calculation line to the application brief: “A = ___; B = ___; path length = ___ m; constant speed = ___ m/s; calculated travel time = ___ s.” Keep the transverse span on a separate dimension line.</p>
-        <p>Then ask the equipment and process teams what material measurements are needed at the intended operating speeds. Leave the application result open until that evidence exists. This makes the timing assumption reviewable without presenting a geometric estimate as demonstrated static-control performance.</p>
+        <p>Mark A and B on the web path. Record the distance, each steady speed and its travel time. On a separate line, give the charged width across the web, the mounting gap and any sideways film movement.</p>
+        <p>For a trial, compare the same film at the two speeds with the measurement positions and instrument geometry fixed. Check the centre and both edges where the next process begins. Record charge readings alongside any picking, sticking or particle defects you observe.</p>
       </section>
       <div class="post-cta">
         <h2>Discuss your web path and intended speeds</h2>
         <p>Share the material, target face, marked path and operating-speed range when reviewing an ionizing-bar application with Shidike.</p>
-        <p><a class="send-cta" href="/products/static-eliminator">Explore Static Eliminators &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Ionizing%20Bar%20Line%20Speed%20Review">Discuss your static-control application &rarr;</a></p>
+        <p><a class="send-cta" href="/products/static-eliminator#bars">Compare Ionizing Bars &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Ionizing%20Bar%20Line%20Speed%20Review">Discuss your static-control application &rarr;</a></p>
       </div>
     </div>
   </article>

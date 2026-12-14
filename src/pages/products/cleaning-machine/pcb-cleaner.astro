@@ -4,7 +4,9 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
 
 <ProductLayout title="PCB Cleaning Machine | Circuit Board Cleaner | Shidike"
   description="Dry PCB cleaning machine for loose particles on rigid boards. Review dual-sided roller contact, surface checks and sample requirements before lamination."
-  image="/assets/img/cleaning-machine/pcb-cleaner.jpg">
+  image="/assets/img/cleaning-machine/pcb-cleaner.jpg"
+  sku="STKF Series"
+  category="Dry PCB surface cleaning">
   <section class="product-detail-page">
     <div class="container">
       <div class="breadcrumb">
@@ -19,7 +21,7 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
         <div class="product-gallery">
           <div class="product-main-image slider-wrapper">
             <button class="slider-arrow left" id="prevImage">‹</button>
-            <img id="mainProductImage" src="/assets/img/cleaning-machine/pcb-cleaner.jpg" alt="PCB Surface Cleaning Machine" loading="lazy" />
+            <img id="mainProductImage" src="/assets/img/cleaning-machine/pcb-cleaner.jpg" alt="PCB Surface Cleaning Machine" loading="eager" fetchpriority="high" />
             <button class="slider-arrow right" id="nextImage">›</button>
           </div>
 
@@ -31,8 +33,8 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
         <div class="product-summary">
           <h1>PCB Surface Cleaning Machine</h1>
           <p class="product-short-desc">
-            The STKF Series uses upper and lower adhesive rollers to collect loose particles
-            from both faces of a rigid printed circuit board. Check the surface finish and
+            The STKF Series is a dry circuit board cleaning machine for rigid panels. Upper and lower
+            adhesive rollers collect loose particles from both faces. Check the surface finish and
             panel support on a sample before specifying roller contact.
           </p>
 
@@ -152,6 +154,16 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
       <section class="detail-block">
         <h2>When to Clean Both Faces of a Board</h2>
         <p>Upper and lower rollers can treat both faces during one trip through the machine. If one face has a sensitive finish, identify the areas where rollers or supports may touch before running a trial. For panels that travel on edge, review the <a href="/products/cleaning-machine/pcb-vertical-cleaner">vertical PCB cleaner</a>. For flexible circuits, compare the <a href="/products/cleaning-machine/fpc-4-axis-cleaner">four-axis FPC cleaner</a> and <a href="/products/cleaning-machine/fpc-8-axis-cleaner">eight-axis FPC cleaner</a>.</p>
+      </section>
+
+      <section class="detail-block" id="panel-trial">
+        <h2>What to check on a sample panel</h2>
+        <ol class="feature-list">
+          <li>Mark the same inspection areas on the upper and lower faces. Photograph them under fixed lighting before the pass.</li>
+          <li>After the pass, count particles in the agreed size range and inspect the finish for marks. Record the results for each face separately.</li>
+          <li>Inspect again at the next station. If a clean panel picks up fresh dust in transit, check the handling path before changing roller tack.</li>
+        </ol>
+        <p>Use the <a href="/blog/surface-particle-inspection-report">particle inspection checklist</a> to document the trial. Include panel dimensions, thickness, surface finish and any restricted areas when you <a href="/contact?type=selection&amp;product=STKF%20Series%20PCB%20surface%20cleaner">request a panel review</a>.</p>
       </section>
 
       <section class="detail-block faq-block">
