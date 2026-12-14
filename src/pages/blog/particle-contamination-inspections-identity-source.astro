@@ -1,0 +1,179 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const base = 'https://www.dg-sdk.com';
+const url = base + '/blog/particle-contamination-inspections-identity-source';
+const title = 'Particle Contamination Inspections: Identity vs Source';
+const seoTitle = title;
+const description = 'Read particle contamination inspections without confusing appearance, elemental or molecular findings, and evidence of a process source. Includes a blank review record.';
+---
+
+<Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
+  image="/assets/img/blog/particle-inspection-evidence-card-v1.jpg">
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: base },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: base + '/blog' },
+      { '@type': 'ListItem', position: 3, name: title, item: url }
+    ]
+  })} />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
+    image: base + '/assets/img/blog/particle-inspection-evidence-card-v1.jpg',
+    author: { '@type': 'Organization', name: 'Shidike', url: base },
+    publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
+    datePublished: '2026-12-14', dateModified: '2026-12-14', mainEntityOfPage: url
+  })} />
+
+  <article class="post">
+    <header class="post-head">
+      <div class="container post-col">
+        <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Particle Inspection Evidence</div>
+        <div class="post-tags"><span class="blog-tag">Surface Cleaning</span><span class="blog-tag">Particle Inspection</span><span class="blog-tag">Source Investigation</span></div>
+        <h1>{title}</h1>
+        <p class="post-lead">When reviewing particle contamination inspections, separate three questions: what is visible, what material evidence was measured, and which process source is supported. A particle image or a composition match alone does not establish where contamination entered the line. Before blaming a machine or choosing a cleaning trial, identify which of those questions remains unanswered.</p>
+        <div class="post-info"><span>December 14, 2026</span><span>Shidike Technical Team</span><span>4 min read</span></div>
+      </div>
+    </header>
+    <div class="container post-col post-body">
+      <picture class="post-figure">
+        <source media="(max-width: 600px)" srcset="/assets/img/blog/particle-inspection-evidence-v1-mobile.webp" type="image/webp" width="800" height="1400" />
+        <source media="(max-width: 600px)" srcset="/assets/img/blog/particle-inspection-evidence-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
+        <source srcset="/assets/img/blog/particle-inspection-evidence-v1.webp" type="image/webp" />
+        <img src="/assets/img/blog/particle-inspection-evidence-v1.jpg" alt="Three separate particle inspection questions: visible appearance, elemental or molecular evidence, and comparison with possible process sources." width="1600" height="1000" loading="lazy" decoding="async" />
+      </picture>
+      <p><em>Original concept diagram. The shapes illustrate evidence categories, not actual particles, spectra or inspection results.</em></p>
+
+      <section id="particle-appearance">
+        <h2>What can particle appearance tell you?</h2>
+        <p>Describe the observation before assigning a material: for example, fiber-like, flake-like, angular or rounded. Keep the image scale and particle identifier with that description so the analyst and production team discuss the same object.</p>
+        <p>The optical-microscopy chapter in <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nbsspecialpublication533.pdf" target="_blank" rel="noopener noreferrer">NBS Special Publication 533, <em>Characterization of Particles</em></a> describes comparison with known samples and explains how particle size, orientation and optically similar materials can make identification ambiguous. Use that comparison principle without assuming a visual match is conclusive.</p>
+        <p>If your question is how many particles were counted over which area, start with <a href="/blog/surface-particle-inspection-report">reading a surface particle inspection report</a>. That count is a separate result from the particle's material identity.</p>
+      </section>
+      <section id="analytical-evidence">
+        <h2>What do EDS and FTIR add to the inspection?</h2>
+        <p>Choose the analytical question with the laboratory, rather than ordering a technique just because it appears in another report. This comparison separates the kinds of evidence; it does not prescribe a method for every particle.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Particle inspection evidence comparison">
+          <table>
+            <thead><tr><th scope="col">Evidence</th><th scope="col">Useful question</th><th scope="col">Keep separate</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Microscopy</th><td>What shape and features are visible?</td><td>Description versus confirmed material identity.</td></tr>
+              <tr><th scope="row">EDS / EDX</th><td>Which elements are supported in the analyzed region?</td><td>Elemental findings versus molecular identity or origin.</td></tr>
+              <tr><th scope="row">FTIR</th><td>Which molecular patterns agree with a suitable reference?</td><td>A supported material interpretation versus a unique source.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Energy-dispersive X-ray spectroscopy (EDS, also called EDX) adds elemental-composition evidence to electron-microscope work. <a href="https://www.nist.gov/publications/electron-excited-x-ray-microanalysis-energy-dispersive-spectrometry-50-analytical" target="_blank" rel="noopener noreferrer">NIST's review of EDS analysis</a> describes quantitative analysis and compositional mapping under appropriate conditions. Keep the image, analyzed region and elemental findings together; an elemental list is not a molecular identification.</p>
+        <p>A <a href="https://www.nist.gov/publications/detection-low-intensity-peaks-energy-dispersive-x-ray-spectra-particles" target="_blank" rel="noopener noreferrer">NIST study of particle X-ray spectra</a> also describes the difficulty of interpreting low-intensity peaks. Ask which assignments are supported and which remain uncertain.</p>
+        <p>Fourier-transform infrared spectroscopy (FTIR) probes molecular vibrations. <a href="https://breakerspace.mit.edu/instruments/ftir.html" target="_blank" rel="noopener noreferrer">MIT's FTIR guide</a> explains reference-pattern comparison for materials such as polymers, fibers and residues. It cautions that similar materials and mixtures can complicate a database match. For attenuated total reflectance (ATR) measurements, the material touching the crystal matters; contact, coatings and background contamination can affect interpretation. Ask the laboratory whether the particle and sampling arrangement suit the proposed method, and what alternatives the spectrum leaves open.</p>
+      </section>
+      <section id="source-investigation">
+        <h2>How do you investigate a possible process source?</h2>
+        <p>Treat a material match as evidence for a candidate, then ask what connects that candidate to the observed location and process stage. The following is a suggested review sequence, not a validated source-attribution test:</p>
+        <ol>
+          <li><strong>Keep the observation traceable.</strong> Record the sample location, process stage, particle identifier and report reference.</li>
+          <li><strong>Compare plausible candidates.</strong> Ask the analyst which relevant materials were compared and which features agree or disagree.</li>
+          <li><strong>Check the process explanation.</strong> Record where the candidate material occurs and how it could reach the sampled surface. Keep other plausible routes open.</li>
+          <li><strong>Name the next discriminating check.</strong> Agree which additional comparison or observation would help separate the remaining explanations.</li>
+        </ol>
+        <p>For a hypothetical example, a fiber-like particle may have a molecular pattern consistent with a polymer used in more than one item on the line. That supports a material hypothesis, but does not select one item as the source. Ask for spectra from the actual candidate materials and record which features agree or disagree before choosing a source to investigate.</p>
+      </section>
+      <section id="review-record">
+        <h2>What should the review record contain?</h2>
+        <p>Use this original blank record in a discussion with the analyst and production team. Leave missing evidence visible. For collection-related uncertainty, see <a href="/blog/surface-particle-sampling-recovery-blanks">sampling recovery checks and blanks</a>.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Blank particle identity and source review record">
+          <table>
+            <thead><tr><th scope="col">Field</th><th scope="col">What to record</th><th scope="col">Your reference</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Observation</th><td>Particle ID, location, stage, image scale and shape description.</td><td>___</td></tr>
+              <tr><th scope="row">Analysis</th><td>Method, analyzed region, supported finding and uncertainty.</td><td>___</td></tr>
+              <tr><th scope="row">Comparison</th><td>Candidate or reference; agreements and disagreements.</td><td>___</td></tr>
+              <tr><th scope="row">Source hypothesis</th><td>Possible route to the surface and remaining alternatives.</td><td>___</td></tr>
+              <tr><th scope="row">Next check</th><td>Missing evidence, responsible reviewer and report reference.</td><td>___</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The decision is whether you have enough evidence to investigate a particular source, need another analytical comparison, or can define a separate cleaning trial. Do not present an unresolved source hypothesis as a completed root-cause finding.</p>
+      </section>
+      <div class="post-cta">
+        <h2>Plan the next surface-cleaning discussion</h2>
+        <p>Share the particle report, substrate, process stage and intended inspection criterion with Shidike when discussing <a href="/products/cleaning-machine">dry surface-cleaning equipment</a>. For PCB work, first distinguish <a href="/blog/dry-pcb-cleaning-vs-flux-removal">dry particle removal from flux and residue cleaning</a>. Analytical identification and a cleaning trial answer different questions.</p>
+        <p><a class="send-cta" href="/products/cleaning-machine">Explore Cleaning Machines &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Particle%20Inspection%20Cleaning%20Review">Discuss your cleaning application &rarr;</a></p>
+      </div>
+    </div>
+  </article>
+  <style>
+    .post-col { max-width: 780px; }
+    .post-head { background: #f7f8fa; padding: 48px 0 34px; border-bottom: 1px solid var(--hairline); }
+    .post-head .breadcrumb { font-size: 13px; color: #7d8d97; margin-bottom: 18px; }
+    .post-head .breadcrumb a { color: var(--brand-deep); text-decoration: none; }
+    .post-head .breadcrumb span { margin: 0 8px; }
+    .post-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .blog-tag {
+      font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      background: #eef4f8; color: #4a6373; padding: 4px 9px; border-radius: 999px;
+    }
+    .post-head h1 {
+      font-size: clamp(1.7rem, 3.4vw, 2.5rem); line-height: 1.2; font-weight: 800;
+      letter-spacing: -.02em; color: var(--navy); margin: 0 0 14px;
+    }
+    .post-lead { font-size: 1.05rem; line-height: 1.75; color: #46545f; margin: 0 0 18px; }
+    .post-info { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: #8a99a4; }
+
+    .post-body { padding: 34px 0 70px; }
+    .post-figure { display: block; margin: 0 0 30px; }
+    .post-figure img {
+      display: block; width: 100%; height: auto; border: 1px solid var(--hairline); border-radius: 8px;
+    }
+    .post-body h2 {
+      font-size: 1.42rem; font-weight: 700; letter-spacing: -.01em; color: var(--navy);
+      margin: 34px 0 12px;
+    }
+    .post-body p { font-size: 16px; line-height: 1.78; color: #3d4a54; margin: 0 0 15px; }
+    .post-body a { color: var(--brand-deep); }
+    .post-body h3 {
+      font-size: 1.12rem; font-weight: 700; color: var(--navy); margin: 26px 0 10px;
+    }
+    .post-body ul, .post-body ol { margin: 0 0 15px; padding-left: 22px; }
+    .post-body li { font-size: 16px; line-height: 1.78; color: #3d4a54; margin: 0 0 7px; }
+    .post-body blockquote, .post-body .blog-quote {
+      margin: 0 0 18px; padding: 13px 16px; background: #f2f6f9;
+      border-left: 3px solid var(--brand-deep); border-radius: 0 8px 8px 0;
+    }
+    .post-body .blog-quote p:last-child { margin-bottom: 0; }
+    .post-body .step-block { margin: 0 0 22px; }
+    .post-body .step-num {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em;
+      text-transform: uppercase; background: var(--navy); color: #fff;
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .formula {
+      font-size: 1.2rem !important; font-weight: 700; text-align: center; color: var(--navy) !important;
+      background: #f2f6f9; border: 1px solid var(--hairline); border-radius: 8px; padding: 14px;
+    }
+
+    .table-wrap { overflow-x: auto; margin: 0 0 20px; }
+    .post-body table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    .post-body th, .post-body td {
+      text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top;
+    }
+    .post-body thead th { background: #f2f6f9; font-weight: 700; color: var(--navy); }
+    .post-body tbody th { width: 22%; font-weight: 700; color: var(--navy); background: #fafbfc; }
+
+    .faq-list { display: flex; flex-direction: column; margin: 6px 0 0; border-top: 1px solid var(--hairline); }
+    .faq-item { padding: 15px 4px; border-bottom: 1px solid var(--hairline); }
+    .faq-item summary { cursor: pointer; font-weight: 700; color: var(--navy); font-size: 15.5px; }
+    .faq-item p { margin: 10px 0 0; }
+
+    .post-cta {
+      margin-top: 40px; padding: 26px 26px 22px; background: #f7f8fa;
+      border: 1px solid var(--hairline); border-radius: 10px;
+    }
+    .post-cta h2 { margin-top: 0; font-size: 1.25rem; }
+    .send-cta, .send-alt { display: inline-block; font-weight: 700; margin-right: 22px; }
+    @media (max-width: 767px) {
+      .post-body { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</Layout>

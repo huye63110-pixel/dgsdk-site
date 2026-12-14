@@ -10,6 +10,17 @@
 // reword it here too.
 export const posts = [
   {
+    slug: 'particle-contamination-inspections-identity-source',
+    category: 'Surface Cleaning',
+    title: 'Particle Contamination Inspections: Identity vs Source',
+    excerpt: 'Read particle contamination inspections without confusing appearance, elemental or molecular findings, and evidence of a process source. Includes a blank review record.',
+    date: 'December 14, 2026',
+    datePublished: '2026-12-14',
+    tags: ['Surface Cleaning', 'Particle Inspection', 'Source Investigation'],
+    image: '/assets/img/blog/particle-inspection-evidence-card-v1',
+    readTime: '4 min read',
+  },
+  {
     slug: 'low-charging-vs-dissipative-materials',
     category: 'Static Control',
     title: 'Low-Charging vs Dissipative Materials',
