@@ -1,9 +1,32 @@
 ---
 import ProductLayout from '../../../layouts/ProductLayout.astro';
+
+const faqItems = [
+  {
+    question: 'Can one setup handle both rolls and cut sheets?',
+    answer: 'Confirm the feed and support arrangement for each format. A web runs under tension. A cut sheet needs support as each edge enters and leaves the rollers. Ask which parts and settings must change between jobs.'
+  },
+  {
+    question: 'Can the roller touch the adhesive side of a protective film?',
+    answer: 'Keep the release liner in place for the initial trial. Test only faces approved for roller contact. If the process exposes adhesive before cleaning, review that surface separately with the film supplier.'
+  },
+  {
+    question: 'How can I check for roller marks or residue?',
+    answer: 'Keep an untreated sample from the same roll. Compare it with the cleaned film under the same lighting and magnification. If residue is critical, agree on a separate test with your quality team before the trial.'
+  },
+  {
+    question: 'Does the machine include static control?',
+    answer: 'Yes. The integrated static eliminator helps reduce surface charge. Check residual charge at the cleaner exit and again at the next operation using consistent measurement geometry.'
+  },
+  {
+    question: 'Is a cleanroom classification available?',
+    answer: 'The specifications on this page give no cleanroom rating. Ask for particle data covering operation and consumable changes for the configuration your facility will use.'
+  }
+];
 ---
 
 <ProductLayout title="Roll Chip Cleaning Machine | Adhesive Roller Surface Cleaner | Shidike"
-  description="Roll chip universal cleaning machine using adhesive roller technology. Removes particles from flat surfaces, optical films, display materials, and circuit board substrates."
+  description="Shidike adhesive roller cleaner for optical and protective film in rolls or cut sheets. Review static control, sample trials and what to include in a quote."
   image="/assets/img/cleaning-machine/roll-chip-cleaner.jpg">
   <section class="product-detail-page">
     <div class="container">
@@ -21,7 +44,7 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
         <div class="product-gallery">
           <div class="product-main-image slider-wrapper">
             <button class="slider-arrow left" id="prevImage">‹</button>
-            <img id="mainProductImage" src="/assets/img/cleaning-machine/roll-chip-cleaner.jpg" alt="Roll Chip Universal Cleaning Machine" />
+            <img id="mainProductImage" src="/assets/img/cleaning-machine/roll-chip-cleaner.jpg" alt="Shidike film cleaning machine between separate unwind and rewind stands" />
             <button class="slider-arrow right" id="nextImage">›</button>
           </div>
 
@@ -33,9 +56,9 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
         <div class="product-summary">
           <h1>Roll Chip Universal Cleaning Machine</h1>
           <p class="product-short-desc">
-            Universal cleaning system for roll and sheet materials — adhesive roller cleaning with
-            integrated intelligent static elimination and quick-change window structure for optical
-            film rolls, protective films, and thin film production.
+            This machine uses adhesive rollers to lift dry particles from optical and protective film.
+            It includes static control and a window for roller changes. Specify whether the film arrives
+            as a continuous web or as cut sheets so the transport can be matched to your line.
           </p>
 
           <div class="product-actions">
@@ -45,16 +68,16 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
 
           <div class="product-highlights">
             <div class="highlight-item">
-              <h4>Roll and Sheet Cleaning</h4>
-              <p>Handles thin sheet and roll materials at a pressure and tack set to the material.</p>
+              <h4>Rolls and Cut Sheets</h4>
+              <p>Choose the feed arrangement for continuous film or individual sheets.</p>
             </div>
             <div class="highlight-item">
-              <h4>Precision Adhesive Rollers</h4>
-              <p>High efficiency cleaning improves product yield across a range of material types.</p>
+              <h4>Adhesive Rollers</h4>
+              <p>Match roller tack and contact pressure to a sample of your film.</p>
             </div>
             <div class="highlight-item">
-              <h4>Quick-Change Maintenance</h4>
-              <p>Quick-change window structure for fast adhesive roller and paper roll replacement.</p>
+              <h4>Maintenance Access</h4>
+              <p>The access window lets operators reach the cleaning roller and paper roll.</p>
             </div>
           </div>
         </div>
@@ -62,46 +85,34 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
       </div>
 
       <section class="detail-block">
-        <h2>Product Description</h2>
-        <p>
-          The Roll Chip Universal Cleaning Machine is a versatile solution for cleaning both roll
-          materials and thin sheet products. Multiple adhesive roller configurations are available
-          to match different material types — from optical film rolls and protective films to thin
-          sheet materials and specialty substrates.
-        </p>
-        <p>
-          Handling thin sheet and roll materials without marking them is the core design
-          priority; pressure and roller tack are set per material and confirmed on a sample. Integrated intelligent static elimination removes surface charge, while
-          the quick-change window structure enables fast, easy roller and paper roll replacement
-          to minimize production downtime.
-        </p>
+        <h2>How the roller cleans film</h2>
+        <p>The cleaning roller touches the film and picks up loose, dry particles. On a roll-fed line, the film passes through the cleaner after unwinding. If the film has already been cut, each sheet feeds through separately.</p>
+        <p>Start with the face that needs cleaning. If that face must remain untouched, rule out roller contact. Otherwise, <a href="#film-trials">compare roll and sheet trials</a>.</p>
       </section>
 
       <section class="detail-block">
-        <h2>Product Features</h2>
+        <h2>What to send with a sample</h2>
         <ul class="feature-list">
-          <li>Handles thin sheet and roll materials at a pressure and tack set per material</li>
-          <li>Multiple adhesive roller configurations available for different material types</li>
-          <li>Special precision adhesive rollers — high efficiency cleaning, improves product yield</li>
-          <li>Integrated intelligent static elimination unit</li>
-          <li>Quick-change window structure for adhesive roller and paper roll — easy maintenance</li>
+          <li>Film grade, width, thickness and cut length for sheets</li>
+          <li>A sketch showing the coating or liner on each face and which surfaces may touch rollers</li>
+          <li>Examples of the particles to remove and any marks that would cause rejection</li>
         </ul>
       </section>
 
       <section class="detail-block">
-        <h2>Technical Advantages</h2>
+        <h2>What to check on the first pass</h2>
         <div class="advantage-grid">
           <div class="advantage-card blue">
-            <h3>Universal</h3>
-            <p>Configurable roller setup handles diverse roll and sheet material cleaning needs.</p>
+            <h3>Particle pickup</h3>
+            <p>Compare equal areas before and after cleaning with the same inspection method.</p>
           </div>
           <div class="advantage-card yellow">
-            <h3>Low Contact Pressure</h3>
-            <p>Roller pressure and tack set per material, confirmed on a sample.</p>
+            <h3>Film release</h3>
+            <p>Watch where the film leaves the roller. Check for edge lift, wrinkles and coating transfer.</p>
           </div>
           <div class="advantage-card green">
-            <h3>Static-Free</h3>
-            <p>Integrated static elimination prevents charge-related defects on film surfaces.</p>
+            <h3>Surface charge</h3>
+            <p>Measure charge separately. A low reading alone cannot show how many particles remain.</p>
           </div>
         </div>
       </section>
@@ -130,58 +141,39 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
         </div>
       </section>
 
-      <!-- Related -->
-
-      <section class="detail-block">
-        <h2>Application Scenarios</h2>
+      <section class="detail-block" id="film-trials">
+        <h2>Film trials before and after cutting</h2>
         <div class="scenario-list">
           <div class="scenario-item">
-            <h3>Optical Film Roll Cleaning</h3>
-            <p>Film rolls accumulate surface particles during winding, transport, and storage. When the roll is unwound for processing, these particles transfer to processing equipment and to the other film layers they contact. The Roll Chip Universal Cleaning Machine removes surface particles from optical film rolls before unwinding, preventing contamination propagation through the entire batch and protecting downstream processing equipment.</p>
+            <h3>Continuous optical film before cutting</h3>
+            <p>Use a short sample to check roller contact, then run a representative roll through the proposed web path. At normal and peak operating speeds, record tension and check whether the film tracks straight. Inspect both edges and the center for marks and remaining particles.</p>
           </div>
           <div class="scenario-item">
-            <h3>Protective Film and Sheet Material Preparation</h3>
-            <p>Protective films applied to display panels, glass substrates, and precision components during manufacturing and shipping must be free of particles on their adhesive surfaces. A particle trapped under a protective film during application scratches the protected surface when the film flexes or is removed. The Roll Chip Cleaner removes these particles before the protective film contacts the product surface.</p>
+            <h3>Thin sheets after cutting</h3>
+            <p>Start with the thinnest sheet in the intended size range. Check that the leading edge enters flat and the trailing edge releases cleanly. Then feed a series at production spacing and check for skew, overlapping sheets and new edge marks.</p>
           </div>
           <div class="scenario-item">
-            <h3>General-Purpose Flat Surface Cleaning</h3>
-            <p>The universal design handles both roll stock and flat sheet materials, making it suitable as a flexible cleaning resource for production facilities that process multiple material types. Unlike product-specific cleaning machines, the Roll Chip Cleaner can be repositioned and reconfigured for different cleaning tasks without dedicated machinery for each substrate type.</p>
+            <h3>At the next operation</h3>
+            <p>On a lamination line, use the <a href="/guides/what-is-web-cleaning#validation">three-point inspection checklist</a> to compare incoming film, cleaner exit and laminator infeed. If counts rise after the exit, check intervening rollers or sheet handling before changing the roller settings.</p>
           </div>
         </div>
       </section>
 
       <section class="detail-block">
-        <h2>When to Use a Universal Cleaner</h2>
-        <p>The Roll Chip Universal Cleaning Machine is the right choice when you handle multiple film or sheet types that do not justify a dedicated cleaning machine for each, or when flexibility to handle new materials is a priority. For dedicated high-volume cleaning of a specific substrate — polarizer films, optical films of a specific width, PCBs, or LCM modules — a product-specific machine provides optimized performance and throughput. A cleaning head is one station in a line, not the line: confirm in the quotation whether unwind and rewind stands, tension control and the downstream process are included in the scope of supply, and ask for it in writing either way. <a href="/guides/what-is-web-cleaning">What is web cleaning</a> sets out where a cleaning head sits in a line and what to record before asking for a recommendation. If you are unsure which approach fits your production, contact us with your material types and volumes for a recommendation.</p>
+        <h2>What does the quotation cover?</h2>
+        <p>The main photo shows an unwind stand on the left, the cleaner in the center and a rewind stand on the right. Ask for an itemized quotation showing who supplies each unit, the support rollers, tension control and line interfaces. For cut sheets, confirm the infeed and outfeed supports instead.</p>
+        <p>Use the <a href="/guides/what-is-web-cleaning#integration">web cleaning system checklist</a> to mark existing equipment and any additional work on the line drawing.</p>
       </section>
 
       <section class="detail-block faq-block">
         <h2>Frequently Asked Questions</h2>
         <div class="faq-list">
-          <details class="faq-item">
-            <summary><h3 class="faq-question">What types of materials can the Roll Chip Universal Cleaning Machine handle?</h3></summary>
-            <p class="faq-answer">The machine handles optical film rolls, thin sheet materials, protective films, and other flat or roll-format substrates used in display manufacturing and precision electronics. Its universal design accommodates a range of material types without requiring dedicated tooling for each substrate.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">How does the adhesive roller cleaning method work for roll materials?</h3></summary>
-            <p class="faq-answer">As the roll material unwinds or as sheet material passes through the machine, adhesive rollers contact the surface and lift particles away from the substrate. The adhesive roller captures particles without depositing any material onto the substrate — unlike brushing or blowing methods that redistribute particles rather than removing them.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">Does the machine include static elimination?</h3></summary>
-            <p class="faq-answer">Yes. Integrated intelligent static elimination is included, neutralizing electrostatic charge on the material surface simultaneously with particle removal. Film and sheet materials are particularly prone to electrostatic particle re-attraction, making simultaneous static elimination essential for effective cleaning.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">What is the quick-change window structure?</h3></summary>
-            <p class="faq-answer">The quick-change window structure allows the adhesive cleaning roller to be accessed and replaced without dismantling the machine housing. Routine maintenance is performed quickly between production runs, minimizing downtime.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">Is this machine suitable for use in a cleanroom?</h3></summary>
-            <p class="faq-answer">The Roll Chip Cleaner uses a sealed cleaning mechanism intended to stop the cleaning process adding particles of its own, though we publish no measured counts for it. Suitability for specific cleanroom classifications depends on your facility requirements — contact us to discuss cleanroom-compatible configurations.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">How does this compare to a dedicated polarizer or optical film cleaner?</h3></summary>
-            <p class="faq-answer">The Roll Chip Universal Cleaner provides flexible cleaning across multiple material types. Dedicated machines like the polarizer cleaner or STFK optical film cleaner are optimized for specific substrate dimensions, production speeds, and cleanliness requirements for their respective applications. If your production focuses primarily on one substrate type at high volume, a dedicated machine typically delivers better throughput and cleanliness performance.</p>
-          </details>
+          {faqItems.map(item => (
+            <details class="faq-item">
+              <summary><h3 class="faq-question">{item.question}</h3></summary>
+              <p class="faq-answer">{item.answer}</p>
+            </details>
+          ))}
         </div>
       </section>
 
@@ -207,18 +199,13 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
     </div>
   </section>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type":"Question","name":"What types of materials can the Roll Chip Universal Cleaning Machine handle?","acceptedAnswer":{"@type":"Answer","text":"The machine handles optical film rolls, thin sheet materials, protective films, and other flat or roll-format substrates used in display manufacturing and precision electronics. Its universal design accommodates a range of material types without requiring dedicated tooling for each substrate."}},
-    {"@type":"Question","name":"How does the adhesive roller cleaning method work for roll materials?","acceptedAnswer":{"@type":"Answer","text":"As the roll material unwinds or as sheet material passes through the machine, adhesive rollers contact the surface and lift particles away from the substrate. The adhesive roller captures particles without depositing any material onto the substrate — unlike brushing or blowing methods that redistribute particles rather than removing them."}},
-    {"@type":"Question","name":"Does the machine include static elimination?","acceptedAnswer":{"@type":"Answer","text":"Yes. Integrated intelligent static elimination is included, neutralizing electrostatic charge on the material surface simultaneously with particle removal. Film and sheet materials are particularly prone to electrostatic particle re-attraction, making simultaneous static elimination essential for effective cleaning."}},
-    {"@type":"Question","name":"What is the quick-change window structure?","acceptedAnswer":{"@type":"Answer","text":"The quick-change window structure allows the adhesive cleaning roller to be accessed and replaced without dismantling the machine housing. Routine maintenance is performed quickly between production runs, minimizing downtime."}},
-    {"@type":"Question","name":"Is this machine suitable for use in a cleanroom?","acceptedAnswer":{"@type":"Answer","text":"The Roll Chip Cleaner uses a sealed cleaning mechanism intended to stop the cleaning process adding particles of its own, though we publish no measured counts for it. Suitability for specific cleanroom classifications depends on your facility requirements — contact us to discuss cleanroom-compatible configurations."}},
-    {"@type":"Question","name":"How does this compare to a dedicated polarizer or optical film cleaner?","acceptedAnswer":{"@type":"Answer","text":"The Roll Chip Universal Cleaner provides flexible cleaning across multiple material types. Dedicated machines like the polarizer cleaner or STFK optical film cleaner are optimized for specific substrate dimensions, production speeds, and cleanliness requirements for their respective applications. If your production focuses primarily on one substrate type at high volume, a dedicated machine typically delivers better throughput and cleanliness performance."}}
-  ]
-}
-</script>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map(item => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer }
+    }))
+  })} />
 </ProductLayout>
