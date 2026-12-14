@@ -26,6 +26,7 @@ const {
   // text-align, input sizing - and `.product-card` collided outright. Pages
   // that still depend on the legacy sheet keep it; the homepage opts out.
   legacyCss = true,
+  quoteHref = '/contact',
 } = Astro.props;
 
 const base = "https://www.dg-sdk.com";
@@ -419,7 +420,7 @@ const path = new URL(canonical).pathname;
   </head>
 
   <body id="page-top">
-    <SiteHeader path={path} />
+    <SiteHeader path={path} quoteHref={quoteHref} />
 
     <main id="main">
       <slot />

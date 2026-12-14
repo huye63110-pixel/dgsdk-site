@@ -14,7 +14,7 @@
 import { productCategories, menuBlurb } from '../data/products.js';
 import { posts, guides } from '../data/resources.js';
 
-const { path = '/' } = Astro.props;
+const { path = '/', quoteHref = '/contact' } = Astro.props;
 
 // Every nav item points at a page. About used to jump to the homepage's own
 // #company section when you were already on the homepage, which meant the item
@@ -119,7 +119,7 @@ const menuGuides = guides.slice(0, 3);
                 <a href="/products/static-eliminator">Browse static control <span aria-hidden="true">→</span></a>
                 <a href="/products/cleaning-machine">Browse cleaning machines <span aria-hidden="true">→</span></a>
               </div>
-              <a class="mega-bar-cta" href="/contact">Get a Quote <span aria-hidden="true">↗</span></a>
+              <a class="mega-bar-cta" href={quoteHref}>Get a Quote <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </div>
@@ -203,7 +203,7 @@ const menuGuides = guides.slice(0, 3);
         </div>
       </div>
 
-      <a class="quote-button" href="/contact">Get a Quote <span aria-hidden="true">↗</span></a>
+      <a class="quote-button" href={quoteHref}>Get a Quote <span aria-hidden="true">↗</span></a>
     </nav>
   </div>
 </header>

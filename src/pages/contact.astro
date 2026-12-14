@@ -164,9 +164,13 @@ const faqs = [
             </label>
           </div>
 
+          <label class="ct-field">
+            <span>Product, model or application</span>
+            <input type="text" name="product" />
+          </label>
+
           <div class="ct-panel" data-panel="quote">
-            <div class="ct-row ct-row-3">
-              <label class="ct-field"><span>Product or model</span><input type="text" name="product" /></label>
+            <div class="ct-row">
               <label class="ct-field"><span>Quantity</span><input type="text" name="quantity" /></label>
               <label class="ct-field"><span>Required delivery</span><input type="text" name="required_delivery" /></label>
             </div>
@@ -190,7 +194,7 @@ const faqs = [
 
           <div class="ct-panel" data-panel="support" hidden>
             <div class="ct-row ct-row-3">
-              <label class="ct-field"><span>Equipment model</span><input type="text" name="equipment_model" /></label>
+              <label class="ct-field"><span>Model on nameplate</span><input type="text" name="equipment_model" /></label>
               <label class="ct-field"><span>Order or serial number</span><input type="text" name="order_number" /></label>
               <label class="ct-field"><span>When it happens</span><input type="text" name="fault_conditions" /></label>
             </div>
@@ -371,6 +375,7 @@ const faqs = [
     .ct-type.is-active svg { stroke: #0a7ca6; }
     .ct-type:focus-within { outline: 2px solid #03b1ee; outline-offset: 2px; }
 
+    #ct-form { scroll-margin-top: 110px; }
     .ct-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
     .ct-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .ct-field { display: block; margin-bottom: 14px; }
@@ -496,6 +501,7 @@ const faqs = [
       .ct-type-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .ct-row, .ct-row-3 { grid-template-columns: minmax(0, 1fr); gap: 0; }
       .ct-row .ct-field { margin-bottom: 14px; }
+      .ct-field input, .ct-field textarea, .ct-field select { font-size: 16px; }
       .ct-direct { padding: 26px 20px 28px; }
     }
 
@@ -522,7 +528,7 @@ const faqs = [
       // opened can never block the submit or add empty noise to the email. The
       // values stay put, so switching category and back loses nothing.
       function select(id, focusLabel) {
-        if (!BUTTON[id]) id = 'quote';
+        if (!Object.prototype.hasOwnProperty.call(BUTTON, id)) id = 'quote';
         labels.forEach(function (l) {
           var on = l.getAttribute('data-type') === id;
           l.classList.toggle('is-active', on);
@@ -547,20 +553,20 @@ const faqs = [
         if (radio) radio.addEventListener('change', function () { select(l.getAttribute('data-type')); });
       });
 
-      // Prefill from the query string: ?type=selection|support|general|quote
-      // and ?product=... , which drops the model straight into the quote panel.
+      // Keep the application separate from the customer's required message.
+      // These two referrals sometimes encode word separators as literal pluses.
+      // Leave all other names alone, including real "+" model suffixes.
       var params = new URLSearchParams(window.location.search);
-      var wanted = (params.get('type') || '').toLowerCase();
+      select((params.get('type') || 'quote').toLowerCase());
       var product = params.get('product');
-      select(BUTTON[wanted] ? wanted : 'quote');
-      if (product) {
-        var productField = form.querySelector('input[name="product"]');
-        if (productField && !productField.disabled) productField.value = product;
-        else {
-          var msg = form.querySelector('textarea[name="message"]');
-          if (msg && !msg.value) msg.value = 'Regarding: ' + product + '\n\n';
-        }
+      if (product === 'Industrial+Static+Control' || product === 'Textured+Surface+Cleaning+Review') {
+        product = product.replace(/\+/g, ' ');
       }
+      var productField = form.querySelector('input[name="product"]');
+      if (product && !productField.value) productField.value = product;
+
+      var message = form.querySelector('textarea[name="message"]');
+      message.addEventListener('input', function () { message.setCustomValidity(''); });
 
       function show(kind, text) {
         status.hidden = false;
@@ -573,6 +579,7 @@ const faqs = [
         var honeypot = form.querySelector('input[name="website"]');
         if (honeypot && honeypot.value !== '') return;
 
+        message.setCustomValidity(message.value.trim() ? '' : 'Please describe your request.');
         if (!form.checkValidity()) {
           form.reportValidity();
           show('err', 'Please fill in your name, a valid email address and a message.');
@@ -580,7 +587,6 @@ const faqs = [
         }
 
         submit.disabled = true;
-        var original = submit.textContent;
         submit.textContent = 'Sending...';
         try {
           var res = await fetch(form.action, {

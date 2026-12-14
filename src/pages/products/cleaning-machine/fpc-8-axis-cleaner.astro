@@ -1,9 +1,38 @@
 ---
 import ProductLayout from '../../../layouts/ProductLayout.astro';
+
+const faqItems = [
+  {
+    question: "What does 8-axis mean on the STXS?",
+    answer: "The STXS uses eight adhesive rollers and four adhesive paper rolls. The catalogue specifies two passes and both faces. The eight axes refer to the roller configuration."
+  },
+  {
+    question: "Is the 8-axis cleaner faster than the 4-axis version?",
+    answer: "The STXS lists 0–35 m/min and the STXT lists 0–50 m/min. Compare the required speed with the relevant range, then confirm the number of usable sheets per minute with normal spacing and handling."
+  },
+  {
+    question: "Can the STXS clean a 0.025 mm sheet?",
+    answer: "A 0.025 mm sheet is below the STXS minimum of 0.028 mm. The STXT four-axis series includes that thickness. Check feeding, release and particle removal on a sample."
+  },
+  {
+    question: "Does a 2 mm maximum cover every stiffened FPC?",
+    answer: "The thickness limit alone cannot establish compatibility. A local step can change roller contact on adjacent areas. Test the largest step and inspect both the raised and lower surfaces."
+  },
+  {
+    question: "How do I select STXS640 or STXS840?",
+    answer: "Send the panel dimensions, orientation, required cleaning width and edge clearance. Confirm the usable width and transport limits on the proposed machine drawing."
+  },
+  {
+    question: "How many replacement paper rolls does the STXS take?",
+    answer: "A full set contains four rolls, two upper and two lower. Each listed roll is 20 m long with a 3-inch core inside diameter. Confirm roll width and grade for the selected machine."
+  },
+];
 ---
 
-<ProductLayout title="FPC 8-Axis Cleaning Machine | Flexible Circuit Cleaner | Shidike"
-  description="FPC 8-Axis advanced cleaning machine for high-volume flexible printed circuit production. Eight-axis cleaning for thorough particle removal and FPC surface preparation."
+<ProductLayout title="FPC 8-Axis Cleaning Machine | STXS Series | Shidike"
+  description="Review STXS640 and STXS840 FPC contact cleaners for 0.028–2 mm material at up to 35 m/min. Compare roller layouts and plan a trial with stiffened circuits."
+  sku="STXS Series"
+  category="FPC Contact Cleaning Equipment"
   image="/assets/img/cleaning-machine/fpc-8-axis-cleaner.jpg">
   <section class="product-detail-page">
     <div class="container">
@@ -12,28 +41,26 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
         <span>/</span>
         <a href="/products/cleaning-machine">Cleaning Machine</a>
         <span>/</span>
-        <span>FPC 8-Axis Advanced Cleaning Machine</span>
+        <span>FPC 8-Axis Cleaning Machine</span>
       </div>
 
       <div class="product-top">
         <div class="product-gallery">
           <div class="product-main-image slider-wrapper">
             <button class="slider-arrow left" id="prevImage">‹</button>
-            <img id="mainProductImage" src="/assets/img/cleaning-machine/fpc-8-axis-cleaner.jpg" alt="FPC 8-Axis Advanced Cleaning Machine" loading="lazy" />
+            <img id="mainProductImage" src="/assets/img/cleaning-machine/fpc-8-axis-cleaner.jpg" alt="FPC 8-Axis Cleaning Machine" loading="lazy" />
             <button class="slider-arrow right" id="nextImage">›</button>
           </div>
 
           <div class="product-thumbs">
-            <img class="thumb-image active-thumb" src="/assets/img/cleaning-machine/fpc-8-axis-cleaner.jpg" alt="FPC 8-Axis Advanced Cleaning Machine Thumbnail 1" data-full="/assets/img/cleaning-machine/fpc-8-axis-cleaner.jpg" loading="lazy" />
+            <img class="thumb-image active-thumb" src="/assets/img/cleaning-machine/fpc-8-axis-cleaner.jpg" alt="FPC 8-Axis Cleaning Machine Thumbnail 1" data-full="/assets/img/cleaning-machine/fpc-8-axis-cleaner.jpg" loading="lazy" />
           </div>
         </div>
 
         <div class="product-summary">
-          <h1>FPC 8-Axis Advanced Cleaning Machine</h1>
+          <h1>FPC 8-Axis Cleaning Machine (STXS Series)</h1>
           <p class="product-short-desc">
-            STXS Series — FPC 8-axis advanced precision cleaning machine with magnetic levitation drive,
-            8-axis multi-stage adhesive roller configuration, and integrated static control for
-            high-precision flexible circuit manufacturing.
+            The STXS640 and STXS840 use eight adhesive rollers and four paper rolls for dual-sided FPC cleaning. The listed thickness range extends to 2 mm. On a stiffened circuit, check both the flexible area and the highest step.
           </p>
 
           <div class="product-actions">
@@ -43,62 +70,51 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
 
           <div class="product-highlights">
             <div class="highlight-item">
-              <h4>8-Axis Multi-Stage Cleaning</h4>
-              <p>8-axis roller configuration delivers significantly improved yield for advanced FPC production.</p>
+              <h4>Material thickness</h4>
+              <p>0.028–2 mm</p>
             </div>
             <div class="highlight-item">
-              <h4>Magnetic Levitation Drive</h4>
-              <p>Smooth, stable transport designed for ultra-thin flexible substrates.</p>
+              <h4>Cleaning speed</h4>
+              <p>0–35 m/min, adjustable</p>
             </div>
             <div class="highlight-item">
-              <h4>Integrated Static Control</h4>
-              <p>Effectively prevents static-related quality defects in high-precision FPC lines.</p>
+              <h4>Dual-side, dual-pass</h4>
+              <p>8 adhesive rollers and 4 paper rolls</p>
             </div>
           </div>
         </div>
       </div>
 
       <section class="detail-block">
-        <h2>Product Description</h2>
-        <p>
-          The FPC 8-Axis Advanced Cleaning Machine STXS Series is the high-precision advanced configuration
-          for flexible printed circuit cleaning. Featuring an 8-axis multi-stage adhesive roller system
-          with magnetic levitation drive, it delivers superior cleaning performance that significantly
-          improves yield over standard configurations.
-        </p>
-        <p>
-          The all-new magnetic levitation drive provides smooth, stable transport, which matters most on
-          ultra-thin flexible substrates. The integrated static control system
-          effectively prevents static-related quality defects, and the quick-change window structure
-          makes maintenance fast and simple.
-        </p>
+        <h2>When does a thicker FPC call for the STXS?</h2>
+        <p>A 0.50 mm circuit falls inside the STXS range and above the 0.34 mm maximum for the <a href="/products/cleaning-machine/fpc-4-axis-cleaner">STXT 4-axis cleaner</a>. A 0.025 mm sheet fits the STXT thickness range but falls below the 0.028 mm STXS minimum. Check the full thickness profile if one circuit includes both thin and stiffened areas.</p>
+        <p><strong>At 0.10 mm and 30 m/min</strong>, both series meet the nominal thickness and speed criteria. Compare particle counts on both faces, marks near raised features and release at the exit using matched samples. More rollers alone cannot predict the result.</p>
       </section>
 
       <section class="detail-block">
-        <h2>Product Features</h2>
+        <h2>How the STXS cleans flexible printed circuits</h2>
         <ul class="feature-list">
-          <li>All-new magnetic levitation drive design — smooth, stable operation</li>
-          <li>Thin cleaning layer — low contact pressure across flexible circuit substrates</li>
-          <li>Special precision adhesive cleaning rollers — high efficiency cleaning, significantly improves yield</li>
-          <li>Integrated static control system — effectively prevents static-related quality defects</li>
-          <li>Adhesive roller and paper roll with quick-change window structure — easy maintenance</li>
+          <li>Adhesive rollers contact both faces of the sheet and pick up loose dust and fibres from accessible surfaces.</li>
+          <li>Paper rolls collect particles from the cleaning rollers. A pull-out drawer provides access to both for replacement.</li>
+          <li>The magnetic levitation drive moves the material through the contact cleaning process.</li>
+          <li>Integrated static control helps manage charge. Measure static and particle counts separately at the next operation.</li>
         </ul>
       </section>
 
       <section class="detail-block">
-        <h2>Technical Advantages</h2>
+        <h2>What to check in a sample trial</h2>
         <div class="advantage-grid">
           <div class="advantage-card blue">
-            <h3>8-Axis Performance</h3>
-            <p>Multi-stage roller configuration delivers exceptional cleaning for advanced FPC applications.</p>
+            <h3>Thickness profile</h3>
+            <p>Mark the thinnest area and the highest local step on a drawing. Include any backing that travels with the circuit.</p>
           </div>
           <div class="advantage-card yellow">
-            <h3>Higher Yield</h3>
-            <p>Significantly improved cleaning efficiency reduces contamination-related defects and waste.</p>
+            <h3>Contact at steps</h3>
+            <p>Inspect the flat area next to a stiffener as well as the raised surface. Check for missed particles and pressure marks.</p>
           </div>
           <div class="advantage-card green">
-            <h3>Substrate Safe</h3>
-            <p>Magnetic levitation and thin cleaning layer protect ultra-thin flexible materials.</p>
+            <h3>Production rate</h3>
+            <p>Time a batch with the normal sheet spacing and transfer sequence. The speed setting alone cannot tell you how many sheets will pass per minute.</p>
           </div>
         </div>
       </section>
@@ -107,79 +123,65 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
         <h2>Technical Specifications</h2>
         <div class="spec-table-wrap">
           <table class="spec-table">
-            <tr><td>Model</td><td>STXS Series</td></tr>
-            <tr><td>Axis Configuration</td><td>8-Axis (high-precision advanced configuration)</td></tr>
-            <tr><td>Application</td><td>FPC Advanced Precision Cleaning</td></tr>
-            <tr><td>Drive System</td><td>Magnetic Levitation</td></tr>
-            <tr><td>Cleaning Method</td><td>8-axis multi-stage adhesive roller</td></tr>
-            <tr><td>Material Compatibility</td><td>FPC, ultra-thin flexible substrates</td></tr>
-            <tr><td>Static Elimination</td><td>Integrated static control</td></tr>
-            <tr><td>Maintenance</td><td>Quick-change window structure</td></tr>
-            <tr><td>Power Supply</td><td>220V / 50Hz</td></tr>
+            <tr><td>Model</td><td>STXS640 / STXS840</td></tr>
+            <tr><td>Material thickness</td><td>0.028–2 mm</td></tr>
+            <tr><td>Cleaning speed</td><td>0–35 m/min, variable-frequency adjustment</td></tr>
+            <tr><td>Cleaning method</td><td>Dual-side, dual-pass contact cleaning</td></tr>
+            <tr><td>Roller configuration</td><td>8 adhesive rollers</td></tr>
+            <tr><td>Collection rolls</td><td>4 adhesive paper rolls (2 upper, 2 lower)</td></tr>
+            <tr><td>Paper roll dimensions</td><td>3-inch core inside diameter, 20 m per roll</td></tr>
+            <tr><td>Drive system</td><td>Magnetic levitation</td></tr>
+            <tr><td>Static control</td><td>Integrated</td></tr>
+            <tr><td>Controls</td><td>Touchscreen, counter and digital alarm</td></tr>
+            <tr><td>Power supply</td><td>220 V / 50 Hz, 180–350 W</td></tr>
           </table>
         </div>
+        <p>These are catalogue ranges for the STXS series. Confirm the usable cleaning width, feed limits and roller specification for the quoted model. Test the actual material at the intended speed before accepting the configuration.</p>
       </section>
 
       <section class="detail-block">
-        <h2>Industry Applications</h2>
+        <h2>Materials for evaluation</h2>
         <div class="application-tags">
-          <span>FPC Production</span>
-          <span>High-Precision Electronics</span>
-          <span>Advanced Flexible Circuit Manufacturing</span>
+          <span>Flexible Printed Circuits</span>
+          <span>Stiffener Sheets</span>
+          <span>Lamination Pads</span>
+          <span>Coverlay Film</span>
         </div>
       </section>
-
 
       <section class="detail-block">
         <h2>Application Scenarios</h2>
         <div class="scenario-list">
           <div class="scenario-item">
-            <h3>High-Volume FPC Production Lines</h3>
-            <p>When FPC manufacturing runs continuously at high speed, the 8-axis multi-stage cleaning system provides the throughput and surface coverage needed to keep pace with production without becoming a bottleneck. Eight cleaning stages in sequence ensure particle removal efficiency that single or 4-axis systems cannot match at high line speeds.</p>
+            <h3>After cutting or drilling</h3>
+            <p>Compare the particle count on the flat surface with a separate check around cut-outs and holes. Surface rollers may leave debris inside a hole.</p>
           </div>
           <div class="scenario-item">
-            <h3>Ultra-Thin and High-Density FPC Cleaning</h3>
-            <p>Advanced FPCs for 5G devices, foldable displays, and miniaturized electronics use substrates thinner than 50 microns where even sub-micron particles cause yield losses. The STXS Series brings 8 cleaning stages and a magnetic levitation transport to substrates this thin. Whether a given stack tolerates that many passes is confirmed on a sample before a production run.</p>
+            <h3>Before printing a flexible circuit</h3>
+            <p>Inspect the intended print area on both sides of any thickness transition. Record changes in surface appearance as well as particle counts.</p>
           </div>
           <div class="scenario-item">
-            <h3>Automotive and High-Reliability FPC Assembly</h3>
-            <p>Automotive-grade FPCs must meet strict cleanliness requirements because field failures are not acceptable. The 8-axis system's multi-stage cleaning architecture provides the documented cleanliness assurance that automotive OEM supply chains require, with thorough surface coverage that supports post-cleaning particle count verification.</p>
+            <h3>Before press fitting</h3>
+            <p>Use a sample with the production stiffener, adhesive and backing. Check the part at the press infeed for edge lifting, distortion or particles picked up in transfer.</p>
           </div>
         </div>
       </section>
 
       <section class="detail-block">
-        <h2>When to Choose 8-Axis Over 4-Axis FPC Cleaning</h2>
-        <p>The STXS 8-axis system is the right choice when you need maximum cleaning thoroughness, operate at high production speeds, or work with ultra-thin FPC substrates where a single cleaning pass is insufficient. The <a href="/products/cleaning-machine/fpc-4-axis-cleaner">4-axis STXK Series</a> is suitable for standard FPC applications and lower-volume lines where cost-efficiency is the primary consideration. For full-size optical film or display panel cleaning, see our <a href="/products/cleaning-machine/optical-film-cleaner">Large Size Optical Film Cleaning Machine</a>.</p>
+        <h2>Choosing between STXS640 and STXS840</h2>
+        <p>Send a drawing with the minimum and maximum thickness, step locations, sheet outline and direction of travel. Include the target line speed and the inspection limits for each face. Use the <a href="/blog/surface-particle-inspection-report">particle inspection checklist</a> to record your baseline and trial results.</p>
+        <p><a href="/contact?type=selection&amp;product=STXS%20Series%20FPC%208-Axis%20Cleaning%20Machine">Request an STXS model recommendation</a></p>
       </section>
 
       <section class="detail-block faq-block">
         <h2>Frequently Asked Questions</h2>
         <div class="faq-list">
-          <details class="faq-item">
-            <summary><h3 class="faq-question">What is the advantage of 8-axis over 4-axis FPC cleaning?</h3></summary>
-            <p class="faq-answer">The 8-axis STXS system provides twice the number of cleaning stages, resulting in higher particle removal efficiency and more complete surface coverage. This is critical for high-speed production lines where the substrate has less dwell time at each cleaning stage, and for ultra-thin FPCs where cleanliness requirements are more stringent.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">What FPC substrate thicknesses can the STXS Series handle?</h3></summary>
-            <p class="faq-answer">The STXS Series is designed for ultra-thin flexible substrates, including FPCs thinner than standard dimensions used in advanced 5G, foldable display, and miniaturized electronics applications. Specific thickness compatibility is confirmed during the application review.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">How does magnetic levitation benefit ultra-thin FPC cleaning?</h3></summary>
-            <p class="faq-answer">Magnetic levitation is the transport design specified for the drive. Vibration during transport is a real risk for ultra-thin FPCs — it can cause micro-cracks or delamination — which is why the transport design matters, but we publish no vibration measurements for the drive and no micro-crack data at these thicknesses. Qualify the machine on your own substrate through all 8 stages before committing production.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">Can the STXS Series meet automotive cleanliness standards?</h3></summary>
-            <p class="faq-answer">The 8-axis multi-stage cleaning system provides the cleaning thoroughness required for automotive-grade FPC applications. Contact us with your specific cleanliness specification (particle count, particle size limits) and we will confirm machine performance against your requirement.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">Does the machine include static elimination?</h3></summary>
-            <p class="faq-answer">Yes. Integrated static control neutralizes electrostatic charge on FPC surfaces simultaneously with multi-stage particle removal, preventing re-contamination between cleaning stages and after the final cleaning pass.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">How does the quick-change window structure work?</h3></summary>
-            <p class="faq-answer">The quick-change window structure allows adhesive rollers to be accessed and replaced without dismantling the machine enclosure. This design minimizes line downtime during scheduled maintenance and reduces the skill level required for routine roller changes.</p>
-          </details>
+          {faqItems.map((item) => (
+            <details class="faq-item">
+              <summary><h3 class="faq-question">{item.question}</h3></summary>
+              <p class="faq-answer">{item.answer}</p>
+            </details>
+          ))}
         </div>
       </section>
 
@@ -194,8 +196,8 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
           </div>
           <div class="related-slider-track">
             <a href="/products/cleaning-machine/polarizer-cleaner" class="related-slide-card" data-key="polarizer-cleaner"><picture><source srcset="/assets/img/cleaning-machine/polarizer-cleaner.webp" type="image/webp" /><img src="/assets/img/cleaning-machine/polarizer-cleaner.jpg" alt="Polarizer Precision Cleaning Machine" loading="lazy" /></picture><h4>Polarizer Precision Cleaning Machine</h4></a>
-            <a href="/products/cleaning-machine/fpc-4-axis-cleaner" class="related-slide-card" data-key="fpc-4-axis-cleaner"><picture><source srcset="/assets/img/cleaning-machine/fpc-4-axis-cleaner.webp" type="image/webp" /><img src="/assets/img/cleaning-machine/fpc-4-axis-cleaner.jpg" alt="FPC 4-Axis High Precision Cleaning Machine" loading="lazy" /></picture><h4>FPC 4-Axis High Precision Cleaning Machine</h4></a>
-            <a href="/products/cleaning-machine/fpc-8-axis-cleaner" class="related-slide-card" data-key="fpc-8-axis-cleaner"><img src="/assets/img/cleaning-machine/fpc-8-axis-cleaner.jpg" alt="FPC 8-Axis Advanced Cleaning Machine" loading="lazy" /><h4>FPC 8-Axis Advanced Cleaning Machine</h4></a>
+            <a href="/products/cleaning-machine/fpc-4-axis-cleaner" class="related-slide-card" data-key="fpc-4-axis-cleaner"><picture><source srcset="/assets/img/cleaning-machine/fpc-4-axis-cleaner.webp" type="image/webp" /><img src="/assets/img/cleaning-machine/fpc-4-axis-cleaner.jpg" alt="FPC 4-Axis Cleaning Machine" loading="lazy" /></picture><h4>FPC 4-Axis Cleaning Machine</h4></a>
+            <a href="/products/cleaning-machine/fpc-8-axis-cleaner" class="related-slide-card" data-key="fpc-8-axis-cleaner"><img src="/assets/img/cleaning-machine/fpc-8-axis-cleaner.jpg" alt="FPC 8-Axis Cleaning Machine" loading="lazy" /><h4>FPC 8-Axis Cleaning Machine</h4></a>
             <a href="/products/cleaning-machine/optical-film-cleaner" class="related-slide-card" data-key="optical-film-cleaner"><picture><source srcset="/assets/img/cleaning-machine/optical.webp" type="image/webp" /><img src="/assets/img/cleaning-machine/optical.jpg" alt="Large Size Optical Film Cleaning Machine" loading="lazy" /></picture><h4>Large Size Optical Film Cleaning Machine</h4></a>
             <a href="/products/cleaning-machine/lcm-cleaner" class="related-slide-card" data-key="lcm-cleaner"><img src="/assets/img/cleaning-machine/lcm-cleaner.jpg" alt="LCM Module Industrial Cleaning Machine" loading="lazy" /><h4>LCM Module Industrial Cleaning Machine</h4></a>
             <a href="/products/cleaning-machine/pcb-cleaner" class="related-slide-card" data-key="pcb-cleaner"><img src="/assets/img/cleaning-machine/pcb-cleaner.jpg" alt="PCB Surface Cleaning Machine" loading="lazy" /><h4>PCB Surface Cleaning Machine</h4></a>
@@ -204,25 +206,20 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
             <a href="/products/cleaning-machine/smt-cleaner" class="related-slide-card" data-key="smt-cleaner"><picture><source srcset="/assets/img/cleaning-machine/smt-cleaner.webp" type="image/webp" /><img src="/assets/img/cleaning-machine/smt-cleaner.jpg" alt="SMT Inline Cleaning Machine (SMT600 Series)" loading="lazy" /></picture><h4>SMT Inline Cleaning Machine (SMT600 Series)</h4></a>
             <a href="/products/cleaning-machine/backlight-cleaner" class="related-slide-card" data-key="backlight-cleaner"><img src="/assets/img/cleaning-machine/backlight-cleaner.jpg" alt="Backlight Panel Cleaning Machine" loading="lazy" /><h4>Backlight Panel Cleaning Machine</h4></a>
             <a href="/products/cleaning-machine/ccl-cleaner" class="related-slide-card" data-key="ccl-cleaner"><img src="/assets/img/cleaning-machine/ccl-cleaner.jpg" alt="CCL Cleaning Machine ST DT1340" loading="lazy" /><h4>CCL Cleaning Machine ST DT1340</h4></a>
-            <a href="/products/cleaning-machine/inspection-cleaner" class="related-slide-card" data-key="inspection-cleaner"><img src="/assets/img/cleaning-machine/inspection-cleaner.jpg" alt="Inspection Stage Cleaning Machine (STXT Series)" loading="lazy" /><h4>Inspection Stage Cleaning Machine (STXT Series)</h4></a>
+            <a href="/products/cleaning-machine/inspection-cleaner" class="related-slide-card" data-key="inspection-cleaner"><img src="/assets/img/cleaning-machine/inspection-cleaner.jpg" alt="Inspection Stage Cleaning Machine" loading="lazy" /><h4>Inspection Stage Cleaning Machine</h4></a>
           </div>
         </div>
       </section>
     </div>
   </section>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type":"Question","name":"What is the advantage of 8-axis over 4-axis FPC cleaning?","acceptedAnswer":{"@type":"Answer","text":"The 8-axis STXS system provides twice the number of cleaning stages, resulting in higher particle removal efficiency and more complete surface coverage. This is critical for high-speed production lines where the substrate has less dwell time at each cleaning stage, and for ultra-thin FPCs where cleanliness requirements are more stringent."}},
-    {"@type":"Question","name":"What FPC substrate thicknesses can the STXS Series handle?","acceptedAnswer":{"@type":"Answer","text":"The STXS Series is designed for ultra-thin flexible substrates, including FPCs thinner than standard dimensions used in advanced 5G, foldable display, and miniaturized electronics applications. Specific thickness compatibility is confirmed during the application review."}},
-    {"@type":"Question","name":"How does magnetic levitation benefit ultra-thin FPC cleaning?","acceptedAnswer":{"@type":"Answer","text":"Magnetic levitation is the transport design specified for the drive. Vibration during transport is a real risk for ultra-thin FPCs — it can cause micro-cracks or delamination — which is why the transport design matters, but we publish no vibration measurements for the drive and no micro-crack data at these thicknesses. Qualify the machine on your own substrate through all 8 stages before committing production."}},
-    {"@type":"Question","name":"Can the STXS Series meet automotive cleanliness standards?","acceptedAnswer":{"@type":"Answer","text":"The 8-axis multi-stage cleaning system provides the cleaning thoroughness required for automotive-grade FPC applications. Contact us with your specific cleanliness specification (particle count, particle size limits) and we will confirm machine performance against your requirement."}},
-    {"@type":"Question","name":"Does the machine include static elimination?","acceptedAnswer":{"@type":"Answer","text":"Yes. Integrated static control neutralizes electrostatic charge on FPC surfaces simultaneously with multi-stage particle removal, preventing re-contamination between cleaning stages and after the final cleaning pass."}},
-    {"@type":"Question","name":"How does the quick-change window structure work?","acceptedAnswer":{"@type":"Answer","text":"The quick-change window structure allows adhesive rollers to be accessed and replaced without dismantling the machine enclosure. This design minimizes line downtime during scheduled maintenance and reduces the skill level required for routine roller changes."}}
-  ]
-}
-</script>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqItems.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  })} />
 </ProductLayout>

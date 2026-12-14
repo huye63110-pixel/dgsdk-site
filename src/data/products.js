@@ -119,7 +119,8 @@ const sheetProducts = [
     specs: ['0.028–2 mm', '8 tacky rollers', '0–35 m/min', 'Static <200 V']
   },
   {
-    name: 'Stamp Inspection Cleaner', slug: 'inspection-cleaner', cat: 'Sheet & Board', code: 'ST-XT',
+    name: 'Inspection Stage Cleaner', slug: 'inspection-cleaner', cat: 'Sheet & Board', code: null,
+    note: 'Surface cleaning before optical inspection',
     url: canonical + '/inspection-cleaner', image: base + '/assets/img/cleaning-machine/inspection-cleaner.jpg',
     img: '/assets/img/cleaning-machine/inspection-cleaner',
     specs: ['0.05–0.65 mm', '2 MP colour CCD', '0–50 m/min', 'Backlight 20 000 LUX']
