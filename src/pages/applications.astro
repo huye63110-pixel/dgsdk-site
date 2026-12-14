@@ -8,44 +8,50 @@ const industries = [
   {
     title: 'Roll-to-Roll Film & Web Converting',
     image: '/assets/img/homepage/static-costs/film-jam',
-    problem: 'Film separating from a roller generates charge continuously, so the web clings to itself and to the machine, tracks off centre, and pulls contamination back on before it reaches the rewind. This is the textbook case for a bar, and the one where an undersized or badly placed bar fails most visibly.',
-    answer: 'Ionizing bars at the unwind and the infeed, made to the web width up to 3 m. The ST-E holds balance across a wide span; the ST-F is rated 2.5× a conventional bar for high line speeds. No compressed air needed inside the 1 m working range.',
-    href: '/products/static-eliminator'
+    problem: 'A film web clings at the rewind. Does it leave the last roller charged, or do particles remain on the film after cleaning?',
+    answer: 'Check the film after separation and again at the rewind. For a web cleaning system, record the available span, web width, speed and tension. Mark which face may touch a roller.',
+    href: '/guides/what-is-web-cleaning#integration',
+    cta: 'Plan a web cleaning station'
   },
   {
     title: 'Packaging, Printing & Labelling',
     image: '/assets/img/homepage/static-costs/stack-misregister',
-    problem: 'Charged sheets repel or cling as they drop, so stacks fan out, automatic counting drifts, labels sit crooked and sheets double-feed at speed. Operators get shocks at the delivery, which is a real hazard around solvent-based inks.',
-    answer: 'ST-G bars at the delivery and the feeder, cut to the sheet width. Ion balance ±50 V, the tightest in the range, from a DC 24 V supply at 12 W — no external power supply box and no fixed high-voltage cable to route.',
-    href: '/products/static-eliminator'
+    problem: 'Sheets feed in pairs or shift as they land in the delivery pile. The feeder and the delivery can have very different charge levels.',
+    answer: 'Compare readings at both points at the same press speed. If charge builds as the sheets separate, check the clear space for an ionizing bar across the sheet path.',
+    href: '/products/static-eliminator#bars',
+    cta: 'Compare ionizing bars for sheets'
   },
   {
     title: 'Plastics, Moulding, Textile & Nonwoven',
     image: '/assets/img/homepage/static-costs/operator-shock',
-    problem: 'Moulded parts come out of the tool charged and attract dust before they are packed. On textile and nonwoven lines the charge builds through every roller, the web will not lay flat, and the operators feel it all shift.',
-    answer: 'Bar-type eliminators along the line and ionizing air blowers at the operator and packing positions — from the ST-S200 built into a machine, up to the ST1200 covering 140 × 120 cm across a full line.',
-    href: '/products/static-eliminator'
+    problem: 'Dust collects on moulded parts between ejection and packing. On a nonwoven line, the same problem can appear just after a roller.',
+    answer: 'For a packing bench, check whether ionized airflow reaches the edges of the tray without moving light parts. For a continuous sheet, check coverage across its full width.',
+    href: '/products/static-eliminator/ionizing-air-blowers#compare',
+    cta: 'Compare ionizing air blowers'
   },
   {
     title: 'SMT & Electronics Assembly',
     image: '/assets/img/homepage/static-costs/component-failure',
-    problem: 'Electrostatic discharge damages components without leaving a mark, so the defect only appears at test or in the field. Particles trapped under a placed component cause the same failure with a different root cause.',
-    answer: 'Ionizing air blowers over the workstations and bars at the handling points, with an inline cleaner at the board infeed where particles are the issue. Surface voltage verified with a field meter rather than assumed.',
-    href: '/products/static-eliminator'
+    problem: 'Fibres appear on bare boards before solder paste printing. Check incoming boards and inspect them again after handling to locate where debris enters.',
+    answer: 'For loose particles, compare the SMT600 cleaning modes. Confirm the usable board width, conveyor height and clearance for any parts on the underside.',
+    href: '/products/cleaning-machine/smt-cleaner',
+    cta: 'Review the SMT600 before printing'
   },
   {
     title: 'PCB, FPC & CCL',
     image: '/assets/img/applications/pcb-fpc-ccl',
-    problem: 'Laminate and flexible circuit surfaces hold a charge through cutting, lamination and handling, so dust settles back onto a board that was clean a minute ago and shows up later as an open, a short or a rejected joint.',
-    answer: 'Contact cleaners with the roller tack matched to the laminate, and ST-G bars ahead of the cleaning station so the surface is neutral before it is cleaned. Cleaning a charged board does not hold.',
-    href: '/products/cleaning-machine'
+    problem: 'Dust is visible on a rigid panel before lamination. A circuit board cleaning machine that picks up loose particles may leave a bonded residue in place.',
+    answer: 'Check both faces of a sample for particle pickup and surface marks. Flexible circuits need a separate review of support and transport before roller contact.',
+    href: '/products/cleaning-machine/pcb-cleaner',
+    cta: 'Check rigid PCB cleaning requirements'
   },
   {
     title: 'Display, Optical Film & Polarizer',
     image: '/assets/img/applications/display-optical-film',
-    problem: 'On an optical stack a single particle is a visible defect. The surfaces are soft, coated, and cannot take an aggressive roller or a hard transport.',
-    answer: 'Precision cleaners for polarizer, backlight and LCM work, with roller tack graded down for coated layers and static control set to the residual surface voltage your own parts tolerate &mdash; a separate figure from an eliminator ion balance, and one your process defines rather than us.',
-    href: '/products/cleaning-machine'
+    problem: 'A coated film passes the particle count check but shows a faint track in the finished display. The finish needs its own acceptance test.',
+    answer: 'Inspect a cleaned sample beside an untreated control under the same lighting. Record which face can be touched and agree on limits for streaks, marks and particles.',
+    href: '/products/cleaning-machine/optical-film-cleaner',
+    cta: 'Review optical film cleaning'
   }
 ];
 
@@ -53,57 +59,57 @@ const supportBlocks = [
   {
     label: 'Static Control',
     icon: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="19" width="36" height="7" rx="1"/><path d="M13 26v5M21 26v5M27 26v5M35 26v5"/><path d="M17 38h14M20 42h8"/><path d="M24 6v9"/></svg>`,
-    title: 'Neutralize the charge before it costs you yield',
-    desc: 'Bar-type static eliminators rated 6.5 kV pulse output, bar ion balance from ±50 V, a 30–1000 mm working range and bar length made to order up to 3 m, plus ionizing air blowers from 45 to 360 CFM for workstations and enclosed areas.',
+    title: 'Reduce charge on exposed surfaces',
+    desc: 'Compare ionizing bars for a moving web with ionizing air blowers for a bench or enclosure. Specify the distance to the material and the area that needs coverage.',
     href: '/products/static-eliminator'
   },
   {
     label: 'Surface Cleaning',
     icon: `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="19" r="8"/><path d="M4 34h40"/><path d="M11 34c0-3 2-5 5-5h16c3 0 5 2 5 5"/><path d="M9 12l2 2M39 12l-2 2"/></svg>`,
-    title: 'Remove particles instead of moving them around',
-    desc: 'Contact cleaning machines for boards, sheets and continuous web: 0.022 to 6 mm thick, to 1500 mm wide, with the belt, roller tack and roller gap chosen from your sample rather than from a catalogue.',
+    title: 'Pick up loose particles',
+    desc: 'Start with the way the material travels. Boards, cut sheets and continuous film need different support. Check both particle removal and any marks left by contact.',
     href: '/products/cleaning-machine'
   },
   {
     label: 'Line Integration',
     icon: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="16" width="14" height="16" rx="2"/><rect x="29" y="16" width="14" height="16" rx="2"/><path d="M19 24h10"/><path d="M24 20v-8M24 28v8"/></svg>`,
     title: 'Fit the equipment into the line you already run',
-    desc: 'Shidike matches conveyor height to the upstream and downstream equipment, works out mounting positions and bar pitch, and specifies the PLC, alarm and machine-control signals the line needs.',
-    href: '/contact'
+    desc: 'Share the line layout, transfer height and controls with Shidike. Mark the inspection point, guard clearances and space for maintenance.',
+    href: '/contact?type=selection&product=Production%20Line'
   }
 ];
 
 const faqItems = [
   {
     question: 'Do I need static control, surface cleaning, or both?',
-    answer: 'Almost always both, and the order matters. A charged surface pulls particles back out of the air within seconds, so cleaning a charged material solves half the problem and the contamination returns before the next station. Neutralize first, then clean. If your only symptom is a shock or a jam and there is no particle requirement, static control alone is enough.'
+    answer: 'If sheets cling but meet your cleanliness limit, investigate charge and feeding first. If loose particles remain when charge is low, test particle pickup. When both are present, compare samples after each step and again at the next station to see whether the improvement lasts.'
   },
   {
-    question: 'My line already has ionizing bars and dust still comes back. What is wrong?',
-    answer: 'Usually one of three things: the bar is outside its working range, the ion balance is too loose for the material, or the bar is mounted after the point where the charge is generated instead of before it. Charge is created where material separates — off a roller, out of a tool, off a stack — so the bar has to sit at that point. Measure the surface voltage with a field meter before and after; guessing is what makes this problem persist.'
+    question: 'Why does dust return after an ionizing bar?',
+    answer: 'Check the surface just downstream of the bar and again where the defect appears. A later roller or liner peel can generate fresh charge. If the readings stay low, inspect the path between those points for shedding rollers, airborne dust or a contaminated air supply.'
   },
   {
-    question: 'Can this equipment be fitted into a line that is already running?',
-    answer: 'Bars are the straightforward case: 30 to 1000 mm working range and length made to order, so there is usually a mounting position that works without moving anything. Cleaning machines need the conveyor height matched to the equipment on either side, which is why we ask for it before quoting rather than after.'
+    question: 'Can this equipment fit an existing production line?',
+    answer: 'For a bar, measure the open span and distance to the material. Include any guard or roller that obstructs the path. For a cleaner, share a layout with the transfer height, direction of travel, available length and access for changing consumables.'
   },
   {
-    question: 'Is every cleaning machine non-standard?',
-    answer: 'Yes. There is no catalogue model that fits a line as-is. The belt type, the roller tack grade, the roller gap and the static package are all chosen from the sample you send, because those four decisions are what make the machine work on your material rather than on someone else\'s.'
+    question: 'Can a board cleaner run flexible film?',
+    answer: 'A rigid board can bridge a transfer gap. Thin film may wrinkle or follow a tacky roller. Confirm whether the material arrives as individual sheets or a tensioned web, then check support, release and finish on representative samples.'
   },
   {
-    question: 'Which ionizing bar suits which application?',
-    answer: 'The ST-G is the default and has the tightest ion balance in the range at ±50 V. The ST-E is specified where balance has to hold across a wide or long span, which is the case that defeats ordinary bars. The ST-F is the speed model, for material moving faster than a standard bar can keep up with. All three are rated 6.5 kV pulse output from a DC 24 V supply over the same 30 to 1000 mm working range; the discharge method differs — pulsed AC on the ST-G, pulsed DC on the ST-E and the ST-F.'
+    question: 'Which ionizing bar should I compare first?',
+    answer: 'Start with the ST-G for a general line review. Compare the ST-E if balance across a wide span is a concern and the ST-F for short exposure at higher speeds. Check the centre and edges at production speed before selecting a model.'
   },
   {
-    question: 'What do you need to know before recommending equipment?',
-    answer: 'The material and its thickness, the working width, the line speed, the mounting space available, and either a measured surface voltage or a clear description of the defect you are seeing. For a cleaning machine, a physical sample of the material as well — that is what decides the belt and the roller tack.'
+    question: 'What makes a cleaning trial useful?',
+    answer: 'Give the tester a representative sample and a defined inspection area. Identify the particle sizes that count, the permitted number per area and any unacceptable marks. Inspect the same area before and after a pass, then repeat with fresh samples.'
   }
 ];
 ---
 
 <Layout
   title="Static Control &amp; Surface Cleaning by Industry | Shidike"
-  description="Where Shidike anti static bars, ionizing air blowers and contact cleaning machines are used: PCB, FPC, SMT, display and optical film, roll-to-roll converting, packaging and printing, plastics and textile production."
+  description="Choose static control or dry surface cleaning for film, printing, plastics, SMT, PCBs and displays. Find the measurements and samples needed for each line."
 >
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
@@ -147,10 +153,7 @@ const faqItems = [
       <span class="applications-hero-kicker" data-aos="fade-down" data-aos-duration="600">Applications</span>
       <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">Static Control and Surface Cleaning, by Industry</h1>
       <p>
-        Every line that handles an insulating material at speed builds a charge nobody is measuring, and that
-        charge is what pulls particles back onto a surface seconds after it was cleaned. What changes between
-        industries is where the charge is generated, how tight the ion balance has to be, and how much
-        contamination the product can tolerate.
+        Check where sheets start to cling or particles first appear. A reading at the feeder and a sample at the next station can tell you whether to investigate charge, particle removal or both.
       </p>
     </div>
   </section>
@@ -159,10 +162,9 @@ const faqItems = [
     <div class="container">
       <div class="applications-section-heading text-center">
         <span class="applications-section-label">Application Areas</span>
-        <h2 data-aos="fade-up" data-aos-duration="700">Industries We Supply</h2>
+        <h2 data-aos="fade-up" data-aos-duration="700">Find your production process</h2>
         <p>
-          Six areas where Shidike anti static bars, ionizing air blowers and contact cleaning machines are
-          specified, and the production problem each one is bought to solve.
+          Each example pairs a defect with a check you can make before choosing equipment.
         </p>
       </div>
 
@@ -178,18 +180,18 @@ const faqItems = [
             <div class="application-card-body">
               <h3>{item.title}</h3>
               <p class="app-problem">{item.problem}</p>
-              <p class="app-answer"><strong>What we supply:</strong> {item.answer}</p>
-              <span class="application-card-link">View related products</span>
+              <p class="app-answer">{item.answer}</p>
+              <span class="application-card-link">{item.cta}</span>
             </div>
           </a>
         ))}
       </div>
 
       <p class="applications-also">
-        Bar-type static eliminators are also used in
-        <a href="/blog/lithium-battery-ionizing-bar-guide">lithium battery electrode handling</a>,
-        <a href="/blog/photovoltaic-ionizing-bar-guide">photovoltaic production</a>, nonwoven converting, injection moulding and automated assembly &mdash; any process
-        where an insulating material separates from a roller, a tool or a stack. If you are new to the technology, start with <a href="/guides/what-is-an-ionizing-bar">what is an ionizing bar</a>.
+        If dust returns after an air jet, <a href="/blog/compressed-air-purity-surface-cleaning">check the compressed air at the point of use</a>.
+        For charged sheets, see <a href="/guides/what-is-an-ionizing-bar">how an ionizing bar works</a> and where it fits in
+        <a href="/blog/lithium-battery-ionizing-bar-guide">battery electrode handling</a> and
+        <a href="/blog/photovoltaic-ionizing-bar-guide">photovoltaic production</a>.
       </p>
     </div>
   </section>
@@ -197,11 +199,10 @@ const faqItems = [
   <section class="applications-support-section">
     <div class="container">
       <div class="applications-section-heading text-center">
-        <span class="applications-section-label">Core Solution Support</span>
-        <h2 data-aos="fade-up" data-aos-duration="700">The Two Product Lines Behind Every Application</h2>
+        <span class="applications-section-label">Equipment selection</span>
+        <h2 data-aos="fade-up" data-aos-duration="700">Choose equipment for the defect</h2>
         <p>
-          Static control first, surface cleaning second, and the integration work that decides whether either
-          of them actually holds on your line.
+          Compare performance at the station where the defect matters, using the same material and production speed.
         </p>
       </div>
 
@@ -222,7 +223,7 @@ const faqItems = [
   <section class="faq-tail">
     <div class="container">
       <h2>What to send for an application review</h2>
-      <p>Every line is different, so a useful recommendation needs the real process rather than the industry name. Send these and Shidike will return a configuration, a mounting position and a unit count:</p>
+      <p>A photo of the defect and a sketch of the material path help identify where to test. Include these details with your enquiry.</p>
       <ul class="send-list">
         <li>The material, its thickness, and a physical sample if a cleaning machine is involved</li>
         <li>Working width, and whether length is fixed or continuous</li>
@@ -231,7 +232,7 @@ const faqItems = [
         <li>Available mounting space, and the conveyor height to match</li>
         <li>Required PLC, alarm, or machine-control signals</li>
       </ul>
-      <p><a class="send-cta" href="/contact">Send your application details &rarr;</a></p>
+      <p><a class="send-cta" href="/contact?type=selection&amp;product=Production%20Line">Send your application details &rarr;</a></p>
 
       <h2>Common questions</h2>
       <div class="faq-list">
@@ -264,8 +265,8 @@ const faqItems = [
       position: absolute;
       inset: 0;
       background: linear-gradient(
-        rgba(255, 255, 255, 0.06),
-        rgba(255, 255, 255, 0.03)
+        rgba(255, 255, 255, 0.76),
+        rgba(255, 255, 255, 0.62)
       );
     }
 
@@ -308,7 +309,8 @@ const faqItems = [
       margin: 0 auto;
       font-size: 1.06rem;
       line-height: 1.85;
-      color: rgba(17, 17, 17, 0.72);
+      color: #16283a;
+      text-wrap: pretty;
     }
 
     .applications-intro-box h2,
@@ -549,7 +551,6 @@ const faqItems = [
     .applications-grid-section { padding: 40px 0 26px !important; }
     .application-card-body .app-problem { margin-bottom: 10px; }
     .application-card-body .app-answer { color: var(--ink-muted); font-size: 14.2px; line-height: 1.6; }
-    .application-card-body .app-answer strong { color: var(--navy); }
     .applications-also {
       max-width: 78ch; margin: 34px auto 0; text-align: center;
       font-size: 14.6px; line-height: 1.75; color: var(--ink-muted);

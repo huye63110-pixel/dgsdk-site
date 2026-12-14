@@ -4,38 +4,38 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
 const faqItems = [
   {
     question: 'Which belt will my material need?',
-    answer: 'Three belt types are available. An elastic belt is the standard and is what almost every machine ships with, using Nitta and Forbo Siegling belting. A roller belt and a round belt are also available but are specified only occasionally, for materials the standard belt does not suit. The belt is chosen from your sample: thickness, and whether the back face can take contact, are usually what decide it.'
+    answer: 'For individual sheets or boards, choose an elastic, roller or round belt according to material stiffness, thickness and allowable contact on the back face. For continuous film, send a web path drawing and operating tension so the roller support can be reviewed.'
   },
   {
     question: 'How is the cleaning roller chosen?',
-    answer: 'Three roller materials are available: liquid silicone, solid silicone and rubber. They are graded by tack. Too little tack and fine particles stay on the material; too much and the roller pulls at the surface or lifts a coating. The roller is matched to your sample rather than picked from a datasheet, which is why we ask for material before quoting.'
+    answer: 'Compare liquid silicone, solid silicone or rubber rollers on the intended surface. Check whether the roller picks up the target particles and whether the tack pulls at the coating. Inspect both faces after the pass.'
   },
   {
     question: 'Is there a standard machine I can order?',
-    answer: 'No. Every machine is built to the material it will run. Cleaning width, belt type, roller material, roller gap, single or double sided, and whether it is inline or standalone are all set from your sample and your line. What is fixed is the process: an elastomer roller lifts the particle off the surface and an adhesive paper roll winds it away permanently.'
+    answer: 'Start with the material format and the faces that need cleaning. Confirm the roller width, gap, tack, transport and line interfaces on a drawing and a representative sample before ordering.'
   },
   {
     question: 'How thick a material can it handle?',
-    answer: 'From 0.05 mm to 3 mm on the CCL configuration. Thin and warped material is the harder case, and the machines are built with a magnetic levitation drive so that ultra-thin and curled board runs through without rolling up or folding a corner.'
+    answer: 'The ST-DT1340 copper-clad laminate configuration lists 0.05–3 mm. For thin or warped panels, check tracking, corner lift and surface marking on the thinnest and most distorted samples you expect to run.'
   },
   {
     question: 'How fast does it run?',
-    answer: 'Up to 70 m/min on the CCL machine and up to 45 m/min on the SMT and PCB configurations, both inverter controlled from zero. Speed is set against the defect you are trying to remove rather than run flat out.'
+    answer: 'The ST-DT1340 lists 0–70 m/min, the SMT600 lists 0–45 m/min and the STXF640 and STXF760 PCB cleaners list 0–20 m/min. These are conveyor ranges for specific machines. For a continuous web, confirm pickup, tracking and finish at your intended speed and tension.'
   },
   {
     question: 'What happens to the dust?',
-    answer: 'It transfers from the surface to the elastomer roller, and from the roller onto an adhesive paper roll that winds it out of the machine. That is the difference from an air knife or a brush without extraction: those move contamination around, and a contact cleaner removes it from the line.'
+    answer: 'Loose particles transfer to the elastomer roller and then to the adhesive paper. Check the paper for loading and compare particle counts at the cleaner exit and the next process to identify any fresh contamination during transfer.'
   },
   {
     question: 'Does it control static as well?',
-    answer: 'Yes. Pulse-type intelligent static eliminators sit at the inlet and outlet, holding the material under 200 V. Without them a cleaned surface simply attracts the dust back within seconds.'
+    answer: 'The SMT600 has static eliminators at the inlet and outlet. Agree on a voltage limit, measurement location and instrument setup for your material. Verify the result at operating speed and repeat the check after any downstream roller or liner separation.'
   }
 ];
 ---
 
 <ProductLayout
   title="Contact Cleaning Machine | Adhesive Roller Dust Removal | Shidike"
-  description="Contact cleaning machines built to your material. Elastomer roller lifts particles onto an adhesive paper roll: 99.9% rated removal, 0.05-3 mm thickness, up to 70 m/min, static under 200 V. Three belt types and three roller materials, chosen from your sample."
+  description="Compare adhesive roller contact cleaning for boards, sheets and continuous film. Check surface compatibility, web tension, cleaning width and line speed."
   image="/assets/img/cleaning-machine/contact-cleaning-machine.jpg"
   category="Industrial Cleaning Machine">
 
@@ -91,11 +91,9 @@ const faqItems = [
         <div class="product-summary">
           <h1>Contact Cleaning Machine</h1>
           <p class="product-short-desc">
-            An elastomer roller runs against the surface and lifts the loose particles off it.
-            Those particles transfer onto an adhesive paper roll, which winds them out of the
-            machine rather than redistributing them. This is what most board, sheet and film
-            work uses. Every machine is built to the material &mdash; there is no standard size
-            to order from.
+            An elastomer roller lifts loose dust from boards, sheets or film and transfers it to adhesive paper.
+            For individual panels, check the conveyor fit. For continuous film, check the web path and tension.
+            In both cases, test the roller on the finish that will touch it.
           </p>
 
           <div class="product-actions">
@@ -105,14 +103,24 @@ const faqItems = [
 
           <dl class="key-specs">
             <div><dt>Cleaning method</dt><dd><strong>Adhesive roller</strong> + paper roll take-up</dd></div>
-            <div><dt>Cleaning width</dt><dd><strong>50&ndash;1340 mm</strong>, built to your material</dd></div>
-            <div><dt>Material thickness</dt><dd><strong>0.05&ndash;3 mm</strong></dd></div>
-            <div><dt>Removal rate</dt><dd><strong>99.9 %</strong> rated</dd></div>
-            <div><dt>Line speed</dt><dd><strong>Up to 70 m/min</strong>, inverter controlled</dd></div>
+            <div><dt>SMT600 cleaning width</dt><dd><strong>50&ndash;600 mm</strong></dd></div>
+            <div><dt>SMT600 conveyor speed</dt><dd><strong>0&ndash;45 m/min</strong></dd></div>
+            <div><dt>ST-DT1340 thickness</dt><dd><strong>0.05&ndash;3 mm</strong> laminate</dd></div>
+            <div><dt>ST-DT1340 conveyor speed</dt><dd><strong>0&ndash;70 m/min</strong></dd></div>
           </dl>
-          <p class="key-specs-note">Single or double sided, inline or standalone. The transport is a magnetic levitation drive; how ultra-thin or warped material behaves through it is set on your own sample, not by the drive type. The 99.9 % removal figure is the rated value from the product data; it is published without a particle size, a material or a counting method, so treat it as a rating to verify on your own sample rather than a result on your surface.</p>
+          <p class="key-specs-note">These figures describe two board cleaners. Check panel dimensions, rails and carrier clearance separately from cleaning width. For roll-fed film, <a href="#web-cleaning-system">review the web handling requirements</a>.</p>
         </div>
       </div>
+
+      <section class="detail-block pd-section" id="web-cleaning-system">
+        <h2>Will a Contact Cleaner Fit Your Web Cleaning System?</h2>
+        <p class="pd-lede">A sheet-fed cleaner supports individual boards on a conveyor. A continuous film stays under tension between rollers. A sample sheet can reveal a mark, but only a moving web can show how the film tracks through the proposed roller path.</p>
+        <h3>Define the path and equipment scope</h3>
+        <p>Mark the cleaning position on a line drawing between the unwind and the next coating, printing or lamination step. Include minimum and maximum film width, thickness, normal and peak speed, operating tension, unsupported spans and the face each roller touches.</p>
+        <p>Use the <a href="/guides/what-is-web-cleaning#integration">web cleaning integration checklist</a> to agree who supplies the cleaning head, support rollers, tension control, line interfaces and any unwind or rewind equipment. Confirm what the existing line already provides before comparing quotations.</p>
+        <h3>Approve roller contact on the actual finish</h3>
+        <p>Identify any face that must stay clear of rollers. Agree on acceptable marks and particle counts by size range. For a <a href="/blog/surface-roughness-particle-adhesion">smooth versus textured film trial</a>, use comparable starting loads, the same inspected area and matching speed and tension. Check both edges and the centre for particle pickup, tracking and new marks. Inspect again just before the next operation to spot contamination picked up during transfer.</p>
+      </section>
 
       <section class="detail-block pd-section">
         <h2>How a Machine Is Configured</h2>
@@ -131,7 +139,7 @@ const faqItems = [
         <h3>Cleaning roller</h3>
         <div class="spec-table-wrap">
           <table class="spec-table">
-            <tr><th>Liquid silicone</th><td>The most commonly specified, and what the CCL and SMT machines ship with.</td></tr>
+            <tr><th>Liquid silicone</th><td>Confirm the roller grade and tack on the sample for your configuration.</td></tr>
             <tr><th>Solid silicone</th><td>Specified where a firmer roller face is wanted.</td></tr>
             <tr><th>Rubber</th><td>Specified where silicone is unsuitable for the material.</td></tr>
           </table>
@@ -146,30 +154,30 @@ const faqItems = [
 
       <section class="detail-block pd-section">
         <h2>How It Works</h2>
-        <p>The material runs between elastomer rollers under a controlled gap. Loose particles transfer from the surface onto the roller face, and from there onto an adhesive paper roll that winds them permanently out of the machine. Machines can be built single sided or double sided; the CCL configuration uses a double-sided, double-pass arrangement with four adhesive rollers and two paper rolls.</p>
-        <p>Pulse-type intelligent static eliminators sit at the inlet and the outlet. Without them a cleaned surface attracts dust back within seconds, so the static stage is not an accessory &mdash; it is what makes the cleaning hold. Material is held under 200 V.</p>
-        <p>The drive is a magnetic levitation design, which is what lets ultra-thin and warped board run through without rolling up or folding a corner. Roller gap adjusts for material thickness, and roller and paper-roll modules pull out on drawer mechanisms so a change does not need the machine stripped down.</p>
+        <p>The material runs between elastomer rollers under a controlled gap. Loose particles transfer from the surface onto the roller face and then onto adhesive paper. Single-sided and double-sided configurations are available. The CCL configuration uses four adhesive rollers and two paper rolls in a double-sided, double-pass arrangement.</p>
+        <p>Inlet and outlet ionizers on the SMT600 help reduce electrostatic attraction. Check the remaining charge on the material at the cleaner exit and at the next process under the agreed test conditions.</p>
+        <p>The ST-DT1340 uses a magnetic levitation drive. For thin or warped boards, verify transport and inspect the edges after a trial pass. Allow service clearance for the rollers and paper rolls.</p>
       </section>
 
       <section class="detail-block pd-section">
         <h2>Specifications</h2>
-        <p class="pd-lede">Figures below are from two representative builds. Your machine is configured to your material, so treat these as the range rather than a fixed sheet.</p>
+        <p class="pd-lede">Compare these two board configurations by material and process stage. Confirm the handling limits and cycle time on a representative sample.</p>
         <div class="spec-table-wrap">
           <table class="spec-table">
             <thead>
               <tr><th>Parameter</th><th>ST-DT1340 (CCL)</th><th>SMT600 (SMT inline)</th></tr>
             </thead>
             <tbody>
-              <tr><td>Cleaning arrangement</td><td>Double sided, double pass; 4 adhesive rollers + 2 paper rolls</td><td>Single or double sided</td></tr>
+              <tr><td>Cleaning arrangement</td><td>Double-sided, double-pass with 4 adhesive rollers and 2 paper rolls</td><td>Single or double sided</td></tr>
               <tr><td>Cleaning width</td><td>Built to material</td><td>50&ndash;600 mm</td></tr>
               <tr><td>Material thickness</td><td>0.05&ndash;3 mm</td><td>Set from sample</td></tr>
-              <tr><td>Cleaning roller</td><td>Liquid silicone, imported from Korea</td><td>Liquid silicone, imported from Korea</td></tr>
+              <tr><td>Cleaning roller</td><td>Liquid silicone</td><td>Adhesive roller with adjustable contact pressure</td></tr>
               <tr><td>Adhesive paper roll</td><td>3.0 in core, 20 m, knife-free, 800 D tack</td><td>Low-static paper roll</td></tr>
               <tr><td>Removal rate</td><td>99.9 %, rated &mdash; particle size, material and counting method not specified</td><td>&mdash;</td></tr>
-              <tr><td>Static control</td><td>Material under 200 V</td><td>System to within 30 V; material under 200 V</td></tr>
-              <tr><td>Line speed</td><td>0&ndash;70 m/min, inverter controlled</td><td>0&ndash;45 m/min, inverter controlled</td></tr>
-              <tr><td>Control</td><td colspan="2">Touchscreen panel, counter and digital alarm; forward/reverse, continuous and emergency stop modes</td></tr>
-              <tr><td>Power</td><td colspan="2">220 V / 50 Hz, 350 W</td></tr>
+              <tr><td>Static control</td><td>Integrated static elimination</td><td>Inlet and outlet static eliminators</td></tr>
+              <tr><td>Conveyor speed</td><td>0&ndash;70 m/min</td><td>0&ndash;45 m/min, adjustable</td></tr>
+              <tr><td>Controls</td><td>Touchscreen, counter and alarm</td><td>Adjustable conveyor width with digital display and bypass mode</td></tr>
+              <tr><td>Power</td><td>220 V / 50 Hz, 350 W</td><td>Confirm for the selected configuration</td></tr>
             </tbody>
           </table>
         </div>
@@ -197,15 +205,15 @@ const faqItems = [
           </div>
           <div class="scenario-item">
             <h3>Optical film, polarizer and display</h3>
-            <p>Large-format film, light guide plate, backlight panel and LCM module work, where a single particle is a visible defect. See <a href="/products/cleaning-machine/optical-film-cleaner">optical film</a>, <a href="/products/cleaning-machine/polarizer-cleaner">polarizer</a>, <a href="/products/cleaning-machine/backlight-cleaner">backlight</a> and <a href="/products/cleaning-machine/lcm-cleaner">LCM</a>.</p>
+            <p>Large-format film, light guide plate, backlight panel and LCM module work, where particles can leave visible defects. See <a href="/products/cleaning-machine/optical-film-cleaner">optical film</a>, <a href="/products/cleaning-machine/polarizer-cleaner">polarizer</a>, <a href="/products/cleaning-machine/backlight-cleaner">backlight</a> and <a href="/products/cleaning-machine/lcm-cleaner">LCM</a>.</p>
           </div>
         </div>
       </section>
 
       <section class="detail-block pd-section">
         <h2>Adhesive Roller or Brush</h2>
-        <p>A contact cleaner takes off what is stuck, not just what is loose, and it does that with fewer moving parts and a lower purchase cost than a vacuum machine. It is the right answer for most board and sheet work.</p>
-        <p>Specify the <a href="/products/cleaning-machine/non-contact-cleaning-machine">brush and vacuum machine</a> instead when the surface cannot take tack or roller pressure at all, when the contamination is drill swarf or fibre rather than settled dust, or when a paper roll running out mid-shift is a production problem. <a href="/guides/what-is-web-cleaning">What is web cleaning</a> sets out how the methods are classified — by what touches the material — and what to check on a sample.</p>
+        <p>Trial an adhesive roller for loose particles when the surface tolerates tack and pressure. Check residue, pickup and surface marking together before approving a roller grade.</p>
+        <p>If tack could damage the finish, evaluate a <a href="/products/cleaning-machine/non-contact-cleaning-machine">brush and vacuum machine</a> on a sample. Brush fibres still touch the material. If the working face must remain untouched, compare <a href="/guides/what-is-web-cleaning">web cleaning methods</a> and check all support and cleaning surfaces on the drawing.</p>
       </section>
 
       <section class="detail-block faq-block pd-section">
@@ -225,7 +233,7 @@ const faqItems = [
           The alternative is the <a href="/products/cleaning-machine/non-contact-cleaning-machine">brush and vacuum cleaning machine</a>,
           which brushes and extracts instead of using tack. To see every
           <a href="/products/cleaning-machine">industrial cleaning machine</a> we build, or the
-          <a href="/products/static-eliminator">static eliminators</a> that keep a cleaned surface clean, start there.
+          <a href="/products/static-eliminator">static eliminators</a> that help reduce electrostatic particle attraction, start there.
         </p>
       </section>
     </div>

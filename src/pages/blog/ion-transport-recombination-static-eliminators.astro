@@ -3,14 +3,14 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/ion-transport-recombination-static-eliminators';
-const title = 'Ion Transport and Recombination in Static Eliminators';
-const seoTitle = 'Static Eliminators: Ion Transport and Recombination';
-const description = 'Follow ion generation, transport and recombination, then separate emitter-output claims from ionizer measurements at the working position.';
+const title = 'How Ion Transport and Recombination Affect Static Eliminators';
+const seoTitle = 'Ion Recombination and Static Eliminator Testing';
+const description = 'See how ions can be lost between an emitter and a part. Use a blower decay table to choose test positions and request comparable ionizer measurements.';
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
   image="/assets/img/blog/ion-transport-recombination-card-v1.jpg">
-  <script type="application/ld+json" set:html={JSON.stringify({
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: base },
@@ -18,12 +18,12 @@ const description = 'Follow ion generation, transport and recombination, then se
       { '@type': 'ListItem', position: 3, name: title, item: url }
     ]
   })} />
-  <script type="application/ld+json" set:html={JSON.stringify({
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
     image: base + '/assets/img/blog/ion-transport-recombination-card-v1.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-11-23', dateModified: '2026-11-23', mainEntityOfPage: url
+    datePublished: '2026-11-23', dateModified: '2026-12-14', mainEntityOfPage: url
   })} />
 
   <article class="post">
@@ -32,59 +32,68 @@ const description = 'Follow ion generation, transport and recombination, then se
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Ion Transport and Recombination</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Ion Transport</span><span class="blog-tag">Recombination</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">An ionizer generates ions near its emitter, but the required result is at the material. Between those locations, transport and losses matter. An emitter-output claim therefore needs a separate working-position measurement before it can support a neutralization claim for an application.</p>
-        <div class="post-info"><span>November 23, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
+        <p class="post-lead">If a quotation gives only the ion output at the emitter, ask for a test at each position where you handle parts. Request decay times for both polarities and a separate offset voltage reading. Some ions recombine in the air or reach other surfaces. The emitter figure alone cannot tell you how quickly a charged part will discharge.</p>
+        <div class="post-info"><span>November 23, 2026</span><span>Updated December 14, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
       </div>
     </header>
     <div class="container post-col post-body">
+      <div class="blog-quote"><p><strong>Question for the supplier</strong> “Can you mark the test plate positions on our layout and report positive and negative decay times at each point? Include the voltage endpoints, offset voltage, outlet or emitter distance, and airflow settings used for each test.”</p></div>
       <picture class="post-figure">
         <source media="(max-width: 600px)" srcset="/assets/img/blog/ion-transport-recombination-v1-mobile.webp" type="image/webp" width="800" height="1400" />
         <source media="(max-width: 600px)" srcset="/assets/img/blog/ion-transport-recombination-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
         <source srcset="/assets/img/blog/ion-transport-recombination-v1.webp" type="image/webp" />
         <img src="/assets/img/blog/ion-transport-recombination-v1.jpg" alt="Conceptual ion delivery diagram separating arrival at the working position from opposite-ion recombination and collection on another surface." width="1600" height="1000" loading="lazy" decoding="async" />
       </picture>
-      <p><em>Original concept diagram. Symbols represent possible processes, not measured ion counts, loss fractions, trajectories or installation dimensions.</em></p>
+      <p><em>Concept diagram. The symbols show possible routes for air ions. Their numbers and spacing carry no measurement scale.</em></p>
 
       <section id="generation-and-arrival">
-        <h2>Separate ion generation from arrival</h2>
-        <p>In an <a href="https://www.jstage.jst.go.jp/article/jasvet/33/1/33_49/_article/-char/en" target="_blank" rel="noopener noreferrer">AC-ionizer experiment by Suzuki and Yosimizu</a>, the researchers distinguished emitter current from current associated with ions reaching the working area. Their transport-efficiency definition compared arriving and generated ion quantities.</p>
-        <p>The distinction matters when reading a proposal: a source quantity and an arrival quantity describe different locations. The paper's particular apparatus and operating conditions do not establish a preferred frequency, airspeed or installation distance for a DGSDK product. Nor should an unspecified power-supply current be relabeled as delivered ion current.</p>
+        <h2>How many ions reach the work area?</h2>
+        <p>To calculate a delivery fraction, you need both the number of ions generated and the number arriving in a defined area over the same interval. <a href="https://www.jstage.jst.go.jp/article/jasvet/33/1/33_49/_article/-char/en" target="_blank" rel="noopener noreferrer">Suzuki and Yosimizu</a> used this ratio to study how operating frequency affected ion transport in an AC ionizer.</p>
+        <p>A quotation that lists only the emitter voltage or supply current leaves that ratio unknown. For an equipment decision, it is usually more useful to measure how quickly the ionizer reduces charge at each working position.</p>
       </section>
       <section id="air-ion-losses">
-        <h2>Recombination happens between opposite ions</h2>
-        <p>Positive and negative air ions can meet and become neutralized. That is ion–ion recombination: those charged carriers are no longer available to reach the intended material. Collection on another surface is a different route; the charge is transferred there.</p>
-        <p><a href="https://acp.copernicus.org/articles/15/7203/2015/acp-15-7203-2015.html" target="_blank" rel="noopener noreferrer">Franchin and colleagues' CERN CLOUD study</a> investigated recombination and treated surface collection and attachment to aerosol particles as other ion losses. The work concerns a controlled atmospheric chamber, not an industrial bar's performance. It supports distinguishing the mechanisms; it does not provide a loss percentage for your line.</p>
+        <h2>What happens to ions between the emitter and the part?</h2>
+        <ul>
+          <li><strong>Ion–ion recombination.</strong> A positive and a negative ion can meet and neutralize each other in the air. Both leave the population of free ions.</li>
+          <li><strong>Surface collection.</strong> An ion may reach a nearby fixture or enclosure wall and transfer its charge there.</li>
+          <li><strong>Particle attachment.</strong> An ion may attach to an airborne particle. The particle then carries the charge.</li>
+        </ul>
+        <p><a href="https://acp.copernicus.org/articles/15/7203/2015/acp-15-7203-2015.html" target="_blank" rel="noopener noreferrer">Franchin and colleagues</a> separated these processes in the CLOUD chamber at CERN. The relative losses on a particular production line would require measurements in that installation.</p>
       </section>
       <section id="connected-processes">
-        <h2>Generation is one part of a connected process</h2>
-        <p>The public abstract of <a href="https://ijpest.com/Contents/13/1/art03.html" target="_blank" rel="noopener noreferrer">Okano and colleagues' AC-ionizer modeling study</a> describes generation, transport, accumulation and recombination as separate processes. Their simulation was compared with experiments over a defined frequency range.</p>
-        <p>This supports treating delivery as a system question, rather than ranking an installation from one source-output figure. It is not a general setting guide. For an application discussion, put the emitter, intended working position, nearby surfaces and actual air arrangement on the same drawing. Keep the proposed arrangement separate from what has actually been measured.</p>
+        <h2>Why a centre reading can miss a slow position</h2>
+        <p>In an <a href="https://ijpest.com/Contents/13/1/art03.html" target="_blank" rel="noopener noreferrer">AC ionizer simulation</a>, Okano and colleagues modelled ion production, transport, accumulation and recombination separately. A decay test measures the overall response at one location. A slow result alone cannot tell you which process caused it.</p>
+        <h3>Reading a blower test table</h3>
+        <p>The <a href="/products/static-eliminator/st-1200">ST1200 blower specifications</a> report decay from 1 kV to 100 V in magnitude at 22 °C. At 900 mm, the negative test took <strong>3.3 s on the left, 2.5 s at the centre and 2.9 s on the right</strong>. The left position took 0.8 s longer than the centre.</p>
+        <p>Suppose a purchasing specification allows 3.0 s for negative decay at every position under those test conditions. The centre and right would meet that hypothetical limit. The left would miss it by 0.3 s. A centre reading alone would lead to a different buying decision. The table gives no basis for assigning the difference to recombination.</p>
       </section>
       <section id="working-position">
-        <h2>Connect the mechanism to a working-position result</h2>
-        <p><a href="https://webstore.iec.ch/en/publication/68397" target="_blank" rel="noopener noreferrer">IEC 61340-4-7:2025</a> covers ionizer offset voltage, or ion balance, and charge-neutralization decay time under specified conditions. Its public scope calls for qualification and verification appropriate to the application.</p>
-        <p>Bring those performance questions back to the proposed working position. Keep a residual-voltage reading on the customer's material identified as a material measurement; it is not the ionizer's ion balance. The <a href="/blog/comparing-ionizer-datasheets">ionizer datasheet comparison</a> explains the separate test-condition questions.</p>
-        <p>A slow or uneven result alone does not identify recombination as its cause. The diagram explains possible processes, not a diagnosis from an unmeasured installation.</p>
+        <h2>Where should you test an ionizing bar or blower?</h2>
+        <p><a href="https://webstore.iec.ch/en/publication/68397" target="_blank" rel="noopener noreferrer">IEC 61340-4-7</a> covers ionizer decay time and offset voltage, also called ion balance. It calls for verification suited to the application. Use the layout to choose points that could change the decision.</p>
+        <ul>
+          <li><strong>Moving film.</strong> Mark the centre and both edges of the web, including its sideways travel. Show the bar gap and the next roller on the <a href="/blog/ionizing-bar-retrofit-planning">mounting sketch</a>. Verify surface potential on the film downstream at production speed.</li>
+          <li><strong>Workstation.</strong> Mark the nearest and farthest handling positions and any area behind a fixture. Include the fan setting, guards and extraction in the <a href="/products/static-eliminator/ionizing-air-blowers#installation">airflow review</a>.</li>
+        </ul>
       </section>
       <section id="location-record">
-        <h2>Keep each observation attached to its location</h2>
-        <p>Use this blank record when a quotation, layout and test report appear to describe different locations. It is a discussion aid, not an adjustment procedure or certification form.</p>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Blank ion generation and delivery review record">
+        <h2>Record the test location beside each result</h2>
+        <p>Copy one set of rows per position. Use a common point ID on the drawing and report. Keep readings on the actual material separate from the test plate’s offset voltage.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Ionizer review record for one test position">
           <table>
-            <thead><tr><th scope="col">Location or result</th><th scope="col">Information to retain</th><th scope="col">Your reference</th></tr></thead>
+            <thead><tr><th scope="col">Record</th><th scope="col">Details for this position</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Emitter/source</th><td>Which electrical or ion-output quantity was reported?</td><td>___</td></tr>
-              <tr><th scope="row">Delivery arrangement</th><td>Emitter and working-position drawing; nearby surfaces and air arrangement</td><td>___</td></tr>
-              <tr><th scope="row">Ionizer performance</th><td>Offset and decay results with method, position and conditions</td><td>___</td></tr>
-              <tr><th scope="row">Material observation</th><td>Material identity, measurement location and residual-voltage method</td><td>___</td></tr>
+              <tr><th scope="row">Source</th><td>Model ___ &middot; output quantity and units ___ &middot; report page ___</td></tr>
+              <tr><th scope="row">Air path</th><td>Point ID ___ &middot; distance ___ mm &middot; fixture position ___ &middot; airflow ___</td></tr>
+              <tr><th scope="row">Charged plate</th><td>Positive ___ V to ___ V in ___ s<br />Negative ___ V to ___ V in ___ s<br />Offset ___ V &middot; instrument and method ___</td></tr>
+              <tr><th scope="row">Part or film</th><td>Face ___ &middot; operation ___ &middot; instrument and gap ___ &middot; measured value and units ___</td></tr>
             </tbody>
           </table>
         </div>
-        <p>Leave an unmeasured step open for the supplier or test engineer. For the broader application, see <a href="/guides/how-to-prevent-static">the static-prevention guide</a>; for layout preparation, use <a href="/blog/ionizing-bar-retrofit-planning">the ionizing-bar retrofit checklist</a>.</p>
+        <p>If a critical position has no result, request a measurement there. Use the <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">ionizer comparison worksheet</a> to check whether shortlisted units were tested under comparable conditions.</p>
       </section>
       <div class="post-cta">
-        <h2>Discuss the working arrangement</h2>
-        <p>Share the material, line layout, proposed ionizer position and available test record with Shidike. Identify the result you need at the material so the equipment discussion starts from the application.</p>
+        <h2>Choosing between a bar and a blower?</h2>
+        <p>Share a layout showing where charge builds up, the area the ionizer can reach and the time available before the next operation.</p>
         <p><a class="send-cta" href="/products/static-eliminator">Explore Static Eliminators &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Ion%20Transport%20Application%20Review">Discuss your static-control application &rarr;</a></p>
       </div>
     </div>

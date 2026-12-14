@@ -3,14 +3,14 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/static-voltage-capacitance';
-const title = 'Static Voltage and Capacitance: Same Charge, Different Voltage';
-const seoTitle = 'Static Voltage and Capacitance: Q/C Explained';
-const description = 'See how capacitance changes voltage at fixed charge through an ideal capacitor example, and why the result cannot be used as a direct film-charge calculation.';
+const title = 'Does Higher Static Voltage Mean More Charge on Film?';
+const seoTitle = 'Static Voltage and Capacitance at Fixed Charge';
+const description = 'Compare two film readings by checking the probe position and web path. See how voltage can double at fixed charge in a worked capacitance example.';
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
   image="/assets/img/blog/capacitance-static-voltage-v1.jpg">
-  <script type="application/ld+json" set:html={JSON.stringify({
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: base },
@@ -18,12 +18,12 @@ const description = 'See how capacitance changes voltage at fixed charge through
       { '@type': 'ListItem', position: 3, name: title, item: url }
     ]
   })} />
-  <script type="application/ld+json" set:html={JSON.stringify({
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
     image: base + '/assets/img/blog/capacitance-static-voltage-v1.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-11-15', dateModified: '2026-11-15', mainEntityOfPage: url
+    datePublished: '2026-11-15', dateModified: '2026-12-14', mainEntityOfPage: url
   })} />
 
   <article class="post">
@@ -32,8 +32,8 @@ const description = 'See how capacitance changes voltage at fixed charge through
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Static Voltage and Capacitance</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Capacitance</span><span class="blog-tag">Charge and Voltage</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">A higher voltage does not always mean a larger amount of charge. An ideal capacitor gives a useful counterexample: its voltage can rise while the charge on each plate stays fixed. The key is to identify what changed and what the model holds constant.</p>
-        <div class="post-info"><span>November 15, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
+        <p class="post-lead">No. If the static reading rises as film leaves a roller, check how you took both readings before concluding that the web gained charge. Was the same face under the probe? Was the film backed by metal or suspended in a free span? Did the probe distance change? Even in a simple capacitor, voltage can double while the charge on each plate stays the same.</p>
+        <div class="post-info"><span>November 15, 2026</span><span>Updated December 14, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
       </div>
     </header>
     <div class="container post-col post-body">
@@ -41,21 +41,22 @@ const description = 'See how capacitance changes voltage at fixed charge through
         <source media="(max-width: 600px)" srcset="/assets/img/blog/capacitance-static-voltage-v1-mobile.webp" type="image/webp" width="800" height="1400" />
         <source media="(max-width: 600px)" srcset="/assets/img/blog/capacitance-static-voltage-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
         <source srcset="/assets/img/blog/capacitance-static-voltage-v1.webp" type="image/webp" />
-        <img src="/assets/img/blog/capacitance-static-voltage-v1.jpg" alt="Two ideal capacitor cases with fixed plate-charge magnitude of 2 nC: 20 pF gives 100 V and 10 pF gives 200 V. Values are hypothetical." width="1600" height="1000" loading="lazy" decoding="async" />
+        <img src="/assets/img/blog/capacitance-static-voltage-v1.jpg" alt="In an ideal capacitor with 2 nC per plate, doubling the gap halves capacitance from 20 to 10 pF and doubles voltage from 100 to 200 V." width="1600" height="1000" loading="lazy" decoding="async" />
       </picture>
-      <p><em>Original concept diagram with hypothetical values. It represents two states of an ideal capacitor, not equipment measurements or instructions for a physical test.</em></p>
+      <p><em>The numbers are hypothetical. Both states assume a disconnected source and no leakage. A moving film and roller have a different geometry.</em></p>
 
       <section id="charge-and-voltage">
-        <h2>Charge and voltage describe different quantities</h2>
-        <p>The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/" target="_blank" rel="noopener noreferrer">EOS/ESD Association's introduction to ESD</a> distinguishes charge, measured in coulombs, from electrostatic potential, expressed in volts, and relates them through capacitance. A voltage value alone does not specify an amount of charge.</p>
-        <p>For a defined capacitor, the relationship can be written:</p>
-        <p class="formula">Q = C × V &nbsp; → &nbsp; V = Q / C</p>
-        <p>Here <strong>C</strong> is capacitance in farads. Following <a href="https://openstax.org/books/university-physics-volume-2/pages/8-1-capacitors-and-capacitance" target="_blank" rel="noopener noreferrer">OpenStax's capacitor definition</a>, <strong>Q</strong> is the charge magnitude on either plate, with opposite signs on the two plates; <strong>V</strong> is the potential difference between them. Q is not the sum of the two signed plate charges.</p>
+        <h2>What does the static meter measure?</h2>
+        <p>Look at the instrument mode and the units on the report. A field reading in kV/m describes the electric field at the sensor. A value in kV describes a potential difference, which some instruments estimate from the field under specified conditions. Neither reading gives the total charge in coulombs. The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-4-training-and-auditing/" target="_blank" rel="noopener noreferrer">EOS/ESD Association explains the limits of handheld field meters</a>.</p>
+        <p>Probe distance can change the area a sensor sees. In <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=917109" target="_blank" rel="noopener noreferrer">a NIST microprobe study, Table III</a>, a strip 3.89 mm wide gave an average scan width of 4.1 mm at a probe height of 1.1 mm. At a height of 3.4 mm, the average scan width was 5.25 mm. Those widths describe that laboratory setup. Use your own instrument's specified geometry for a production check.</p>
+        <p>If the report mixes test voltage and surface readings, see <a href="/blog/surface-resistance-vs-surface-voltage#static-observation">how to identify the quantity on a film test report</a>.</p>
       </section>
 
       <section id="fixed-charge-example">
-        <h2>Work through a fixed-charge example</h2>
-        <p>Choose Q = 2 nC for both states. Let the capacitance be 20 pF in case A and 10 pF in case B. These inputs are invented for the calculation; neither case describes a Shidike product or a customer's process.</p>
+        <h2>How can voltage double at fixed charge?</h2>
+        <p>For an ideal capacitor, <a href="https://openstax.org/books/university-physics-volume-2/pages/8-1-capacitors-and-capacitance" target="_blank" rel="noopener noreferrer">capacitance relates charge to voltage</a>. The two plates carry equal and opposite charges. Use the magnitude on either plate for <strong>Q</strong>, the capacitance in farads for <strong>C</strong> and the potential difference across the plates for <strong>V</strong>.</p>
+        <p class="formula">Q = C × V &nbsp; → &nbsp; V = Q / C</p>
+        <p>In the diagram, one plate carries +2 nC and the other carries −2 nC. The magnitude used in the calculation is 2 nC in both cases.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Hypothetical fixed-charge capacitance comparison">
           <table>
             <thead><tr><th scope="col">Quantity</th><th scope="col">Case A</th><th scope="col">Case B</th></tr></thead>
@@ -66,25 +67,28 @@ const description = 'See how capacitance changes voltage at fixed charge through
             </tbody>
           </table>
         </div>
-        <p>For case A, (2 × 10<sup>−9</sup>) / (20 × 10<sup>−12</sup>) = 100 V. For case B, the same numerator divided by 10 × 10<sup>−12</sup> gives 200 V. The voltage doubles because the assumed capacitance halves; no extra plate charge was added in this model.</p>
+        <p>Convert 2 nC to 2,000 pC. In case A, 2,000 pC divided by 20 pF gives 100 V. In case B, dividing the same 2,000 pC by 10 pF gives 200 V. The voltage doubles because the capacitance halves.</p>
       </section>
 
       <section id="geometry-and-connections">
-        <h2>State the geometry and electrical connection</h2>
-        <p>The <a href="https://labs.phys.utk.edu/mbreinig/phys222core/modules/m2/capacitors.html" target="_blank" rel="noopener noreferrer">University of Tennessee's capacitor lesson</a> explains how geometry and the material between the plates determine capacitance. For the ideal parallel-plate approximation, C = εA/d. With plate area A and permittivity ε unchanged, doubling separation d halves C. Edge effects are neglected; the separation must remain small relative to the plate dimensions.</p>
-        <p>The diagram also assumes no charge exchange: the voltage source is disconnected and leakage is excluded. If an ideal source instead maintains a fixed voltage, the same change in capacitance changes Q. Constant charge and constant voltage are different conditions.</p>
-        <p>As a separate hypothetical calculation, a source holding 100 V would give Q = 2 nC at 20 pF and Q = 1 nC at 10 pF. Label which condition applies before comparing the two cases.</p>
+        <h2>What if the voltage source stays connected?</h2>
+        <p>The <a href="https://labs.phys.utk.edu/mbreinig/phys222core/modules/m2/capacitors.html" target="_blank" rel="noopener noreferrer">parallel-plate model</a> gives C = εA/d for a uniform dielectric when the plate spacing is small compared with the plate dimensions and edge effects are negligible. Doubling the gap <strong>d</strong> halves the capacitance if the area <strong>A</strong> and permittivity <strong>ε</strong> stay fixed.</p>
+        <p>With an ideal source holding the voltage at 100 V, the plates can exchange charge with the source. The same change from 20 pF to 10 pF now reduces the charge magnitude on each plate from 2 nC to 1 nC. The electrical connection determines which calculation applies.</p>
       </section>
 
       <section id="application-boundary">
-        <h2>Use the model to ask a better application question</h2>
-        <p>For a static-control discussion, separate three statements: the reported voltage changed; the capacitance changed; the charge changed. The first does not establish the other two. The calculation above is a counterexample, not a diagnosis of a production line.</p>
-        <p>The EOS/ESD Association also notes that insulating materials can hold charge at different locations. An unspecified film and roller arrangement is not automatically the two-conductor capacitor used here. Do not enter a local film reading and an assumed capacitance into this example to claim the film's total charge.</p>
-        <p>For instrument terminology, see <a href="/blog/surface-resistance-vs-surface-voltage">surface resistance versus surface voltage</a>. For selecting a control method, start with <a href="/guides/how-to-prevent-static">the static-prevention guide</a>. This model does not calculate ionizer balance, decay time or a machine setting.</p>
+        <h2>How to compare static readings on a film line</h2>
+        <p>Suppose station A observes film over a roller and station B observes the free span after separation. Both the support and the position in the process have changed. Charge can also vary across an insulating surface. Multiplying a spot reading by an assumed capacitance cannot give the <a href="/blog/faraday-cup-net-charge-surface-patterns">net charge on the whole film</a>.</p>
+        <ol>
+          <li><strong>Record each station separately.</strong> Mark the face, distance from the web edge, nearest metalwork and point of separation on the line drawing.</li>
+          <li><strong>Keep the measurement conditions with the reading.</strong> Include the instrument model, mode, units, reference, probe gap and angle. Note any web movement that changes the gap.</li>
+          <li><strong>Compare like positions across runs.</strong> Compare A with A and B with B using the same material and line speed. If both records are repeatable but B is consistently higher, report a difference between stations. The cause still needs investigation.</li>
+        </ol>
+        <p>If a nearby guide may be influencing the reading, review <a href="/blog/electrostatic-induction-near-charged-film#change-the-boundary">how a grounded roller differs from an isolated roller</a>. To assess an ionizer, request its <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">offset and decay measurements</a> separately.</p>
       </section>
       <div class="post-cta">
-        <h2>Discuss the actual static-control application</h2>
-        <p>Share the material, the affected operation and the measurement report with Shidike. Include what the instrument reports and where the observation was made so the application review starts with the actual setup.</p>
+        <h2>Review a change in static readings</h2>
+        <p>Send Shidike the two measurement records and a marked drawing. Identify where the film sticks, attracts dust or causes another process problem so the team can evaluate that location.</p>
         <p><a class="send-cta" href="/products/static-eliminator">Explore Static Eliminators &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Static%20Voltage%20Application%20Review">Discuss your static-control application &rarr;</a></p>
       </div>
     </div>
