@@ -1,9 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+
+const description = 'An ionizing bar neutralizes static on moving film and parts. See where to place one on an assembly line, how to read voltage ratings and when to use a blower.';
 ---
 
 <Layout title="What Is an Ionizing Bar? How It Works & When to Use One | DGSDK"
-  description="An ionizing bar (ion bar) emits positive and negative ions to neutralize static electricity on surfaces. Learn how ionizing bars work, types, applications, and how to choose the right static elimination bar for your production line.">
+  description={description}>
   <link slot="head" rel="stylesheet" href="/css/equipment-hero.css" />
   <section
     class="products-hero equipment-hero"
@@ -23,15 +25,10 @@ import Layout from '../../layouts/Layout.astro';
 
       <h2>What Is an Ionizing Bar?</h2>
       <p>
-        An <strong>ionizing bar</strong> — also called an <strong>ion bar</strong>, <strong>ionizer bar</strong>, or <strong>static elimination bar</strong> — mounts close to a moving surface and emits a cloud of positive and negative ions. These ions neutralize static charge on insulators like plastic film, glass panels, polarizer sheets, and PCB laminates. Unlike grounding straps, an ionizing bar works on non-conductive materials that cannot be grounded.
+        An <strong>ionizing bar</strong> (also called an <strong>ionizer bar</strong> or <strong>ion bar</strong>) distributes positive and negative ions across a moving surface. It can neutralize charge on plastic film, glass and PCB laminates that retain static even on a grounded conveyor.
       </p>
       <p>
-        The naming is not standardised, which makes specifications harder to compare than they need to be:
-        <strong>ionizing bar</strong>, <strong>ionization bar</strong>, <strong>ionizer bar</strong>,
-        <strong>bar ionizer</strong>, <strong>static ionizing bar</strong> and <strong>anti static bar</strong>
-        all describe the same product. What actually differs between two bars is the ionization method,
-        the ion balance each one holds at your working distance, and whether the high voltage is generated
-        inside the bar or in a separate supply — not the name on the datasheet.
+        If a part sticks on an assembly line, <a href="#assembly-line">trace the charge back to the last transfer or peel</a>. If film clings at a laminator, <a href="#moving-film-check">check both edges and the center</a>. When comparing datasheets, separate the <a href="#voltage-ratings">emitter output from the supply voltage</a>.
       </p>
 
       <picture>
@@ -55,10 +52,14 @@ import Layout from '../../layouts/Layout.astro';
 
       <h2>How Does an Ionizing Bar Work?</h2>
       <p>
-        An ionizing bar uses <strong>corona discharge</strong>: high voltage (AC or DC, several kilovolts) is applied to an array of emitter needles. The electric field at each needle tip ionizes surrounding air molecules, creating positive and negative ions. These ions drift toward nearby charged surfaces and neutralize the static charge.
+        A high voltage at the tips of the emitter needles ionizes the surrounding air. This process is called <strong>corona discharge</strong>. A positively charged surface attracts negative ions, while a negatively charged surface attracts positive ions.
+      </p>
+      <h3 id="voltage-ratings">What is the voltage output of an ionizing bar?</h3>
+      <p>
+        The rating depends on the model. For example, the Shidike ST-G, ST-E and ST-F use a <strong>24&nbsp;V DC input</strong> and generate a rated <strong>6.5&nbsp;kV pulse output</strong> at the emitters. The ST-G also lists ±50&nbsp;V for ion balance. That figure describes the ionizer’s offset under test conditions.
       </p>
       <p>
-        What charge is left afterwards is a property of your material under your own conditions, not of the bar alone: measure the residual surface voltage on the material itself, at the real line speed and mounting distance, and accept it against the limit your process sets. That is a different figure from a bar's <strong>ion-balance rating</strong>, which describes the offset of the ionizer, not the voltage remaining on what passes it.
+        To find the voltage left on a part, measure the part at production speed and at the intended working distance. The <a href="/guides/ionizing-bar-voltage-output">guide to ionizing bar voltage ratings</a> explains how to read each value on a datasheet.
       </p>
 
       <figure class="video-embed">
@@ -158,15 +159,25 @@ import Layout from '../../layouts/Layout.astro';
       </p>
 
       <h2>Where Are Ionizing Bars Used?</h2>
-      <p>Ion rods are deployed wherever moving insulating surfaces carry harmful static charge. Key applications:</p>
+      <p>The best location depends on where the material picks up charge and which step is affected.</p>
       <ul>
         <li><strong>Display panel manufacturing</strong> — neutralize polarizer film and glass panels before lamination to reduce electrostatic particle attraction</li>
         <li><strong>PCB and SMT lines</strong> — reduce charge from laminates, flexible substrates, and component reels before printing and placement</li>
         <li><strong>Packaging and printing</strong> — reduce static-related film cling, misfeeds and label misalignment</li>
         <li><strong>Optical film processing</strong> — reduce charge from diffusion films and prism sheets before inspection</li>
         <li><strong>Semiconductor wafer handling</strong> — support ESD control around bare die during back-end processes</li>
-        <li><strong>Automated assembly</strong> — position assembly line ionizer bars near transfer points where charged parts stick to nests, fixtures or feeder tracks</li>
       </ul>
+
+      <h3 id="assembly-line">Where should an ionizing bar go on an assembly line?</h3>
+      <p>
+        Suppose a plastic panel sticks to a fixture after a protective liner peels away. If the peel creates the charge, evaluate a bar across the exposed panel <strong>after the peel and before the fixture</strong>. A bar upstream of the peel would miss the charge created there.
+      </p>
+      <p>
+        Check both edges and the center at the transfer point. Compare how often panels stick before and after the change, using the same number of cycles at the same line speed.
+      </p>
+      <p>
+        For a panel that follows a fixed path, <a href="/products/static-eliminator#bars">compare assembly line ionizer bars</a> by the width they cover at the available mounting distance. If the part turns in a fixture, check whether a blower can reach the charged face throughout the turn.
+      </p>
 
       <picture>
         <source srcset="/assets/img/guides/ionizing-bar-st-g-closeup.webp" type="image/webp" />
@@ -445,5 +456,5 @@ import Layout from '../../layouts/Layout.astro';
   </script>
 
   <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.dg-sdk.com"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.dg-sdk.com/guides"}, {"@type": "ListItem", "position": 3, "name": "What Is an Ionizing Bar?", "item": "https://www.dg-sdk.com/guides/what-is-an-ionizing-bar"}]})} />
-  <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context": "https://schema.org", "@type": "Article", "headline": "What Is an Ionizing Bar? How It Works & When to Use One", "description": "An ionizing bar (ion bar) emits positive and negative ions to neutralize static electricity on surfaces. How ionizing bars work, types, applications, and how to choose one.", "url": "https://www.dg-sdk.com/guides/what-is-an-ionizing-bar", "image": "https://www.dg-sdk.com/assets/img/guides/ionizing-bar-action.jpg", "datePublished": "2026-05-26", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "Shidike", "url": "https://www.dg-sdk.com"}, "publisher": {"@type": "Organization", "name": "Shidike", "legalName": "Dongguan Shidike Intelligent Equipment Co., Ltd."}, "mainEntityOfPage": "https://www.dg-sdk.com/guides/what-is-an-ionizing-bar", "inLanguage": "en"})} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context": "https://schema.org", "@type": "Article", "headline": "What Is an Ionizing Bar? How It Works & When to Use One", "description": description, "url": "https://www.dg-sdk.com/guides/what-is-an-ionizing-bar", "image": "https://www.dg-sdk.com/assets/img/guides/ionizing-bar-action.jpg", "datePublished": "2026-05-26", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "Shidike", "url": "https://www.dg-sdk.com"}, "publisher": {"@type": "Organization", "name": "Shidike", "legalName": "Dongguan Shidike Intelligent Equipment Co., Ltd."}, "mainEntityOfPage": "https://www.dg-sdk.com/guides/what-is-an-ionizing-bar", "inLanguage": "en"})} />
 </Layout>
