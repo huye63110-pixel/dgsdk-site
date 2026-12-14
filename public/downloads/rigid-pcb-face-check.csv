@@ -1,0 +1,7 @@
+Face,Zone,Panel ID,Lot,Run ID,Process step,Panel size and thickness (mm),Finish,Roller setting reference,Inspection area (mm2),Lighting and magnification,Size range (micrometres),Count before,Count at exit,Count at next station,New marks,Image references,Acceptance criteria,Decision and follow-up
+Upper,Left,,,,,,,,,,,,,,,,,
+Upper,Centre,,,,,,,,,,,,,,,,,
+Upper,Right,,,,,,,,,,,,,,,,,
+Lower,Left,,,,,,,,,,,,,,,,,
+Lower,Centre,,,,,,,,,,,,,,,,,
+Lower,Right,,,,,,,,,,,,,,,,,

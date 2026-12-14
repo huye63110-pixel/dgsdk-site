@@ -3,33 +3,33 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/guides/ionizing-bar-voltage-output';
-const headline = 'Ionizing Bar Voltage Output: What the kV Number Actually Means';
-const description = 'Shidike ionizing bars are rated 6.5 kV pulse output, generated from a DC 24 V supply at 12 W. What the output voltage figure means, why it is not the same as the input voltage, and why ion balance matters more than kV.';
+const headline = 'Ionizing Bar Voltage Output';
+const description = 'Compare the 24 V DC supply, 6.5 kV emitter output and ion balance on ST-G, ST-E and ST-F bars. See which reading to check on a moving film.';
 
 const faqItems = [
   {
     question: 'What is the voltage output of an ionizing bar?',
-    answer: 'Shidike ionizing bars are rated 6.5 kV pulse output. Industrial ionizing bars generally operate somewhere between 4 kV and 7 kV, because that is the range where corona discharge produces ions efficiently without excessive ozone. The output figure is the high voltage applied to the emitter pins, not the supply the bar runs on.'
+    answer: 'The Shidike ST-G, ST-E and ST-F each list a 6.5 kV pulse output at the emitters. Other designs can have different ratings. Check the output line on the specific model sheet.'
   },
   {
-    question: 'Is the 24 V the output voltage?',
-    answer: 'No. DC 24 V is the input — the supply the bar runs on. The 6.5 kV output is generated inside the bar from that 24 V. This is the most common confusion with ionizing bar specifications: a bar quoted as "24 V" is describing what you wire to it, not what reaches the emitter pins.'
+    question: 'Can a 24 V ionizing bar produce 6.5 kV?',
+    answer: 'Yes. On these three models a built-in high-voltage generator converts the 24 V DC input into pulses at the emitter pins. The input rating alone does not tell you the output.'
   },
   {
-    question: 'Does a higher kV output mean better static elimination?',
-    answer: 'No. Above roughly 4 kV the emitter is already producing ions freely, and more voltage mainly produces more ozone and faster emitter wear. What decides whether a bar actually works is ion balance — how close to zero it holds the surface — and whether it is mounted at the point where charge is generated. A 7 kV bar with ±300 V balance performs worse on precision work than a 6.5 kV bar holding ±50 V.'
+    question: 'Does a higher kV output mean faster static elimination?',
+    answer: 'Compare the times for a charged plate to discharge from the same starting voltage to the same endpoint. Check both polarities at the same distance and with the same airflow. A kV rating alone gives no decay time.'
   },
   {
-    question: 'What is the difference between AC, pulsed AC and pulsed DC output?',
-    answer: 'A conventional AC bar alternates polarity at mains frequency, which on a moving web can leave alternating over- and under-neutralized bands. A pulsed bar applies positive and negative high voltage in controlled pulses at an adjustable frequency, so the ion cloud can be matched to the line speed. Shidike does that two ways: the ST-G is pulsed AC, alternating both polarities on a single emitter pin, while the ST-E and the ST-F are pulsed DC, separating the polarities between pins or in time. All three are rated 6.5 kV pulse output.'
+    question: 'Which bars use pulsed AC and which use pulsed DC?',
+    answer: 'The ST-G uses pulsed AC. The ST-E uses high-frequency pulsed DC and the ST-F uses pulsed DC. All three take a DC supply. Use the discharge method on the model sheet to identify the waveform.'
   },
   {
-    question: 'How much power does an ionizing bar consume?',
-    answer: 'A Shidike bar draws 12 W regardless of length. High voltage does not mean high power consumption — the current at the emitter pins is in the microamp range, so the kV figure and the wattage are unrelated.'
+    question: 'How much power does the bar use?',
+    answer: 'The three model sheets each list 12 W. Confirm the rating for the exact configuration on your order, including any accessories.'
   },
   {
-    question: 'Is 6.5 kV dangerous to touch?',
-    answer: 'The emitter output is current-limited to the microamp range, which is what makes corona ionization safe in normal use, but the bar should still be treated as live equipment: isolate the supply before cleaning emitter pins. Shidike bars also monitor for abnormal discharge and cut the high voltage automatically while raising an alarm.'
+    question: 'Does ±50 V ion balance mean the film will stay within ±50 V?',
+    answer: 'No. The ST-G figure is an offset voltage under test conditions. Measure the moving film at the station where charge affects handling, using the same instrument geometry for each comparison.'
   }
 ];
 ---
@@ -52,7 +52,7 @@ const faqItems = [
     author:{'@type':'Organization',name:'Shidike',url:base},
     publisher:{'@type':'Organization',name:'Shidike',
       legalName:'Dongguan Shidike Intelligent Equipment Co., Ltd.'},
-    datePublished:'2026-09-01', dateModified:'2026-09-27',
+    datePublished:'2026-09-01', dateModified:'2026-12-14',
     mainEntityOfPage:url, inLanguage:'en'
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
@@ -68,8 +68,8 @@ const faqItems = [
       <span class="products-hero-kicker">Technical Guide</span>
       <h1>Ionizing Bar Voltage Output</h1>
       <p>
-        What the kV figure on an ionizing bar spec sheet actually refers to, why it is not the voltage you
-        wire to the bar, and why it is the wrong number to compare suppliers on.
+        A 24 V supply, a 6.5 kV output and a ±50 V balance rating can all appear on the same bar.
+        Each number answers a different question.
       </p>
     </div>
   </section>
@@ -81,62 +81,31 @@ const faqItems = [
       </div>
 
       <p class="vg-answer">
-        <strong>Shidike ionizing bars are rated 6.5 kV pulse output, generated inside the bar from a DC 24 V
-        supply, drawing 12 W.</strong> Industrial ionizing bars generally sit between 4 kV and 7 kV, because
-        that is the band where corona discharge produces ions efficiently without generating excessive ozone.
+        <strong>The ST-G, ST-E and ST-F each generate a rated 6.5 kV pulse at the emitter pins.</strong>
+        The built-in generator takes a 24 V DC supply. To find out how much charge remains on your film,
+        you need a separate reading at the film.
       </p>
 
-      <h2>The 24 V and the 6.5 kV are different things</h2>
-      <p>
-        This is the confusion behind most searches for ionizing bar voltage. A bar has two voltage figures and
-        they describe opposite ends of the same device:
-      </p>
-      <div class="table-wrap">
+      <h2>How to read an ST-G specification sheet</h2>
+      <div class="table-wrap" role="region" aria-label="ST-G electrical ratings" tabindex="0">
         <table>
+          <thead><tr><th scope="col">Figure</th><th scope="col">ST-G</th><th scope="col">What it describes</th></tr></thead>
           <tbody>
-            <tr>
-              <th>Input voltage</th><td><strong>DC 24 V</strong></td>
-              <td>What you wire to the bar. The supply it runs on.</td>
-            </tr>
-            <tr>
-              <th>Output voltage</th><td><strong>6.5 kV pulse</strong></td>
-              <td>What is applied to the emitter pins to create corona discharge.</td>
-            </tr>
-            <tr>
-              <th>Power draw</th><td><strong>12 W</strong></td>
-              <td>Unrelated to the kV figure — emitter current is in the microamp range.</td>
-            </tr>
+            <tr><th scope="row">Input</th><td>24 V DC</td><td>Supply to the bar's internal generator.</td></tr>
+            <tr><th scope="row">Output</th><td>6.5 kV pulse</td><td>High voltage that creates a corona discharge at the emitter pins.</td></tr>
+            <tr><th scope="row">Power</th><td>12 W</td><td>Power rating for the bar.</td></tr>
+            <tr><th scope="row">Ion balance</th><td>±50 V</td><td>Listed offset voltage on a test plate exposed to the ions.</td></tr>
           </tbody>
         </table>
       </div>
       <p>
-        On many bars the 6.5 kV comes from a separate high-voltage power supply box and travels to the bar
-        down a shielded high-voltage cable. On a Shidike bar the conversion happens
-        <strong>inside the bar housing</strong>, so there is no supply box to find panel space for and no
-        fixed high-voltage cable deciding where the bar can be mounted. On a retrofit into a machine that is
-        already running, that is usually what decides whether the installation is straightforward or a rebuild.
+        When comparing quotes, check whether the supplier includes the high-voltage generator in the bar or
+        lists a separate unit. For a retrofit, mark the location of each component on your
+        <a href="/blog/ionizing-bar-retrofit-planning">installation drawing</a>.
       </p>
 
-      <h2>Why higher kV is not better</h2>
-      <p>
-        It is tempting to compare bars on the kV number, because it is the figure most prominently printed on
-        a spec sheet. It is close to meaningless as a comparison.
-      </p>
-      <p>
-        Above roughly 4 kV the emitter pin is already in full corona discharge and producing ions freely.
-        Pushing the voltage higher does not meaningfully increase useful ion output — it increases
-        <strong>ozone generation</strong> and <strong>emitter wear</strong>, which means more frequent cleaning
-        and shorter pin life. The voltage is a means to an end, and the end is ions reaching the surface.
-      </p>
-      <p>
-        The number that decides whether a bar works on your line is <strong>ion balance</strong>: how close to
-        zero the bar can hold the material surface once it has passed. A 7 kV bar holding ±300 V leaves a
-        surface charged enough to pull particles back out of the air within seconds. A 6.5 kV bar holding
-        ±50 V does not.
-      </p>
-
-      <h2>Output specifications across the range</h2>
-      <div class="table-wrap">
+      <h2 id="compare">Compare three bars with the same output rating</h2>
+      <div class="table-wrap" role="region" aria-label="Ionizing bar model comparison" tabindex="0">
         <table>
           <thead>
             <tr><th>Model</th><th>Output</th><th>Input</th><th>Ion balance</th><th>Method</th></tr>
@@ -145,50 +114,45 @@ const faqItems = [
             <tr>
               <td><a href="/products/static-eliminator/st-g-series">ST-G</a></td>
               <td>6.5 kV pulse</td><td>DC 24 V · 12 W</td><td><strong>±50 V</strong></td>
-              <td>Pulsed AC, single emitter pin</td>
+              <td>Pulsed AC</td>
             </tr>
             <tr>
               <td><a href="/products/static-eliminator/st-e-series">ST-E</a></td>
               <td>6.5 kV DC pulse</td><td>DC 24 V · 12 W</td><td>±80 V</td>
-              <td>High-frequency pulsed DC, alternating pins</td>
+              <td>High-frequency pulsed DC</td>
             </tr>
             <tr>
               <td><a href="/products/static-eliminator/st-f-series">ST-F</a></td>
               <td>6.5 kV DC pulse</td><td>DC 24 V · 12 W</td><td>±100 V</td>
-              <td>Pulsed DC, Hibweer L.C.C.</td>
+              <td>Pulsed DC</td>
             </tr>
           </tbody>
         </table>
       </div>
       <p>
-        All three share a 30–1000 mm working range, a 1 s static decay time and a 30 × 82 mm housing, and are
-        made to length from 300 mm to 3 m. Mounting pitch follows the bar length directly:
-        <strong>P = L − 120 mm</strong>.
+        The DC supply is the same across the three models. The ST-G alternates polarity at each emitter.
+        Check the discharge method column if a drawing calls for a particular waveform. To compare performance,
+        ask for the offset voltage and the positive and negative discharge times at the proposed mounting distance.
+        <a href="https://www.esda.org/store/standards/product/264/ansiesd-stm3-1-2024/">ANSI/ESD STM3.1</a>
+        describes how to measure those quantities under defined conditions.
       </p>
 
-      <h2>AC, pulsed AC and pulsed DC</h2>
+      <h2>Which reading explains film sticking at the next roller?</h2>
       <p>
-        How the voltage is applied matters more than its magnitude. An <strong>AC bar</strong> alternates
-        polarity at mains frequency; on a web moving at speed this can leave alternating over- and
-        under-neutralized bands, because the material passes through the field faster than the polarity
-        alternates. <strong>Pulsed DC</strong> applies positive and negative high voltage in controlled pulses
-        at an adjustable frequency, so the ion cloud can be tuned to the line speed — the same bar suits a fast
-        web and a stationary workspace.
+        Suppose a film runs cleanly at 30 m/min but starts clinging at 60 m/min.
+        The section between the peel point and the next roller is 0.5 m long.
+        At 30 m/min the film travels that distance in 1 second. At 60 m/min it takes 0.5 seconds.
+        Only part of that path may receive ions. The bar can still have the same 6.5 kV rating at both speeds.
       </p>
+      <ol>
+        <li><strong>Map the film.</strong> At each speed, compare the same lane just after peeling and at the affected roller. Keep the instrument distance and backing arrangement consistent at each location.</li>
+        <li><strong>Check the bar separately.</strong> Use the <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">comparison worksheet</a> to record the plate offset and both discharge times across the width.</li>
+        <li><strong>Trace the change.</strong> If readings are low after the bar and rise again after a further contact, investigate <a href="/blog/static-returns-after-ionization">where the film picks up charge again</a>. If one edge stays high at both speeds, check that edge against the centre in the plate test.</li>
+      </ol>
       <p>
-        The ST-G does it a third way, <strong>pulsed AC</strong>: alternating positive and negative high
-        voltage on a <em>single</em> emitter pin, so both ion clouds originate at the same point. That is what removes the striping conventional AC bars are
-        known for, and it is why it reaches ±50 V rather than the few hundred volts a plain AC bar typically
-        holds.
-      </p>
-
-      <h2>Safety and the alarm</h2>
-      <p>
-        Corona ionization is current-limited: the emitter output is in the microamp range, which is what makes
-        it safe in normal industrial use. It is still live equipment — isolate the supply before cleaning
-        emitter pins. Shidike bars monitor their own discharge, and if it becomes abnormal (a damaged pin, heavy
-        contamination, a short) the bar raises an alarm and cuts the high voltage automatically rather than
-        continuing to run at reduced output.
+        Use the <a href="/blog/ionizing-bar-line-speed-travel-time#web-travel-time">web travel time calculator</a>
+        with your actual path length. The result describes how long the film travels between stations.
+        A separate test determines how quickly the ionizer discharges a plate.
       </p>
 
       <h2>Common questions</h2>
@@ -203,12 +167,12 @@ const faqItems = [
 
       <div class="vg-cta">
         <p>
-          Related: <a href="/guides/what-is-an-ionizing-bar">what is an ionizing bar</a> ·
+          <a href="/guides/what-is-an-ionizing-bar">what is an ionizing bar</a> ·
           <a href="/guides/industrial-static-eliminator">industrial static eliminators by industry</a> ·
           <a href="/products/static-eliminator">the full range of industrial static eliminators and ionizing bars</a> ·
           <a href="/static-eliminator-manufacturer">about the manufacturer</a>
         </p>
-        <p><a class="send-cta" href="/contact">Send your material, width and line speed for a recommendation &rarr;</a></p>
+        <p><a class="send-cta" href="/contact?type=selection&amp;product=Ionizing%20Bars#ct-form">Send your material, width and line speed for a recommendation &rarr;</a></p>
       </div>
     </div>
   </section>

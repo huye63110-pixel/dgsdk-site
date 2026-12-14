@@ -3,15 +3,28 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/optical-film-cleaner-tutorial';
-const title = "Optical Film Dust Removal: 9 Steps for High Cleanliness";
-const description = "Step-by-step guide to operating an optical film dust removal machine: 9 steps covering environment prep, parameter setup, feeding, cleaning, and shutdown maintenance. Suitable for polarizers, diffusers, and prism sheets.";
-
-
+const title = 'Optical Film Dust Removal in 9 Steps';
+const description = 'Run a nine-step optical film cleaning trial. Compare particle counts on matching areas, check the coating for new marks and decide when to hold a sheet.';
+const faqItems = [
+  {
+    q: 'Can I put a prism sheet or polarizer through a contact cleaner?',
+    a: 'Check the exact film grade and the layers exposed on both faces. A support roller may touch the reverse side even in a one-sided cleaning trial. If any contact point is unapproved, review a different transport arrangement or cleaning method with the film supplier.'
+  },
+  {
+    q: 'Should I run the same sheet twice if dust remains?',
+    a: 'Only if the trial plan specifically covers repeated contact. A second pass changes both the starting particle count and the contact history. For a comparison of two settings, use fresh matched sheets and inspect each one before its pass.'
+  },
+  {
+    q: 'What if the particle count drops but the optical inspection fails?',
+    a: 'Hold the sheet and keep the images from before and after cleaning. Record the failed optical check separately, compare the handling control and review the first point where the change appeared before approving another trial.'
+  }
+];
 ---
 
 <Layout
   title={title + ' | Shidike'}
   description={description}
+  canonical={url}
   image="/assets/img/cleaning-machine/optical.jpg"
 >
   <script type="application/ld+json" set:html={JSON.stringify({
@@ -36,8 +49,17 @@ const description = "Step-by-step guide to operating an optical film dust remova
       legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.'
     },
     datePublished: '2026-05-14',
-    dateModified: '2026-09-28',
+    dateModified: '2026-12-14',
     mainEntityOfPage: url
+  })} />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map(item => ({
+      '@type': 'Question', name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a }
+    }))
   })} />
 
   <article class="post">
@@ -51,14 +73,15 @@ const description = "Step-by-step guide to operating an optical film dust remova
           <span class="blog-tag">Tutorial</span>
           <span class="blog-tag">Optical Film</span>
         </div>
-        <h1>How to Operate an Optical Film Dust Removal Machine? 9 Core Steps for High Cleanliness</h1>
+        <h1>{title}</h1>
         <p class="post-lead">
-          A well-configured <strong>optical film dust removal machine</strong> doesn't require complexity — follow these 9 steps and you'll achieve zero-damage, high-cleanliness results every time. This guide covers polarizers, diffuser sheets, prism sheets, and all common optical film types. New operators can master the full workflow from preparation through final inspection by the end of this article.
+          A coated sheet leaves the cleaner with fewer dust specks and a faint stripe down the middle. Can it go to assembly? Hold it until you have checked the stripe against the original sheet images and the optical acceptance criteria. This nine-step trial shows how to tell when that mark first appeared.
         </p>
         <div class="post-info">
           <span>May 14, 2026</span>
+          <span>Updated December 14, 2026</span>
           <span>Shidike Technical Team</span>
-          <span>12 min read</span>
+          <span>6 min read</span>
         </div>
       </div>
     </header>
@@ -66,256 +89,140 @@ const description = "Step-by-step guide to operating an optical film dust remova
     <div class="container post-col post-body">
       <picture class="post-figure">
         <source srcset="/assets/img/cleaning-machine/optical.webp" type="image/webp" />
-        <img src="/assets/img/cleaning-machine/optical.jpg" alt="Optical film dust removal machine in operation" loading="lazy" decoding="async" />
+        <img src="/assets/img/cleaning-machine/optical.jpg" alt="Shidike STFK optical film cleaning machine" width="443" height="352" loading="lazy" decoding="async" />
       </picture>
 
-<!-- Part 1: Preparation -->
       <section id="preparation">
-        <h2>Part 1: Pre-Operation Preparation</h2>
+        <h2>Before the first sheet enters the cleaner</h2>
+        <p>This trial covers dry removal of loose particles from cut optical film. Set aside sheets with suspected adhesive, oil or coating transfer for identification. The trial assumes trained operators working under the approved procedure for the installed machine.</p>
 
         <section id="env">
-          <h3>1. Environment Setup</h3>
-          <ul>
-            <li><strong>Environment:</strong> Work in the cleanliness class your own film and downstream process require &mdash; a film going into a display lamination step and one going into general converting do not need the same room. Temperature and humidity matter because they change how the film holds charge and how the roller behaves, so set them from the manual for the machine and rollers supplied rather than from a general figure. No dust, oil vapour or odour.</li>
-            <li><strong>Static protection:</strong> Wear cleanroom garments, lint-free gloves, and an anti-static wrist strap. Verify the machine chassis is properly grounded.</li>
-            <li><strong>Safety check:</strong> Clear the work area of obstructions and flammables. Confirm the emergency stop button functions and all safety guards are in place.</li>
-          </ul>
+          <h3>Set up a repeatable inspection</h3>
+          <p>Choose a fixed inspection station and record the illumination, viewing angle, background and camera settings. If the customer inspects the sheet on a light box, include that view. Keep the same edge toward the observer each time. A stripe visible only at one angle can disappear when a sheet is turned.</p>
         </section>
 
         <section id="device-check">
-          <h3>2. Equipment Inspection</h3>
-          <ul>
-            <li><strong>Visual inspection:</strong> Check the frame, conveyor bed, and housing for deformation or contamination. Inspect all cables and air lines for wear or cracks.</li>
-            <li><strong>Key components:</strong> Verify the <strong>static elimination bar</strong>, <strong>silicone tack rollers</strong>, <strong>high-tack dust collection roll</strong>, and conveyor rollers are free from damage, adhesive residue, and dust buildup.</li>
-            <li><strong>System test:</strong> Power on and test conveyor, speed control, static elimination, and roller engagement. Confirm no abnormal noise or vibration.</li>
-          </ul>
+          <h3>Trace the contact path on both faces</h3>
+          <p>Use the equipment drawing to identify where the feed guides, rollers and supports touch the sheet. The <a href="/products/cleaning-machine/optical-film-cleaner">STFK optical film cleaner</a> uses adhesive cleaning rollers and integrated static elimination. Check whether the film supplier permits contact at each point, especially on a textured or coated face. If that is uncertain, pause the trial and review <a href="/guides/what-is-web-cleaning#methods">contact and non-contact options</a>.</p>
         </section>
 
         <section id="materials">
-          <h3>3. Materials & Consumables</h3>
-          <ul>
-            <li><strong>Film preparation:</strong> Stack optical films neatly on a dedicated anti-static tray. No bending, scratches, or overlapping. Labels clearly marked.</li>
-            <li><strong>Consumables ready:</strong> Compatible <strong>high-tack dust collection rolls</strong>, lint-free wiping cloths, the cleaning solvent the manual specifies for the rollers fitted, anti-static tweezers.</li>
-            <li><strong>Tools on hand:</strong> Calipers, timer, and cleanliness inspection tools — all in clean, standby condition.</li>
-          </ul>
+          <h3>Check the outermost layer</h3>
+          <p>The <a href="https://multimedia.3m.com/mws/media/1839622O/3m-display-surface-product-app-guide-75050141342-pdf.pdf">3M display surface guide</a> describes protective liners on its products and how handling can attract dust through static charge. Compare the sheet in hand with the <a href="/blog/coated-optical-film-cleaning-trial-samples#handover-worksheet">sample handover worksheet</a>. If a liner covers the coating during cleaning, a count on that liner describes the liner alone.</p>
         </section>
 
         <section id="params">
-          <h3>4. Parameter Presets</h3>
-          <div class="param-table-wrap">
-            <table class="param-table">
-              <thead>
-                <tr>
-                  <th>Parameter</th>
-                  <th>Recommended Range</th>
-                  <th>Notes</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Conveyor Speed</td>
-                  <td>From the manual for the machine supplied</td>
-                  <td>Set within that machine&rsquo;s range, then confirmed on your own film: fast enough for throughput, slow enough that the film is not stretched or marked</td>
-                </tr>
-                <tr>
-                  <td>Roller Pressure</td>
-                  <td>From the manual for the machine supplied</td>
-                  <td>Light, even contact with no pressure marks or wrinkles. The setting depends on the roller fitted and the film, so it is established on a sample rather than read off a general figure</td>
-                </tr>
-                <tr>
-                  <td>Static Elimination</td>
-                  <td>Per the bar or blower fitted</td>
-                  <td>What matters is not the emitter voltage but the residual left on the film &mdash; a separate measurement, against the limit your own process sets</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <h3>Agree what would stop the trial</h3>
+          <p>Before inspecting the first sheet, agree which particle sizes matter, where marks are unacceptable and what optical test the finished part needs. <a href="https://www.iso.org/standard/76889.html">ISO 14644-9</a> covers surface particle assessment in controlled environments. The process owner still has to set acceptance limits for the application.</p>
         </section>
       </section>
 
-      <!-- Part 2: Step-by-Step Operation -->
       <section id="steps">
-        <h2>Part 2: Step-by-Step Operation</h2>
+        <h2>How to run the optical film cleaning trial</h2>
 
         <div class="step-block" id="step1">
           <div class="step-num">Step 1</div>
-          <h3>Startup & No-Load Test</h3>
-          <p><strong>Action:</strong> Power on the machine, activate the conveyor, static elimination, and tack roller systems. Run without film for the warm-up period given in the manual for the machine supplied, and watch that the conveyor, the rollers and the eliminator all come up before anything is loaded.</p>
-          <p><strong>What to check:</strong> Stable conveyor direction, synchronized roller rotation, static elimination indicator lit, no abnormal vibration or noise.</p>
-          <div class="blog-quote">
-            <p>Always complete the full no-load test before loading film. This prevents jams and film damage caused by undetected issues.</p>
-          </div>
+          <h3>Pair a trial sheet with a handling control</h3>
+          <p>Choose comparable sheets from the same lot and give each a unique ID on its carrier. One sheet will travel through the cleaner. The other will undergo the same inspection, waiting time and tray transfers without entering the machine. Keep a separate untouched reference if the plan calls for one.</p>
         </div>
 
         <div class="step-block" id="step2">
           <div class="step-num">Step 2</div>
-          <h3>Dust Collection Roll Installation</h3>
-          <p><strong>Action:</strong> Open the collection roll compartment, load a new <strong>high-tack dust collection roll</strong> onto the spindle, and thread the leading edge through the tack roller assembly.</p>
-          <p><strong>What to check:</strong> Roll sits flat with no tilt or wrinkles. Tension is moderate. The collection paper fully covers the tack roller working surface.</p>
-          <div class="blog-quote">
-            <p>Power off before changing rolls to avoid hand entanglement. Ensure the splice is smooth. Replace rolls regularly to maintain tack performance.</p>
-          </div>
+          <h3>Map the areas you will inspect again</h3>
+          <p>On a diagram, mark the leading edge, the face being inspected and the direction of travel. Locate left, centre and right inspection windows by their distance from two edges. Use a separate map for the reverse face. Keep labels and marks off the optical surface.</p>
         </div>
 
         <div class="step-block" id="step3">
           <div class="step-num">Step 3</div>
-          <h3>Roller Pressure & Gap Adjustment</h3>
-          <p><strong>Action:</strong> Use the lift adjustment knob to set the upper and lower <strong>silicone tack roller</strong> gap and pressure to match the film thickness.</p>
-          <p><strong>What to check:</strong> Set the gap from the manual for the machine supplied, against the measured thickness of your own film. Pressure should be even, with no marks and no wrinkling at the edges.</p>
-          <div class="blog-quote">
-            <p>Roller pressure is where film gets damaged, so prove the setting on scrap before it runs production. Check the film after the pass, not only the particle count.</p>
-          </div>
+          <h3>Record particles and existing marks</h3>
+          <p>Photograph each sheet and collect the baseline counts with an approved method that leaves the inspected areas intact. Save the raw images. Record existing lines or scuffs separately so a long streak cannot disappear into a single total of detected objects.</p>
         </div>
 
         <div class="step-block" id="step4">
           <div class="step-num">Step 4</div>
-          <h3>Speed & Static Parameter Calibration</h3>
-          <p><strong>Action:</strong> Set the conveyor speed from the manual for the machine supplied. Mount the static eliminator at the distance and orientation its own documentation gives, so the ion cloud covers the full film width.</p>
-          <p><strong>What to check:</strong> Speed is stable with no fluctuation, and the residual surface voltage after the bar is inside the limit your process sets &mdash; measured on the film, not inferred from the emitter voltage. Ion coverage is even across the width, including the edges.</p>
-          <div class="blog-quote">
-            <p>Too fast = insufficient cleaning. Too slow = reduced throughput. Residual static pulls dust back onto a cleaned surface, so measure the residual on the film after the bar and check it against the limit your process sets &mdash; the target is inside that limit, not zero.</p>
-          </div>
+          <h3>Record the machine setup</h3>
+          <p>Log the machine ID, roller type and condition, approved contact setting, speed, sheet orientation and ionizer status. If static is a release criterion, also record the instrument, measurement geometry and reading on the sheet before cleaning.</p>
         </div>
 
         <div class="step-block" id="step5">
           <div class="step-num">Step 5</div>
-          <h3>Film Loading & Alignment</h3>
-          <p><strong>Action:</strong> Use anti-static tweezers to pick a single film sheet and place it flat on the infeed table, centered on the conveyor.</p>
-          <p><strong>What to check:</strong> No tilt or offset. Film edges are parallel to the conveyor guides. Load one sheet at a time — no stacking or overlapping.</p>
-          <div class="blog-quote">
-            <p>Never touch the film's working surface with bare hands. Handle gently to avoid fingerprints or oil contamination before cleaning.</p>
-          </div>
+          <h3>Run one approved pass</h3>
+          <p>Have the operator process the trial sheet in the agreed orientation. Record stops, skew or any change in the transport path. Flag an interrupted pass separately. Follow the site procedure for any fault and keep an interrupted sheet out of the normal comparison.</p>
         </div>
 
         <div class="step-block" id="step6">
           <div class="step-num">Step 6</div>
-          <h3>Automatic Dual-Side Cleaning</h3>
-          <p><strong>Action:</strong> Engage auto-conveyor. Film passes through the <strong>static elimination zone</strong> then the <strong>dual tack roller zone</strong>, completing simultaneous dual-side cleaning.</p>
-          <p><strong>What to check:</strong> Film travels without deviation or wrinkling. Rollers rotate in sync. Dust transfers fully to the collection paper.</p>
-          <div class="blog-quote">
-            <p>Monitor continuously. If film jams, stop immediately, clear the obstruction, then restart — never force-feed a jammed film.</p>
-          </div>
+          <h3>Recheck the same windows at the exit</h3>
+          <p>Use the original map to locate each window and repeat the count under the same conditions. Review the whole sheet for lines that fall between windows. If required, repeat the static measurement with the original geometry and note the time since exit.</p>
         </div>
 
         <div class="step-block" id="step7">
           <div class="step-num">Step 7</div>
-          <h3>Mid-Run Quality Inspection</h3>
-          <p><strong>Action:</strong> Pull a film at intervals and inspect it under bright light or with a cleanliness tester. How often depends on what a missed sheet costs you and how quickly the rollers load with your contamination &mdash; set the interval from that, then tighten or relax it on what the checks actually show.</p>
-          <p><strong>What to check:</strong> No dust, fiber, adhesive residue, or scratches on either surface. Cleanliness meets spec.</p>
-          <div class="blog-quote">
-            <p>Mid-run inspection catches problems early and prevents batch failures. This step alone significantly improves overall yield.</p>
-          </div>
+          <h3>Compare any new mark with the control</h3>
+          <p>Find the corresponding location on the original image. Inspect the control after its matched handling sequence. A new stripe on both sheets gives you a reason to check the common tray or inspection fixture. A stripe on the processed sheet alone warrants a review of its entire route through the machine.</p>
         </div>
 
         <div class="step-block" id="step8">
           <div class="step-num">Step 8</div>
-          <h3>Unloading & Clean Storage</h3>
-          <p><strong>Action:</strong> As cleaned film exits the outfeed, use lint-free tweezers to transfer each sheet into a clean storage box.</p>
-          <p><strong>What to check:</strong> Storage box lined with lint-free paper. Single-layer stacking. Box sealed immediately. Label with product info and cleaning time.</p>
-          <div class="blog-quote">
-            <p>Keep the storage environment dust-free. Exposing cleaned film to open air causes re-deposition and defeats the cleaning process.</p>
-          </div>
+          <h3>Check the optical function and the next transfer</h3>
+          <p>Use the test specified for the film grade. For example, <a href="https://store.astm.org/d1003-21.html">ASTM D1003</a> covers haze and luminous transmittance for transparent plastics and directs highly diffusing materials to a different practice. A diffuser needs its own optical criteria.</p>
+          <p>Only send sheets cleared for transfer to the next inspection point. Repeat the check just before assembly and log the route and wait time. If the sheet was held, mark the downstream result as untested.</p>
         </div>
 
         <div class="step-block" id="step9">
           <div class="step-num">Step 9</div>
-          <h3>Shutdown & Maintenance</h3>
-          <p><strong>Action:</strong> Power off the machine, remove waste materials, and clean the housing, tack rollers, and conveyor bed.</p>
-          <p><strong>What to check:</strong> Clean the tack rollers only by the method the roller material allows &mdash; a solvent that suits one roller compound can swell or glaze another, so follow the manual for the rollers fitted rather than a general recipe. Work surfaces take a lint-free cloth. Remove adhesive residue and dust, and replace filters on the schedule in the manual.</p>
-          <div class="blog-quote">
-            <p>Shutdown cleaning is what stops today&rsquo;s contamination becoming tomorrow&rsquo;s defect. Follow the intervals in the manual for the machine supplied and scale them to how hard the machine is actually run &mdash; a single shift on clean film and continuous running on a dusty line do not need the same schedule.</p>
-          </div>
+          <h3>Record a decision against each requirement</h3>
+          <p>Keep separate results for particle count, surface marks, optical function and any required static check. Record who can release the sheet. If a repeat is approved, use a fresh matched pair and change one factor at a time.</p>
         </div>
       </section>
 
-      <!-- Part 3: Common Problems -->
-      <section id="pitfalls">
-        <h2>Part 3: Common Problems & Solutions</h2>
-
-        <div class="trouble-grid">
-          <div class="trouble-item">
-            <h4>Problem 1: Residual Dust or Fiber on Film</h4>
-            <p><strong>Cause:</strong> Worn tack rollers, low-tack collection paper, excessive speed, or incomplete static elimination.</p>
-            <p><strong>Fix:</strong> Replace rollers and high-tack paper. Reduce conveyor speed. Increase static elimination effectiveness. Clean roller surfaces.</p>
-          </div>
-          <div class="trouble-item">
-            <h4>Problem 2: Pressure Marks, Wrinkles, or Deformation</h4>
-            <p><strong>Cause:</strong> Roller pressure too high, gap too tight, uneven conveyor speed, or misaligned film loading.</p>
-            <p><strong>Fix:</strong> Readjust roller pressure and gap. Recalibrate speed. Standardize loading alignment. Replace any warped film stock.</p>
-          </div>
-          <div class="trouble-item">
-            <h4>Problem 3: Roller Adhesive Contaminating Film</h4>
-            <p><strong>Cause:</strong> Low-quality tack rollers, excessive ambient temperature, mismatched collection paper tack level, or infrequent cleaning.</p>
-            <p><strong>Fix:</strong> Use silicone tack rollers suited to the film. Control room temperature. Match paper tack to the roller specification. Clean the rollers on the interval the manual gives, by the method the roller material allows, and bring it forward if they load faster than that on your material.</p>
-          </div>
-          <div class="trouble-item">
-            <h4>Problem 4: Film Deviation or Jamming</h4>
-            <p><strong>Cause:</strong> Unbalanced conveyor rollers, misaligned guides, skewed film loading, or foreign object inside machine.</p>
-            <p><strong>Fix:</strong> Level conveyor rollers. Adjust guide spacing. Standardize loading. Clear internal obstructions.</p>
-          </div>
-          <div class="trouble-item">
-            <h4>Problem 5: Static Elimination Failure & Re-Attraction</h4>
-            <p><strong>Cause:</strong> Faulty static bar, insufficient voltage, incorrect distance, or humidity out of range.</p>
-            <p><strong>Fix:</strong> Service the static eliminator &mdash; contaminated emitter pins are the usual cause. Check the mounting distance against the eliminator&rsquo;s own documentation, and measure the residual on the film rather than adjusting by eye. Humidity changes how the film holds charge, so hold it where your own process specifies. Verify grounding.</p>
-          </div>
-          <div class="trouble-item">
-            <h4>Problem 6: Collection Paper Tearing, Curling, or Failing</h4>
-            <p><strong>Cause:</strong> Improper roll installation, excess tension, poor paper quality, or weak splices.</p>
-            <p><strong>Fix:</strong> Reinstall roll correctly. Adjust tension. Use high-tensile collection paper. Reinforce splices. Replace proactively.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Part 4: Acceptance Standards -->
       <section id="verification">
-        <h2>Part 4: Acceptance Standards</h2>
-        <ul class="acceptance-list">
-          <li>
-            <i class="fas fa-check-circle"></i>
-            <div>
-              <strong>Surface Cleanliness</strong>
-              <p>Both surfaces free of dust, fiber, fingerprints, adhesive residue, and scratches. No visible particles under bright light inspection.</p>
-            </div>
-          </li>
-          <li>
-            <i class="fas fa-check-circle"></i>
-            <div>
-              <strong>Physical Integrity</strong>
-              <p>No pressure marks, wrinkles, deformation, or edge damage. Dimensions stable. Edges flat and clean.</p>
-            </div>
-          </li>
-          <li>
-            <i class="fas fa-check-circle"></i>
-            <div>
-              <strong>Static Elimination</strong>
-              <p>Residual surface voltage inside the limit your own process sets, measured on the film with a static field meter after the cleaning pass &mdash; that limit comes from your parts and your downstream step, not from the machine. No visible dust attraction after cleaning.</p>
-            </div>
-          </li>
-          <li>
-            <i class="fas fa-check-circle"></i>
-            <div>
-              <strong>Machine Status</strong>
-              <p>Machine running stably with no alarms or abnormal behavior. Tack rollers and collection paper in good condition.</p>
-            </div>
-          </li>
+        <h2>Worked example — fewer particles, one new stripe</h2>
+        <p>In this hypothetical trial, each window measures 10 cm by 10 cm. The inspection counts particles from 50 µm up to but excluding 100 µm in area-equivalent diameter. The example inspection plan permits at most three per window and no new visible stripe in the active area.</p>
+        <div class="table-wrap" role="region" aria-label="Illustrative particle counts and observations for sheet T1, face A" tabindex="0">
+          <table>
+            <thead>
+              <tr><th scope="col">T1, face A</th><th scope="col">Before</th><th scope="col">At exit</th><th scope="col">Surface check</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Left</th><td>8</td><td>2</td><td>No new mark</td></tr>
+              <tr><th scope="row">Centre</th><td>12</td><td>1</td><td>New stripe in the active area</td></tr>
+              <tr><th scope="row">Right</th><td>7</td><td>2</td><td>No new mark</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="blog-quote">
+          <p><strong>Hold T1.</strong> All three windows meet the particle limit. The centre fails the appearance check. The handling control shows no new stripe. Keep the exit and baseline images together and leave the assembly inspection marked untested. This comparison alone cannot identify which component left the stripe.</p>
+        </div>
+      </section>
+
+      <section id="pitfalls">
+        <h2>Where to look when results disagree</h2>
+        <ul>
+          <li><strong>The stripe repeats in the same lane on different sheets.</strong> Compare its distance from the sheet edge with the position of each contact point along the route. Check whether the sheets entered at the same lateral position.</li>
+          <li><strong>Counts rise only at assembly.</strong> Compare the exit and assembly images for the same face. Review transfers, protective layer changes and open waiting time before changing cleaner settings.</li>
+          <li><strong>The scanner reports fewer objects after a lighting change.</strong> Repeat the comparison with matching settings. Check the <a href="/blog/surface-particle-inspection-report#object-definition">rules used to count touching or elongated objects</a>.</li>
         </ul>
       </section>
 
-      <!-- Summary -->
       <section id="summary">
-        <h2>Summary</h2>
-        <p>The core of any <strong>optical film dust removal machine</strong> comes down to three elements: <strong>static elimination + precision tacking + stable conveyance</strong>. Strict control of parameters, process, and handling details delivers high-efficiency, high-cleanliness results for optical film.</p>
-        <p>Once you've mastered the baseline workflow, refine conveyor speed and roller pressure for specific film types and thicknesses to maximize yield and minimize defects. There are no shortcuts — standardized execution is the foundation of consistent, zero-damage optical film cleaning.</p>
+        <h2>What to keep with the sheet</h2>
+        <p>File the face map, before and after images, equipment settings, control results and release decision under the same trial ID. For a repeat order, confirm that the coating revision and exposed layers still match the tested sample.</p>
       </section>
 
-      <!-- CTA -->
+      <section id="faq">
+        <h2>Optical film cleaning questions</h2>
+        <div class="faq-list">
+          {faqItems.map(item => <details class="faq-item"><summary>{item.q}</summary><p>{item.a}</p></details>)}
+        </div>
+      </section>
 
       <div class="post-cta">
-        <h2>Need an Optical Film Cleaning Machine or Technical Support?</h2>
-        <p>Shidike specializes in optical film cleaning equipment for polarizers, diffusers, prism sheets, and more. We support custom parameters and on-site commissioning.</p>
+        <h2>Planning a trial with an optical film cleaner?</h2>
+        <p>Send the sheet dimensions, coating and liner details, permitted contact faces and an example of the defect your inspection needs to catch.</p>
         <p>
           <a class="send-cta" href="/products/cleaning-machine/optical-film-cleaner">View Optical Film Cleaner &rarr;</a>
-          <a class="send-alt" href="/contact">Contact Our Team &rarr;</a>
+          <a class="send-alt" href="/contact?type=selection&amp;product=STFK%20Optical%20Film%20Cleaning%20Machine#ct-form">Discuss a Film Trial &rarr;</a>
         </p>
       </div>
     </div>

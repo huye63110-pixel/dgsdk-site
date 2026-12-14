@@ -18,13 +18,14 @@ moving-material processes.
 - [ST101A](https://www.dg-sdk.com/products/static-eliminator/st-101a): Desktop ionizing air blower, alternating current, 40 × 60 cm coverage, 45–110 CFM.
 - [ST104A](https://www.dg-sdk.com/products/static-eliminator/st-104a): Horizontal ionizing air blower, 60 × 120 cm coverage, 70–120 CFM, optional real-time ion-balance monitoring.
 - [ST1200](https://www.dg-sdk.com/products/static-eliminator/st-1200): Wide-area ionizing air blower, 140 × 120 cm coverage, 1280 mm, suspended or bench mounted.
-- [Ionizing Air Blowers](https://www.dg-sdk.com/products/static-eliminator/ionizing-air-blowers): The four blowers compared, with each reported decay figure shown against its own test conditions.
+- [Ionizing Air Blowers](https://www.dg-sdk.com/products/static-eliminator/ionizing-air-blowers): Compare four blowers and download a CSV to check each pickup point on a shared bench.
 
 ## Industrial Cleaning Machines
 
 Second product line. Every machine is built to the customer's material; there is no
 standard model.
 
+- [PCB surface cleaner](https://www.dg-sdk.com/products/cleaning-machine/pcb-cleaner#panel-trial): Check both faces of a rigid panel and record counts by zone before cleaning, at exit and after transfer.
 - [Dry Surface Cleaning Machines](https://www.dg-sdk.com/products/cleaning-machine): Category overview, for PCB, FPC, sheet and film.
 - [Contact Cleaning Machine](https://www.dg-sdk.com/products/cleaning-machine/contact-cleaning-machine): Elastomer roller lifts particles onto an adhesive paper roll. 50–1340 mm width, 0.05–3 mm material, up to 70 m/min, 99.9% rated removal (published without a particle size, material or counting method). Three belt types (elastic as standard, using Nitta and Forbo Siegling; roller; round) and three roller materials (liquid silicone, solid silicone, rubber).
 - [Brush and Vacuum Cleaning Machine](https://www.dg-sdk.com/products/cleaning-machine/non-contact-cleaning-machine) (also searched as "non-contact cleaning machine"): Fibre brushes plus 2200 m³/h vacuum extraction, no adhesive transfer on the working face. The brushes do touch the material, so this is not a non-contact process. STMT750, 750 mm width, static held under 100 V.
@@ -36,13 +37,16 @@ backlight panel, LCM module and roll material.
 
 - [Static Control Guides](https://www.dg-sdk.com/guides): Knowledge base index.
 - [What Is an Ionizing Bar](https://www.dg-sdk.com/guides/what-is-an-ionizing-bar): How corona discharge neutralises a charged surface, and when to use a bar.
-- [Ionizing Bar Voltage Output](https://www.dg-sdk.com/guides/ionizing-bar-voltage-output): What the kV figure means in practice.
+- [Ionizing Bar Voltage Output](https://www.dg-sdk.com/guides/ionizing-bar-voltage-output): Compare 24 V input, 6.5 kV pulse output and plate offset on the ST-G, ST-E and ST-F.
 - [What Is ESD](https://www.dg-sdk.com/guides/what-is-esd): Electrostatic discharge explained.
 - [How to Prevent Static Electricity](https://www.dg-sdk.com/guides/how-to-prevent-static): Industrial static prevention.
 - [Industrial Static Eliminators](https://www.dg-sdk.com/guides/industrial-static-eliminator): Selection guide for manufacturing.
 - [ESD Control Products](https://www.dg-sdk.com/guides/esd-control-products): Buyer's guide.
 - [What Is Web Cleaning](https://www.dg-sdk.com/guides/what-is-web-cleaning): Contact against non-contact dry particle removal, and what a cleaning trial has to record.
-- [Technical Blog](https://www.dg-sdk.com/blog): Application guides for lithium battery, photovoltaic and optical film production.
+- [Technical Blog](https://www.dg-sdk.com/blog): Field checks for static control and dry surface cleaning.
+- [Battery production](https://www.dg-sdk.com/blog/lithium-battery-ionizing-bar-guide): Compare electrode edges and measure separator film before winding.
+- [Photovoltaic glass](https://www.dg-sdk.com/blog/photovoltaic-ionizing-bar-guide): Compare matched images after washing and before layup.
+- [Optical film dust removal](https://www.dg-sdk.com/blog/optical-film-cleaner-tutorial): Nine steps to evaluate contact cleaning on coated sheets.
 - [Particle Contamination Inspections: Identity vs Source](https://www.dg-sdk.com/blog/particle-contamination-inspections-identity-source): Read particle contamination inspections without confusing appearance, elemental or molecular findings, and evidence of a process source. Includes a blank review record.
 - [Low-Charging vs Dissipative Materials](https://www.dg-sdk.com/blog/low-charging-vs-dissipative-materials): Learn why a resistance result does not prove low charging. Separate material chargeability, charge-flow evidence and the installed grounding path.
 - [Surface Particle Sampling: Recovery Checks and Blanks](https://www.dg-sdk.com/blog/surface-particle-sampling-recovery-blanks): Separate sampling recovery from blank background when reviewing surface particle counts, and define which evidence a dry-cleaning trial needs.

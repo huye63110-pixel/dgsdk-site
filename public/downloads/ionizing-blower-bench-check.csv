@@ -1,0 +1,5 @@
+Work position,Run ID,Date,Operator,Model and asset ID,Fan setting,Obstructions or layout ID,Outlet distance (mm),Lateral offset (mm left or right),Plate monitor ID and setup,Temperature (C),Relative humidity (%),Start magnitude (V),End magnitude (V),Positive decay (s),Negative decay (s),Decay limit (s),Offset voltage (V),Offset limits (V),Acceptance criteria reference,Result and follow-up,Part reading record ID
+Left pickup,,,,,,,,,,,,,,,,,,,,,
+Centre,,,,,,,,,,,,,,,,,,,,,
+Right pickup,,,,,,,,,,,,,,,,,,,,,
+Obstructed position,,,,,,,,,,,,,,,,,,,,,
