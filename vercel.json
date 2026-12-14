@@ -16,12 +16,12 @@
       "permanent": true
     },
     {
-      "source": "/products/precision-machined parts/:path*",
+      "source": "/products/precision-machined%20parts/:path*",
       "destination": "/products/static-eliminator",
       "permanent": true
     },
     {
-      "source": "/products/precision-machined parts",
+      "source": "/products/precision-machined%20parts",
       "destination": "/products/static-eliminator",
       "permanent": true
     },

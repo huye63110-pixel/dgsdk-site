@@ -2,39 +2,59 @@
 import Layout from '../../layouts/Layout.astro';
 
 const canonical = 'https://www.dg-sdk.com/guides/what-is-esd';
+const headline = 'What Is ESD? Electrostatic Discharge Explained';
+const description = 'ESD is a rapid transfer of static charge. See how a chip can discharge during assembly, how HBM and CDM differ and which ESD controls to verify.';
+const image = '/assets/img/guides/what-is-esd.webp';
 const faqs = [
   {
-    question: 'Why can ESD damage electronics even when the operator does not feel a shock?',
-    answer: 'A discharge can exceed a component’s tolerance without being noticeable to a person. Sensitivity varies by device and discharge model. Use the manufacturer’s HBM and CDM ratings to plan controls, rather than relying on whether an operator feels a shock.',
+    question: 'What does ESD stand for in electronics?',
+    answer: 'ESD stands for electrostatic discharge. It happens when static charge moves rapidly between objects at different electrical potentials, for example when a charged chip touches a conductive test contact.',
+  },
+  {
+    question: 'Can ESD damage a chip if nobody feels a shock?',
+    answer: 'Yes. Some chips can suffer damage from a discharge too small for a person to notice. A component can also discharge inside an automated feeder without anyone touching it.',
   },
   {
     question: 'What is the difference between HBM and CDM ESD events?',
-    answer: 'The Human Body Model represents discharge from a charged person through a component. The Charged Device Model represents a charged component discharging to a conductor at a lower potential. CDM events can be much faster. These are separate component test models, so their voltage ratings are not interchangeable.',
+    answer: 'The Human Body Model represents a charged person discharging through a component. In the Charged Device Model, the component itself carries charge and discharges through a contact. Keep the two ratings separate when reading a device datasheet.',
   },
   {
-    question: 'Why is latent ESD damage harder to detect than catastrophic failure?',
-    answer: 'Catastrophic damage causes a device to fail its electrical specifications. Latent damage can leave a device functioning at first, with degradation that may lead to premature failure later. A passing functional test alone does not establish that the device has never experienced damaging ESD.',
+    question: 'Can a later device failure prove that ESD occurred during assembly?',
+    answer: 'No. A failure after a period of normal operation has several possible causes. Keep the device test results and handling records for a failure analysis before attributing the fault to ESD.',
   },
   {
-    question: 'When should ionization be used instead of grounding?',
-    answer: 'Use ionization for essential insulating materials, such as plastic film or glass, whose charge cannot readily drain through a ground connection. Continue grounding people and conductive equipment. Ionization complements those controls; it does not replace personnel grounding or protective packaging.',
+    question: 'Can an ionizing blower replace a wrist strap?',
+    answer: 'No. An ionizing blower supplies ions to exposed surfaces. Personnel still need the grounding system specified for their task. Check the grounding system and the blower separately.',
   },
 ];
 ---
 
-<Layout title="What Is ESD? Electrostatic Discharge Explained | Shidike" canonical={canonical}
-  description="What is ESD? Learn what causes electrostatic discharge, how HBM and CDM differ, and how grounding, ionization, and ESD-safe materials help protect electronics.">
-  <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.dg-sdk.com"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.dg-sdk.com/guides"}, {"@type": "ListItem", "position": 3, "name": "What Is ESD? Electrostatic Discharge Explained", "item": "https://www.dg-sdk.com/guides/what-is-esd"}]})} />
-  <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "Article", "headline": "What Is ESD? Electrostatic Discharge Explained", "description": "ESD is the sudden flow of electricity between two charged objects at different potentials. What causes it, how it damages electronics, and how to control it.", "url": "https://www.dg-sdk.com/guides/what-is-esd", "author": {"@type": "Organization", "name": "Shidike", "url": "https://www.dg-sdk.com"}, "publisher": {"@type": "Organization", "name": "Shidike", "legalName": "Dongguan Shidike Intelligent Equipment Co., Ltd."}, "mainEntityOfPage": "https://www.dg-sdk.com/guides/what-is-esd", "inLanguage": "en", "datePublished": "2026-05-26", "dateModified": "2026-09-17", "image": "https://www.dg-sdk.com/assets/img/guides/what-is-esd.webp"})} />
+<Layout title={headline + ' | Shidike'} canonical={canonical} description={description} image={image}>
+  <link slot="head" rel="stylesheet" href="/css/equipment-hero.css" />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.dg-sdk.com' },
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: 'https://www.dg-sdk.com/guides' },
+      { '@type': 'ListItem', position: 3, name: headline, item: canonical }
+    ]
+  })} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Article', headline, description, url: canonical,
+    author: { '@type': 'Organization', name: 'Shidike', url: 'https://www.dg-sdk.com' },
+    publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.' },
+    mainEntityOfPage: canonical, inLanguage: 'en', datePublished: '2026-05-26', dateModified: '2026-12-14',
+    image: new URL(image, canonical).href
+  })} />
   <section
-    class="products-hero esd-hero"
-    style="background: linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.82)), url('/assets/img/static-eliminator/bg-2.jpg') center/cover no-repeat; background-attachment: fixed;">
+    class="products-hero equipment-hero esd-hero"
+    style="background: linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.18)), url('/assets/img/static-eliminator/bg-2.jpg') center/cover no-repeat; background-attachment: fixed;">
     <div class="container products-hero-inner">
       <span class="products-hero-kicker" data-aos="fade-down" data-aos-duration="600">ESD Knowledge Guide</span>
-      <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">What Is ESD? Electrostatic Discharge Explained</h1>
+      <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">{headline}</h1>
       <p>
-        ESD means electrostatic discharge: a sudden transfer of electrical charge between objects at different electrical potentials.
-        Learn what causes it, how it can damage electronics, and which controls help protect your process.
+        ESD stands for electrostatic discharge. It is a rapid transfer of static charge between objects at different electrical potentials.
+        The resulting current can damage a chip even when nobody feels a shock.
       </p>
     </div>
   </section>
@@ -44,106 +64,95 @@ const faqs = [
 
       <nav class="esd-toc" aria-label="On this page">
         <strong>On this page</strong>
-        <div><a href="#causes">Causes</a><a href="#voltage">Voltage and sensitivity</a><a href="#models">HBM vs. CDM</a><a href="#damage">Types of damage</a><a href="#industries">Industries</a><a href="#prevention">Prevention</a><a href="#standards">Standards</a><a href="#products">Products</a><a href="#faq">FAQ</a></div>
+        <div><a href="#causes">Causes</a><a href="#voltage">Voltage and sensitivity</a><a href="#models">HBM vs. CDM</a><a href="#damage">Types of damage</a><a href="#industries">Handling examples</a><a href="#prevention">ESD controls</a><a href="#standards">Standards</a><a href="#products">Products</a><a href="#faq">FAQ</a></div>
       </nav>
       <p>
-        <strong>Static electricity is an imbalance of charge; ESD is the discharge event.</strong>
-        When that charge transfers through a sensitive electronic component, the resulting current can damage internal structures.
+        <strong>Static electricity is an imbalance of charge. ESD is the moment charge moves rapidly.</strong>
+        Imagine a chip sliding along a feeder. Contact and separation can leave the chip charged. When a pin touches a conductive
+        pickup head at a different potential, charge can flow through the pin in a brief pulse. That pulse is an ESD event.
       </p>
 
       <figure class="esd-illustration"><picture>
         <source srcset="/assets/img/guides/what-is-esd.webp" type="image/webp" />
         <img src="/assets/img/guides/what-is-esd.jpg" alt="Illustration of an ionizing bar above a circuit board, with blue light representing ionization" width="900" height="675" style="width:100%;max-width:640px;border-radius:8px;margin:24px auto;display:block;" loading="lazy" />
-      </picture><figcaption>Illustration of ionization near a circuit board. The blue glow represents the process; it is not a performance measurement.</figcaption></figure>
+      </picture><figcaption>The blue glow represents ions from a bar reaching a circuit board. These ions can reduce surface charge before the next contact.</figcaption></figure>
 
       <p>
-        The small shock you sometimes feel when touching a metal door handle is a familiar example of ESD. In electronics work, damaging events can occur without a visible spark or a noticeable shock. The goal is to control charge before a sensitive part provides the discharge path.
+        In this example, checking only the operator’s wrist strap would miss the path through the pickup head.
+        An assembly review needs to identify both where charge builds up and which contact can carry the current.
       </p>
 
-      <h2 id="causes">What Causes Static Electricity and ESD?</h2>
-      <p>One common source is <strong>triboelectric charging</strong>: two materials contact and separate, leaving an imbalance of charge. Film peeling from a roller and plastic packaging being opened are everyday production examples. Charging can also occur through electrostatic induction.</p>
+      <h2 id="causes">What causes static electricity and ESD?</h2>
+      <p>When two surfaces touch and separate, they can exchange charge. Engineers call this <strong>triboelectric charging</strong>. The two surfaces can even be made of the same material. Look for the separation step in each operation.</p>
       <ul>
-        <li>People moving on insulating floors</li>
-        <li>Plastic bags, foam packaging, and ordinary plastic bins</li>
-        <li>Film unwinding or separating from conveyor rollers</li>
-        <li>Ungrounded tools, fixtures, and other isolated conductors</li>
+        <li>A shoe lifts from the floor as an operator walks.</li>
+        <li>A component leaves a carrier pocket or slides out of a tube.</li>
+        <li>A protective liner peels from a display panel.</li>
       </ul>
-      <p>Material properties, contact and separation, and humidity affect charge buildup. Dry conditions can increase charging, but there is no single humidity threshold that makes every process safe.</p>
-      <p class="esd-source">Background: <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/">EOS/ESD Association — Introduction to ESD</a>.</p>
+      <p>A charged object can also redistribute electrons in nearby metal without touching it. That redistribution alone leaves the total charge on isolated metal unchanged. A conductive contact can then allow charge to flow. See <a href="/blog/electrostatic-induction-near-charged-film">electrostatic induction near a moving film</a>.</p>
+      <p class="esd-source">The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/">EOS/ESD Association introduction to ESD</a> describes charging, induction and discharge paths.</p>
 
-      <h2 id="voltage">How Much Voltage Does an ESD Event Involve?</h2>
-      <p>People and materials can acquire thousands of volts during ordinary handling. That does not mean every discharge has the same energy or causes the same damage. Voltage, the discharge path, and the component’s construction all matter.</p>
-      <p><strong>There is no universal failure voltage for all CMOS chips.</strong> Check the specific part’s ESD ratings and the test model used. A voltage measured on production material is not directly interchangeable with a component’s laboratory test rating.</p>
-      <div class="esd-callout"><strong>No felt shock does not mean no ESD risk.</strong><p>Texas Instruments describes damage occurring below the level a person can notice. Rely on verified controls and measurements, rather than an operator’s ability to feel a discharge.</p><p class="esd-source"><a href="https://www.ti.com/lit/an/ssya008/ssya008.pdf">Texas Instruments — Electrostatic Discharge application note (PDF)</a>.</p></div>
+      <h2 id="voltage">What voltage can damage a component?</h2>
+      <p>There is no single failure voltage for all chips. The device, discharge path and current pulse all matter. Start with the part number, package and ESD test model in the manufacturer’s datasheet.</p>
+      <div class="esd-callout"><strong>Can a tray reading be compared with the chip’s voltage rating?</strong>
+        <p>A voltage reading on the tray describes the measurement at that location. The chip rating describes a prescribed test of the device. Even if the two numbers match, the tray reading cannot tell you what current passed through a pin or whether the chip survived a discharge.</p>
+        <p class="esd-source">The <a href="https://www.ti.com/lit/an/ssya008/ssya008.pdf">Texas Instruments ESD application note (PDF)</a> explains why people can miss a discharge strong enough to damage electronics.</p>
+      </div>
 
-      <h2 id="models">ESD Discharge Models: HBM vs. CDM</h2>
-      <p>HBM and CDM are two component-level test models used to characterize ESD sensitivity.</p>
+      <h2 id="models">HBM vs. CDM in component testing</h2>
+      <p>Ask which object carries the charge before contact. The Human Body Model and Charged Device Model represent different starting conditions.</p>
       <div class="esd-table-wrap" role="region" aria-label="HBM and CDM comparison" tabindex="0">
         <table>
           <caption>Two different discharge paths</caption>
           <thead><tr><th scope="col">Model</th><th scope="col">What it represents</th><th scope="col">Component test standard</th></tr></thead>
           <tbody>
             <tr><th scope="row">Human Body Model (HBM)</th><td>A charged person discharging through a component.</td><td>ANSI/ESDA/JEDEC JS-001</td></tr>
-            <tr><th scope="row">Charged Device Model (CDM)</th><td>A charged component discharging when it contacts a conductor at a lower potential.</td><td>ANSI/ESDA/JEDEC JS-002</td></tr>
+            <tr><th scope="row">Charged Device Model (CDM)</th><td>A charged component discharging through a pin to a conductive contact.</td><td>ANSI/ESDA/JEDEC JS-002</td></tr>
           </tbody>
         </table>
       </div>
-      <p>CDM discharges can be extremely brief, often under one nanosecond, with high peak current. Their behavior differs from HBM, so the two voltage ratings should be assessed separately. Neither rating replaces an evaluation of the actual handling process.</p>
-      <p class="esd-source">Source: <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-5-device-sensitivity-and-testing/">EOS/ESD Association — Device Sensitivity and Testing</a>.</p>
+      <p>The feeder example resembles CDM because the chip carries the charge. During manual rework, a charged person touching a device lead represents the other path. The two tests produce different current pulses. Record the ratings separately and request any missing result from the supplier.</p>
+      <p class="esd-source">See the <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-5-device-sensitivity-and-testing/">EOS/ESD Association guide to device sensitivity and testing</a> for the test methods and classifications.</p>
 
-      <h2 id="damage">How ESD Damages Electronic Components</h2>
-      <p>A discharge can damage junctions, insulating layers, or interconnects inside a device. The effects may appear immediately or be harder to detect.</p>
-      <ul>
-        <li><strong>Catastrophic failure:</strong> the device no longer meets its electrical specifications. Testing may reveal a functional failure or an out-of-limit parameter, leading to scrap or rework.</li>
-        <li><strong>Latent damage:</strong> a device may initially function despite degradation that can lead to premature failure. A standard functional test alone may not reveal that history.</li>
-      </ul>
-      <p>A later field failure is not, by itself, proof of ESD. Failure analysis is needed to establish the cause. Effective handling controls help avoid damage before it becomes a reliability problem.</p>
-      <p class="esd-source">Further reading: <a href="https://www.ti.com/lit/an/ssya008/ssya008.pdf">Texas Instruments — ESD and latent defects (PDF)</a>.</p>
+      <h2 id="damage">How can ESD damage a chip?</h2>
+      <p>A discharge can damage junctions, insulating layers or metal connections inside a chip. The device might stop working altogether or fail a single electrical specification, such as a leakage current limit.</p>
+      <p>What if a board passes final test and fails weeks later? The timing alone cannot establish ESD as the cause. Preserve the failed part, the test results and the handling records so the failure analysis team can investigate.</p>
+      <p class="esd-source">The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/">EOS/ESD Association</a> explains why attributing a later failure to latent ESD damage remains difficult.</p>
 
-      <h2 id="industries">Industries Affected by Static Discharge</h2>
+      <h2 id="industries">Where can ESD occur during electronics assembly?</h2>
       <ul class="esd-industries">
-        <li><strong>PCB and SMT manufacturing.</strong> Receiving, placement, inspection, and rework involve repeated handling of sensitive components. Evaluate carriers, feeders, tools, and operator workstations.</li>
-        <li><strong>Semiconductor assembly and test.</strong> Bare die and packaged ICs require controls matched to their documented sensitivity. Review charging and discharge paths in automated handling equipment as well as manual operations.</li>
-        <li><strong>Display panel manufacturing.</strong> Charge on glass and polarizer films can attract particles; a discharge into sensitive circuitry can also cause electrical damage. Contamination and ESD need separate acceptance checks.</li>
-        <li><strong>Printing, packaging, and plastics.</strong> Static can disrupt feeding, stacking, labeling, and cleanliness even without a damaging discharge through an electronic component.</li>
+        <li><strong>Unpacking.</strong> A component can charge as it slides out of a tube. Identify what touches the leads first and where the operator opens the protective packaging.</li>
+        <li><strong>Automated placement.</strong> Follow a part from the carrier pocket to the placement head. If a cover tape peels away near exposed parts, check where the charged tape travels after separation.</li>
+        <li><strong>Test and rework.</strong> A probe or socket pin can provide a discharge path. Check the fixture and tool grounding along with the operator’s grounding system.</li>
       </ul>
-      <p>For production examples, see <a href="/guides/what-is-an-ionizing-bar">the five practical benefits of an ionizing bar</a>.</p>
+      <p>What if dust sticks to a display after the liner comes off? Static attraction can draw particles to the surface even if no discharge passes through the circuitry. Check surface cleanliness and electrical performance separately.</p>
 
-      <h2 id="prevention">How to Prevent ESD Damage</h2>
-      <p>Start by identifying the most sensitive parts and the steps where they are exposed. Then build controls around three practical principles:</p>
+      <h2 id="prevention">Which ESD controls protect the assembly?</h2>
+      <p>Identify the most sensitive component and mark where it leaves protective packaging. For each step in the ESD protected area (EPA), match the control to the object that can hold charge.</p>
       <ol class="esd-prevention">
-        <li><strong>Ground people and conductive items.</strong> Use an appropriate personnel grounding system, grounded work surfaces, and bonded equipment. Test wrist-strap systems and other controls according to the verification plan; do not assume a connected strap is functioning.</li>
-        <li><strong>Remove unnecessary insulators and ionize essential ones.</strong> Ordinary plastic and glass cannot readily discharge through grounding alone. Where those materials must remain near sensitive parts, use suitable ionization and verify its performance at the work location.</li>
-        <li><strong>Protect parts during handling, storage, and transport.</strong> Handle exposed sensitive parts in an ESD protected area (EPA). Select appropriate low-charging, dissipative, and shielding packaging for the journey, especially when parts leave the EPA.</li>
+        <li><strong>People and conductive equipment.</strong> Use the personnel grounding system specified for the task. At a seated rework station, verify the wrist strap system as worn and check the ground connections of the work surface and fixture.</li>
+        <li><strong>Essential insulators.</strong> Remove unnecessary plastics. If an insulating liner must stay, first consider routing the peeled material away from exposed chips. Where charge still poses a risk, evaluate ionization at the separation point. A ground wire on the frame cannot drain charge from the insulating film.</li>
+        <li><strong>Parts in transit.</strong> Use suitable low-charging packaging with conductive or dissipative properties inside the EPA. When sensitive parts leave the EPA, use packaging that also shields them from external discharges.</li>
       </ol>
-      <p class="esd-source">Guidance: <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/">EOS/ESD Association — Basic ESD Control Procedures and Materials</a>.</p>
-      <h3>Where ionizing bars fit</h3>
-      <p><a href="/products/static-eliminator">Industrial static eliminators and ionizing bars</a> provide positive and negative ions to reduce charge on nearby materials. A bar suits linear coverage over film or panels; an ionizing blower can suit a workstation. See <a href="/guides/what-is-an-ionizing-bar">how an ionizing bar works</a>.</p>
-      <p>Select equipment against your required <strong>discharge time and offset voltage (ion balance)</strong>, then verify it at the installed distance and process speed. There is no single residual-voltage target that establishes protection for every component and production line.</p>
-      <p>Train staff in handling and packaging procedures, the checks required before work, and what to do when a monitor or ionizer reports a fault. For a broader checklist, read <a href="/guides/how-to-prevent-static">how to prevent static electricity</a>.</p>
+      <p class="esd-source">The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/">EOS/ESD Association guide to basic controls</a> covers personnel grounding, ionization and protective packaging.</p>
+      <h3>How to check a feeder after a change</h3>
+      <p>Suppose a new carrier tape changes the peel point. Compare electric field readings before and after the change at the same feeder speed, probe distance and orientation. Use fixed sensors at the peel point and just before pickup where the equipment allows. A low reading after pickup could mean that charge already flowed through a contact.</p>
+      <p>Use the <a href="/guides/how-to-prevent-static">static prevention guide</a> to plan the measurements and decide where grounding or ionization can help.</p>
 
-      <h2 id="standards">ESD Standards and Routine Verification</h2>
-      <p><a href="https://www.esda.org/store/search/product/314/ansiesd-s20-20-2021?l=en_US">ANSI/ESD S20.20-2021</a> and <a href="https://webstore.iec.ch/en/publication/74748">IEC 61340-5-1:2024</a> address ESD control programs for handling electronic parts and assemblies. Use the standard and edition required by your organization or customer, with limits appropriate to the parts you handle.</p>
-      <p>Program requirements go beyond buying equipment. Document the controls, qualification, training, and compliance verification. More sensitive devices can require tighter limits or additional measures.</p>
+      <h2 id="standards">ESD standards and routine verification</h2>
+      <p><a href="https://www.esda.org/store/search/product/314/ansiesd-s20-20-2021?l=en_US">ANSI/ESD S20.20-2021</a> and <a href="https://webstore.iec.ch/en/publication/74748">IEC 61340-5-1:2024</a> address ESD control programs for electronic parts and assemblies. Follow the edition your organization or customer requires. Document the control limits, staff training, checks and actions to take when a check fails.</p>
+      <p>For ionizers, <a href="https://webstore.iec.ch/en/publication/68397">IEC 61340-4-7:2025</a> describes tests for decay time and offset voltage (ion balance). Decay time tells you how quickly a charged test plate loses charge. Offset voltage tells you the voltage at which the plate settles under ionization. Record both at the intended working position.</p>
+      <p>Then check the actual process. For instance, a feeder guide could block airflow between a blower and a carrier pocket. A good result in front of the blower says little about the sheltered pocket. Use the <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">ionizer comparison worksheet</a> to record distance, airflow settings and test conditions.</p>
+
+      <h2 id="products">When should you consider an ionizing bar or blower?</h2>
+      <p>When selecting <a href="/products/static-eliminator">static control equipment</a>, start with the width of the surface and the time available before the next contact.</p>
       <ul>
-        <li>Check personnel grounding systems and ground connections.</li>
-        <li>Measure work-surface and flooring performance using the applicable methods.</li>
-        <li>Verify ionizer discharge time and offset voltage under the relevant test procedure.</li>
-        <li>Review packaging, handling changes, and records of corrective action.</li>
+        <li><strong>Across a moving film or panel.</strong> A bar can cover a line across the material. See <a href="/guides/what-is-an-ionizing-bar">how an ionizing bar works</a> and compare the <a href="/products/static-eliminator/st-g-series">ST-G</a> and <a href="/products/static-eliminator/st-e-series">ST-E</a> series at the required working distance.</li>
+        <li><strong>At a bench or fixture.</strong> A blower carries ions toward the work area. Check whether the airflow reaches the part without disturbing it. Compare the <a href="/products/static-eliminator/st-s200">ST-S200 mini blower</a> and <a href="/products/static-eliminator/st-101a">ST101A desktop blower</a> under their <a href="/products/static-eliminator/ionizing-air-blowers#compare">published test conditions</a>.</li>
       </ul>
-      <p>Inspect ionizer emitters for contamination and follow the manufacturer’s cleaning instructions with power isolated. Set maintenance intervals using the environment and measured performance. Recheck after cleaning or moving the unit.</p>
+      <p>For help matching equipment to an assembly step, see the <a href="/guides/esd-control-products">ESD control products guide</a>.</p>
 
-      <h2 id="products">Shidike Static Control Products for ESD Applications</h2>
-      <p>Shidike offers ionizing bars for inline processes and ionizing blowers for localized work areas. Match the model’s documented performance to your process before specifying it for an EPA.</p>
-      <ul>
-        <li><a href="/products/static-eliminator/st-g-series"><strong>ST-G Intelligent Ionizing Bar</strong></a> — a pulsed AC bar for general inline static control.</li>
-        <li><a href="/products/static-eliminator/st-e-series"><strong>ST-E Intelligent Ionizing Bar</strong></a> — a high-frequency pulsed DC model for wide-span applications.</li>
-        <li><a href="/products/static-eliminator/st-s200"><strong>ST-S200 Mini Ionizing Air Blower</strong></a> — a compact blower for localized static control.</li>
-        <li><a href="/products/static-eliminator/st-101a"><strong>ST101A Desktop Ionizing Air Blower</strong></a> — a desktop option for assembly, inspection, and rework stations.</li>
-      </ul>
-      <p>Compare formats in our <a href="/guides/esd-control-products">ESD control products guide</a>.</p>
-
-      <h2 id="faq">Frequently Asked Questions About ESD</h2>
+      <h2 id="faq">Frequently asked questions about ESD</h2>
       <div class="esd-faq">
         {faqs.map(({ question, answer }) => <details><summary>{question}</summary><p>{answer}</p></details>)}
       </div>
@@ -151,11 +160,11 @@ const faqs = [
       <div class="esd-callout esd-cta">
         <h2>Discuss your ESD control application</h2>
         <p>Share your material, handling process, available mounting space, and required performance limits. We can help identify product options for your evaluation.</p>
-        <a class="esd-contact" href="/contact">Get a product recommendation →</a>
+        <a class="esd-contact" href="/contact?type=selection&amp;product=ESD%20Control">Get a product recommendation →</a>
       </div>
     </article>
   </section>
-  <script type="application/ld+json" set:html={JSON.stringify({
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: faqs.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })),
@@ -195,11 +204,6 @@ const faqs = [
   .esd-faq details p { padding-bottom: 12px; }
   .esd-cta h2 { margin-top: 0; }
   .esd-guide .esd-contact { display: inline-block; padding: 12px 18px; border-radius: 6px; background: #f5c400; color: #162334; font-size: 14px; font-weight: 700; text-decoration: none; }
-  @media (max-width: 767px) {
-    .esd-hero::before { background: transparent !important; }
-    .esd-hero h1 { color: #162334 !important; text-shadow: none !important; }
-    .esd-hero p { color: #344354 !important; text-shadow: none !important; }
-  }
   @media (max-width: 600px) {
     .esd-guide h2[id] { scroll-margin-top: 105px; margin-top: 32px; }
     .esd-guide p, .esd-guide li { font-size: 15px; }

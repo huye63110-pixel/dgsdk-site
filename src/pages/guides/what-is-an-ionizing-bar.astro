@@ -4,15 +4,16 @@ import Layout from '../../layouts/Layout.astro';
 
 <Layout title="What Is an Ionizing Bar? How It Works & When to Use One | DGSDK"
   description="An ionizing bar (ion bar) emits positive and negative ions to neutralize static electricity on surfaces. Learn how ionizing bars work, types, applications, and how to choose the right static elimination bar for your production line.">
+  <link slot="head" rel="stylesheet" href="/css/equipment-hero.css" />
   <section
-    class="products-hero"
+    class="products-hero equipment-hero"
     style="background: linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.18)), url('/assets/img/static-eliminator/banner-bg.jpg') center/cover no-repeat; background-attachment: fixed; background-image: linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.18)), image-set(url('/assets/img/static-eliminator/banner-bg.webp') type('image/webp'), url('/assets/img/static-eliminator/banner-bg.jpg') type('image/jpeg'));">
     <div class="container products-hero-inner">
       <span class="products-hero-kicker" data-aos="fade-down" data-aos-duration="600">Static Elimination Guide</span>
       <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">What Is an Ionizing Bar? How It Works & When to Use One</h1>
       <p>
-        An ionizing bar is a passive static elimination device used in industrial manufacturing.
-        It emits balanced positive and negative ions to neutralize electrostatic charge on moving surfaces — without physical contact.
+        An ionizing bar is a static elimination device used in industrial manufacturing.
+        It emits positive and negative ions to neutralize electrostatic charge on moving surfaces — without physical contact.
       </p>
     </div>
   </section>
@@ -45,16 +46,16 @@ import Layout from '../../layouts/Layout.astro';
         line rather than taking on trust &mdash; the figure to watch is given with each one:
       </p>
       <ol>
-        <li><strong>More reliable material handling</strong> &mdash; charged film clings to rollers, sheets double-feed, labels pull out of position. Neutralizing before feeding, stacking or sealing removes the cause. <em>Measure: misfeeds, jams and minutes of downtime at the same line speed.</em></li>
+        <li><strong>More reliable material handling</strong> &mdash; charged film clings to rollers, sheets double-feed, labels pull out of position. Neutralizing before feeding, stacking or sealing can reduce these problems. <em>Measure: misfeeds, jams and minutes of downtime at the same line speed.</em></li>
         <li><strong>Cleaner surfaces, fewer contamination defects</strong> &mdash; static draws dust to plastic, glass and optical film. A bar reduces that attraction before coating, printing or lamination; particles already on the surface still need a cleaning process. <em>Measure: particle counts, surface rejects and rework under the same inspection conditions.</em></li>
         <li><strong>Support for ESD-sensitive handling</strong> &mdash; where insulating materials sit near sensitive electronics, ionization controls the charge grounding cannot reach. It works alongside personnel grounding and packaging, not instead of them. <em>Measure: ionizer performance against the limits set for the parts and the process.</em></li>
-        <li><strong>Fewer operator shocks</strong> &mdash; reducing charge on material near an operator removes the nuisance discharges. Find the source and keep conductive equipment grounded; the bar is one part of the plan. <em>Measure: where shocks occur, and material charge at those handling points.</em></li>
+        <li><strong>Fewer operator shocks</strong> &mdash; reducing charge on material near an operator can reduce nuisance discharges. Check the source and keep conductive equipment grounded. <em>Measure: where shocks occur, and material charge at those handling points.</em></li>
         <li><strong>Lower process cost where static is the cause</strong> &mdash; less scrap, less rework, fewer unplanned stops. The return depends on what static actually costs you, against installed cost, maintenance time, power and any compressed air. <em>Measure: monthly savings net of operating cost, to get payback.</em></li>
       </ol>
 
       <h2>How Does an Ionizing Bar Work?</h2>
       <p>
-        An ionizing bar uses <strong>corona discharge</strong>: high voltage (AC or DC, several kilovolts) is applied to an array of emitter needles. The electric field at each needle tip ionizes surrounding air molecules, creating positive and negative ions. These ions drift toward nearby charged surfaces and neutralize the static charge. The process is self-regulating — once the surface reaches neutral charge, ion absorption stops.
+        An ionizing bar uses <strong>corona discharge</strong>: high voltage (AC or DC, several kilovolts) is applied to an array of emitter needles. The electric field at each needle tip ionizes surrounding air molecules, creating positive and negative ions. These ions drift toward nearby charged surfaces and neutralize the static charge.
       </p>
       <p>
         What charge is left afterwards is a property of your material under your own conditions, not of the bar alone: measure the residual surface voltage on the material itself, at the real line speed and mounting distance, and accept it against the limit your process sets. That is a different figure from a bar's <strong>ion-balance rating</strong>, which describes the offset of the ionizer, not the voltage remaining on what passes it.
@@ -89,8 +90,8 @@ import Layout from '../../layouts/Layout.astro';
       <ul>
         <li><strong>Emitter needles</strong> — tungsten, stainless steel, or carbon-tipped pins that ionize the surrounding air</li>
         <li><strong>High-voltage power supply</strong> — generates the corona discharge voltage; AC or DC type</li>
-        <li><strong>Grounded housing</strong> — shapes ion flow and protects personnel from high-voltage internals</li>
-        <li><strong>Self-diagnostic system</strong> — on intelligent models, monitors ion balance and alerts when needles need cleaning</li>
+        <li><strong>Housing</strong> — encloses the internal components. Follow the model’s grounding instructions.</li>
+        <li><strong>Diagnostics</strong> — some models signal abnormal discharge. The faults monitored vary by model.</li>
       </ul>
 
       <h2>Types of Ionizing Bars</h2>
@@ -98,17 +99,17 @@ import Layout from '../../layouts/Layout.astro';
 
       <h3>1. AC Ionizer Bars</h3>
       <p>
-        AC ion bars produce both ion polarities from each needle, alternating at mains frequency. They are simple and cost-effective. Because both polarities come from the same needle, ion balance drifts as needles contaminate unevenly, and on material moving quickly past the bar the alternation can leave over- and under-neutralised bands. What residual that leaves on your material depends on your material and your line, and is measured there.
+        AC ion bars alternate the polarity of the voltage at each emitter. Conventional mains-frequency units switch with the supply cycle. Pulsed AC designs use electronic control to set the timing.
       </p>
 
       <h3>2. Pulsed Static Eliminators</h3>
       <p>
-        Pulsed units apply positive and negative high voltage as controlled pulses at an adjustable frequency, so the ion cloud can be matched to the line speed rather than to the mains. Shidike does this two ways: the ST-G is pulsed AC, alternating both polarities on a single emitter pin, while the ST-E and ST-F are pulsed DC, separating the polarities between pins or in time. Which one suits is a question of span and speed, not of industry.
+        Pulsed units apply high voltage in controlled pulses. Shidike’s ST-G uses pulsed AC, alternating both polarities on a single emitter pin. The ST-E and ST-F use pulsed DC. Check the coverage across your material at production speed when comparing these designs.
       </p>
 
       <h3>3. Intelligent Anti-Static Bars</h3>
       <p>
-        Intelligent static eliminators — such as the <a href="/products/static-eliminator/st-g-series">DGSDK ST-G Series</a>, which the product data describes as pulsed AC — add monitoring to the discharge. The Shidike intelligent series detects abnormal discharge, raises an alarm and cuts the high voltage automatically, so a failed bar is visible rather than silent. Suited to lines where an unnoticed failure is expensive.
+        Intelligent static eliminators add monitoring to the discharge system. For example, the <a href="/products/static-eliminator/st-g-series">DGSDK ST-G Series</a> detects abnormal discharge, raises an alarm and cuts the high voltage automatically. The alarm cannot tell you how much charge remains on the film.
       </p>
 
       <h2>Ionizing Bar vs. Other Static Control Methods</h2>
@@ -136,13 +137,13 @@ import Layout from '../../layouts/Layout.astro';
             <td>Grounding (ESD strap)</td>
             <td>Person / conductor</td>
             <td>❌ Conductors only</td>
-            <td>Operator protection</td>
+            <td>Personnel grounding for ESD control</td>
           </tr>
           <tr>
             <td>Conductive flooring</td>
             <td>Area</td>
             <td>❌ Conductors only</td>
-            <td>Room-level protection</td>
+            <td>Personnel grounding with compatible footwear</td>
           </tr>
           <tr>
             <td>Anti-static coating</td>
@@ -159,12 +160,12 @@ import Layout from '../../layouts/Layout.astro';
       <h2>Where Are Ionizing Bars Used?</h2>
       <p>Ion rods are deployed wherever moving insulating surfaces carry harmful static charge. Key applications:</p>
       <ul>
-        <li><strong>Display panel manufacturing</strong> — neutralize polarizer film and glass panels before lamination to prevent particle attraction and bright-spot defects</li>
-        <li><strong>PCB and SMT lines</strong> — eliminate charge from laminates, flexible substrates, and component reels before printing and placement</li>
-        <li><strong>Packaging and printing</strong> — prevent film cling, mis-feeding, ink misting, and label mis-application</li>
-        <li><strong>Optical film processing</strong> — remove charge from diffusion films and prism sheets before inspection</li>
-        <li><strong>Semiconductor wafer handling</strong> — protect bare die from electrostatic discharge during back-end processes</li>
-        <li><strong>Automated assembly</strong> — assembly line ionizer bars sit over the infeed and at each transfer point, so parts stop sticking to nests, fixtures and feeder tracks, and pick-and-place reaches the part where it was put</li>
+        <li><strong>Display panel manufacturing</strong> — neutralize polarizer film and glass panels before lamination to reduce electrostatic particle attraction</li>
+        <li><strong>PCB and SMT lines</strong> — reduce charge from laminates, flexible substrates, and component reels before printing and placement</li>
+        <li><strong>Packaging and printing</strong> — reduce static-related film cling, misfeeds and label misalignment</li>
+        <li><strong>Optical film processing</strong> — reduce charge from diffusion films and prism sheets before inspection</li>
+        <li><strong>Semiconductor wafer handling</strong> — support ESD control around bare die during back-end processes</li>
+        <li><strong>Automated assembly</strong> — position assembly line ionizer bars near transfer points where charged parts stick to nests, fixtures or feeder tracks</li>
       </ul>
 
       <picture>
@@ -176,8 +177,8 @@ import Layout from '../../layouts/Layout.astro';
       <h2>How to Choose the Right Ion Bar</h2>
       <p>Five factors determine the correct static eliminator for a given application:</p>
       <ol>
-        <li><strong>Geometry and width</strong> — a bar suits a fixed line across moving material; the length is cut to the charged width. Shidike bars are made to order from 300&nbsp;mm to 3&nbsp;m rather than picked from catalogue sizes. Where the charge is on a stationary insulating part, a tray or a loading position, a <a href="/products/static-eliminator/ionizing-air-blowers">blower</a> is the form that reaches it. Ionization does not replace grounding people and conductive equipment &mdash; it is what reaches the insulators that cannot be grounded.</li>
-        <li><strong>Dwell time</strong> — how long the material is actually in front of the ionizer, which is line speed and bar count together. Too short and no ion balance figure will save the result.</li>
+        <li><strong>Geometry and width</strong> — match the active span of the bar to the charged width, allowing for lateral movement of the web. For a stationary insulating part, tray or loading position, consider a <a href="/products/static-eliminator/ionizing-air-blowers">blower</a>.</li>
+        <li><strong>Dwell time</strong> — faster film spends less time in the same treatment zone. The <a href="/blog/ionizing-bar-line-speed-travel-time#web-travel-time">calculated travel time to the next roller</a> includes any distance beyond the reach of the ions.</li>
         <li><strong>Distance and obstruction</strong> — the mounting distance you can really achieve, and whether rollers, guards or framework sit between the emitter and the surface. The 30–1000&nbsp;mm working range quoted for the bar series is a rating, not a promise of equal performance across it.</li>
         <li><strong>Airflow around the material</strong> — extraction, cooling fans and the web&rsquo;s own draught move the ion cloud. A bar that measures well on a bench can miss on the line for this reason alone.</li>
         <li><strong>Mounting and maintenance access</strong> — where the bar physically fits, and whether the emitter pins can be reached for cleaning without stripping the station. Dusty and oil-mist environments need that access more often.</li>
@@ -188,18 +189,21 @@ import Layout from '../../layouts/Layout.astro';
         <img src="/assets/img/guides/ionizing-bar-film.jpg" alt="DGSDK ionizing bar neutralizing static on plastic film — ions spread the charged film flat on the conveyor, used in packaging and film processing" style="width:100%;max-width:640px;border-radius:8px;margin:24px auto;display:block;" loading="lazy" />
       </picture>
 
+      <h3 id="moving-film-check">How to check an ionizing bar on moving film</h3>
+      <p>
+        If film still clings at the laminator, check where the charge changes. At production speed, use a non-contact field meter from safe, fixed positions before the bar, just beyond it and at the laminator infeed. At each point, check both edges and the center on the same face of the film. Keep the meter gap and angle consistent. Record any differences in backing or nearby metalwork that could affect the readings.
+      </p>
+      <ul>
+        <li><strong>Only one edge remains high after the bar.</strong> Check whether that edge moves beyond the active span or a guard blocks the path of the ions.</li>
+        <li><strong>Readings fall across the film, then rise at the infeed.</strong> First check whether the measurement geometry changed. If it is comparable, look for a roller or peel point that charges the film again. Use this <a href="/blog/static-returns-after-ionization#three-point-map">three-point measurement map</a> to isolate the step.</li>
+      </ul>
+      <p>
+        Compare the infeed reading with the process limit for that instrument and measurement setup. To evaluate the bar itself, measure offset voltage and discharge time for both polarities with a charged plate monitor under defined conditions. See <a href="https://webstore.iec.ch/en/publication/68397">IEC 61340-4-7</a> for ionizer test methods.
+      </p>
 
       <h2>Maintenance</h2>
       <p>
-        Contaminated emitter needles are the primary cause of reduced ion output. Clean needles with a dry cotton swab after powering off the unit. Cleaning intervals:
-      </p>
-      <ul>
-        <li><strong>Cleanroom conditions</strong> — every 3–6 months</li>
-        <li><strong>Standard factory</strong> — monthly to every 3 months</li>
-        <li><strong>Dusty / oil-mist environments</strong> — weekly inspection, clean as needed</li>
-      </ul>
-      <p>
-        Intelligent models include contamination indicators to remove guesswork from maintenance scheduling.
+        Contamination on emitter pins can reduce ion output. Before cleaning, trained personnel should follow the model manual and site procedures to isolate the equipment and verify that it is safe to work on. For U.S. electrical work practices, see <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333">OSHA 1910.333</a>. Use the specified cleaning method, then repeat the performance check under the same conditions. Keep <a href="/blog/ionizer-maintenance-records">before-and-after readings</a> to help set the next inspection date.
       </p>
 
       <h2>DGSDK Ionizing Bar Products</h2>
@@ -218,12 +222,12 @@ import Layout from '../../layouts/Layout.astro';
         </div>
         <div class="advantage-card green">
           <h3><a href="/products/static-eliminator/st-f-series" style="color:inherit;text-decoration:none;">ST-F Series</a></h3>
-          <p>Pulsed DC with the Hibweer L.C.C. system, rated 2.5× a conventional bar for neutralizing speed. Ion balance ±100&nbsp;V. Like the other two series it is rated for a 30–1000&nbsp;mm working range — a rating for the range, not the same result throughout it.</p>
+          <p>Pulsed DC for high-speed lines. Ion balance ±100&nbsp;V. Check the film at maximum line speed and at the mounting gap available on your machine.</p>
         </div>
       </div>
 
       <div style="text-align:center;margin:32px 0;">
-        <a href="/products/static-eliminator" style="display:inline-block;padding:13px 32px;background:#f5c400;color:#111;font-weight:700;border-radius:8px;text-decoration:none;font-size:16px;margin-right:12px;">View All Ionizing Bars</a>
+        <a href="/products/static-eliminator#bars" style="display:inline-block;padding:13px 32px;background:#f5c400;color:#111;font-weight:700;border-radius:8px;text-decoration:none;font-size:16px;margin-right:12px;">Compare ST-G, ST-E and ST-F</a>
         <a href="/contact" style="display:inline-block;padding:13px 32px;background:#111827;color:#fff;font-weight:700;border-radius:8px;text-decoration:none;font-size:16px;">Get a Quote</a>
       </div>
 
@@ -236,23 +240,23 @@ import Layout from '../../layouts/Layout.astro';
         </div>
         <div class="faq-item">
           <h3 class="faq-question">How close does an ionizing bar need to be to work?</h3>
-          <p class="faq-answer">Close enough that the ion cloud still reaches the surface, and that depends on your installation rather than on a general figure. The Shidike bar series is rated for a 30–1000 mm working range — a rating for the range, not a guarantee of the same result throughout it. The residual voltage left on your material is a separate measurement, taken on your own parts against your own limit, and it is what decides whether the distance you can actually achieve is close enough. Mounting and measurement are covered on the <a href="/products/static-eliminator/ionizing-air-blowers#installation">blower page</a>.</p>
+          <p class="faq-answer">The ST-G, ST-E and ST-F list a working range of 30–1000 mm. Check the <a href="/blog/ionizing-bar-retrofit-planning">available mounting gap</a> as the web moves. Verify that the film meets your process limit across its width at production speed. Performance can vary with distance.</p>
         </div>
         <div class="faq-item">
           <h3 class="faq-question">Is a static elimination bar safe to touch?</h3>
-          <p class="faq-answer">The ion cloud emitted from the unit is safe to touch. The housing is grounded and ion current at the surface is extremely low (microamps). The Shidike intelligent bar series detects abnormal discharge, raises an alarm and cuts the high voltage automatically; what any other manufacturer's unit does is in its own documentation, not something to assume.</p>
+          <p class="faq-answer">Do not touch the emitter pins or reach into running equipment. Before inspection or cleaning, have trained personnel isolate the equipment and verify safe access following the model manual and site procedures. An alarm or automatic cutoff cannot establish safe access.</p>
         </div>
         <div class="faq-item">
           <h3 class="faq-question">How do I know if my static eliminator is working?</h3>
-          <p class="faq-answer">Measure residual charge with a static field meter after the unit. A working installation brings the surface inside whatever window your process sets — that limit comes from your own parts and your downstream step, not from the ionizer, and it is a different figure from the bar's own ion balance. Intelligent models include built-in ion balance indicators.</p>
+          <p class="faq-answer">Compare readings on the same side of the material before and after the bar, then check the material where the next operation begins. Use consistent measurement conditions and compare the downstream result with your process limit. The bar’s ion balance is a separate measurement.</p>
         </div>
         <div class="faq-item">
           <h3 class="faq-question">What causes a static eliminator to fail?</h3>
-          <p class="faq-answer">Emitter needle contamination is the most common cause. Clean needles with a dry cotton swab to restore performance. Other causes include power supply failure, broken needles, and damaged housing. Intelligent models detect needle contamination automatically.</p>
+          <p class="faq-answer">Contaminated or damaged emitters and power supply faults can reduce output. If only one part of the web is affected, check for obstructions, poor coverage or local airflow before diagnosing a bar failure.</p>
         </div>
         <div class="faq-item">
           <h3 class="faq-question">Can one ion rod cover the full width of my production line?</h3>
-          <p class="faq-answer">Shidike bars are made to order from 300 mm to 3 m, cut to the charged width of your material rather than picked from catalogue sizes. <a href="/contact">Contact us</a> with your substrate width and line speed to confirm the right configuration.</p>
+          <p class="faq-answer">Check whether the active span covers both edges as the web moves sideways. <a href="/contact">Send us the web width, lateral movement, mounting gap and line speed</a> to confirm a configuration.</p>
         </div>
         <div class="faq-item">
           <h3 class="faq-question">Is an ionizer bar the same as an ionizing bar?</h3>
@@ -264,15 +268,15 @@ import Layout from '../../layouts/Layout.astro';
         </div>
         <div class="faq-item">
           <h3 class="faq-question">Does an ionizing bar remove dust?</h3>
-          <p class="faq-answer">It removes the electrostatic attraction that holds dust to a surface, but it does not collect particles. Contamination already on the material needs air-assisted cleaning, extraction, or a <a href="/products/cleaning-machine">contact cleaning machine</a> suited to it.</p>
+          <p class="faq-answer">An ionizing bar can reduce the electrostatic attraction that holds dust to a surface. It does not collect particles. Contamination already on the material needs a separate process such as extraction or a compatible <a href="/products/cleaning-machine">contact cleaning machine</a>.</p>
         </div>
         <div class="faq-item">
           <h3 class="faq-question">Does an ionizing bar need compressed air?</h3>
-          <p class="faq-answer">Not necessarily. Shidike bars neutralize without it; clean dry air extends the reach of the ion cloud where the bar cannot be mounted close. If you use air assistance, account for filtration, airflow compatibility and consumption in the selection.</p>
+          <p class="faq-answer">The ST-G, ST-E and ST-F can operate without compressed air. For an air-assisted installation, check the model’s air requirements, filtration and the effect of airflow on the material.</p>
         </div>
         <div class="faq-item">
           <h3 class="faq-question">How often should an ionizing bar be cleaned?</h3>
-          <p class="faq-answer">Emitter needle cleaning is the main task. Monthly to quarterly holds rated output in standard factory conditions; weekly inspection is normal in dusty or oil-mist environments; three to six months is typical in cleanrooms. Isolate power first, then verify performance before returning the bar to service.</p>
+          <p class="faq-answer">Start with the model’s maintenance instructions. Record contamination and performance at each inspection. If output drops between checks, review the interval and the source of contamination.</p>
         </div>
       </div>
 
@@ -343,7 +347,7 @@ import Layout from '../../layouts/Layout.astro';
   })();
 </script>
 
-  <script type="application/ld+json">
+  <script type="application/ld+json" is:inline>
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -361,7 +365,7 @@ import Layout from '../../layouts/Layout.astro';
         "name": "How close does an ionizing bar need to be to work?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Close enough that the ion cloud still reaches the surface, and that depends on your installation rather than on a general figure. The Shidike bar series is rated for a 30–1000 mm working range — a rating for the range, not a guarantee of the same result throughout it. The residual voltage left on your material is a separate measurement, taken on your own parts against your own limit, and it is what decides whether the distance you can actually achieve is close enough. Mounting and measurement are covered on the blower page."
+          "text": "The ST-G, ST-E and ST-F list a working range of 30–1000 mm. Check the available mounting gap as the web moves. Verify that the film meets your process limit across its width at production speed. Performance can vary with distance."
         }
       },
       {
@@ -369,7 +373,7 @@ import Layout from '../../layouts/Layout.astro';
         "name": "Is a static elimination bar safe to touch?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The ion cloud emitted from the unit is safe to touch. The housing is grounded and ion current at the surface is extremely low (microamps). The Shidike intelligent bar series detects abnormal discharge, raises an alarm and cuts the high voltage automatically; what any other manufacturer's unit does is in its own documentation, not something to assume."
+          "text": "Do not touch the emitter pins or reach into running equipment. Before inspection or cleaning, have trained personnel isolate the equipment and verify safe access following the model manual and site procedures. An alarm or automatic cutoff cannot establish safe access."
         }
       },
       {
@@ -377,7 +381,7 @@ import Layout from '../../layouts/Layout.astro';
         "name": "How do I know if my static eliminator is working?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Measure residual charge with a static field meter after the unit. A working installation brings the surface inside whatever window your process sets — that limit comes from your own parts and your downstream step, not from the ionizer, and it is a different figure from the bar's own ion balance. Intelligent models include built-in ion balance indicators."
+          "text": "Compare readings on the same side of the material before and after the bar, then check the material where the next operation begins. Use consistent measurement conditions and compare the downstream result with your process limit. The bar’s ion balance is a separate measurement."
         }
       },
       {
@@ -385,7 +389,7 @@ import Layout from '../../layouts/Layout.astro';
         "name": "What causes a static eliminator to fail?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Emitter needle contamination is the most common cause. Clean needles with a dry cotton swab to restore performance. Other causes include power supply failure, broken needles, and damaged housing. Intelligent models detect needle contamination automatically."
+          "text": "Contaminated or damaged emitters and power supply faults can reduce output. If only one part of the web is affected, check for obstructions, poor coverage or local airflow before diagnosing a bar failure."
         }
       },
       {
@@ -393,7 +397,7 @@ import Layout from '../../layouts/Layout.astro';
         "name": "Can one ion rod cover the full width of my production line?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Shidike bars are made to order from 300 mm to 3 m, cut to the charged width of your material rather than picked from catalogue sizes. Contact us with your substrate width and line speed to confirm the right configuration."
+          "text": "Check whether the active span covers both edges as the web moves sideways. Send us the web width, lateral movement, mounting gap and line speed to confirm a configuration."
         }
       },
       {
@@ -417,7 +421,7 @@ import Layout from '../../layouts/Layout.astro';
         "name": "Does an ionizing bar remove dust?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "It removes the electrostatic attraction that holds dust to a surface, but it does not collect particles. Contamination already on the material needs air-assisted cleaning, extraction, or a contact cleaning machine suited to it."
+          "text": "An ionizing bar can reduce the electrostatic attraction that holds dust to a surface. It does not collect particles. Contamination already on the material needs a separate process such as extraction or a compatible contact cleaning machine."
         }
       },
       {
@@ -425,7 +429,7 @@ import Layout from '../../layouts/Layout.astro';
         "name": "Does an ionizing bar need compressed air?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Not necessarily. Shidike bars neutralize without it; clean dry air extends the reach of the ion cloud where the bar cannot be mounted close. If you use air assistance, account for filtration, airflow compatibility and consumption in the selection."
+          "text": "The ST-G, ST-E and ST-F can operate without compressed air. For an air-assisted installation, check the model’s air requirements, filtration and the effect of airflow on the material."
         }
       },
       {
@@ -433,13 +437,13 @@ import Layout from '../../layouts/Layout.astro';
         "name": "How often should an ionizing bar be cleaned?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Emitter needle cleaning is the main task. Monthly to quarterly holds rated output in standard factory conditions; weekly inspection is normal in dusty or oil-mist environments; three to six months is typical in cleanrooms. Isolate power first, then verify performance before returning the bar to service."
+          "text": "Start with the model’s maintenance instructions. Record contamination and performance at each inspection. If output drops between checks, review the interval and the source of contamination."
         }
       }
     ]
   }
   </script>
 
-  <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.dg-sdk.com"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.dg-sdk.com/guides"}, {"@type": "ListItem", "position": 3, "name": "What Is an Ionizing Bar?", "item": "https://www.dg-sdk.com/guides/what-is-an-ionizing-bar"}]})} />
-  <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "Article", "headline": "What Is an Ionizing Bar? How It Works & When to Use One", "description": "An ionizing bar (ion bar) emits positive and negative ions to neutralize static electricity on surfaces. How ionizing bars work, types, applications, and how to choose one.", "url": "https://www.dg-sdk.com/guides/what-is-an-ionizing-bar", "image": "https://www.dg-sdk.com/assets/img/guides/ionizing-bar-action.jpg", "datePublished": "2026-05-26", "dateModified": "2026-09-28", "author": {"@type": "Organization", "name": "Shidike", "url": "https://www.dg-sdk.com"}, "publisher": {"@type": "Organization", "name": "Shidike", "legalName": "Dongguan Shidike Intelligent Equipment Co., Ltd."}, "mainEntityOfPage": "https://www.dg-sdk.com/guides/what-is-an-ionizing-bar", "inLanguage": "en"})} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.dg-sdk.com"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.dg-sdk.com/guides"}, {"@type": "ListItem", "position": 3, "name": "What Is an Ionizing Bar?", "item": "https://www.dg-sdk.com/guides/what-is-an-ionizing-bar"}]})} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context": "https://schema.org", "@type": "Article", "headline": "What Is an Ionizing Bar? How It Works & When to Use One", "description": "An ionizing bar (ion bar) emits positive and negative ions to neutralize static electricity on surfaces. How ionizing bars work, types, applications, and how to choose one.", "url": "https://www.dg-sdk.com/guides/what-is-an-ionizing-bar", "image": "https://www.dg-sdk.com/assets/img/guides/ionizing-bar-action.jpg", "datePublished": "2026-05-26", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "Shidike", "url": "https://www.dg-sdk.com"}, "publisher": {"@type": "Organization", "name": "Shidike", "legalName": "Dongguan Shidike Intelligent Equipment Co., Ltd."}, "mainEntityOfPage": "https://www.dg-sdk.com/guides/what-is-an-ionizing-bar", "inLanguage": "en"})} />
 </Layout>

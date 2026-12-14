@@ -44,7 +44,7 @@ const faqItems = [
   },
   {
     question: 'What is the difference between an adhesive roller and a brush machine?',
-    answer: 'A roller lifts particles by tack and transfers them to adhesive paper. A brush loosens particles for vacuum collection. Both methods touch the surface. If a coating is sensitive to tack, test a brush for scuffing and inspect the finish under the same lighting before and after the pass.'
+    answer: 'An elastomer roller transfers particles to adhesive paper. A brush loosens debris for extraction. Both methods touch the surface. The STMT750 specifications also list adhesive rollers, so review the complete contact path if a face must stay clear of tack.'
   }
 ];
 ---
@@ -109,12 +109,12 @@ const faqItems = [
           <a class="finder-opt" href="/products/cleaning-machine/contact-cleaning-machine">
             <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="18" width="36" height="12" rx="2"/><path d="M12 30v5M36 30v5M6 24h36"/></svg>
             <span class="finder-opt-title">Adhesive roller</span>
-            <span class="finder-opt-sub">Most board, sheet and film work</span>
+            <span class="finder-opt-sub">Loose particles on flat surfaces</span>
           </a>
           <a class="finder-opt" href="/products/cleaning-machine/non-contact-cleaning-machine">
             <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="12" cy="24" r="8"/><circle cx="36" cy="24" r="8"/><path d="M12 16h24M12 32h24"/></svg>
             <span class="finder-opt-title">Brush and vacuum</span>
-            <span class="finder-opt-sub">Surfaces that cannot take tack</span>
+            <span class="finder-opt-sub">Dry debris on PCB surfaces</span>
           </a>
         </div>
       </div>
@@ -131,7 +131,7 @@ const faqItems = [
         <section class="pl-group" id="types">
           <div class="pl-group-head">
             <h2>Adhesive Roller or Brush and Vacuum?</h2>
-            <p>For <a href="#sheet">PCBs and individual sheets</a>, test roller pickup and check for marks on both faces. For <a href="#web">film</a>, check how the material tracks under tension. If the surface cannot tolerate tack, try a brush on a sample first. Brush fibres still touch the surface.</p>
+            <p>Start with the debris. Test roller pickup on flat surfaces or brush extraction for dry machining dust. Check every contact point for marks. Compare <a href="#sheet">PCB and sheet equipment</a> or review <a href="#web">continuous film handling</a>.</p>
           </div>
           <div class="pcard-grid">
             <a href="/products/cleaning-machine/contact-cleaning-machine" class="pcard">
@@ -142,12 +142,12 @@ const faqItems = [
               <div class="pcard-body">
                 <span class="pcard-cat">Adhesive roller</span>
                 <h3>Contact Cleaning Machine</h3>
-                <p class="pcard-name">An elastomer roller lifts particles off the surface onto an adhesive paper roll. What most board, sheet and film work uses.</p>
+                <p class="pcard-name">An elastomer roller lifts loose particles and transfers them to adhesive paper. Check pickup and release on a sample.</p>
                 <ul class="pcard-specs">
-                  <li>50&ndash;1340 mm, built to material</li>
-                  <li>0.05&ndash;3 mm thickness</li>
-                  <li>Up to 70 m/min</li>
-                  <li>3 belt types &middot; 3 roller materials</li>
+                  <li>Board, sheet and film configurations</li>
+                  <li>Roller tack selected by trial</li>
+                  <li>Gap set for material thickness</li>
+                  <li>Speed depends on the model</li>
                 </ul>
                 <span class="pcard-cta"><span class="pcard-arrow">&rarr;</span>View product</span>
               </div>
@@ -160,7 +160,7 @@ const faqItems = [
               <div class="pcard-body">
                 <span class="pcard-cat">Brush and vacuum</span>
                 <h3>Brush and Vacuum Cleaning Machine</h3>
-                <p class="pcard-name">Fibre brushes free the particles and a 2200 m&sup3;/h vacuum carries them away. Nothing tacky touches the working face.</p>
+                <p class="pcard-name">Brushes loosen dry PCB debris for extraction. Confirm where the specified adhesive rollers contact the panel.</p>
                 <ul class="pcard-specs">
                   <li>750 mm cleaning width</li>
                   <li>Integrated static control</li>
@@ -178,7 +178,22 @@ const faqItems = [
         <section class="pl-group" id="sheet">
           <div class="pl-group-head">
             <h2>PCB Cleaning Equipment and Sheet Cleaners</h2>
-            <p>For bare boards between the loader and the solder paste printer, start with the <a href="/products/cleaning-machine/smt-cleaner">SMT600 inline PCB cleaning machine</a>. For dust on rigid panels during fabrication, see the <a href="/products/cleaning-machine/pcb-cleaner">PCB surface cleaner</a>. If the residue appears after soldering, check <a href="/blog/dry-pcb-cleaning-vs-flux-removal">how flux removal differs from dry cleaning</a> before choosing equipment.</p>
+            <p>Choose a PCB cleaning machine by the operation that follows it. Dry equipment collects loose particles. If the problem appears after soldering, check <a href="/blog/dry-pcb-cleaning-vs-flux-removal">whether the residue is flux</a> before selecting a cleaner.</p>
+            <dl class="process-routes">
+              <div>
+                <dt>Before paste printing</dt>
+                <dd><a href="/products/cleaning-machine/smt-cleaner">SMT600 inline cleaner</a> · Check bare board clearance, rails and transfer timing between the loader and printer.</dd>
+              </div>
+              <div>
+                <dt>Before lamination</dt>
+                <dd><a href="/products/cleaning-machine/pcb-cleaner">Rigid PCB surface cleaner</a> · Inspect both faces for roller marks and particle pickup. For boards carried on edge, see the <a href="/products/cleaning-machine/pcb-vertical-cleaner">vertical cleaner</a>.</dd>
+              </div>
+              <div>
+                <dt>After drilling or routing</dt>
+                <dd><a href="/products/cleaning-machine/non-contact-cleaning-machine">STMT750 brush and vacuum machine</a> · Check dust collection and test contact on the actual finish.</dd>
+              </div>
+            </dl>
+            <p>For flexible circuits, include the thinnest sample and any carrier in the trial. <a href="/contact?type=selection&amp;product=PCB%20cleaning%20equipment">Ask for help matching the board to a machine</a>.</p>
           </div>
           <div class="pcard-grid">
             {sheetProducts.map(item => (
@@ -230,8 +245,8 @@ const faqItems = [
     <div class="container">
       <h2>How a machine is configured</h2>
       <p class="config-intro">
-        Every machine is built to the sample you send. Two choices do most of the work &mdash;
-        what carries your material through, and what lifts the particles off it.
+        Use a representative sample to check two things.
+        How will the material travel through the machine, and what will lift the particles off it?
       </p>
       <div class="config-grid">
         <div class="config-card">
@@ -302,6 +317,13 @@ const faqItems = [
 
 
   <style>
+    .process-routes { margin: 18px 0; font-size: 15px; line-height: 1.55; }
+    .process-routes div { display: grid; grid-template-columns: minmax(155px, 1fr) 3fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--hairline); }
+    .process-routes div:last-child { border-bottom: 1px solid var(--hairline); }
+    .process-routes dt { font-weight: 700; color: var(--navy); }
+    .process-routes dd { margin: 0; color: #405564; }
+    .process-routes a { color: var(--brand-deep); text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 650px) { .process-routes div { grid-template-columns: 1fr; gap: 4px; } }
     .config-section { padding: 56px 0; }
     .config-section .container { max-width: 900px; }
     .config-section h2 { text-align: center; font-size: 1.85rem; letter-spacing: -0.015em; margin: 0 0 8px; }

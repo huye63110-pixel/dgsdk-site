@@ -3,32 +3,32 @@ import Layout from '../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/static-eliminator-manufacturer';
-const description = 'Shidike is a static eliminator and ionizing bar manufacturer in Dongguan, China. Bars made to order from 300 mm to 3 m, cleaning machines built to your sample. Direct from the factory, no distributor layer.';
+const description = 'Shidike manufactures industrial static eliminators in Dongguan, China. Compare ionizing bars and blowers and prepare a drawing for a factory quotation.';
 
 const faqItems = [
   {
     question: 'Are you a manufacturer or a trading company?',
-    answer: 'Shidike is the manufacturer. Dongguan Shidike Intelligent Equipment Co., Ltd. builds the bars, the blowers and the cleaning machines at its own facility in Zhangmutou, Dongguan, Guangdong, China. You are quoting with the factory, not a reseller adding a margin on someone else’s product.'
+    answer: 'Dongguan Shidike Intelligent Equipment Co., Ltd. manufactures ionizing bars, ionizing air blowers and dry surface cleaning equipment in Dongguan, Guangdong, China. You can request a quotation directly from Shidike.'
   },
   {
-    question: 'What can be customised?',
-    answer: 'Bar length is made to order from 300 mm to 3 m, cut to the charged width of your material rather than to a catalogue size. On cleaning machines the belt type, the roller tack grade, the roller gap and the static package are all specified from the sample you send. There is no standard machine that is simply resized.'
+    question: 'What dimensions do you need for an ionizing bar?',
+    answer: 'Send the charged width, maximum sideways travel, available mounting length and gap to the material. Include a drawing of any guards or rollers between the bar and the charged face.'
   },
   {
-    question: 'What do you need in order to quote?',
-    answer: 'For a bar: the material, the charged width, the line speed, the mounting distance available, and either a measured surface voltage or a description of the defect. For a cleaning machine: the same, plus a physical sample of the material and the conveyor height you need to match on the upstream and downstream equipment.'
+    question: 'Can I specify a bar by the width of my film?',
+    answer: 'Film width is a starting point. The active emitter span needs to cover the charged area as the film moves sideways. Confirm that span and the overall housing length separately on the drawing.'
   },
   {
-    question: 'Can you supply to our own drawing or specification?',
-    answer: 'Yes. Non-standard is the normal case rather than the exception, particularly on the cleaning machines, which are built around the customer sample. Send the drawing or the specification and we will tell you plainly what is straightforward, what needs changing and what is not sensible to build.'
+    question: 'Can you review an existing installation drawing?',
+    answer: 'Yes. Mark the equipment that must stay in place, the material path, the mounting points and the service access. Identify mandatory dimensions separately from preferred ones.'
   },
   {
-    question: 'Do you supply the consumables as well?',
-    answer: 'Yes. The two consumables on a contact cleaning machine are the elastomer cleaning roller and the adhesive paper roll. Paper is supplied as two rolls, upper and lower, with a 3.0 inch core, 20 m per roll and 800 D tack, with knife-free changeover.'
+    question: 'What consumables should I specify for a contact cleaner?',
+    answer: 'Identify the cleaning roller and adhesive paper roll used by your configuration. For a replacement, include the machine model, roller dimensions, core size and any grade shown on the existing roll.'
   },
   {
-    question: 'Who will I be talking to?',
-    answer: 'The person who specifies the machine, in English, directly. There is no distributor layer and no account manager relaying questions to an engineer — which is the practical reason a small factory is often faster to quote a non-standard job than a large one.'
+    question: 'How can I compare two ionizer quotations?',
+    answer: 'Ask for the working distance, test positions, offset voltage and decay results for both polarities. Check that the voltage endpoints, airflow settings and measurement conditions match before comparing times.'
   }
 ];
 ---
@@ -38,6 +38,7 @@ const faqItems = [
   description={description}
   image="/assets/img/static-eliminator/st-g.jpg"
 >
+  <link slot="head" rel="stylesheet" href="/css/equipment-hero.css" />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context':'https://schema.org','@type':'BreadcrumbList',
     itemListElement:[
@@ -66,14 +67,14 @@ const faqItems = [
   })} />
 
   <section
-    class="products-hero"
+    class="products-hero equipment-hero"
     style="background: #edf4fb url('/assets/img/static-eliminator/static-eliminator-category-banner.webp') center/86% auto no-repeat; background-attachment: scroll;">
     <div class="container products-hero-inner">
       <span class="products-hero-kicker">Manufacturer · Dongguan, China</span>
       <h1>Static Eliminator &amp; Ionizing Bar Manufacturer</h1>
       <p>
-        We build the bars, not resell them. Length made to order from 300&nbsp;mm to 3&nbsp;m, cleaning
-        machines built to the sample you send, and a direct line to the person who specifies the job.
+        Shidike manufactures ionizing bars for moving webs and conveyors, air blowers for workstations
+        and dry cleaning machines for boards and film. Send your line layout for a factory quotation.
       </p>
     </div>
   </section>
@@ -83,30 +84,29 @@ const faqItems = [
       <div class="breadcrumb"><a href="/">Home</a><span>/</span><span>Manufacturer</span></div>
 
       <p class="mf-answer">
-        <strong>Shidike — Dongguan Shidike Intelligent Equipment Co., Ltd. — manufactures industrial static
-        eliminators, ionizing bars, ionizing air blowers and contact cleaning machines in Zhangmutou, Dongguan,
-        Guangdong, China.</strong> Founded in 2013, around 50 staff. You quote with the factory directly.
+        <strong>Dongguan Shidike Intelligent Equipment Co., Ltd.</strong> manufactures static control
+        equipment in Zhangmutou, Dongguan, China. Start with the part of the line where the defect appears.
+        <a href="#quotation">See what to include in a quotation request</a> or <a href="/about">visit the company profile</a>.
       </p>
-
-      <h2>What we actually make</h2>
-      <div class="table-wrap">
+      <h2>Which equipment fits the line?</h2>
+      <div class="table-wrap" role="region" aria-label="Equipment and drawing requirements" tabindex="0">
         <table>
-          <thead><tr><th>Line</th><th>Range</th><th>Made to order</th></tr></thead>
+          <thead><tr><th scope="col">Application</th><th scope="col">Equipment</th><th scope="col">What to confirm</th></tr></thead>
           <tbody>
             <tr>
-              <td><a href="/products/static-eliminator">Static eliminators &amp; ionizing bars</a></td>
-              <td>6.5 kV pulse output · supply DC 24 V · 12 W · bar ion balance from ±50 V · 30–1000 mm working range</td>
-              <td><strong>Length 300 mm – 3 m</strong>, cut to the charged width of your material</td>
+              <td>Moving film, sheets or conveyors</td>
+              <td><a href="/products/static-eliminator#bars">ST-G, ST-E and ST-F ionizing bars</a></td>
+              <td>Active span across the charged area, mounting gap and readings at full line speed.</td>
             </tr>
             <tr>
-              <td><a href="/products/static-eliminator/st-1200">Ionizing air blowers</a></td>
-              <td>45–360 CFM, covering 40 × 60 cm up to 140 × 120 cm</td>
-              <td>Model selected to the bench or enclosure</td>
+              <td>Fixtures, benches or machine enclosures</td>
+              <td><a href="/products/static-eliminator/ionizing-air-blowers#compare">Compare four ionizing air blowers</a></td>
+              <td>Airflow path, distance to the farthest part and any positions hidden by tooling.</td>
             </tr>
             <tr>
-              <td><a href="/products/cleaning-machine">Contact cleaning machines</a></td>
-              <td>0.022–6 mm material, to 1500 mm wide, roller gap 0.1–6.0 mm</td>
-              <td><strong>Belt, roller tack, gap and static package</strong> all set from your sample</td>
+              <td>Loose dust before printing or lamination</td>
+              <td><a href="/products/cleaning-machine#sheet">PCB and sheet cleaners</a> or <a href="/products/cleaning-machine#web">film cleaners</a></td>
+              <td>Surface contact limits, support and transfer, particle count and finish after a sample run.</td>
             </tr>
           </tbody>
         </table>
@@ -119,49 +119,29 @@ const faqItems = [
                alt="Electronics bench with oscilloscope, bench supply and a controller board under test"
                width="1200" height="800" loading="lazy" decoding="async" />
         </picture>
-        <figcaption>Control boards are developed and tested in house, which is what makes a changed output, timing or interface a design change rather than a sourcing problem.</figcaption>
+        <figcaption>Controller board and test instruments at the Shidike electronics bench.</figcaption>
       </figure>
 
-      <h2>Why "made to order" is not a sales line here</h2>
-      <p>
-        On a bar it is literal: the emitter housing is cut to the length you need, and the mounting pitch
-        follows from it directly — <strong>P = L − 120 mm</strong>, so a 1500 mm bar mounts on 1380 mm centres.
-        You can drill the machine frame from the order confirmation, before the bar arrives.
-      </p>
-      <p>
-        On a cleaning machine there is no catalogue model that fits a line as it stands. Four decisions are
-        made from the sample you send, and they are what make the machine work on your material rather than on
-        someone else's: the <strong>belt</strong> (flat for full support, ribbed where the back face must stay
-        unmarked, slat for rigid boards), the <strong>roller tack grade</strong> (too little and fine particles
-        stay on; too much and the roller pulls at a thin film), the <strong>roller gap</strong>, and the
-        <strong>static package</strong> — usually two ST-G bars cut to the machine width.
-      </p>
-
-      <h2>What to send for a quotation</h2>
+      <h2 id="quotation">What to send for a quotation</h2>
+      <p>Start with the material and the symptom. A marked sketch helps us check whether the proposed position is accessible and whether the charged face is exposed.</p>
       <ul class="mf-list">
-        <li>The material and its thickness — and for a cleaning machine, a physical sample</li>
-        <li>Working width, and whether length is fixed or continuous</li>
-        <li>Line speed</li>
-        <li>Measured surface voltage, or a description of the defect you are seeing</li>
-        <li>Mounting space available, and the conveyor height to match upstream and downstream</li>
-        <li>Any PLC, alarm or machine-control signals the line needs</li>
+        <li><strong>Material and motion.</strong> Identify the target face, width, thickness and normal and maximum line speeds. For a bench, give the area and the time the part stays in position.</li>
+        <li><strong>Drawing.</strong> Mark where the web separates, where the defect appears, any obstructions and available space. For a retrofit, include mounting centres and required control signals.</li>
+        <li><strong>Acceptance check.</strong> Share your inspection method, readings and limits. For cleaning equipment, describe any restricted contact areas and the particles you need to remove.</li>
       </ul>
-      <p>
-        With those, we return a model, a length or a machine configuration, a mounting position and a unit
-        count. Without them, any number is a guess — which is why we ask before quoting rather than after.
-      </p>
+      <p><a class="send-cta" href="/contact?type=selection&amp;product=Industrial%20static%20eliminator">Request a model recommendation &rarr;</a></p>
 
-      <h2>Buying from a small factory</h2>
+      <h2>Example of a bar drawing review</h2>
       <p>
-        We are not the largest static control manufacturer, and on a standard catalogue item a large supplier
-        with a local distributor may well serve you better. Where a small factory is the better choice is the
-        non-standard job: a bar at an awkward length, a machine built around an unusual substrate, a retrofit
-        into equipment that is already running. Those are quoted here by the person who will specify them, in
-        English, without a sales layer in between.
+        The <a href="/products/static-eliminator/st-g-series">ST-G dimensional table</a> lists
+        1,380 mm between mounting holes for a 1,500 mm housing. Those dimensions locate the brackets.
+        Ask for the active emitter span separately, check both edges at maximum web movement and
+        confirm the final mounting drawing before fabrication.
       </p>
       <p>
-        It also means we will tell you when something is not worth building, or when the problem is a mounting
-        position rather than a product. A supplier who agrees to everything is not being helpful.
+        For a moving web, compare the <a href="/blog/ionizing-bar-line-speed-travel-time#web-travel-time">travel time at two speeds</a>.
+        Use a <a href="/guides/what-is-an-ionizing-bar#moving-film-check">moving-film trial</a> to check the actual charge at the critical station.
+        For a bench or enclosure, use the <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">measurement worksheet</a> to compare blower test conditions.
       </p>
 
       <h2>Common questions</h2>
@@ -175,14 +155,11 @@ const faqItems = [
       </div>
 
       <div class="mf-cta">
-        <h2>Send us the application</h2>
+        <h2>Already have a model in mind?</h2>
+        <p>Include the model, quantity and delivery requirement. For a replacement bar, give the existing dimensions and mounting arrangement.</p>
         <p>
-          Material, width, line speed and the problem you are seeing. We will come back with a specification,
-          not a catalogue.
-        </p>
-        <p>
-          <a class="send-cta" href="/contact">Request a quotation &rarr;</a>
-          <a class="send-alt" href="/products/static-eliminator">See the bar range &rarr;</a>
+          <a class="send-cta" href="/contact?type=quote">Request a quotation &rarr;</a>
+          <a class="send-alt" href="/products/static-eliminator">See the equipment range &rarr;</a>
         </p>
       </div>
     </div>
@@ -199,6 +176,7 @@ const faqItems = [
       background: #f2f6f9; border-left: 3px solid var(--brand-deep);
       padding: 18px 20px; border-radius: 0 8px 8px 0; margin: 0 0 26px;
     }
+    #quotation { scroll-margin-top: 110px; }
     .mf-body h2 { font-size: 1.42rem; font-weight: 700; color: var(--navy); margin: 32px 0 12px; letter-spacing: -.01em; }
     .mf-body p { font-size: 16px; line-height: 1.78; color: #3d4a54; margin: 0 0 15px; }
     .mf-body a { color: var(--brand-deep); }

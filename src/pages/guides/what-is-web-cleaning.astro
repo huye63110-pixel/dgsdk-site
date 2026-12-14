@@ -7,7 +7,7 @@ const canonical = 'https://www.dg-sdk.com/guides/what-is-web-cleaning';
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Article', '@id': `${canonical}#article`, headline: 'What Is Web Cleaning? Methods and Equipment Selection', description, url: canonical, mainEntityOfPage: canonical, datePublished: '2026-09-12', dateModified: '2026-09-12', inLanguage: 'en-US', image: 'https://www.dg-sdk.com/assets/img/cleaning-machine/roll-chip-cleaner.jpg', author: { '@type': 'Organization', name: 'DGSDK / Shidike', url: 'https://www.dg-sdk.com' }, publisher: { '@type': 'Organization', name: 'Shidike', url: 'https://www.dg-sdk.com' } },
+    { '@type': 'Article', '@id': `${canonical}#article`, headline: 'What Is Web Cleaning? Methods and Equipment Selection', description, url: canonical, mainEntityOfPage: canonical, datePublished: '2026-09-12', dateModified: '2026-12-14', inLanguage: 'en-US', image: 'https://www.dg-sdk.com/assets/img/cleaning-machine/roll-chip-cleaner.jpg', author: { '@type': 'Organization', name: 'DGSDK / Shidike', url: 'https://www.dg-sdk.com' }, publisher: { '@type': 'Organization', name: 'Shidike', url: 'https://www.dg-sdk.com' } },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.dg-sdk.com' },
       { '@type': 'ListItem', position: 2, name: 'Guides', item: 'https://www.dg-sdk.com/guides' },
@@ -18,8 +18,9 @@ const structuredData = {
 ---
 
 <Layout title={title} description={description} canonical={canonical} image="/assets/img/cleaning-machine/roll-chip-cleaner.jpg">
+  <link slot="head" rel="stylesheet" href="/css/equipment-hero.css" />
   <section
-    class="products-hero"
+    class="products-hero equipment-hero"
     style="background: linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.18)), url('/assets/img/static-eliminator/banner-bg.jpg') center/cover no-repeat; background-attachment: fixed; background-image: linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.18)), image-set(url('/assets/img/static-eliminator/banner-bg.webp') type('image/webp'), url('/assets/img/static-eliminator/banner-bg.jpg') type('image/jpeg'));">
     <div class="container products-hero-inner">
       <span class="products-hero-kicker" data-aos="fade-down" data-aos-duration="600">Surface Cleaning Guide</span>
@@ -48,9 +49,9 @@ const structuredData = {
           <thead><tr style="background:#f5c400;color:#111;"><th scope="col" style="text-align:left;padding:10px 14px;">Method</th><th scope="col" style="text-align:left;padding:10px 14px;">Surface contact</th><th scope="col" style="text-align:left;padding:10px 14px;">How particles are handled</th><th scope="col" style="text-align:left;padding:10px 14px;">What to evaluate</th></tr></thead>
           <tbody>
             <tr><td><strong>Elastomer roller contact cleaning</strong></td><td>Cleaning roller touches the material.</td><td>Particles transfer to the cleaning roller, then to an adhesive collection roll.</td><td>Surface compatibility, roller material, contact settings, and collection-roll use.</td></tr>
-            <tr><td><strong>Brush and vacuum cleaning</strong></td><td>Contact where the brush touches the material.</td><td>Brush action loosens debris; extraction carries it to a collector.</td><td>Brush marks, wear, particle loading, and extraction capacity.</td></tr>
-            <tr><td><strong>Non-contact air and vacuum cleaning</strong></td><td>Cleaning head operates with clearance from the surface.</td><td>Airflow dislodges particles and extraction captures them; ionization can assist.</td><td>Head clearance, web stability, airflow, ducting, and filtration.</td></tr>
-            <tr><td><strong>Ionization alone</strong></td><td>No mechanical surface contact.</td><td>Reduces charge and electrostatic attraction; does not collect the particles.</td><td>Neutralization at the working distance and line speed, plus a removal method.</td></tr>
+            <tr><td><strong>Brush and vacuum cleaning</strong></td><td>Contact where the brush touches the material.</td><td>Brushes loosen debris for extraction into a collector.</td><td>Brush marks, wear, particle loading, and extraction capacity.</td></tr>
+            <tr><td><strong>Non-contact air and vacuum cleaning</strong></td><td>Cleaning head operates with clearance from the surface.</td><td>Airflow dislodges particles for extraction. Ionization can assist.</td><td>Head clearance, web stability, airflow, ducting, and filtration.</td></tr>
+            <tr><td><strong>Ionization alone</strong></td><td>No mechanical surface contact.</td><td>Can reduce electrostatic attraction. A separate method must collect the particles.</td><td>Neutralization at the working distance and line speed, plus a removal method.</td></tr>
           </tbody>
         </table>
       </div>
@@ -64,16 +65,20 @@ const structuredData = {
         <li><strong>Smooth material that tolerates roller contact.</strong> Evaluate elastomer cleaning for loose particles on film, foil, or laminates. Check both particle pickup and the surface after contact.</li>
         <li><strong>A surface that must remain untouched.</strong> Evaluate a non-contact cleaning head with controlled clearance and extraction. Establish how the web will be supported through the cleaning zone.</li>
         <li><strong>A material that sheds a large volume of debris.</strong> Assess extraction or a combination of bulk-particle removal and a finishing cleaner. A heavily loaded adhesive collection roll may need frequent renewal.</li>
-        <li><strong>Thin, flexible, or low-tension material.</strong> Review roller adhesion, wrap risk, stretch, and support. Increasing tack is not automatically a better solution; compare sample results using suitable rollers.</li>
+        <li><strong>Thin, flexible, or low-tension material.</strong> Review roller adhesion, wrap risk, stretch, and support. Compare approved roller grades on representative samples and check for new surface marks.</li>
         <li><strong>Individual boards or sheets.</strong> Select a board or sheet transport system. For PCBs, supply overall thickness, copper specification, surface finish, and any raised features separately.</li>
       </ul>
       <h3>Web tension matters even with non-contact cleaning</h3>
       <p>Head clearance must remain controlled while the material moves. Record the operating tension, unsupported spans, support rollers, and proposed web path when requesting a recommendation. Verify stable transport and clearance at the intended line speed during the cleaning trial.</p>
 
       <h2 id="integration">A cleaning head is one part of a web cleaning system</h2>
-      <p>A typical process sequence is <strong>unwind → clean and collect particles → print, coat, or laminate → rewind or cut</strong>. This describes a production line; it does not mean a cleaning-machine quotation includes unwinders, rewinders, tension control, or the downstream process.</p>
+      <p>A typical process sequence is <strong>unwind → clean and collect particles → print, coat, or laminate → rewind or cut</strong>. Check which equipment the line already provides. Confirm who supplies the unwind, tension controls, cleaning head, collector and rewind or cutting station.</p>
+      <h3>Should the system clean one face or both?</h3>
+      <p>For film entering a laminator, trace the bonding face from the liner peel to the laminating nip. If only that face has a particle limit, start with a single-sided trial. Check whether the reverse face can touch a support roller without marking. If both faces have limits, inspect each separately and ask how the second cleaning step will protect the first face.</p>
+      <p>For a roller proposal, use the <a href="/products/cleaning-machine/contact-cleaning-machine#web-cleaning-system">contact cleaner integration checklist</a> to review the surfaces each roller touches. A sheet sample can reveal marking. A continuous run is needed to check tracking under tension.</p>
+      <h3>What to compare in web cleaning system quotations</h3>
       <ol>
-        <li><strong>Material and production range.</strong> Specify material and coating, minimum and maximum width, thickness, normal and maximum speed, operating tension, and the number of faces to clean.</li>
+        <li><strong>Material and production range.</strong> Specify the coating on each face, minimum and maximum width, thickness, normal and peak line speed, and operating tension.</li>
         <li><strong>Web path and mechanical access.</strong> Share a drawing showing direction, free spans, support rollers, mounting space, threading access, and splices. Include the opening needed for cleaning and consumable changes.</li>
         <li><strong>Utilities and particle collection.</strong> Define power and any air requirements. For extraction, include the head, duct route, filter or collector, and service access in the equipment scope.</li>
         <li><strong>Controls and delivery scope.</strong> Agree start and stop behavior, speed coordination, fault signals, and line interfaces. List which frames, guards, transport components, and commissioning services are included.</li>
@@ -81,21 +86,25 @@ const structuredData = {
       <p>Locate cleaning close to the operation that needs the clean surface, then review downstream rollers and handling for possible recontamination. If static is part of the problem, select ionization for its position in the process. See our <a href="/guides/what-is-an-ionizing-bar">ionizing bar guide</a>.</p>
 
       <h2 id="validation">How to test and maintain cleaning performance</h2>
-      <p>A removal percentage is only useful alongside a defined test. Agree the particle size bands, sampling area, inspection method, and acceptable surface condition before a sample trial. Use equivalent before-and-after samples and include checks across the working width.</p>
+      <p>Before the trial, agree on the largest acceptable count in each particle size band, the inspection area, the permitted surface marks and the point where the next process needs a clean surface. Record a result for each required face at both edges and the center.</p>
+      <h3>Check the web at three locations</h3>
+      <p>For a lamination line, compare the film before cleaning, at the cleaner exit and immediately before lamination. Track the same film section where the inspection method allows. If sampling disturbs the surface, identify the matched sections and record how you selected them.</p>
       <div class="spec-table-wrap table-responsive" style="margin:24px 0;" role="region" aria-label="Cleaning trial record" tabindex="0">
         <table class="spec-table">
-          <caption>Information to include in a cleaning trial record</caption>
-          <thead><tr style="background:#f5c400;color:#111;"><th scope="col" style="text-align:left;padding:10px 14px;">Record</th><th scope="col" style="text-align:left;padding:10px 14px;">Why it matters</th></tr></thead>
+          <caption>Trial checklist for each film face and speed setting</caption>
+          <thead><tr style="background:#f5c400;color:#111;"><th scope="col" style="text-align:left;padding:10px 14px;">Check</th><th scope="col" style="text-align:left;padding:10px 14px;">What to record and compare</th></tr></thead>
           <tbody>
-            <tr><td><strong>Substrate, coating, and contamination</strong></td><td>Connects the result to a defined material and particle population.</td></tr>
-            <tr><td><strong>Speed, tension, support, and settings</strong></td><td>Shows whether the test represents normal production conditions.</td></tr>
-            <tr><td><strong>Particle counts and inspection method</strong></td><td>Makes before-and-after comparisons repeatable within the stated detection limits.</td></tr>
-            <tr><td><strong>Surface and handling observations</strong></td><td>Checks for marks, coating transfer, wrinkles, or unstable transport as well as particle removal.</td></tr>
-            <tr><td><strong>Roller or filter condition</strong></td><td>Distinguishes a fresh-consumable result from performance during a production run.</td></tr>
+            <tr><th scope="row">Before cleaning</th><td>Record the roll, section, coating and starting count by size band. Use the same inspection method and area at all three locations.</td></tr>
+            <tr><th scope="row">Cleaner exit</th><td>Check the remaining particles and any new marks, wrinkles or coating transfer. Record the roller settings or head clearance.</td></tr>
+            <tr><th scope="row">Laminator infeed</th><td>Compare the count with the exit reading and the agreed limit. Record intervening roller contact, liner changes and stops.</td></tr>
+            <tr><th scope="row">Particle collection</th><td>Check transfer to the adhesive roll or collection by the extraction system. Record roll loading or filter condition and time since service.</td></tr>
+            <tr><th scope="row">Continuous operation</th><td>Repeat at normal and peak operating speeds within the approved range. Log speed, tension, tracking and any interruption for consumable changes.</td></tr>
           </tbody>
         </table>
       </div>
-      <p>Measure residual material charge separately, with a consistent instrument position and geometry. Particle removal and charge reduction are different results. Repeat the trial after relevant changes to material, speed, cleaning settings, or consumables.</p>
+      <p><strong>If counts are already high at the exit,</strong> check the incoming load, removal settings and collection path. For roller systems, trace <a href="/blog/cleaning-roller-adhesive-roll-particle-transfer">how particles reach the adhesive roll</a>.</p>
+      <p><strong>If the exit meets the limit but the infeed fails,</strong> verify that the readings cover comparable sections. Review downstream contact and exposure using the <a href="/blog/film-cleanliness-before-lamination#section-traceability">film handover record</a> before changing the cleaner. The two readings alone cannot identify the contamination source.</p>
+      <p>Measure residual charge separately with a consistent instrument position and geometry. Base acceptance on the agreed particle and finish limits at the required process point, together with stable transport through the trial.</p>
       <h3>Include consumables in the operating plan</h3>
       <p>For contact rollers, specify the cleaning-roller material and compatible adhesive collection rolls, then plan how the collection surface is renewed. For brush or extraction systems, include brush inspection and filter servicing. Follow the selected machine's maintenance instructions and adjust inspection frequency to actual contamination and performance.</p>
       <p>Compare operating cost using measured roll consumption, service time, filter use, and required utilities. A universal replacement interval or assumed defect-reduction percentage will not describe every line.</p>
@@ -133,5 +142,5 @@ const structuredData = {
     </div>
   </section>
 
-  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
 </Layout>
