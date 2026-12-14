@@ -34,7 +34,7 @@ const barProducts = [
     url: canonical + '/st-f-series', image: base + '/assets/img/static-eliminator/st-f.jpg',
     img: '/assets/img/static-eliminator/st-f',
     desc: 'The speed model. Pulsed DC with the Hibweer L.C.C. system, which stops generating negative ions while it makes positive ones and vice versa — giving very strong balance control and a rated 2.5 times the neutralizing speed of a conventional bar. Choose it when the material moves too fast for a standard bar to keep up. Ion balance ±100 V, 6.5 kV DC pulse.',
-    specs: ['Rated 2.5× a conventional bar', 'Ion balance ±100 V', '6.5 kV DC pulse', '30–1000 mm']
+    specs: ['Ion balance ±100 V', '6.5 kV DC pulse', '30–1000 mm', 'For high-speed lines']
   },
 ];
 const blowerProducts = [
@@ -56,7 +56,7 @@ const blowerProducts = [
     name: 'ST104A Horizontal Ion Blower', slug: 'st-104a', cat: 'Ionizing Blowers', code: 'ST104A',
     url: canonical + '/st-104a', image: base + '/assets/img/static-eliminator/st-104a.jpg',
     img: '/assets/img/static-eliminator/st-104a',
-    desc: 'The ST104A pushes air horizontally across a 60 × 120 cm zone at 70 to 120 CFM, roughly double the coverage of the desktop unit, with ion balance held at 0 V ±10 V. Suited to a two-operator bench, a packing station, or the open side of a conveyor.',
+    desc: 'The ST104A pushes air horizontally across a 60 × 120 cm zone at 70 to 120 CFM, for a larger work area than the desktop unit, with ion balance held at 0 V ±10 V. Suited to a two-operator bench, a packing station, or the open side of a conveyor.',
     specs: ['70–120 CFM', 'Ion balance 0 V ±10 V', '60 × 120 cm', '5.8 kg']
   },
   {
@@ -88,16 +88,17 @@ const sheetProducts = [
     specs: ['0.05–3 mm', '99.9 % rated removal', '0–70 m/min', '350 W']
   },
   {
-    name: 'SMT Inline Cleaner', slug: 'smt-cleaner', cat: 'Sheet & Board', code: 'SMT600',
+    name: 'Inline PCB Cleaner for SMT', slug: 'smt-cleaner', cat: 'Sheet & Board', code: 'SMT600',
     url: canonical + '/smt-cleaner', image: base + '/assets/img/cleaning-machine/smt-cleaner.jpg',
     img: '/assets/img/cleaning-machine/smt-cleaner',
-    specs: ['Dual-sided rollers', 'Integrated static elimination', 'Quick-change window', '220 V / 50 Hz']
+    specs: ['50–600 mm cleaning width', '0–45 m/min conveyor speed', 'Single or double sided', 'Conveyor bypass']
   },
   {
-    name: 'PCB Surface Cleaner', slug: 'pcb-cleaner', cat: 'Sheet & Board', code: 'STXF',
+    name: 'PCB Surface Cleaner', slug: 'pcb-cleaner', cat: 'Sheet & Board', code: null,
+    note: 'Loose particles on rigid boards',
     url: canonical + '/pcb-cleaner', image: base + '/assets/img/cleaning-machine/pcb-cleaner.jpg',
     img: '/assets/img/cleaning-machine/pcb-cleaner',
-    specs: ['0.05–2 mm', '99.9 % rated removal', '0–20 m/min', 'Static <50 V']
+    specs: ['Upper and lower rollers', 'Adhesive paper rolls', 'Integrated static control']
   },
   {
     name: 'PCB Vertical Cleaner', slug: 'pcb-vertical-cleaner', cat: 'Sheet & Board', code: 'STC-640',

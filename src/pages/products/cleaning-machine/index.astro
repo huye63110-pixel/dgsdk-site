@@ -5,10 +5,20 @@ import { sheetProducts, webProducts } from '../../../data/products.js';
 const base = 'https://www.dg-sdk.com';
 const canonical = base + '/products/cleaning-machine';
 const allCleaningProducts = [...sheetProducts, ...webProducts];
+const title = 'Dry PCB Cleaning Equipment, FPC & Film Cleaners';
+const description = 'Compare dry PCB cleaning equipment for bare boards before solder paste printing, plus FPC and film cleaners. Choose by process stage, contact method and width.';
 const faqItems = [
   {
+    question: 'Can a dry PCB cleaner remove flux after soldering?',
+    answer: 'Dry rollers collect loose particles such as dust and fibres on bare boards. Flux residue after soldering requires a separate process selected for the flux, assembly and cleanliness requirement. Keep freshly printed solder paste and populated boards out of the roller path.'
+  },
+  {
+    question: 'Which dimensions should I check for a PCB cleaning machine?',
+    answer: 'Send the smallest and largest board outline, thickness, usable edge clearance and the width to be cleaned. The SMT600 lists a cleaning width of 50–600 mm. On the STXF640 and STXF760, the 640 mm and 760 mm figures refer to adhesive paper roll width. Confirm the board size and transport limits for the selected machine.'
+  },
+  {
     question: 'How does contact cleaning actually work?',
-    answer: 'An elastomer roller runs against the surface and lifts loose particles off it. Those particles transfer onto an adhesive paper roll, which winds them away permanently rather than redistributing them. That is the difference from an air knife or a brush: both move contamination around, and a contact cleaner removes it from the line.'
+    answer: 'The cleaning roller touches the board or film and picks up loose particles. An adhesive paper roll takes the particles from the roller. Check both the cleaned face and the reverse side of a sample for marks before choosing roller tack and pressure.'
   },
   {
     question: 'Which belt will my material need?',
@@ -22,26 +32,24 @@ const faqItems = [
 
   {
     question: 'What are the consumables and how often do they change?',
-    answer: 'Two per machine: the elastomer cleaning roller, and the adhesive paper roll that takes particles off it. The paper is supplied as two rolls — one upper, one lower — with a 3.0 inch core, 20 m per roll, 800 D tack and knife-free changeover. Rollers and rolls pull out on a drawer mechanism, so a change does not mean dismantling the machine.'
+    answer: 'The cleaning roller and adhesive paper are the main consumables on a roller machine. Inspect the paper for particle loading and the roller for wear or loss of pickup. Set the change interval from the point at which your sample checks show a drop in cleaning performance. Confirm the roll dimensions for your machine.'
   },
   {
     question: 'What material thickness and width can be cleaned?',
-    answer: 'Thickness from 0.022 mm up to 6 mm depending on configuration, effective width to 1500 mm, and length unrestricted on continuous material. The roller gap is adjustable from 0.1 to 6.0 mm with a one-touch mechanism and a digital readout, so one machine covers a range of thicknesses rather than a single one.'
+    answer: 'Check the thickness range and cleaning width on the model page. For example, a rigid board and a thin optical film of the same width can require different support, roller gap and pressure. Send the minimum and maximum thickness with the usable width and the transport format.'
   },
   {
     question: 'Do I need static control as well as cleaning?',
-    answer: 'Yes, on almost every application. A charged surface pulls particles back out of the air within seconds of leaving the machine, so cleaning without neutralizing solves half the problem. The standard build is two ST-G ionizing bars made to the width of the machine. The ST-E is specified on wide machines where balance has to hold across the full span, and the ST-F where line speed is high. Some machines are also built with ST104A blowers mounted low on both sides.',
-    answerHtml: 'Yes, on almost every application. A charged surface pulls particles back out of the air within seconds of leaving the machine, so cleaning without neutralizing solves half the problem. The standard build is two <a href="/products/static-eliminator/st-g-series">ST-G ionizing bars</a> made to the width of the machine. The <a href="/products/static-eliminator/st-e-series">ST-E</a> is specified on wide machines where balance has to hold across the full span, and the <a href="/products/static-eliminator/st-f-series">ST-F</a> where line speed is high. Some machines are also built with <a href="/products/static-eliminator/st-104a">ST104A blowers</a> mounted low on both sides.'
+    answer: 'Check charge and particle counts at the cleaner exit and again just before the next operation. If a charged sheet picks up fresh dust during transfer, compare the same run with ionization at the separation point. If particles remain at the exit, check pickup, paper loading and contact pressure first.'
   },
   {
     question: 'What is the difference between an adhesive roller and a brush machine?',
-    answer: 'An elastomer roller runs against the surface and lifts the particle onto an adhesive collection roll — it takes off what is stuck, not just what is loose, and it is what most board and sheet applications use. A brush machine agitates the particle free instead and an extraction system carries it to a separate collector, so no tack is pressed onto the working face. Both touch the material: a brush cleaner is still a contact process, and a magnetic levitation transport does not change that either — it changes how the material is carried, not what meets the surface. Classify a machine by what touches the material during cleaning, and check the actual cleaning interface, including any optional brushes or supporting surfaces.'
+    answer: 'A roller lifts particles by tack and transfers them to adhesive paper. A brush loosens particles for vacuum collection. Both methods touch the surface. If a coating is sensitive to tack, test a brush for scuffing and inspect the finish under the same lighting before and after the pass.'
   }
 ];
 ---
 
-<Layout title="Dry Surface Cleaning Machines for PCB, FPC and Film | Shidike"
-  description="Dry surface cleaning machines for PCB, FPC and film, built to your sample: adhesive roller, or brush and vacuum. Belt, roller tack, roller gap and the static package are chosen from your material — 0.022 to 6 mm thick, to 1500 mm wide.">
+<Layout title={`${title} | Shidike`} description={description}>
 
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
@@ -54,9 +62,9 @@ const faqItems = [
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Dry Surface Cleaning Machines for PCB, FPC and Film',
+    name: title,
     url: canonical,
-    description: 'Dry surface cleaning machines for boards, sheets and films, using adhesive rollers or brush-and-vacuum cleaning. Handling format and any web-line integration are confirmed for the application in the quotation.',
+    description,
     mainEntity: {
       '@type': 'ItemList',
       numberOfItems: allCleaningProducts.length,
@@ -83,11 +91,11 @@ const faqItems = [
     style="background: linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.18)), url('/assets/img/cleaning-machine/web-cleaning-line.jpg') center/cover no-repeat; background-attachment: fixed; background-image: linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.18)), image-set(url('/assets/img/cleaning-machine/web-cleaning-line.webp') type('image/webp'), url('/assets/img/cleaning-machine/web-cleaning-line.jpg') type('image/jpeg'));"
   >
     <div class="container products-hero-inner">
-      <span class="products-hero-kicker" data-aos="fade-down" data-aos-duration="600">Second Product Line</span>
+      <span class="products-hero-kicker" data-aos="fade-down" data-aos-duration="600">Dry surface cleaning</span>
       <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">Dry Surface Cleaning Machines for PCB, FPC and Film</h1>
       <p data-aos="fade-up" data-aos-duration="700" data-aos-delay="200">
-        Professional industrial cleaning solutions for PCB, FPC, polarizer,
-        backlight, optical film, SMT, LCM, and other precision manufacturing applications.
+        Remove loose dust and fibres from bare boards before solder paste printing or from film before lamination.
+        Choose a machine by the surface you can touch and the way the material travels.
       </p>
     </div>
   </section>
@@ -121,8 +129,8 @@ const faqItems = [
       <div class="products-main">
         <section class="pl-group" id="types">
           <div class="pl-group-head">
-            <h2>Start Here: Adhesive Roller or Brush</h2>
-            <p>Every machine we build is one of these two, configured to your material. There is no standard model to order from &mdash; width, belt, roller, gap and single or double sided are all set from your sample. If you are not sure which method your surface tolerates, <a href="/guides/what-is-web-cleaning">what is web cleaning</a> classifies them by what actually touches the material.</p>
+            <h2>Adhesive Roller or Brush and Vacuum?</h2>
+            <p>For <a href="#sheet">PCBs and individual sheets</a>, test roller pickup and check for marks on both faces. For <a href="#web">film</a>, check how the material tracks under tension. If the surface cannot tolerate tack, try a brush on a sample first. Brush fibres still touch the surface.</p>
           </div>
           <div class="pcard-grid">
             <a href="/products/cleaning-machine/contact-cleaning-machine" class="pcard">
@@ -137,7 +145,7 @@ const faqItems = [
                 <ul class="pcard-specs">
                   <li>50&ndash;1340 mm, built to material</li>
                   <li>0.05&ndash;3 mm thickness</li>
-                  <li>Up to 70 m/min &middot; 99.9 % rated removal</li>
+                  <li>Up to 70 m/min</li>
                   <li>3 belt types &middot; 3 roller materials</li>
                 </ul>
                 <span class="pcard-cta"><span class="pcard-arrow">&rarr;</span>View product</span>
@@ -154,8 +162,8 @@ const faqItems = [
                 <p class="pcard-name">Fibre brushes free the particles and a 2200 m&sup3;/h vacuum carries them away. Nothing tacky touches the working face.</p>
                 <ul class="pcard-specs">
                   <li>750 mm cleaning width</li>
-                  <li>Static held under 100 V</li>
-                  <li>0&ndash;45 m/min &middot; 99.9 % rated removal</li>
+                  <li>Integrated static control</li>
+                  <li>0&ndash;45 m/min</li>
                   <li>Separate Toray-cartridge collector</li>
                 </ul>
                 <span class="pcard-cta"><span class="pcard-arrow">&rarr;</span>View product</span>
@@ -168,8 +176,8 @@ const faqItems = [
 
         <section class="pl-group" id="sheet">
           <div class="pl-group-head">
-            <h2>Built for Sheet &amp; Board</h2>
-            <p>Contact machines we have built for discrete boards and sheets. Each is the same process configured differently &mdash; belt, roller gap and roller tack set from the sample.</p>
+            <h2>PCB Cleaning Equipment and Sheet Cleaners</h2>
+            <p>For bare boards between the loader and the solder paste printer, start with the <a href="/products/cleaning-machine/smt-cleaner">SMT600 inline PCB cleaning machine</a>. For dust on rigid panels during fabrication, see the <a href="/products/cleaning-machine/pcb-cleaner">PCB surface cleaner</a>. If the residue appears after soldering, check <a href="/blog/dry-pcb-cleaning-vs-flux-removal">how flux removal differs from dry cleaning</a> before choosing equipment.</p>
           </div>
           <div class="pcard-grid">
             {sheetProducts.map(item => (
@@ -193,7 +201,7 @@ const faqItems = [
         <section class="pl-group" id="web">
           <div class="pl-group-head">
             <h2>Film Cleaning Configurations</h2>
-            <p>Contact machines configured for film and thin sheet. What a given build handles &mdash; sheet fed, roll fed, or both &mdash; is set from your material, and the web path, tension control, controls, extraction and any unwind or rewind stands are confirmed in the quotation rather than assumed. <a href="/guides/what-is-web-cleaning#integration">Where a cleaning head sits in a line</a> sets out what else a web line needs around it.</p>
+            <p>For cut sheets, check support and surface marking on the thinnest sample. For a continuous roll, send the web path, width, tension and line speed. Use the <a href="/guides/what-is-web-cleaning#integration">web cleaning integration guide</a> to identify which rollers, controls and unwind or rewind equipment the quotation needs to cover.</p>
           </div>
           <div class="pcard-grid">
             {webProducts.map(item => (
@@ -252,7 +260,7 @@ const faqItems = [
   <section class="related-categories-section">
     <div class="container">
       <h2 class="related-cat-title">Next: Static Eliminators &amp; Ionizing Bars</h2>
-      <p class="related-cat-desc">Cleaning a charged surface does not hold — the charge pulls particles back out of the air within seconds. Most machines ship with two ST-G bars fitted.</p>
+      <p class="related-cat-desc">Dust returning between the cleaner and the next station? Check surface charge where the board or film separates from the roller.</p>
       <div class="related-cat-grid">
         <a href="/products/static-eliminator" class="related-cat-card">
           <picture><source srcset="/assets/img/static-eliminator/st-g.webp" type="image/webp" /><img src="/assets/img/static-eliminator/st-g.jpg" alt="Shidike anti static bars and ionizing air blowers" loading="lazy" /></picture>
@@ -267,9 +275,8 @@ const faqItems = [
     <div class="container">
       <h2>What to send for a machine recommendation</h2>
       <p>
-        There is no catalogue model that fits a line. Every machine is <strong>built to the sample
-        you send us</strong> — the belt, the roller tack, the gap and the static package are all
-        chosen from your material. Send these and we will specify all four:
+        Tell us what is on the surface and which process comes next. A photo of the defect and
+        your inspection criteria help us choose a trial setup. Include these details with your sample.
       </p>
       <ul class="send-list">
         <li>A sample of your material, and its thickness</li>
@@ -285,7 +292,7 @@ const faqItems = [
         {faqItems.map(item => (
           <details class="faq-item">
             <summary><h3 class="faq-question">{item.question}</h3></summary>
-            <p class="faq-answer" set:html={item.answerHtml || item.answer} />
+            <p class="faq-answer">{item.answer}</p>
           </details>
         ))}
       </div>

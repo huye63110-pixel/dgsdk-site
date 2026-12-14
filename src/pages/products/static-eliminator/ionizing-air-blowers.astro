@@ -157,7 +157,7 @@ const schema = {
             </tbody>
           </table>
         </div>
-        <p class="small">These are selected points from the product pages, not a controlled comparison between models. Use the complete distance tables and confirm repeatable measurements across your target area.</p>
+        <p class="small">Test conditions vary by model and position. At 900 mm, the ST1200 recorded 2.5 s for negative decay at the centre and 3.3 s on the left. Check both polarities wherever you handle parts.</p>
         </section>
 
         <section class="pl-group" id="installation" aria-labelledby="installation-heading">
@@ -172,7 +172,7 @@ const schema = {
         <h3>Verify an ESD ionizer fan at the point of use</h3>
         <p>Use a charged plate monitor to evaluate positive and negative decay time and offset voltage. Record the distance, fan setting, test positions, plate setup, temperature and humidity so later checks use the same conditions. Confirm actual material charge separately using a suitable field meter and its specified measurement geometry.</p>
         <p>Set acceptance limits for the components and process being protected. A blower complements grounding, wrist straps and other controls; it does not establish a complete ESD control program by itself.</p>
-        <p class="small">Technical background: <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/">EOS/ESD Association — ionization and ESD controls</a>. For a practical test checklist, see <a href="/guides/what-is-an-ionizing-bar">the ionizing bar guide</a>.</p>
+        <p class="small">Use the <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">ionizer comparison worksheet</a> to record test conditions and results. For background on ionization and ESD controls, see the <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/">EOS/ESD Association guide</a>.</p>
 
         <h3>When an ionizing bar or a cleaner is the better fit</h3>
         <p>For a moving film or sheet passing a fixed point, compare <a href={`${category}#bars`}>ST-G, ST-E and ST-F ionizing bars</a>. A bar can follow the substrate width without adding a bench fan to the machine. Choose by mounting space, line speed and the available time to neutralize charge.</p>
@@ -186,7 +186,7 @@ const schema = {
     <div class="container">
       <h2>Match a blower to your process</h2>
       <p>Send a photo or layout, target area, material, outlet-to-target distance, cycle time and power supply. Include measured charge and required decay or balance limits when available.</p>
-      <p><a class="send-cta" href="/contact">Request a model recommendation →</a></p>
+      <p><a class="send-cta" href="/contact?type=selection&amp;product=Ionizing%20Air%20Blowers">Request a model recommendation →</a></p>
       <h2>Ionizing blower questions</h2>
       <div class="faq-list">
         {faqs.map(faq => (

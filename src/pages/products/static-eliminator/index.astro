@@ -5,75 +5,52 @@ import { barProducts, blowerProducts } from '../../../data/products.js';
 const base = 'https://www.dg-sdk.com';
 const canonical = base + '/products/static-eliminator';
 const allStaticProducts = [...barProducts, ...blowerProducts];
+const title = 'Industrial Static Eliminators, Ionizing Bars & Blowers';
+const description = 'Compare ST-G, ST-E and ST-F ionizing bars for moving film and assembly lines, or choose an ionizing air blower by work area, airflow and test distance.';
 const faqItems = [
   {
-    question: 'What is an anti static bar?',
-    answer: 'An anti static bar — also called an ionizing bar, ionizer bar, static eliminator bar, static control bar, or ionising bar in British English — removes static electricity from material surfaces by delivering balanced positive and negative ions. Grounding drains static charges from conductors; an anti static bar is what you use on insulators such as plastic film, polarizer sheets, PCB laminate, packaging webs, and moulded parts that cannot be grounded directly.'
+    question: 'What is an anti-static bar?',
+    answer: 'An anti-static bar, also called an ionizing bar, delivers positive and negative air ions along a row of emitters. On a converting line, a common mounting point is just after the film peels away from a roller, where the newly exposed surface can carry charge.'
   },
   {
-    question: 'How does a static eliminator work?',
-    answer: 'A static eliminator applies high voltage to a row of emitter points, ionizing the surrounding air by corona discharge. Positive and negative ions drift toward the oppositely charged surface until its voltage falls toward zero. The process is self-limiting: once the surface reaches neutral, ion uptake stops. Shidike bars are rated 6.5 kV pulse output at 12 W. How that pulse is applied differs by series — pulsed AC on the ST-G, pulsed DC on the ST-E and the ST-F — and ion balance is ±50 V on the ST-G, the tightest in the range.'
+    question: 'Should I use a bar or an ionizing air blower on an assembly line?',
+    answer: 'Follow the part through one cycle. If each panel passes the same open point on a conveyor, a bar can span the panel there. If an operator turns the part in a fixture, check whether a blower can reach each exposed face without disturbing the work. Test behind obstructions as well as in front of the outlet.'
   },
   {
-    question: 'What is an industrial static eliminator?',
-    answer: 'An industrial static eliminator generates balanced positive and negative ions that neutralize electrostatic charge on insulating materials and production surfaces that cannot be grounded directly.'
+    question: 'How do I size a bar for a wide web?',
+    answer: 'Measure the charged width and include the sideways movement of the web. Check the active emitter span against both extreme positions. The overall housing length and the active span can differ. Include mounting clearance and the distance from the emitter points to the web in your drawing.'
   },
   {
-    question: 'When should I use an ionizing bar instead of an ion blower?',
-    answer: 'Use an ionizing bar for wide or continuously moving targets such as conveyors, films, sheets, and web lines. Use an ion blower or fan when ionized airflow must reach a workstation, enclosure, or target positioned farther away.'
+    question: 'What does the 6.5 kV rating mean?',
+    answer: 'The three bar series use a 24 V DC supply. The 6.5 kV rating refers to the output at the emitters. The ST-G uses pulsed AC, while the ST-E and ST-F use pulsed DC. Ion balance describes the offset measured on a test plate. Check the residual charge on your material separately.'
   },
   {
-    question: 'What information is needed to select an ionizing bar?',
-    answer: 'Provide the material, charged area width, line speed, installation distance, measured voltage, available mounting space, environment, and required machine-control signals.'
+    question: 'How close should the bar be to the material?',
+    answer: 'The ST-G, ST-E and ST-F list a 30–1000 mm working distance. Check the available gap over the full range of material movement. At the proposed position, verify charge at the centre and both edges downstream at production speed. Decay time depends on the test setup and distance.'
   },
   {
-    question: 'How are ionizing bars maintained?',
-    answer: 'Inspect and clean emitter points at intervals based on the contamination level, confirm grounding, and verify neutralization performance with a suitable static field meter or charged plate monitor.'
+    question: 'Do these static eliminators need compressed air?',
+    answer: 'The ST-G, ST-E and ST-F bars can operate without compressed air. The four blowers shown here use built-in fans. For a bench, check that the airflow reaches the work without moving light parts.'
   },
   {
-    question: 'What is the difference between an anti static bar and an ionizing bar?',
-    answer: 'There is no difference. Anti static bar, ionizing bar, ionizer bar, static eliminator bar, and static control bar all describe the same device. Regional and industry habit decides which term is used.'
-  },
-  {
-    question: 'What voltage does an anti static bar output?',
-    answer: 'Shidike bars are rated 6.5 kV pulse output, generated inside the bar from a DC 24 V supply at 12 W — that figure is the high voltage reaching the emitter pins, not the supply you wire up. How the pulse is applied differs by series: pulsed AC on the ST-G, pulsed DC on the ST-E and the ST-F. Ion balance is a separate figure — ±50 V on the ST-G, ±80 V on the ST-E, ±100 V on the ST-F — and it describes the offset of the bar itself, not the residual surface voltage left on your material, which your process defines.'
-  },
-  {
-    question: 'How close should an anti static bar be mounted to the material?',
-    answer: 'Anywhere from 30 mm to 1000 mm — the same working range on all three bar series. Closer mounting speeds up neutralization; the 1 m upper limit is what lets one bar cover a gantry or an overhead position where a closer mount is impossible.'
-  },
-  {
-    question: 'Can an anti static bar be used in a cleanroom?',
-    answer: 'Yes. Bar-type static eliminators are used in display, optical film, semiconductor, and PCB cleanrooms. Confirm the required cleanliness class and the mounting method before selecting a model.'
-  },
-  {
-    question: 'Does static control equipment need compressed air?',
-    answer: 'The ST-G, ST-E and ST-F bars operate without compressed air. Air-assisted models are available where the target sits beyond the 1 m working range.'
-  },
-  {
-    question: 'Which industries use anti static bars and ionizing air blowers?',
-    answer: 'Electronics, PCB and SMT assembly; optical film, polarizer, LCD, OLED and display manufacturing; packaging, printing, labelling and converting lines; plastics, injection moulding and rubber processing; and textile, nonwoven, lithium battery and photovoltaic production. Any process handling an insulating material at speed will build a charge that has to be neutralized.'
-  },
-  {
-    question: 'Do anti static bars prevent electrostatic discharge damage?',
-    answer: 'Yes. Uncontrolled electrostatic discharge damages components on SMT and PCB assembly lines, and electrostatic attraction pulls dust back onto surfaces that have just been cleaned. Neutralizing the surface charge removes the cause of both. Verify the result with a static field meter or charged plate monitor rather than assuming it.'
-  },
-  {
-    question: 'What is the difference between an anti static blower and an ionizing bar?',
-    answer: 'An anti static blower carries ions to the target on moving air, so it reaches farther and suits workstations, enclosed machines, and irregular parts. An ionizing bar mounts close to the material and neutralizes across a fixed span, which suits conveyors, films, sheets, and web lines.'
+    question: 'Can an ionizing bar prevent ESD damage by itself?',
+    answer: 'No. Ionization helps neutralize charge on insulators such as plastic film. Keep personnel and conductive equipment grounded under your ESD control plan. Verify offset voltage and decay time at the point of use and check the actual material separately.'
   },
   {
     question: 'How much area does an ionizing air blower cover?',
-    answer: 'Shidike anti static blowers range from 45 to 360 CFM. The ST101A covers 40 by 60 cm at a workstation, the ST104A covers 60 by 120 cm, and the ST1200 covers 140 by 120 cm for wide lines. The ST-S200 mini ionizer reaches 150 to 450 mm.'
+    answer: 'The listed areas are 450 × 450 mm for the ST-S200, 40 × 60 cm for the ST101A, 60 × 120 cm for the ST104A and 140 × 120 cm for the ST1200. Use these dimensions to shortlist models. Check decay time at the farthest and most obstructed positions in the work area.'
+  },
+  {
+    question: 'How often should I check the emitters?',
+    answer: 'Record offset voltage and both decay polarities when the unit is commissioned. Repeat the checks under the same conditions. Use the results, local contamination and the maintenance instructions for your model to set inspection and cleaning intervals.'
   }
 ];
-
 ---
 
 <Layout
-  title="Industrial Static Eliminators, Ionizing Bars & Air Blowers | Shidike"
+  title={`${title} | Shidike`}
   image="/assets/img/static-eliminator/st-g.jpg"
-  description="Shidike anti static bars and ionizing air blowers. 6.5 kV pulse output, bar ion balance from ±50 V, 30–1000 mm working range, made to length up to 3 m."
+  description={description}
 >
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
@@ -86,9 +63,9 @@ const faqItems = [
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Industrial Static Eliminators and Ionizing Bars',
+    name: title,
     url: canonical,
-    description: 'Industrial ionizing bars, static eliminator bars, ionizer fans, and ionizing blowers for electrostatic control on production lines worldwide.',
+    description,
     mainEntity: {
       '@type': 'ItemList',
       numberOfItems: allStaticProducts.length,
@@ -116,10 +93,10 @@ const faqItems = [
     style="background: #edf4fb url('/assets/img/static-eliminator/static-eliminator-category-banner.webp') center/86% auto no-repeat; background-attachment: scroll;"
   >
     <div class="container products-hero-inner">
-      <span class="products-hero-kicker" data-aos="fade-down" data-aos-duration="600">Primary Product Line · Worldwide Supply</span>
+      <span class="products-hero-kicker" data-aos="fade-down" data-aos-duration="600">Static control for production lines</span>
       <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">Industrial Static Eliminators, Ionizing Bars and Air Blowers</h1>
       <p data-aos="fade-up" data-aos-duration="700" data-aos-delay="200">
-        Bar-type static eliminators rated 6.5 kV pulse output, bar ion balance from ±50 V over a 30–1000 mm working range, built to the length your line needs, plus ionizing air blowers for workstations and enclosed process areas.
+        Choose an ionizing bar to span moving film or boards. For parts held in a fixture or turned by hand, check whether an ionizing air blower can reach the charged surfaces.
       </p>
     </div>
   </section>
@@ -132,12 +109,12 @@ const faqItems = [
           <a class="finder-opt" href="#bars">
             <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="20" width="36" height="8" rx="1"/><path d="M12 28v6M20 28v6M28 28v6M36 28v6"/><path d="M4 40h40"/></svg>
             <span class="finder-opt-title">A moving web, film or conveyor</span>
-            <span class="finder-opt-sub">Ionizing Bars &amp; Static Eliminator Bars</span>
+            <span class="finder-opt-sub">Compare three ionizing bars</span>
           </a>
           <a class="finder-opt" href="#blowers">
             <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="12" width="28" height="20" rx="2"/><path d="M16 36v4M32 36v4M24 36v6"/><path d="M18 20h12M18 25h8"/></svg>
             <span class="finder-opt-title">A workstation, bench or enclosure</span>
-            <span class="finder-opt-sub">Ionizing Air Blowers &amp; Anti Static Blowers</span>
+            <span class="finder-opt-sub">Compare four ionizing air blowers</span>
           </a>
         </div>
       </div>
@@ -157,8 +134,9 @@ const faqItems = [
 
         <section class="pl-group" id="bars">
           <div class="pl-group-head">
-            <h2>Ionizing Bars &amp; Static Eliminator Bars</h2>
-            <p>An ionizing bar static eliminator mounts close to the material and neutralizes across a defined span &mdash; an ion bar, in the shorthand most lines use for them. For conveyors, films, sheets, and web lines.</p>
+            <h2>Ionizing Bars for Webs and Assembly Lines</h2>
+            <p>Start with the ST-G for the tightest listed ion balance (±50 V). For a wide web, check the ST-E across both edges and the centre. If the web moves quickly, evaluate the ST-F at full line speed.</p>
+            <p>Before selecting a length, mark the last roller where the film separates and the point where charge matters. Use the <a href="/blog/ionizing-bar-retrofit-planning">mounting checklist</a> and <a href="/blog/ionizing-bar-line-speed-travel-time">calculate the travel time</a> between those points.</p>
           </div>
           <div class="pcard-grid">
             {barProducts.map(item => (
@@ -181,8 +159,8 @@ const faqItems = [
 
         <section class="pl-group" id="blowers">
           <div class="pl-group-head">
-            <h2>Ionizing Air Blowers &amp; Anti Static Blowers</h2>
-            <p>Ions carried to the target on moving air, reaching farther than a bar. For workstations, enclosures, and irregular parts. The <a href="/products/static-eliminator/ionizing-air-blowers">ionizing air blowers</a> page compares the four models side by side and gives the decay figures with the distance each was measured at.</p>
+            <h2>Ionizing Air Blowers for Benches and Enclosures</h2>
+            <p>Consider the ST-S200 inside a machine or the ST101A for a single bench. For wider stations, check the ST104A and ST1200. <a href="/products/static-eliminator/ionizing-air-blowers#compare">Compare airflow, coverage and decay time</a> at the reported test distances before choosing a model.</p>
           </div>
           <div class="pcard-grid">
             {blowerProducts.map(item => (
@@ -234,11 +212,11 @@ const faqItems = [
   <section class="faq-tail">
     <div class="container">
       <h2>What to send for a model recommendation</h2>
-      <p>Bar length is made to order, so a recommendation needs the real process &mdash; and on most lines the answer is an industrial static control system rather than one bar: a bar at each point where the material separates, sized to the width, plus <a href="/products/static-eliminator/ionizing-air-blowers">a blower</a> where a bar cannot be fitted. Send these and Shidike will return the models, bar lengths, mounting positions and unit count:</p>
+      <p>Send a drawing or photo showing where charge builds up and where you need it controlled. If you have a test report, include the measurement conditions from the <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">ionizer comparison worksheet</a>.</p>
       <ul class="send-list">
         <li>Material and target width</li>
-        <li>Line speed</li>
-        <li>Measured surface voltage, or the problem you are seeing</li>
+        <li>Line speed or time available at the workstation</li>
+        <li>Problem observed, measured surface voltage and required limit</li>
         <li>Ionizer-to-target distance and available mounting space</li>
         <li>Required PLC, alarm, or machine-control signals</li>
       </ul>
@@ -346,6 +324,7 @@ const faqItems = [
     .pl-group + .pl-group { margin-top: 56px; }
     .pl-group-head { padding-bottom: 16px; border-bottom: 1px solid var(--hairline); }
     .pl-group-head h2 { margin: 0 0 8px; font-size: 1.85rem; letter-spacing: -0.015em; }
+    .pl-group-head p + p { margin-top: 10px; }
     .pl-group-head p { margin: 0; font-size: 16px; color: var(--ink-muted); max-width: 66ch; }
 
     .pcard-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 26px; }

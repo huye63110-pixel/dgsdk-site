@@ -5,8 +5,8 @@ import Layout from '../../layouts/Layout.astro';
 <Layout title="ESD Control Products: Anti-Static Buyer's Guide | Shidike"
   description="Guide to ESD control products: ionizers, static eliminators, ion blowers, and anti-static equipment for electronics manufacturing, PCB production, and display manufacturing.">
   <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.dg-sdk.com"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.dg-sdk.com/guides"}, {"@type": "ListItem", "position": 3, "name": "ESD Control Products Buyer's Guide", "item": "https://www.dg-sdk.com/guides/esd-control-products"}]})} />
-  <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "Article", "headline": "ESD Control Products Buyer's Guide", "description": "Which ESD control products suit which application: ionizing bars, ion blowers and ion fans, selection criteria and verification.", "url": "https://www.dg-sdk.com/guides/esd-control-products", "image": "https://www.dg-sdk.com/assets/img/guides/esd-products-fan.jpg", "datePublished": "2026-05-26", "dateModified": "2026-09-27", "author": {"@type": "Organization", "name": "Shidike", "url": "https://www.dg-sdk.com"}, "publisher": {"@type": "Organization", "name": "Shidike", "legalName": "Dongguan Shidike Intelligent Equipment Co., Ltd."}, "mainEntityOfPage": "https://www.dg-sdk.com/guides/esd-control-products", "inLanguage": "en"})} />
-  <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between grounding and ionization?", "acceptedAnswer": {"@type": "Answer", "text": "Grounding drains charge from conductive objects by connecting them to a common point ground. Ionization neutralizes charge on insulating surfaces that cannot be grounded. Both are necessary in a complete ESD control program because most production environments contain a mix of conductive equipment and insulating materials. Grounding alone cannot protect plastic films, PCB substrates, or glass panels from ESD damage."}}, {"@type": "Question", "name": "How often do I need to clean ionizer emitter points?", "acceptedAnswer": {"@type": "Answer", "text": "Cleaning intervals depend on the environment. In standard factory conditions, monthly to quarterly cleaning maintains rated ion output. In dusty or oil-mist environments, weekly inspection and cleaning as needed is the standard practice. In cleanroom environments, three to six months between cleanings is typical because airborne contamination levels are lower. Intelligent ionizing bars with contamination indicators remove guesswork by alerting operators when cleaning is due before output falls below acceptable levels."}}, {"@type": "Question", "name": "Can one ionizing bar protect a full production line?", "acceptedAnswer": {"@type": "Answer", "text": "A single ionizing bar covers the material width at one point in the process. Most production lines need more than one — a bar at each critical process step where charge causes problems. Shidike bars are made to order from 300 mm to 3 m, cut to the charged width of your material rather than supplied in catalogue lengths, so one bar spans the full width at each of those points."}}]})} />
+  <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "Article", "headline": "ESD Control Products Buyer's Guide", "description": "Which ESD control products suit which application: ionizing bars, ion blowers and ion fans, selection criteria and verification.", "url": "https://www.dg-sdk.com/guides/esd-control-products", "image": "https://www.dg-sdk.com/assets/img/guides/esd-products-fan.jpg", "datePublished": "2026-05-26", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "Shidike", "url": "https://www.dg-sdk.com"}, "publisher": {"@type": "Organization", "name": "Shidike", "legalName": "Dongguan Shidike Intelligent Equipment Co., Ltd."}, "mainEntityOfPage": "https://www.dg-sdk.com/guides/esd-control-products", "inLanguage": "en"})} />
+  <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between grounding and ionization?", "acceptedAnswer": {"@type": "Answer", "text": "Grounding gives charge a path away from conductors. On insulating film, charge can stay where it formed. Ionization supplies ions through the air to reduce that charge. Keep personnel and equipment grounding in place."}}, {"@type": "Question", "name": "How often do I need to clean ionizer emitter points?", "acceptedAnswer": {"@type": "Answer", "text": "Follow the maintenance instructions for the model. Record contamination, offset voltage and decay under the same conditions at each inspection. Use the trend to set a cleaning interval for that location."}}, {"@type": "Question", "name": "Can one ionizing bar protect a full production line?", "acceptedAnswer": {"@type": "Answer", "text": "A bar acts at a specific point. Measure again after each separation or contact that could recharge the material. Use those readings to decide whether to move the bar or add another one."}}]})} />
   <section
     class="products-hero"
     style="background: linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.18)), url('/assets/img/static-eliminator/bg-2.jpg') center/cover no-repeat; background-attachment: fixed;">
@@ -14,9 +14,8 @@ import Layout from '../../layouts/Layout.astro';
       <span class="products-hero-kicker" data-aos="fade-down" data-aos-duration="600">ESD Control Guide</span>
       <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">ESD Control Products Buyer's Guide</h1>
       <p>
-        Choosing the right ESD control products depends on your substrate type, line configuration,
-        and static control requirements. This guide covers the main categories of anti-static equipment
-        and how to select the right solution for your production environment.
+        Start with the surface that holds charge. Ground conductors and personnel, then check
+        where an ionizing bar or blower can reach the insulating material before the next operation.
       </p>
     </div>
   </section>
@@ -32,7 +31,7 @@ import Layout from '../../layouts/Layout.astro';
         A complete ESD control program combines ionizers, grounding equipment, ESD-safe packaging, and monitoring systems. Each element targets a specific failure mode. Ionizers neutralize surface charge on insulating materials. Grounding systems connect conductors to a common point ground so charge drains safely. Monitoring tools confirm that both are working within specification at all times.
       </p>
       <p>
-        This guide focuses on ionizers — devices that generate ions to neutralize surface charge on materials that cannot be grounded, including PCB substrates, optical films, and plastic components. Ionizers are the most critical static control devices in electronics and display manufacturing. Selecting the right type requires understanding your application, environment, and process speed.
+        Trace the material from the point where charge develops to the step where it causes trouble. A sheet may pick up charge when a liner peels away, lose some of it under an ionizer and pick up fresh charge at the next roller. Measure at each point before deciding where to intervene.
       </p>
 
       <picture>
@@ -44,21 +43,21 @@ import Layout from '../../layouts/Layout.astro';
 
       <h3>Ionizing Bars (Static Eliminator Bars)</h3>
       <p>
-        An ionizing bar is the most common static control device for production lines. It mounts above conveyor lines or process equipment and neutralizes charge continuously as material passes underneath. Each emitter point generates ions that remove electrical charge from ESD-sensitive substrates at line speed. Ionizing bars are the default choice for high-throughput environments where material moves continuously.
+        Use an ionizing bar when each sheet or length of film crosses the same open span. Check that the active emitter span covers the charged area even when the web wanders to one side.
       </p>
       <p>
-        AC ionizing bars are simple and cost-effective. They suit general production lines where moderate ion balance is acceptable. Steady-state DC ionizing bars deliver better ion balance and lower ozone output. They are well suited to cleanroom and optical manufacturing environments. Pulse DC ionizing bars achieve the highest balance accuracy and fastest response. Engineers prefer them for high-speed electronics and display lines where charge neutralization must keep pace with fast-moving substrates.
+        Pulsed AC and pulsed DC describe how a bar drives its emitters. To compare performance, ask for decay times for both polarities and the offset voltage measured at the proposed distance. Check that the supplier used the same starting and ending voltages for each test.
       </p>
       <p>
-        Key selection criteria include effective length, emitter spacing, working distance, and ion balance. Shidike's <a href="/products/static-eliminator/st-g-series">ST-G series</a> and <a href="/products/static-eliminator/st-f-series">ST-F series</a> ionizing bars include intelligent monitoring with alarm output, so production teams detect emitter degradation before it affects yield on critical lines.
+        For example, the <a href="/products/static-eliminator/st-g-series">ST-G</a> uses pulsed AC and lists ±50 V ion balance. The pulsed DC <a href="/products/static-eliminator/st-f-series">ST-F</a> lists ±100 V. Neither figure predicts the charge left on moving film.
       </p>
 
       <h3>Ion Blowers and Ion Fans</h3>
       <p>
-        Ion blowers direct ionized air over a target area using a built-in fan. They deliver ESD protection at operator workstations and focused process points where mounting a bar-type ionizer is impractical. Selection depends on coverage area, blowing distance, and acceptable noise level for the work environment.
+        Use an ionizing air blower when air can carry ions to a part that changes position on a bench or sits inside a machine. Check around fixtures for blocked areas. At the fan speed needed to reach the far side, check whether the air moves light parts or disrupts inspection.
       </p>
       <p>
-        Compact desktop models such as the <a href="/products/static-eliminator/st-101a">ST101A</a> and <a href="/products/static-eliminator/st-s200">ST-S200</a> provide localized protection at assembly and inspection stations. They protect operators and components during manual handling steps without requiring permanent infrastructure. Larger horizontal models like the <a href="/products/static-eliminator/st-1200">ST1200</a> and <a href="/products/static-eliminator/st-104a">ST104A</a> cover wider areas and serve open production environments. Ion blowers are the preferred anti-static equipment for applications that require portable charge neutralization that teams can reposition between tasks.
+        Start with the <a href="/products/static-eliminator/st-101a">ST101A</a> for one bench or the <a href="/products/static-eliminator/st-s200">ST-S200</a> for a compact enclosure. For a wider station, <a href="/products/static-eliminator/ionizing-air-blowers#compare">compare the four blowers by coverage and test distance</a>. Keep personnel grounding in place.
       </p>
 
       <picture>
@@ -76,69 +75,68 @@ import Layout from '../../layouts/Layout.astro';
 
       <h3>PCB and SMT Manufacturing</h3>
       <p>
-        PCB and SMT manufacturing demands anti-static equipment at incoming inspection, component placement, soldering, and final inspection stages. Ionizing bars neutralize board surfaces before each process step. This reduces the risk of charge-induced damage to sensitive ICs and passive components. ESD damage is often latent — the device passes testing but fails in the field after cumulative stress. Grounding stations, wrist strap testing, and a bonded common point ground complement ionizers throughout the entire production flow.
+        At an SMT station, identify which items are conductive and which insulating items must remain near exposed components. Check the board carrier and packaging as well as the board itself. At a manual station, repeat the measurement with the part in its usual fixture.
       </p>
       <p>
-        Operators at SMT lines wear wrist straps connected to a common point ground at every workstation where they handle bare boards or placed assemblies. Continuous monitors installed at wrist strap jacks verify that operator grounding stays within resistance limits throughout the shift without requiring manual testing. This combination of ionization and monitored grounding provides the most complete ESD protection in a high-mix SMT environment.
+        Keep personnel grounding and verification in the station procedure. If the issue is loose particles on bare boards, ionization alone cannot collect them. For the step just before paste printing, see the <a href="/products/cleaning-machine/smt-cleaner">SMT600 inline PCB cleaner</a>.
       </p>
 
       <h3>Display and Optical Film Manufacturing</h3>
       <p>
-        Display and optical film manufacturing presents some of the highest static charge levels in any industrial process. Polarizer films, diffusion sheets, and glass panels accumulate strong electrical charge at conveyor speed. Those charged surfaces attract airborne particles before cleaning steps, creating visible defects in the finished display. Ionizing bars spanning the full conveyor width provide continuous charge neutralization and reduce panel rejection rates caused by particle contamination.
+        Measure charge just after protective film removal and again before lamination. Check the centre and both edges. A good reading at one point can hide an untreated strip at the far side of the panel.
       </p>
       <p>
-        Display lines require pulse DC ionizing bars because the substrates move at high conveyor speeds and the residual charge target is tight — often below ±20V on finished glass panels. Intelligent ionizers with real-time balance monitoring alert operators when emitter performance drops. Furthermore, mounting height and bar length must match the exact conveyor width to avoid untreated edges that carry charge into the lamination zone.
+        Agree on the allowable reading, instrument and measurement position with the process owner. Repeat the check at the highest planned line speed and record any change in dust pickup at the lamination station.
       </p>
 
       <h3>Printing and Packaging</h3>
       <p>
-        Printing and packaging lines generate significant surface charge as high-speed paper and film move through the press or converting machine. Static discharge causes sheet misfeeding, ink adhesion failures, and operator shocks that interrupt production. Ionizing bars at the infeed and outfeed positions neutralize charge before it disrupts the process. Operators benefit from reduced handling shocks during roll changes and jam clearance.
+        For a misfeeding sheet, check charge as the sheet leaves the stack and again at the feeder. Compare the same stock at normal press speed before and after ionization. Record both charge and misfeeds so you can distinguish a static effect from a mechanical feed problem.
       </p>
 
       <h3>Plastics Manufacturing</h3>
       <p>
-        Plastics manufacturing introduces charge at the demolding stage, where plastic injection-molded parts carry high surface charges after exiting the mold. Those charged surfaces attract airborne dust and create surface defects that fail cosmetic inspection. Ion blowers directed at parts as they exit the mold remove charge before inspection or packaging. A static eliminator at the mold exit delivers a cost-effective quality improvement without changes to the mold tool or process parameters.
+        On a moulded part, check exposed faces and recessed areas after demoulding. A fixture can shield a recess from the airflow even when the flat face responds well. Repeat the check in the position used for inspection or packing.
       </p>
 
       <h3>Semiconductor and Cleanroom Manufacturing</h3>
       <p>
-        Semiconductor and cleanroom manufacturing requires the most demanding ESD control products in any industry. Bare die and packaged ICs at advanced process nodes are sensitive to discharge events of 100–200V — voltages well below human perception. A single undetected ESD event can cause latent damage that passes functional testing but causes field failures weeks after shipment. Cleanroom-rated ionizing bars with low ozone output and sealed emitter assemblies meet both ESD performance and clean air requirements. Regular balance verification with calibrated charged plate monitors is standard practice in semiconductor assembly environments.
+        Use the device sensitivity and process requirements for your own facility. Confirm cleanliness, airflow and maintenance requirements before specifying an ionizer. Check performance with extraction running and guards in their normal positions.
       </p>
 
       <h2>Selecting ESD Control Products: Key Criteria</h2>
       <p>
-        Working distance is the gap between the ionizer and the charged surface. Ionizing bars typically work within 25–150 mm, while ion blowers cover 200–600 mm using directional airflow. Mismatched working distance reduces ion balance and leaves residual charge on the substrate. Confirming this dimension before selecting equipment prevents specification errors and costly reinstallation.
+        Measure the gap from the emitters or blower outlet to the charged surface. Compare the distance with the actual test setup. The ST-S200 lists a decay result at 150 mm, while the ST1200 reports several positions out to 900 mm. Use the <a href="/products/static-eliminator/ionizing-air-blowers#installation">blower installation checks</a> to plan measurements across the work area.
       </p>
       <p>
-        Coverage width determines bar length for conveyor applications. Ionizing bars must span the full material width to prevent untreated edges from carrying charge into downstream processes. Standard lengths range from 150 mm to over 2,000 mm. Manufacturers supply custom lengths for wide-format display glass and film applications that exceed standard catalog dimensions.
+        Measure the working width and allow room for brackets and service access. Confirm the active span and overall housing length on the installation drawing.
       </p>
       <p>
-        Line speed directly affects which ionizer technology fits the process. Faster conveyors require shorter ionizer response times. Pulse DC ionizing bars with rapid ion generation and high balance accuracy are the preferred choice for lines running at high speed. Closer placement to the target surface also reduces response time requirements when changing ionizer technology is not practical.
+        At 60 m/min a web travels 0.5 m in half a second. At 120 m/min it covers that distance in a quarter of a second. This is the time between two points on the line. Only part of that path may receive ions. <a href="/blog/ionizing-bar-line-speed-travel-time">Calculate the travel time for your layout</a> and verify charge downstream.
       </p>
       <p>
-        Environment shapes both the ionizer technology and the housing specification. Cleanroom environments require low-ozone DC ionizers to maintain air quality standards. Corrosive processing environments need sealed or coated emitter assemblies to prevent accelerated degradation. Moreover, production-critical lines benefit from ionizers with built-in performance monitoring and alarm output that alerts operators when emitter degradation reduces ion output below specification.
+        For a cleanroom or corrosive environment, request evidence for the proposed housing, emissions and cleaning procedure. Confirm what a monitoring output actually detects and how your control system will respond.
       </p>
 
       <h2>ESD Control Monitoring and Verification</h2>
       <p>
-        Anti-static equipment requires regular verification to confirm it performs within specification. Periodic balance testing with a charged plate monitor measures ionizer offset voltage — the key metric for ion balance — and identifies units that drift outside acceptable limits before they cause yield loss. Scheduling this test at defined intervals, rather than waiting for visible failures, maintains consistent ESD protection across the production floor.
+        Use a charged plate monitor to record decay in both polarities and offset voltage. Record the distance, air settings and positions using the <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">ionizer comparison worksheet</a>. Use a suitable field meter to check the actual material separately.
       </p>
       <p>
-        Scheduled emitter point inspection and cleaning maintain ion output as emitters accumulate surface contamination in production environments. Contaminated emitters produce fewer ions, reduce balance performance, and increase the risk of undetected ESD exposure on sensitive substrates. Wrist strap and footwear testing at each shift start verifies that personnel grounding remains effective. Continuous monitors at wrist strap jacks verify resistance limits automatically and alert supervisors when a strap falls out of specification during the shift.
+        Save a baseline when the installation is accepted. If results change, check for emitter contamination, blocked airflow and changes to the mount or nearby equipment. Repeat the original measurements after maintenance.
       </p>
       <p>
-        A structured monitoring program detects failures before they cause yield loss and ensures that ESD control products deliver consistent protection over time. Ionizers with integrated alarm output simplify compliance by generating real-time alerts. This reduces dependence on manual inspection schedules and gives quality teams auditable performance records for process certification.
+        An alarm may detect a discharge fault without detecting a shift in balance at the workpiece. Record the alarm function alongside the measurements your team still needs to make.
       </p>
       <p>
-        Continuous monitors installed at operator wrist strap connection points verify resistance automatically throughout each shift. When a strap cord breaks or a connection loosens, the continuous monitor alerts the operator immediately rather than waiting for the next manual test. This type of real-time grounding verification is the standard in high-reliability electronics manufacturing where latent ESD failures carry significant warranty and recall costs.
+        Track personnel grounding separately under your ESD control program. See the <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-2-principles-of-esd-control/">EOS/ESD Association principles of ESD control</a> for the roles of grounding and ionization.
       </p>
 
 
       <h2>Shidike Static Eliminator Specifications</h2>
       <p>
-        Ionizing bar performance is decided by four numbers: ion balance, output voltage, working range and
-        the length the bar can be built to. These are the figures for the three Shidike bar series, all of
-        which run from a DC 24 V supply at 12 W with the high voltage generated inside the bar.
+        Compare the catalogue ratings below, then verify the installation on your line.
+        All three bars run from a 24 V DC supply at 12 W.
       </p>
       <div style="overflow-x:auto;margin:0 0 22px;">
         <table style="width:100%;border-collapse:collapse;font-size:14.5px;">
@@ -157,30 +155,28 @@ import Layout from '../../layouts/Layout.astro';
               <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;"><strong>&plusmn;50 V</strong></td>
               <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">6.5 kV pulse (pulsed AC)</td>
               <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">30&ndash;1000 mm</td>
-              <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Default choice; tightest balance in the range</td>
+              <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Tightest listed balance of these bars</td>
             </tr>
             <tr>
               <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;"><a href="/products/static-eliminator/st-e-series">ST-E</a></td>
               <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">&plusmn;80 V</td>
               <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">6.5 kV DC pulse</td>
               <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">30&ndash;1000 mm</td>
-              <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Wide or long spans, where ordinary bars drift</td>
+              <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Wide webs and long spans</td>
             </tr>
             <tr>
               <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;"><a href="/products/static-eliminator/st-f-series">ST-F</a></td>
               <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">&plusmn;100 V</td>
               <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">6.5 kV DC pulse</td>
               <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">30&ndash;1000 mm</td>
-              <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">High line speed; neutralizes 2.5&times; faster</td>
+              <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">High line speeds</td>
             </tr>
           </tbody>
         </table>
       </div>
       <p>
-        Bar length is made to order from 300 mm to 3 m, and the mounting pitch follows the bar length directly:
-        <strong>P = L &minus; 120 mm</strong>, so a 1500 mm bar mounts on 1380 mm centres. Static decay time is
-        1 s, no compressed air is required inside the 1 m working range, and abnormal discharge raises an alarm
-        and cuts the high voltage automatically.
+        The ST-G catalogue lists a 1 s decay time without giving the test distance or voltage endpoints.
+        Request those conditions before applying the figure to a specific mounting position.
       </p>
       <p>
         The output voltage figure is explained in <a href="/guides/ionizing-bar-voltage-output">ionizing bar voltage output</a>. For workstations, benches and enclosed areas that a bar cannot reach, ionizing air blowers cover
@@ -193,28 +189,28 @@ import Layout from '../../layouts/Layout.astro';
 
       <h3>What is the difference between grounding and ionization?</h3>
       <p>
-        Grounding drains charge from conductive objects by connecting them to a common point ground. Ionization neutralizes charge on insulating surfaces that cannot be grounded. Both are necessary in a complete ESD control program because most production environments contain a mix of conductive equipment and insulating materials. Grounding alone cannot protect plastic films, PCB substrates, or glass panels from ESD damage.
+        Grounding gives charge a path away from conductors. On insulating film, charge can stay where it formed. Ionization supplies ions through the air to reduce that charge. Keep personnel and equipment grounding in place.
       </p>
 
       <h3>How often do I need to clean ionizer emitter points?</h3>
       <p>
-        Cleaning intervals depend on the environment. In standard factory conditions, monthly to quarterly cleaning maintains rated ion output. In dusty or oil-mist environments, weekly inspection and cleaning as needed is the standard practice. In cleanroom environments, three to six months between cleanings is typical because airborne contamination levels are lower. Intelligent ionizing bars with contamination indicators remove guesswork by alerting operators when cleaning is due before output falls below acceptable levels.
+        Follow the maintenance instructions for the model. Record contamination, offset voltage and decay under the same conditions at each inspection. Use the trend to set a cleaning interval for that location.
       </p>
 
       <h3>Can one ionizing bar protect a full production line?</h3>
       <p>
-        A single ionizing bar covers the material width at one point in the process. Most production lines need more than one — a bar at each critical process step where charge causes problems. Shidike bars are made to order from 300 mm to 3 m, cut to the charged width of your material rather than supplied in catalogue lengths, so one bar spans the full width at each of those points.
+        A bar acts at a specific point. Measure again after each separation or contact that could recharge the material. Use those readings to decide whether to move the bar or add another one.
       </p>
 
       <h2>Shidike ESD Control Product Range</h2>
       <p>
-        Shidike manufactures a complete range of <a href="/products/static-eliminator">industrial static elimination products</a> for electronics, display, and industrial manufacturing. The <a href="/products/static-eliminator/st-g-series">ST-G Intelligent Static Elimination Bar</a> is an intelligent ionizing bar with balance monitoring and alarm output for production-critical lines. The <a href="/products/static-eliminator/st-e-series">ST-E Intelligent Ionizing Bar</a> holds ion balance at ±80 V across wide or long spans. The <a href="/products/static-eliminator/st-f-series">ST-F Intelligent Ionizing Bar</a> is rated at 2.5 times the neutralizing speed of a conventional bar, at ±100 V, for high line speeds.
+        For moving material, <a href="/products/static-eliminator#bars">compare the three ionizing bars</a> by charged width, mounting distance and available treatment time.
       </p>
       <p>
-        For workstation and localized applications, the <a href="/products/static-eliminator/st-s200">ST-S200 Mini Ionizer Fan</a> provides compact desktop ionization at assembly and inspection stations. The <a href="/products/static-eliminator/st-101a">ST101A Desktop Ion Fan</a> serves assembly and inspection areas with quiet, focused ion output. The <a href="/products/static-eliminator/st-104a">ST104A Horizontal Ion Blower</a> covers wider areas at larger workstations, and the <a href="/products/static-eliminator/st-1200">ST1200 Horizontal Ion Fan</a> delivers wide-area electrostatic control for open industrial workstation environments.
+        For benches and enclosures, <a href="/products/static-eliminator/ionizing-air-blowers#compare">compare ionizing air blowers</a> by airflow, footprint and decay at each test position.
       </p>
       <p>
-        <a href="/contact">Contact us</a> with your application details to receive a product recommendation and technical support for your ESD control requirements.
+        <a href="/contact?type=selection&amp;product=ESD%20Control">Request a model recommendation</a> with your work area, process speed and measured charge.
       </p>
 
     </div>

@@ -64,7 +64,7 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
           </li>
           <li>
             <h3>Several blowers are being used to cover one area</h3>
-            <p>Two or three units mounted in a row leave gaps between their coverage and multiply the wiring, the mounting and the maintenance. One wide unit does not.</p>
+            <p>A single wide blower reduces the number of mounting points and power connections. Check the airflow at both sides of the line, especially near guards.</p>
           </li>
           <li>
             <h3>The material charges faster than the air can reach it</h3>
@@ -77,10 +77,7 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
         <h2>How It Works</h2>
         <p>Corona discharge produces positive and negative ions along the full 1280 mm length, and the fan carries them across a 140 × 120 cm area. Airflow adjusts from 150 to 360 CFM, drawing 40 to 80 W, with ion balance held at 0 V ±10 V.</p>
         <p>
-          The process is self-limiting: once a surface reaches neutral it stops taking up ions. What decides
-          whether it works in practice is whether the airflow actually reaches the charged surface &mdash; which
-          is why coverage area, not ion output, is the figure to size a blower on. Verify the result with a
-          static field meter rather than assuming it.
+          For wide workpieces, check whether fixtures block airflow to one side. Measure charge on the material across the full width under normal operating conditions.
         </p>
       </section>
 
@@ -109,7 +106,7 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
 
       <section class="detail-block pd-section">
         <h2>Decay Time &mdash; Measured</h2>
-        <p>Measured decay times at three positions along the 1280 mm body, for both positive and negative charge. Even at the ends of a unit this long, decay stays within about 0.4 seconds of the centre at 900 mm.</p>
+        <p>At 900 mm, negative decay took 3.3 s on the left, 2.5 s at the centre and 2.9 s on the right. A centre reading alone would miss the 0.8 s difference on the left.</p>
         <div class="spec-table-wrap">
           <table class="decay-table">
             <thead>
@@ -126,15 +123,14 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
           </table>
         </div>
         <p class="decay-note">Charge decay measured from 1 kV to 100 V, unit running on 110/220 V, ambient 22 &deg;C.</p>
-        <p>Negative charge consistently takes slightly longer to clear than positive — about 0.2 seconds at 300 mm, widening to roughly 0.5 seconds at 900 mm. Size the mounting height on the slower of the two figures, not the faster.</p>
+        <p>Compare the longest decay time at the intended distance with the time available on the line. Check both polarities at each critical position after installation.</p>
       </section>
 
 
       <div class="pd-mid-cta">
         <p>
           <strong>Not sure the ST1200 is the right size?</strong>
-          Send the area you need to cover, what the material is and the measured surface voltage &mdash;
-          we will come back with a model and a mounting position.
+          Send the line width, mounting height and time available for charge decay. Include any limits for the outer edges.
         </p>
         <button class="quote-btn" type="button">Ask an Engineer</button>
       </div>
@@ -161,17 +157,10 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
       <section class="detail-block pd-section">
         <h2>Bar or Blower, and Which Blower</h2>
         <p>
-          Use an <a href="/products/static-eliminator">ionizing bar</a> when the material moves past a fixed
-          point &mdash; off a roller, out of a tool, off a stack. A bar mounted at that point neutralizes faster
-          and holds a tighter balance, and is cut to the exact width of the material. Use a blower when the
-          charge sits on a fixed area, or when there is no way to mount a bar within its 1 m working range.
+          For film peeling from a roller, consider an <a href="/products/static-eliminator#bars">ionizing bar</a> across the peel point. The ST1200 suits a wide handling area where charge can build up at several points.
         </p>
         <p>
-          Between the blowers it is a question of area:
-          <a href="/products/static-eliminator/st-s200">ST-S200</a> 450 &times; 450 mm to build into a machine,
-          <a href="/products/static-eliminator/st-101a">ST101A</a> 40 &times; 60 cm for one position,
-          <a href="/products/static-eliminator/st-104a">ST104A</a> 60 &times; 120 cm for a wider bench, and
-          <a href="/products/static-eliminator/st-1200">ST1200</a> 140 &times; 120 cm across a full line.
+          For a narrower station, consider the <a href="/products/static-eliminator/st-104a">ST104A</a>. <a href="/products/static-eliminator/ionizing-air-blowers#compare">Compare blower coverage and decay measurements</a> at the distance you can allow.
         </p>
       </section>
 
@@ -200,7 +189,7 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
           </details>
           <details class="faq-item">
             <summary><h3 class="faq-question">Should I use the ST1200 or ionizing bars?</h3></summary>
-            <p class="faq-answer">If the material moves past a fixed point — off a roller, out of a tool, off a stack — bars mounted at that point will be faster and tighter, and can be cut to the exact width. The ST1200 is for a wide area that has to be neutralized as a whole, or where bars cannot be mounted close enough.</p>
+            <p class="faq-answer">Consider the ST1200 for a wide handling area. For a web that separates from a roller, check whether a bar can span the web near the separation point.</p>
           </details>
           <details class="faq-item">
             <summary><h3 class="faq-question">ST101A, ST104A or ST1200?</h3></summary>
@@ -208,13 +197,13 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
           </details>
                   <details class="faq-item">
             <summary><h3 class="faq-question">How fast does the ST1200 neutralize?</h3></summary>
-            <p class="faq-answer">At the centre, 1 kV falls to 100 V in about 0.9 seconds at 300 mm, 1.6 seconds at 600 mm and 2.0 seconds at 900 mm for positive charge, tested at 22 °C. At the ends of the 1280 mm body the same measurement takes about 2.9 seconds at 900 mm.</p>
+            <p class="faq-answer">At 900 mm, decay from 1 kV to 100 V took 2.9 s, 2.0 s and 2.5 s for positive charge, reading left to right. Negative decay took 3.3 s, 2.5 s and 2.9 s at the same positions. The test temperature was 22 °C.</p>
           </details>
 </div>
         <div class="pd-mid-cta" style="margin-top:30px;">
           <p>
             <strong>Request a quote for the ST1200</strong>
-            Give us the area to cover, the material and the measured surface voltage.
+            Include the target width, mounting clearance and supply voltage for your line.
           </p>
           <button class="quote-btn" type="button">Request a Quote</button>
         </div>
@@ -325,7 +314,7 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
       "name": "Should I use the ST1200 or ionizing bars?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "If the material moves past a fixed point — off a roller, out of a tool, off a stack — bars mounted at that point will be faster and tighter, and can be cut to the exact width. The ST1200 is for a wide area that has to be neutralized as a whole, or where bars cannot be mounted close enough."
+        "text": "Consider the ST1200 for a wide handling area. For a web that separates from a roller, check whether a bar can span the web near the separation point."
       }
     },
     {
@@ -341,7 +330,7 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
       "name": "How fast does the ST1200 neutralize?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "At the centre, 1 kV falls to 100 V in about 0.9 seconds at 300 mm, 1.6 seconds at 600 mm and 2.0 seconds at 900 mm for positive charge, tested at 22 °C. At the ends of the 1280 mm body the same measurement takes about 2.9 seconds at 900 mm."
+        "text": "At 900 mm, decay from 1 kV to 100 V took 2.9 s, 2.0 s and 2.5 s for positive charge, reading left to right. Negative decay took 3.3 s, 2.5 s and 2.9 s at the same positions. The test temperature was 22 °C."
       }
     }
   ]
