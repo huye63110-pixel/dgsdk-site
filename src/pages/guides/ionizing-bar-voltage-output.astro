@@ -61,8 +61,9 @@ const faqItems = [
       acceptedAnswer:{'@type':'Answer',text:i.answer}}))
   })} />
 
+  <link slot="head" rel="stylesheet" href="/css/equipment-hero.css" />
   <section
-    class="products-hero"
+    class="products-hero equipment-hero"
     style="background: #edf4fb url('/assets/img/static-eliminator/static-eliminator-category-banner.webp') center/86% auto no-repeat; background-attachment: scroll;">
     <div class="container products-hero-inner">
       <span class="products-hero-kicker">Technical Guide</span>
@@ -194,6 +195,9 @@ const faqItems = [
     .table-wrap { overflow-x: auto; margin: 0 0 20px; }
     .vg-body table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
     .vg-body th, .vg-body td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+    @media (max-width: 600px) {
+      .vg-body :is(th, td) { padding: 9px 6px; font-size: 13.5px; line-height: 1.5; }
+    }
     .vg-body thead th { background: #f2f6f9; font-weight: 700; color: var(--navy); }
     .vg-body tbody th { width: 24%; font-weight: 700; color: var(--navy); background: #fafbfc; }
     .faq-list { display: flex; flex-direction: column; margin-top: 6px; border-top: 1px solid var(--hairline); }

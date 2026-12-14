@@ -95,6 +95,47 @@ const path = new URL(canonical).pathname;
     <link rel="stylesheet" href="/css/site-chrome.css" />
     <slot name="head" />
     <style is:global>
+      /* Keep article text clear of the screen edge while wide data stays in its table. */
+      @media (max-width: 800px) {
+        article.post .container.post-col {
+          padding-inline: clamp(16px, 5vw, 24px);
+          overflow-wrap: break-word;
+        }
+        article.post .post-body .table-wrap {
+          max-width: 100%;
+          overflow-x: auto;
+        }
+        article.post .post-body .table-wrap :is(th, td) {
+          padding: 9px 7px;
+          line-height: 1.45;
+        }
+      }
+
+      /* Each blower lists three or four test distances. Keep every column reachable. */
+      .product-detail-page .spec-table-wrap.decay-scroll {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+      @media (max-width: 767px) {
+        .product-detail-page .spec-table-wrap.decay-scroll {
+          padding-inline: 6px;
+        }
+        .product-detail-page .decay-scroll .decay-table :is(th, td) {
+          padding: 9px 4px;
+          font-size: 13px;
+          line-height: 1.4;
+          text-align: center;
+        }
+        .product-detail-page .decay-scroll .decay-table :is(th, td):first-child {
+          white-space: normal;
+          width: 31%;
+          text-align: left;
+        }
+        .product-detail-page .decay-scroll .decay-table th {
+          white-space: normal;
+        }
+      }
+
       /* Leave the narrow-screen form fields and range results unobstructed. */
       @media (max-width: 800px) {
         body:has(#ct-form, #fpc-selection) .floating-social.floating-top-only {

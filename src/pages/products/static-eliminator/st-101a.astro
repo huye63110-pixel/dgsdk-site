@@ -120,10 +120,10 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
       <section class="detail-block pd-section">
         <h2>Decay Time &mdash; Measured</h2>
         <p>Directly in front of the ST101A, positive decay took 1.2 s at 300 mm and 3.9 s at 900 mm. Check the distance to the part at the far side of the bench as well as the nearest one.</p>
-        <div class="spec-table-wrap">
+        <div class="spec-table-wrap decay-scroll" role="region" aria-label="ST101A decay measurements by distance" tabindex="0">
           <table class="decay-table">
             <thead>
-              <tr><th></th><th>300 mm</th><th>600 mm</th><th>900 mm</th></tr>
+              <tr><th>Reading</th><th>300 mm</th><th>600 mm</th><th>900 mm</th></tr>
             </thead>
             <tbody>
               <tr><td>Positive decay</td><td>1.2 s</td><td>2.5 s</td><td>3.9 s</td></tr>
