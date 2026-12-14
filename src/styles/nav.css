@@ -831,12 +831,12 @@ details.faq-item > summary:focus-visible {
 
 /* The product copy sits on light grey or white. Leave dark CTA panels,
    breadcrumbs, card links and action buttons on their own palettes. */
-.product-detail-page :is(.product-summary > p, .detail-block p, .detail-block li, .spec-table td) a:not([class]) {
+.product-detail-page :is(.product-summary > p, .detail-block p, .detail-block li, .spec-table td, .pd-further p) a:not([class]) {
   color: var(--brand-ink);
   text-decoration: underline;
   text-underline-offset: 0.16em;
 }
-.product-detail-page :is(.product-summary > p, .detail-block p, .detail-block li, .spec-table td) a:not([class]):is(:hover, :focus-visible) {
+.product-detail-page :is(.product-summary > p, .detail-block p, .detail-block li, .spec-table td, .pd-further p) a:not([class]):is(:hover, :focus-visible) {
   color: var(--navy);
   text-decoration-thickness: 2px;
 }

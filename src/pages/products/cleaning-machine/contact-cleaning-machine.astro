@@ -173,10 +173,10 @@ const faqItems = [
       <section class="detail-block pd-section">
         <h2 id="board-specifications">Board machine specifications</h2>
         <p class="pd-lede">Compare these two board configurations by material and process stage. Confirm the handling limits and cycle time on a representative sample.</p>
-        <div class="spec-table-wrap table-responsive" role="region" aria-label="ST-DT1340 and SMT600 board specifications" tabindex="0">
-          <table class="spec-table">
+        <div class="spec-table-wrap table-responsive board-models">
+          <table class="spec-table" aria-labelledby="board-specifications">
             <thead>
-              <tr><th>Parameter</th><th>ST-DT1340 (CCL)</th><th>SMT600 (SMT inline)</th></tr>
+              <tr><th scope="col">Parameter</th><th scope="col">ST-DT1340 (CCL)</th><th scope="col">SMT600 (SMT inline)</th></tr>
             </thead>
             <tbody>
               <tr><td>Cleaning arrangement</td><td>Double-sided, double-pass with 4 adhesive rollers and 2 paper rolls</td><td>Single or double sided</td></tr>
@@ -250,3 +250,44 @@ const faqItems = [
     </div>
   </section>
 </ProductLayout>
+
+<style>
+  /* Keep the shared column headers in the accessibility tree. On narrow
+     screens, show the model name next to every value in reading order. */
+  @media (max-width: 640px) {
+    .board-models thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .board-models table, .board-models tbody,
+    .board-models tr, .board-models .spec-table td {
+      display: block;
+      width: 100% !important;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .board-models .spec-table td {
+      padding: 10px 12px !important;
+      text-align: left;
+      background-color: white;
+    }
+    .board-models .spec-table td:first-child {
+      color: var(--navy);
+      background-color: var(--brand-wash);
+      font-weight: 700;
+    }
+    .board-models td::before {
+      display: block;
+      font-size: 13px;
+      color: var(--brand-ink);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .board-models td:nth-child(2)::before { content: 'ST-DT1340 (CCL)'; }
+    .board-models td:nth-child(3)::before { content: 'SMT600 (SMT inline)'; }
+  }
+</style>
