@@ -1,6 +1,61 @@
 {
   "redirects": [
     {
+      "source": "/ar/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ar/productscleaning-machinesmt-cleaner",
+      "destination": "/products/cleaning-machine/smt-cleaner",
+      "permanent": true
+    },
+    {
+      "source": "/es/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/productscleaning-machinefpc-4-axis-cleaner",
+      "destination": "/products/cleaning-machine/fpc-4-axis-cleaner",
+      "permanent": true
+    },
+    {
+      "source": "/productscleaning-machinefpc-4-axis-cleaner",
+      "destination": "/products/cleaning-machine/fpc-4-axis-cleaner",
+      "permanent": true
+    },
+    {
+      "source": "/productscleaning-machinesmt-cleaner",
+      "destination": "/products/cleaning-machine/smt-cleaner",
+      "permanent": true
+    },
+    {
+      "source": "/vi/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/zh/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/zh/productscleaning-machinepolarizer-cleaner",
+      "destination": "/products/cleaning-machine/polarizer-cleaner",
+      "permanent": true
+    },
+    {
       "source": "/zh/contact/",
       "destination": "/contact",
       "permanent": true
