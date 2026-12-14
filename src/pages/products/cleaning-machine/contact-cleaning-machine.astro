@@ -1,5 +1,6 @@
 ---
 import ProductLayout from '../../../layouts/ProductLayout.astro';
+import CollectionStops from '../../../components/CollectionStops.astro';
 
 const faqItems = [
   {
@@ -23,6 +24,10 @@ const faqItems = [
     answer: 'The ST-DT1340 lists 0–70 m/min, the SMT600 lists 0–45 m/min and the STXF640 and STXF760 PCB cleaners list 0–20 m/min. These are conveyor ranges for specific machines. For a continuous web, confirm pickup, tracking and finish at your intended speed and tension.'
   },
   {
+    question: 'Can one web cleaning system handle paper and film?',
+    answer: 'Test each grade separately. For paper, check fibre shedding and how quickly the collection surface loads. For film, check release, tracking and changes to the finish. Confirm contact on both faces, web tension and transport requirements before specifying a shared system.'
+  },
+  {
     question: 'What happens to the dust?',
     answer: 'Loose particles transfer to the elastomer roller and then to the adhesive paper. Check the paper for loading and compare particle counts at the cleaner exit and the next process to identify any fresh contamination during transfer.'
   },
@@ -35,7 +40,7 @@ const faqItems = [
 
 <ProductLayout
   title="Contact Cleaning Machine | Adhesive Roller Dust Removal | Shidike"
-  description="Compare adhesive roller contact cleaning for boards, sheets and continuous film. Check surface compatibility, web tension, cleaning width and line speed."
+  description="Compare adhesive roller cleaning for panels and moving webs. Check surface contact and use your trial intervals to estimate cleaning stops for a job."
   image="/assets/img/cleaning-machine/contact-cleaning-machine.jpg"
   category="Industrial Cleaning Machine">
 
@@ -93,7 +98,7 @@ const faqItems = [
           <p class="product-short-desc">
             An elastomer roller lifts loose dust from boards, sheets or film and transfers it to adhesive paper.
             For individual panels, check the conveyor fit. For continuous film, check the web path and tension.
-            In both cases, test the roller on the finish that will touch it.
+            Test the roller on the actual finish. For roll-fed jobs, <a href="#roll-planner">estimate stops during a run</a>.
           </p>
 
           <div class="product-actions">
@@ -120,7 +125,13 @@ const faqItems = [
         <p>Use the <a href="/guides/what-is-web-cleaning#integration">web cleaning integration checklist</a> to agree who supplies the cleaning head, support rollers, tension control, line interfaces and any unwind or rewind equipment. Confirm what the existing line already provides before comparing quotations.</p>
         <h3>Approve roller contact on the actual finish</h3>
         <p>Identify any face that must stay clear of rollers. Agree on acceptable marks and particle counts by size range. For a <a href="/blog/surface-roughness-particle-adhesion">smooth versus textured film trial</a>, use comparable starting loads, the same inspected area and matching speed and tension. Check both edges and the centre for particle pickup, tracking and new marks. Inspect again just before the next operation to spot contamination picked up during transfer.</p>
+        <h3 id="paper-and-film">Choosing a web cleaning system for paper and film</h3>
+        <p><strong>For paper, check how long pickup lasts.</strong> On a grade that sheds fibres, record the web counter at each inspection. Compare incoming and exit counts as the adhesive surface loads. If you last saw an acceptable result at 2,000 m and saw a failure at 2,500 m, the failure could have started anywhere in that gap. Check more often on the next trial before choosing a service interval.</p>
+        <p><strong>For film, check what touches each face.</strong> A clean particle count can accompany a new roller mark. Keep a reference strip from the same roll and compare release, gloss and tracking at the intended tension. Record the results on the <a href="/guides/what-is-web-cleaning#validation">film trial sheet</a>.</p>
+        <p>If the paper loads the collector too quickly, or the film cannot tolerate contact, <a href="/guides/what-is-web-cleaning#methods">compare extraction and roller cleaning</a>. Confirm each material and the web transport separately. The board conveyor specifications below apply only to the named machines.</p>
       </section>
+
+      <CollectionStops />
 
       <section class="detail-block pd-section">
         <h2>How a Machine Is Configured</h2>
@@ -149,7 +160,7 @@ const faqItems = [
 
       <div class="pd-mid-cta">
         <p>Send the material, the width, the line speed and the defect you are seeing. We come back with a belt, a roller, a width and a configuration.</p>
-        <a href="/contact">Send your material details &rarr;</a>
+        <a href="/contact?type=selection&amp;product=Contact%20Cleaning%20Machine#ct-form">Send your material details &rarr;</a>
       </div>
 
       <section class="detail-block pd-section">
@@ -160,16 +171,16 @@ const faqItems = [
       </section>
 
       <section class="detail-block pd-section">
-        <h2>Specifications</h2>
+        <h2 id="board-specifications">Board machine specifications</h2>
         <p class="pd-lede">Compare these two board configurations by material and process stage. Confirm the handling limits and cycle time on a representative sample.</p>
-        <div class="spec-table-wrap">
+        <div class="spec-table-wrap table-responsive" role="region" aria-label="ST-DT1340 and SMT600 board specifications" tabindex="0">
           <table class="spec-table">
             <thead>
               <tr><th>Parameter</th><th>ST-DT1340 (CCL)</th><th>SMT600 (SMT inline)</th></tr>
             </thead>
             <tbody>
               <tr><td>Cleaning arrangement</td><td>Double-sided, double-pass with 4 adhesive rollers and 2 paper rolls</td><td>Single or double sided</td></tr>
-              <tr><td>Cleaning width</td><td>Built to material</td><td>50&ndash;600 mm</td></tr>
+              <tr><td>Cleaning width</td><td>Configured for the laminate. Check <a href="/products/cleaning-machine/ccl-cleaner#width-check">roller width and carrier clearance</a> separately.</td><td>50&ndash;600 mm</td></tr>
               <tr><td>Material thickness</td><td>0.05&ndash;3 mm</td><td>Set from sample</td></tr>
               <tr><td>Cleaning roller</td><td>Liquid silicone</td><td>Adhesive roller with adjustable contact pressure</td></tr>
               <tr><td>Adhesive paper roll</td><td>3.0 in core, 20 m, knife-free, 800 D tack</td><td>Low-static paper roll</td></tr>

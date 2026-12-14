@@ -50,7 +50,7 @@ const logFields = [
     image: base + '/assets/img/blog/cleaning-roller-particle-transfer-v1.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-10-04', dateModified: '2026-10-04', mainEntityOfPage: url
+    datePublished: '2026-10-04', dateModified: '2026-12-14', mainEntityOfPage: url
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -65,7 +65,7 @@ const logFields = [
         <div class="post-tags"><span class="blog-tag">Surface Cleaning</span><span class="blog-tag">Contact Cleaning</span><span class="blog-tag">Troubleshooting</span></div>
         <h1>{title}</h1>
         <p class="post-lead">A fresh adhesive roll is only one part of a working contact-cleaning process. Follow the particles from the material to the cleaning roller, then to the collector, before deciding which part needs attention.</p>
-        <div class="post-info"><span>October 4, 2026</span><span>Shidike Technical Team</span><span>7 min read</span></div>
+        <div class="post-info"><span>October 4, 2026</span><span>Updated December 14, 2026</span><span>Shidike Technical Team</span><span>7 min read</span></div>
       </div>
     </header>
 
@@ -122,8 +122,9 @@ const logFields = [
       </section>
 
       <section id="refresh-and-compatibility">
-        <h2>Set refresh decisions from the process, not a universal timer</h2>
-        <p>Build the refresh record around the actual process: identify the material run, the collecting surface condition and the corresponding exit inspection. Use the equipment instructions for the refresh method and agree the acceptable result and inspection frequency with the process owner. This article does not prescribe a timed interval.</p>
+        <h2>How much web passes between refreshes?</h2>
+        <p>For a continuous web, pair the line counter reading at each refresh with the exit inspection. Suppose the counter reads 18,450 m when a fresh collection surface goes into service and 21,250 m at the next change. The distance processed is 2,800 m. Check whether the team changed the surface because collection performance declined or because the line had stopped for another reason.</p>
+        <p>A change during a scheduled stop tells you how much material ran. It cannot establish when the surface would have stopped meeting the specification. If a five-minute refresh extends a planned four-minute pause by one minute, enter only that extra minute in the <a href="/products/cleaning-machine/contact-cleaning-machine#roll-planner">web cleaning downtime calculator</a>. Use the equipment instructions for the refresh method and agree on inspection frequency with the process owner.</p>
         <p>Keep a change record: which layer or consumable was refreshed, when, and what else changed. If the next comparison improves, it supports investigating collector condition; a different material lot or operating state may still limit that conclusion. Preserve the incoming inspection as well as the exit result so that a change in the starting material remains visible.</p>
         <p>Record the approved part identifiers for both the cleaning roller and the collecting roll, including the installed consumable batch. If a proposed replacement differs from that record, confirm its suitability with the equipment supplier before a trial. A matching dimension does not document an approved material and consumable combination.</p>
       </section>

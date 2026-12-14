@@ -1,0 +1,210 @@
+---
+import { collectionStops, displayNumber } from '../lib/collectionStops.mjs';
+
+const fields = [
+  { field: 'length', label: 'Job length', unit: 'm', value: 12000, min: 1, step: 1 },
+  { field: 'speed', label: 'Line speed', unit: 'm/min', value: 60, min: 0, step: 'any' },
+  { field: 'minutes', label: 'Extra time per stop', unit: 'min', value: 5, min: 0, step: 'any' },
+  { field: 'first', label: 'Trial A interval', unit: 'm', value: 3000, min: 1, step: 1 },
+  { field: 'second', label: 'Trial B interval', unit: 'm', value: 6000, min: 1, step: 1 },
+];
+const [length, speed, minutes, first, second] = fields.map(field => field.value);
+const initial = collectionStops(length, speed, minutes, first, second)!;
+---
+<section class="detail-block pd-section" id="roll-planner" aria-labelledby="roll-heading">
+  <h2 id="roll-heading">Web cleaning downtime calculator</h2>
+  <p>How much time will you lose renewing the adhesive collection surface during one job? Compare two intervals from trials at the same line speed. Each interval is the distance the web travels between refreshes.</p>
+  <p>The initial values are hypothetical. Compare only intervals that met your particle and surface finish requirements.</p>
+  <noscript><p>Enable JavaScript to enter your trial data and download a comparison. The example below shows a 12,000 m job at 60 m/min with five minutes per stop.</p></noscript>
+  <div class="planner">
+    <div class="controls" hidden>
+      <div class="panel-heading">
+        <strong>Job and trial inputs</strong>
+        <button type="button" data-reset>Reset example</button>
+      </div>
+      <div class="fields">
+        {fields.map(({ field, label, unit, value, min, step }) => (
+          <label>
+            {label}
+            <span class="quantity">
+              <input name={field} type="number" inputmode={step === 1 ? 'numeric' : 'decimal'}
+                value={value} min={min} step={step} required aria-describedby="planner-help" />
+              <span>{unit}</span>
+            </span>
+          </label>
+        ))}
+      </div>
+      <small id="planner-help">Use whole metres and a positive speed. Enter only the minutes added to a stop. Use zero for a refresh that adds no time.</small>
+    </div>
+    <section class="results" aria-label="Job estimates" aria-live="polite" aria-atomic="true">
+      <div class="result-content">
+        <div class="baseline">Running time <strong data-running>{displayNumber(initial.running)} min</strong></div>
+        {initial.trials.map((trial, i) => (
+          <div class="trial">
+            <div class="trial-top">
+              <strong>Trial {i === 0 ? 'A' : 'B'}</strong>
+              <span data-count>{trial.changes} {trial.changes === 1 ? 'refresh' : 'refreshes'}</span>
+              <strong data-lost>+{trial.stopped} min</strong>
+            </div>
+            <div class="track" aria-hidden="true">
+              {Array.from({length:trial.changes}, (_, n) => <i style={'left:' + ((n+1)*trial.interval/initial.length*100) + '%'}></i>)}
+            </div>
+            <div class="trial-bottom">
+              <span data-interval>Every {displayNumber(trial.interval)} m</span>
+              <span data-total>{displayNumber(trial.elapsed)} min total</span>
+            </div>
+          </div>
+        ))}
+        <div class="result-note">
+          <span data-delta>Trial B saves 10 min of downtime for this job.</span>
+          <span data-legend>Each tick marks a refresh along the web.</span>
+        </div>
+      </div>
+      <strong class="error" hidden></strong>
+    </section>
+    <div class="actions" hidden>
+      <button type="button" data-save>Download comparison (CSV)</button>
+      <small>The calculation runs in your browser.</small>
+    </div>
+  </div>
+  <details>
+    <summary>How the calculation works</summary>
+    <p>Start with a fresh surface. Divide the job length by the interval, round up to the next whole number if needed, then subtract one. A refresh due exactly at the end adds no stop to this job.</p>
+    <p>For example, a 12,000 m job with a 3,000 m interval needs refreshes at 3,000, 6,000 and 9,000 m. At 60 m/min the web runs for 200 minutes. Three five-minute stops bring the total to 215 minutes. A 6,000 m interval adds just one stop, for a total of 205 minutes.</p>
+    <p>This estimate assumes steady speed, a fixed time per refresh and no other delays. If the line slows down, include the extra time in your measured loss per stop.</p>
+  </details>
+  <p>Use the <a href="/blog/cleaning-roller-adhesive-roll-particle-transfer#inspection-log">particle transfer log</a> to check collection performance before changing the interval. For a web path review, <a href="/contact?type=selection&amp;product=Web%20Cleaning%20System%20Review#ct-form">send the material, web width, tension and line speed</a>.</p>
+</section>
+
+<script>
+  import { collectionStops, comparisonCsv, displayNumber } from '../lib/collectionStops.mjs';
+  const root = document.querySelector<HTMLElement>('#roll-planner');
+  if (root) {
+    const fields = Array.from(root.querySelectorAll('input'));
+    const controls = root.querySelector<HTMLElement>('.controls')!;
+    const save = root.querySelector<HTMLButtonElement>('[data-save]')!;
+    const error = root.querySelector<HTMLElement>('.error')!;
+    const content = root.querySelector<HTMLElement>('.result-content')!;
+    const formatMinutes = (n: number) => displayNumber(n) + ' min';
+
+    function update() {
+      const args = fields.map(input => {
+        const n = input.valueAsNumber;
+        const valid = input.validity.valid && Number.isFinite(n) &&
+          (input.name !== 'speed' || n > 0) &&
+          (input.step !== '1' || Number.isSafeInteger(n));
+        input.setAttribute('aria-invalid', String(!valid));
+        return valid ? n : NaN;
+      });
+      const [length, speed, minutes, first, second] = args;
+      const plan = collectionStops(length, speed, minutes, first, second);
+      error.hidden = !!plan;
+      content.hidden = save.disabled = !plan;
+      if (!plan) {
+        const bad = fields.find(f => f.getAttribute('aria-invalid') === 'true');
+        error.textContent = bad ? (bad.name === 'speed' ? 'Enter a line speed above zero.' :
+          bad.name === 'minutes' ? 'Enter zero or more minutes per stop.' :
+          'Use positive whole metres for the job length and both intervals.') :
+          'Check the size of the entered values.';
+        return null;
+      }
+      const [a, b] = plan.trials;
+      const showTicks = Math.max(a.changes, b.changes) <= 24;
+      content.querySelector('[data-running]')!.textContent = formatMinutes(plan.running);
+      content.querySelectorAll<HTMLElement>('.trial').forEach((row, index) => {
+        const trial = plan.trials[index];
+        row.querySelector('[data-count]')!.textContent = displayNumber(trial.changes) +
+          (trial.changes === 1 ? ' refresh' : ' refreshes');
+        row.querySelector('[data-lost]')!.textContent = '+' + formatMinutes(trial.stopped);
+        row.querySelector('[data-interval]')!.textContent = 'Every ' + displayNumber(trial.interval) + ' m';
+        row.querySelector('[data-total]')!.textContent = formatMinutes(trial.elapsed) + ' total';
+        const track = row.querySelector<HTMLElement>('.track')!;
+        track.replaceChildren();
+        track.hidden = !showTicks;
+        if (showTicks) {
+          for (let n = 1; n <= trial.changes; n++) {
+            const tick = document.createElement('i');
+            tick.style.left = n * trial.interval / plan.length * 100 + '%';
+            track.append(tick);
+          }
+        }
+      });
+      const delta = Math.abs(a.changes - b.changes) * plan.minutes;
+      content.querySelector('[data-delta]')!.textContent = delta === 0
+        ? 'Both trials add the same downtime.'
+        : 'Trial ' + (a.stopped < b.stopped ? 'A' : 'B') + ' saves ' + formatMinutes(delta) + ' of downtime for this job.';
+      content.querySelector('[data-legend]')!.textContent = !showTicks
+        ? 'Refresh positions are hidden above 24 changes.'
+        : a.changes + b.changes === 0 ? 'No refresh falls inside this job.' : 'Each tick marks a refresh along the web.';
+      return plan;
+    }
+
+    controls.addEventListener('input', update);
+    root.querySelector('[data-reset]')!.addEventListener('click', () => {
+      fields.forEach(input => { input.value = input.defaultValue; });
+      update();
+    });
+    save.addEventListener('click', () => {
+      const plan = update();
+      if (!plan) return;
+      const url = URL.createObjectURL(new Blob([comparisonCsv(plan)], { type: 'text/csv;charset=utf-8' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'web-cleaning-downtime.csv';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    update();
+    controls.hidden = root.querySelector<HTMLElement>('.actions')!.hidden = false;
+  }
+</script>
+
+<style>
+  #roll-planner { min-width: 0; }
+  .planner { margin: 22px 0 20px; border: 1px solid #cddde9; border-radius: 14px; overflow: hidden; background: #f5f9fc; }
+  .planner [hidden] { display: none !important; }
+  .planner .controls { padding: clamp(14px, 3vw, 26px); }
+  .panel-heading, .actions, .baseline, .trial-top, .trial-bottom, .result-note {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; justify-content: space-between;
+  }
+  .panel-heading strong { font-size: 18px; color: #123755; }
+  .planner button { appearance: none; background: transparent; font: inherit; font-weight: 650; font-size: 14px; color: #066495; border: 0; cursor: pointer; padding: 9px 0; }
+  .planner button:hover { text-decoration: underline; }
+  .planner .fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(155px,100%),1fr)); gap: 16px; margin: 16px 0 12px; }
+  .planner label { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; color: #21425c; font-size: 14px; font-weight: 600; }
+  .quantity { display: flex; align-items: center; gap: 4px; padding-right: 10px; border-radius: 7px; border: 1px solid #9ab6cb; background: white; }
+  .quantity span { color: #476479; font-size: 13px; font-weight: 500; white-space: nowrap; }
+  .planner input { background: transparent; padding: 10px; height: 44px; font: inherit; font-size: 16px; color: #0c314d; min-width: 0; width: 100%; border: none; }
+  .quantity:focus-within, .planner button:focus-visible { outline: 3px solid #0d8dc2; outline-offset: 2px; }
+  .quantity:has([aria-invalid="true"]) { border-color: #a72c18; background: #fff1ee; }
+  .planner small { font-size: 13px; color: #425e73; line-height: 1.55; }
+  .results { background: #0a3452; padding: clamp(16px, 3vw, 26px); color: #fff; font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  .planner .results strong { color: #fff; }
+  .baseline { color: #c0dce9; padding-bottom: 13px; border-bottom: 1px solid #42637b; }
+  .trial { margin: 18px 0; }
+  .trial-top strong { font-size: 17px; }
+  .trial-top span { margin-right: auto; }
+  .trial-top strong:last-child { color: #ffd253; }
+  .trial-bottom { color: #cde2ef; font-size: 13px; margin-top: 4px; }
+  .track { height: 6px; background: #5ac0d8; border-radius: 3px; position: relative; margin: 13px 0; }
+  .track :global(i) { position: absolute; top: -4px; bottom: -4px; width: 3px; background: #ffcf42; transform: translateX(-50%); box-shadow: 0 0 0 1px #0a3452; }
+  .result-note { border-top: 1px solid #42637b; padding-top: 15px; }
+  .result-note span:last-child { color: #cde2ef; font-size: 13px; }
+  .actions { padding: 15px clamp(14px, 3vw, 26px); }
+  .actions button { background: #ffce41; color: #102d44; border-radius: 6px; padding: 12px 16px; }
+  .actions button:disabled { opacity: .5; cursor: default; }
+  #roll-planner details { margin-bottom: 15px; }
+  #roll-planner summary { color: #0a608c; font-weight: 650; cursor: pointer; padding-block: 6px; }
+  @media (max-width: 600px) {
+    .planner .fields { grid-template-columns: minmax(0,1fr); gap: 10px; }
+    .planner label { display: grid; grid-template-columns: minmax(0,1fr) minmax(112px, 45%); align-items: center; }
+    .planner input { padding: 6px; }
+    .planner .trial-top { gap: 4px 8px; }
+    .trial-top strong { font-size: 15px; }
+    .planner .trial-top span { font-size: 13px; }
+  }
+  @media (max-width: 360px) {
+    .planner label { display: flex; align-items: stretch; }
+    .planner .actions button { width: 100%; }
+  }
+</style>
