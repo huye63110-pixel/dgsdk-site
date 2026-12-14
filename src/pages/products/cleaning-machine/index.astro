@@ -51,6 +51,7 @@ const faqItems = [
 
 <Layout title={`${title} | Shidike`} description={description}>
 
+  <link slot="head" rel="stylesheet" href="/css/equipment-hero.css" />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -87,7 +88,7 @@ const faqItems = [
     }))
   })} />
   <section
-    class="products-hero"
+    class="products-hero equipment-hero"
     style="background: linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.18)), url('/assets/img/cleaning-machine/web-cleaning-line.jpg') center/cover no-repeat; background-attachment: fixed; background-image: linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.18)), image-set(url('/assets/img/cleaning-machine/web-cleaning-line.webp') type('image/webp'), url('/assets/img/cleaning-machine/web-cleaning-line.jpg') type('image/jpeg'));"
   >
     <div class="container products-hero-inner">
@@ -313,8 +314,6 @@ const faqItems = [
     .config-note { margin: 0; font-size: 14px; color: var(--ink-muted); line-height: 1.65; }
     @media (max-width: 720px) { .config-grid { grid-template-columns: 1fr; } }
 
-    .products-hero h1,
-    .products-hero p { color: #fff !important; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45); }
     .products-category-header { margin-bottom: 24px; }
     .products-category-header h2 { margin: 6px 0 8px; }
     .products-category-header p { margin: 0; color: #5f6368; }
