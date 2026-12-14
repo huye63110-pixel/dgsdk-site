@@ -1,0 +1,19 @@
+Section,Field,Your entry,Guidance
+Event,Asset ID,,Identify the individual unit.
+Event,Model and location,,Include the line and station.
+Event,Work order or event ID,,Use this reference on related attachments.
+Event,Service date,,Use YYYY-MM-DD.
+Condition,Observation,,Record the actual condition or displayed status.
+Condition,Earlier report ID and date,,Keep previous results separate from this event.
+Work,Instruction and revision,,Reference the approved procedure used.
+Work,Action and changes,,"List actual work, changed parts and settings."
+Work,Performed by,,Enter the technician or team reference.
+Verification,Status,,Distinguish a missing report from a check that was never made.
+Verification,Report ID and date,,Check the asset and configuration against this event.
+Verification,Method and setup,,Include the test position and applicable method reference.
+Verification,Reported result and units,,Copy one reported value per row. Duplicate this row for additional results.
+Verification,Applicable acceptance criterion,,Record the source and limit for each result.
+Review,Decision and basis,,Reference the supporting records or identify what remains open.
+Review,Reviewer and date,,Identify the person responsible for the decision.
+Follow-up,Open item and owner,,Specify any missing evidence and who will obtain it.
+Follow-up,Due date,,Use YYYY-MM-DD where applicable.

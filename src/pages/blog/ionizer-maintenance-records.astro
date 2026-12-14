@@ -3,9 +3,9 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/ionizer-maintenance-records';
-const title = 'Ionizer Maintenance Records: Separate Work from Verification';
-const seoTitle = 'Ionizer Maintenance Records: Work and Verification';
-const description = 'Link ionizer maintenance work to a separate verification report and review decision. Use a proposed record table to show completed work and missing evidence.';
+const title = 'Ionizer Maintenance Record Template and Verification Checklist';
+const seoTitle = 'Ionizer Maintenance Record Template (CSV)';
+const description = 'Download a blank ionizer maintenance record in CSV format. Link one service visit to the correct test report and flag missing evidence for follow-up.';
 const faqItems = [
   {
     q: 'Does a completed cleaning entry prove ionizer performance?',
@@ -37,7 +37,7 @@ const faqItems = [
     image: base + '/assets/img/blog/ionizer-maintenance-records-v1.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-10-22', dateModified: '2026-10-22', mainEntityOfPage: url
+    datePublished: '2026-10-22', dateModified: '2026-12-14', mainEntityOfPage: url
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -51,8 +51,12 @@ const faqItems = [
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Ionizer Maintenance Records</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Maintenance Records</span><span class="blog-tag">Verification</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">Suppose an ionizing bar's work order is marked “cleaning completed,” but the attached test report belongs to an earlier visit. The work may be documented correctly while the evidence for the current review is incomplete. A useful maintenance record makes that difference visible.</p>
-        <div class="post-info"><span>October 22, 2026</span><span>Shidike Technical Team</span><span>4 min read</span></div>
+        <p class="post-lead">An ionizing bar was cleaned on Friday. The attached test report is from Tuesday. Which part of the record can you close? Record the cleaning and keep the earlier report as history. Leave the performance review open until the evidence for Friday’s visit is clear.</p>
+        <p class="record-tools">
+          <a href="/downloads/ionizer-maintenance-record.csv" download="ionizer-maintenance-record.csv">Download the blank record (CSV)</a>
+          <a href="#maintenance-record">Preview the fields</a>
+        </p>
+        <div class="post-info"><span>October 22, 2026</span><span>Updated December 14, 2026</span><span>Shidike Technical Team</span><span>4 min read</span></div>
       </div>
     </header>
 
@@ -79,8 +83,9 @@ const faqItems = [
       </section>
 
       <section id="maintenance-record">
-        <h2>A proposed record for one maintenance event</h2>
-        <p>Use the asset and event reference above as the common heading. The table is an original documentation aid, not a standard-mandated form. Attach the actual work and verification documents rather than rewriting their procedures here.</p>
+        <h2>How to use the ionizer maintenance record</h2>
+        <p>Save one copy of the <a href="/downloads/ionizer-maintenance-record.csv" download>blank CSV template</a> for each service visit. Enter the asset and work order at the top. Fill in the “Your entry” column and duplicate the result and criterion rows for each measurement. Keep the original reports with the file.</p>
+        <p>The table below groups the entries by the questions a reviewer needs to answer. Adapt the template to your site procedures and keep your approved forms in use.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Proposed ionizer maintenance event record">
           <table>
             <thead><tr><th scope="col">Entry</th><th scope="col">Record or attachment</th><th scope="col">Keep explicit</th></tr></thead>
@@ -131,6 +136,10 @@ const faqItems = [
       letter-spacing: -.02em; color: var(--navy); margin: 0 0 14px;
     }
     .post-lead { font-size: 1.05rem; line-height: 1.75; color: #46545f; margin: 0 0 18px; }
+    .record-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin: 0 0 18px; }
+    .record-tools a { color: var(--brand-deep); font-size: 15px; font-weight: 700; text-underline-offset: 3px; }
+    .record-tools a[download] { background: #103456; color: #fff; padding: 11px 16px; border-radius: 8px; text-decoration: none; }
+    .record-tools a[download]:is(:focus-visible, :hover) { background: #124d7d; text-decoration: underline; }
     .post-info { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: #8a99a4; }
 
     .post-body { padding: 34px 0 70px; }
