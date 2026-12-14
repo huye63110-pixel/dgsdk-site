@@ -829,6 +829,18 @@ details.faq-item > summary:focus-visible {
 .product-detail-page .detail-block li { font-size: 16px !important; line-height: 1.75 !important; }
 .product-detail-page .pd-lede { font-size: 16.5px; line-height: 1.7; }
 
+/* The product copy sits on light grey or white. Leave dark CTA panels,
+   breadcrumbs, card links and action buttons on their own palettes. */
+.product-detail-page :is(.product-summary > p, .detail-block p, .detail-block li, .spec-table td) a:not([class]) {
+  color: var(--brand-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+.product-detail-page :is(.product-summary > p, .detail-block p, .detail-block li, .spec-table td) a:not([class]):is(:hover, :focus-visible) {
+  color: var(--navy);
+  text-decoration-thickness: 2px;
+}
+
 .product-detail-page .scenario-list,
 .product-detail-page .pd-fix,
 .product-detail-page .application-tags,
