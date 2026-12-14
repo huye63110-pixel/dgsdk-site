@@ -3,14 +3,14 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/electrostatic-induction-near-charged-film';
-const title = 'Electrostatic Induction Near Film: An Isolated Metal Example';
-const seoTitle = 'Electrostatic Induction Near Charged Film';
-const description = 'Explore an isolated-metal example beside charged film. Follow an original concept diagram and prepare a focused static-control application discussion.';
+const title = 'How Charged Film Affects a Metal Roller Without Contact';
+const seoTitle = 'Electrostatic Induction Between Film and a Metal Roller';
+const description = 'See why charged film can redistribute electrons in a nearby roller. Check the web path and grounding before deciding whether the metal gained charge.';
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
   image="/assets/img/blog/film-isolated-metal-induction-v1.jpg">
-  <script type="application/ld+json" set:html={JSON.stringify({
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: base },
@@ -18,12 +18,12 @@ const description = 'Explore an isolated-metal example beside charged film. Foll
       { '@type': 'ListItem', position: 3, name: title, item: url }
     ]
   })} />
-  <script type="application/ld+json" set:html={JSON.stringify({
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
     image: base + '/assets/img/blog/film-isolated-metal-induction-v1.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-11-03', dateModified: '2026-11-03', mainEntityOfPage: url
+    datePublished: '2026-11-03', dateModified: '2026-12-14', mainEntityOfPage: url
   })} />
 
   <article class="post">
@@ -32,8 +32,8 @@ const description = 'Explore an isolated-metal example beside charged film. Foll
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Electrostatic Induction Near Film</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Electrostatic Induction</span><span class="blog-tag">Film Handling</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">A film-handling layout includes a metal guide close to the web, with no intended contact between them. A useful discussion separates two questions: how is charge distributed on the metal, and has its total charge changed?</p>
-        <div class="post-info"><span>November 3, 2026</span><span>Shidike Technical Team</span><span>2 min read</span></div>
+        <p class="post-lead">A charged film can redistribute electrons in a nearby metal roller without touching it. This is electrostatic induction. If the roller starts neutral and exchanges no charge with its surroundings, it stays neutral overall. To decide whether that explanation fits your line, check where the film touches the roller and how the roller connects to the frame.</p>
+        <div class="post-info"><span>November 3, 2026</span><span>Updated December 14, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
       </div>
     </header>
 
@@ -42,38 +42,50 @@ const description = 'Explore an isolated-metal example beside charged film. Foll
         <source media="(max-width: 600px)" srcset="/assets/img/blog/film-isolated-metal-induction-v1-mobile.webp" type="image/webp" width="800" height="1400" />
         <source media="(max-width: 600px)" srcset="/assets/img/blog/film-isolated-metal-induction-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
         <source srcset="/assets/img/blog/film-isolated-metal-induction-v1.webp" type="image/webp" />
-        <img src="/assets/img/blog/film-isolated-metal-induction-v1.jpg" alt="Original two-panel example of charged film beside isolated metal." width="1600" height="1000" loading="lazy" decoding="async" />
+        <img src="/assets/img/blog/film-isolated-metal-induction-v1.jpg" alt="Positive film attracts electrons to the near side of isolated metal. The far side has an electron deficit and the metal remains neutral overall." width="1600" height="1000" loading="lazy" decoding="async" />
       </picture>
-      <p><em>Original concept diagram. Signs are schematic; no operating values or test results are shown.</em></p>
+      <p><em>The block stands for the whole isolated roller. The signs show where electrons collect and where they leave a deficit. They give no measured charge values.</em></p>
 
       <section id="read-the-example">
-        <h2>Read the isolated-metal example</h2>
-        <p>Our example uses initially neutral, electrically isolated metal with no charge exchange. The positive film is a chosen illustration, not an assigned polarity for a production material.</p>
-        <p>The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/" target="_blank" rel="noopener noreferrer">EOS/ESD Association's introduction</a> explains that an external field can polarize a conductor without changing its total charge. Here, electrons move toward the positive film, leaving an electron deficit farther away.</p>
-        <p>Net neutrality does not establish zero potential or an absence of ESD risk.</p>
+        <h2>Why do opposite signs appear on the same roller?</h2>
+        <p>In the diagram the film is positive. Its electric field attracts mobile electrons in the metal toward the face nearest the web. The far side loses some of those electrons and becomes locally positive. With a negative film the pattern reverses. The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/" target="_blank" rel="noopener noreferrer">EOS/ESD Association illustrates this polarization</a> in Figure 4.</p>
+        <p>Those signs describe local surface charge. At electrostatic equilibrium, the metal forms <a href="https://openstax.org/books/university-physics-volume-2/pages/7-5-equipotential-surfaces-and-conductors" target="_blank" rel="noopener noreferrer">one equipotential surface</a>. A difference in surface charge between the two sides can therefore coexist with zero voltage between them. The roller can still have a potential relative to ground.</p>
       </section>
 
       <section id="change-the-boundary">
-        <h2>Keep the model's electrical boundary explicit</h2>
-        <p>A ground connection permits charge transfer, so the isolated-metal assumption no longer applies.</p>
-        <p>The association's <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/" target="_blank" rel="noopener noreferrer">grounding guidance</a> also distinguishes insulators: grounding nearby metal does not establish that charge on insulating film has been removed.</p>
-        <p>This example supplies no grounding design or operating sequence. On a real line, use the identified material construction and the equipment's verified electrical arrangement; do not replace either with an assumption based on appearance.</p>
+        <h2>What changes if the roller is grounded?</h2>
+        <p>A conductive path to ground allows charge to enter or leave the roller. You can no longer assume the roller carries the same net charge throughout. The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/" target="_blank" rel="noopener noreferrer">association's guidance on insulators</a> also explains why grounding the roller alone cannot drain charge trapped on an insulating web.</p>
+        <div class="table-wrap" role="region" aria-label="Roller conditions and possible charge transfer" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">What the line records show</th><th scope="col">What you can conclude</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Isolated metal, air gap</th><td>If there is no charge exchange, induction can redistribute the existing charge while the total stays fixed.</td></tr>
+              <tr><th scope="row">Grounded metal, air gap</th><td>The web can influence the roller across the gap while charge flows between the roller and ground.</td></tr>
+              <tr><th scope="row">Web touches and leaves the roller</th><td>Contact and separation can also transfer charge. The gap visible downstream tells you little about what happened at the contact point.</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section id="film-guide-discussion">
-        <h2>Apply the example to one drawing</h2>
-        <p>In a hypothetical design review, a drawing labels two items “plastic web” and “metal guide.” Someone proposes changing the guide because “the film charged it,” but no material sheet, connection detail or test result accompanies that explanation.</p>
-        <p>Start by checking whether the actual web construction and the guide's electrical arrangement match the example. If either is unknown, keep the explanation provisional. The schematic helps define a mechanism to discuss; it does not establish the cause of a production problem or select an ionizer.</p>
+        <h2>Trace the web path before replacing a roller</h2>
+        <p>Suppose a field meter shows a strong reading beside roller B. The web peels off roller A and passes close to B. A single reading near B cannot establish that B received charge from the film.</p>
+        <ol>
+          <li>Mark the last point of contact at A and the smallest running gap at B. Note whether the film can touch B during a splice or a change in tension.</li>
+          <li>Identify the exposed film face and any roller coating. Check the equipment documentation and the latest verified grounding record for B. If the records are incomplete, mark the connection as unverified.</li>
+          <li>Mark the meter position, direction and distance on the same drawing. Record whether the reading was taken during steady running or at a splice.</li>
+        </ol>
+        <p>If the web touches B only during a splice, separate those readings from steady running. The two sets describe different contact conditions.</p>
       </section>
 
       <section id="related-questions">
-        <h2>Continue with the question your application raises</h2>
-        <p>For the wider vocabulary, our <a href="/guides/what-is-esd">ESD introduction</a> covers the broader subject. If the application review leads to equipment selection, the <a href="/guides/what-is-an-ionizing-bar">ionizing-bar guide</a> introduces that product category. Keep the model, the actual line description and the equipment decision distinct.</p>
+        <h2>Where should you check the film next?</h2>
+        <p>If the problem occurs at lamination, include the film position just before lamination in the measurement plan. See <a href="/blog/static-voltage-capacitance#application-boundary">how to compare static readings on film</a>. If you are evaluating an ionizing bar, mark the exposed face and the space available between the last separation point and the affected operation on the <a href="/blog/ionizing-bar-retrofit-planning#existing-line-drawing">retrofit drawing</a>.</p>
       </section>
 
       <div class="post-cta">
-        <h2>Discuss the film and nearby metal on your line</h2>
-        <p>Share the material description, nearby parts, known connections and the problem you need to investigate. Our team can discuss the static-control application and the information needed for equipment selection.</p>
+        <h2>Review a film line with Shidike</h2>
+        <p>Send the annotated web path, material construction, web width and speed. Include the process step where the problem occurs and any readings from that position.</p>
         <p><a class="send-cta" href="/products/static-eliminator">Explore Static Control Equipment &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Film%20and%20Nearby%20Metal%20Review">Discuss your application &rarr;</a></p>
       </div>
     </div>

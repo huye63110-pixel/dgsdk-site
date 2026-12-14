@@ -3,14 +3,14 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/charge-relaxation-time-ionizer-decay';
-const title = 'Charge Relaxation Time: Why It Is Not an Ionizer Decay Time';
-const seoTitle = 'Charge Relaxation Time vs Ionizer Decay Time';
-const description = 'Interpret charge relaxation time with an isolated-sphere concept diagram and a normalized example. Separate a bulk model from film and ionizer measurements.';
+const title = 'Charge Relaxation Time in Materials and How to Test Charge Decay';
+const seoTitle = 'Charge Relaxation Time Formula and Film Decay Tests';
+const description = 'Calculate charge relaxation time from permittivity and conductivity. Choose a lab test for film surface charge and compare it with an ionizer decay report.';
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
   image="/assets/img/blog/charge-relaxation-volume-surface-card-v1.jpg">
-  <script type="application/ld+json" set:html={JSON.stringify({
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: base },
@@ -18,12 +18,12 @@ const description = 'Interpret charge relaxation time with an isolated-sphere co
       { '@type': 'ListItem', position: 3, name: title, item: url }
     ]
   })} />
-  <script type="application/ld+json" set:html={JSON.stringify({
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
     image: base + '/assets/img/blog/charge-relaxation-volume-surface-card-v1.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-11-17', dateModified: '2026-11-17', mainEntityOfPage: url
+    datePublished: '2026-11-17', dateModified: '2026-12-14', mainEntityOfPage: url
   })} />
 
   <article class="post">
@@ -32,59 +32,65 @@ const description = 'Interpret charge relaxation time with an isolated-sphere co
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Charge Relaxation Time</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Charge Relaxation</span><span class="blog-tag">Ionizer Measurements</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">A material calculation and an ionizer test can both report seconds while answering different questions. Before using a charge-relaxation time to plan static control, identify what changes in the model and whether it describes the observation on your film.</p>
-        <div class="post-info"><span>November 17, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
+        <p class="post-lead">Charge relaxation time (τ) is the time for the local free charge density inside a uniform, ohmic material to fall to about 37% of its initial value. The formula is <strong>τ = ε / σ</strong>. To find out how long a film stays charged after a liner peels away, ask a lab to measure surface potential over time.</p>
+        <div class="post-info"><span>November 17, 2026</span><span>Updated December 14, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
       </div>
     </header>
     <div class="container post-col post-body">
-      <picture class="post-figure">
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/charge-relaxation-volume-surface-v1-mobile.webp" type="image/webp" width="800" height="1400" />
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/charge-relaxation-volume-surface-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
-        <source srcset="/assets/img/blog/charge-relaxation-volume-surface-v1.webp" type="image/webp" />
-        <img src="/assets/img/blog/charge-relaxation-volume-surface-v1.jpg" alt="Ideal isolated sphere: free charge redistributes from volume to surface while total charge Q remains unchanged." width="1600" height="1000" loading="lazy" decoding="async" />
-      </picture>
-      <p><em>Original concept illustration, not a measurement. Symbols represent charge distribution, not individual particle paths; the second state is a long-time limit.</em></p>
-
-      <section id="bulk-model">
-        <h2>Define the bulk model and its time constant</h2>
-        <p><a href="https://web.mit.edu/6.013_book/www/chapter7/7.7.html" target="_blank" rel="noopener noreferrer">MIT's treatment of uniform conductors</a> derives a decay law for local free volume-charge density. It assumes uniform, constant conductivity σ and permittivity ε, with Ohmic conduction and linear polarization:</p>
-        <p class="formula">τ = ε / σ &nbsp; · &nbsp; ρ<sub>v</sub>(t) / ρ<sub>v</sub>(0) = e<sup>−t/τ</sup></p>
-        <p>Here ε is absolute permittivity in F/m, σ is bulk conductivity in S/m, and τ is in seconds. The density ratio refers to the same location with a nonzero initial density. It is not a film-surface voltage ratio.</p>
-        <p>At t = τ, the ratio is about 0.368; at t = 2τ, about 0.135. These are calculated fractions, not material measurements. One time constant therefore does not mean zero local density.</p>
-        <p>An unspecified resistance reading in ohms is not the conductivity input. Use the reported property and measurement geometry; see <a href="/blog/surface-resistance-vs-surface-voltage">surface resistance versus surface voltage</a> for the separate instrument question.</p>
-      </section>
-
-      <section id="redistribution">
-        <h2>Check whether charge moves or leaves</h2>
-        <p>In their <a href="https://www.rle.mit.edu/cpg/publications/pub72.pdf" target="_blank" rel="noopener noreferrer">conductor-model research</a>, Ling, Kim and White distinguish internal charge moving to the surface from charge flowing through external contacts. In the isolated sphere illustrated here, no charge crosses the outer boundary: total Q stays unchanged. Internal relaxation alone has not neutralized the object.</p>
-      </section>
-
-      <section id="film-observation">
-        <h2>A polymer surface-potential trace needs its own explanation</h2>
-        <p>A <a href="https://research.chalmers.se/en/publication/246585" target="_blank" rel="noopener noreferrer">Chalmers study of LDPE and LDPE/alumina films</a> measured surface-potential decay after positive-corona charging. The researchers compared models involving conduction, polarization, de-trapping and charge transport. For their samples, polarization and charge-transport models gave the best fits.</p>
-        <p>That study does not identify the mechanism in your film. It shows why assigning a single bulk-model time constant to an observed surface-potential trace needs evidence. Keep the specimen, charging history, electrical contacts and measured quantity attached to the result.</p>
-      </section>
-
-      <section id="ionizer-result">
-        <h2>Read an ionizer result as an equipment measurement</h2>
-        <p>The official scope of <a href="https://webstore.iec.ch/en/publication/68397" target="_blank" rel="noopener noreferrer">IEC 61340-4-7:2025</a> covers ionizer charge-neutralization time and offset voltage, or ion balance, under specified conditions. This is a different assessment from calculating ε/σ. The standard's public summary also calls for application-appropriate qualification and verification.</p>
-        <p>A hypothetical review illustrates the distinction. A worksheet contains three entries: “τ = ε/σ,” a measured film-voltage trace, and an ionizer decay-time report. Ask which entry supports the proposed production decision; sharing a time unit does not make them interchangeable.</p>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Charge relaxation and ionizer evidence comparison">
+      <section id="test-choice">
+        <h2>Which charge decay test should you request?</h2>
+        <p>First identify what carries the charge. A film, a conductor touching the film and a test plate exposed to an ionizer can all give decay times in seconds. Each test answers a different question.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Choosing a charge decay test">
           <table>
-            <thead><tr><th scope="col">Entry</th><th scope="col">Evidence to identify</th><th scope="col">Open question</th></tr></thead>
+            <thead><tr><th scope="col">Question</th><th scope="col">Test to discuss</th><th scope="col">Result to request</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Bulk calculation</th><td>Material properties and model assumptions</td><td>Do they describe this specimen?</td></tr>
-              <tr><th scope="row">Film observation</th><td>Quantity, setup and time trace</td><td>What actually changed?</td></tr>
-              <tr><th scope="row">Ionizer result</th><td>Method, conditions and reported result</td><td>Does it address this application?</td></tr>
+              <tr><th scope="row">How long does charge persist on the film itself?</th><td>Charge the film surface by corona and track its potential.</td><td>A curve for the specified face, with the initial and final voltage and elapsed time.</td></tr>
+              <tr><th scope="row">Can the material drain charge from a conductor?</th><td>Place a charged metal plate in contact with the material.</td><td>Plate decay time with the contact arrangement shown.</td></tr>
+              <tr><th scope="row">Will an ionizer work at the proposed gap?</th><td>Evaluate the ionizer with a charged plate monitor at the work position.</td><td>Decay times for both polarities and a separate offset voltage reading.</td></tr>
             </tbody>
           </table>
         </div>
-        <p>For the next equipment-review step, use <a href="/blog/comparing-ionizer-datasheets">the ionizer datasheet comparison</a> and <a href="/guides/how-to-prevent-static">the static-prevention guide</a>. Neither the sphere nor the normalized calculation sets a line speed, mounting distance or acceptable residual voltage.</p>
+        <p><a href="https://webstore.iec.ch/en/publication/23186" target="_blank" rel="noopener noreferrer">IEC 61340-2-1</a> describes the first two methods and explains why they can give different results. For the third, <a href="https://webstore.iec.ch/en/publication/68397" target="_blank" rel="noopener noreferrer">IEC 61340-4-7</a> covers air ionization equipment.</p>
+      </section>
+
+      <section id="bulk-model">
+        <h2>How to calculate charge relaxation time</h2>
+        <p>For the <a href="https://web.mit.edu/6.013_book/www/chapter7/7.7.html" target="_blank" rel="noopener noreferrer">uniform conductor model in MIT’s textbook</a>, use absolute permittivity ε in F/m and bulk conductivity σ in S/m. Both must be uniform and constant, with linear polarization and ohmic conduction.</p>
+        <p class="formula">τ = ε / σ &nbsp; · &nbsp; ρ<sub>v</sub>(t) / ρ<sub>v</sub>(0) = e<sup>−t/τ</sup></p>
+        <p>The ratio compares the free charge density at one point inside the material with its initial, nonzero value. A <a href="/blog/surface-resistance-vs-surface-voltage">surface resistance reading</a> in ohms cannot supply σ.</p>
+        <h3>Worked example with hypothetical material properties</h3>
+        <p>Suppose ε is 3 × 10<sup>−11</sup> F/m and σ is 1 × 10<sup>−11</sup> S/m. Dividing gives <strong>τ = 3 seconds</strong>. After 3 seconds the fraction remaining is e<sup>−1</sup>, about 36.8%. After 6 seconds it is e<sup>−2</sup>, about 13.5%.</p>
+        <p>How long would the same model take to reach 10%? Solving e<sup>−t/τ</sup> = 0.1 gives t = τ ln(10), about <strong>6.9 seconds</strong>. Even for this ideal material, the reported time depends on the endpoint.</p>
+      </section>
+
+      <section id="redistribution">
+        <h2>Where does the charge go?</h2>
+        <p>In the isolated sphere below, charge moves from the interior to the surface. The total charge Q stays constant because no charge crosses the outer boundary. <a href="https://www.rle.mit.edu/cpg/publications/pub72.pdf" target="_blank" rel="noopener noreferrer">Ling, Kim and White</a> explain how internal redistribution differs from charge leaving through an external contact.</p>
+        <picture class="post-figure">
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/charge-relaxation-volume-surface-v1-mobile.webp" type="image/webp" width="800" height="1400" />
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/charge-relaxation-volume-surface-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
+          <source srcset="/assets/img/blog/charge-relaxation-volume-surface-v1.webp" type="image/webp" />
+          <img src="/assets/img/blog/charge-relaxation-volume-surface-v1.jpg" alt="Free charge moves from the interior to the surface of an isolated sphere while total charge Q stays constant." width="1600" height="1000" loading="lazy" decoding="async" />
+        </picture>
+        <p><em>Concept illustration. The second sphere shows the long-time limit. The symbols show how charge is distributed.</em></p>
+      </section>
+
+      <section id="film-observation">
+        <h2>What to send a materials testing lab</h2>
+        <p>For film that attracts dust between peeling and lamination, identify the exposed face, coating, liner, thickness and backing. Give the lab the <a href="/blog/ionizing-bar-line-speed-travel-time">travel time from peel to lamination</a>. Ask whether the method can resolve changes over that interval and how the lab will account for the delay before the first reading.</p>
+        <div class="blog-quote"><p><strong>Sample request</strong> “Please report the surface potential of the exposed face at the first measurable instant and at ___ seconds after charging, the time the film takes to reach the laminator. Include the full trace, charging method, polarity, conditioning, humidity, temperature, support and probe distance.”</p></div>
+        <p>Ask how closely the charging method represents the actual peel. In a <a href="https://research.chalmers.se/en/publication/246585" target="_blank" rel="noopener noreferrer">study of polyethylene films with and without alumina</a>, researchers measured surface potential after positive corona charging. Models based on polarization and charge transport gave the closest fit to their measurements. For a different coating or construction, check the measured curve before assuming a single exponential decay.</p>
+      </section>
+
+      <section id="ionizer-result">
+        <h2>How to compare an ionizer report with the film test</h2>
+        <p>If a supplier reports a plate decay time from 1,000 V to 100 V, the final voltage is 10% of the initial voltage. The 10% in the calculation above describes charge density inside a material. Dividing the reported plate time by ln(10) would give no reliable estimate of the film’s bulk relaxation time.</p>
+        <p>Use the <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">ionizer comparison worksheet</a> to check plate position, voltage endpoints and polarity. Then run the film at production speed and measure its surface potential at the laminator. Compare that reading with the limit your process requires.</p>
       </section>
       <div class="post-cta">
-        <h2>Discuss your film's static-control requirement</h2>
-        <p>Share the material, process location and available measurement report with Shidike. Identify the observation you need to change so the equipment discussion starts with the actual application.</p>
-        <p><a class="send-cta" href="/products/static-eliminator">Explore Static Eliminators &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Charge%20Relaxation%20Application%20Review">Discuss your static-control application &rarr;</a></p>
+        <h2>Choosing an ionizing bar for film?</h2>
+        <p>Share the charged width, line speed, distance from peel to lamination and any surface readings. Mark where a bar could fit on the line drawing.</p>
+        <p><a class="send-cta" href="/products/static-eliminator#bars">Compare Ionizing Bars &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Charge%20Relaxation%20Application%20Review">Discuss your static-control application &rarr;</a></p>
       </div>
     </div>
   </article>
