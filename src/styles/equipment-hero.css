@@ -1,0 +1,29 @@
+/* Keep labels and selection copy readable on the equipment photos. */
+.products-hero.equipment-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 54%, rgb(6 26 48 / 78%) 0%, rgb(6 26 48 / 66%) 51%, rgb(6 26 48 / 30%) 100%) !important;
+  pointer-events: none;
+}
+
+.products-hero.equipment-hero h1,
+.products-hero.equipment-hero p {
+  color: #fff !important;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 24%);
+  text-wrap: balance;
+}
+
+@media (max-width: 991px) {
+  /* The category links scroll inside their row, without widening the page. */
+  .equipment-hero + .products-overview-section .products-sidebar {
+    min-width: 0;
+  }
+
+  .products-hero.equipment-hero::before {
+    background: linear-gradient(100deg, rgb(6 26 48 / 78%), rgb(6 26 48 / 58%)) !important;
+  }
+  .products-hero.equipment-hero p {
+    text-wrap: pretty;
+  }
+}
