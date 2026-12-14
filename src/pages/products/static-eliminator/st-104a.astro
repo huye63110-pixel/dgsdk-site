@@ -55,12 +55,12 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
       </div>
 
       <section class="detail-block pd-section">
-        <h2>What the ST104A Fixes</h2>
-        <p class="pd-lede">If any of these is happening at your workstation, the cause is usually a surface charge nobody is measuring.</p>
+        <h2>Will one horizontal blower reach both operators?</h2>
+        <p class="pd-lede">Mark both pickup points and the space between them. The blower needs a clear air path to each part when trays, tools and fixtures are in place.</p>
         <ul class="fix-list">
           <li>
-            <h3>One bench blower does not cover the bench</h3>
-            <p>A desktop unit covers 40 × 60 cm. Where two operators work side by side, or the work area is wider than one position, the coverage runs out before the bench does.</p>
+            <h3>The pickup points are far apart</h3>
+            <p>Measure the distance from the outlet to each pickup point and its sideways offset from the centreline. Compare these coordinates with the <a href="#decay-map">measured positions below</a>.</p>
           </li>
           <li>
             <h3>There is no room to mount a bar</h3>
@@ -68,14 +68,14 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
           </li>
           <li>
             <h3>Charge returns between stations</h3>
-            <p>Material recharges as it separates from a surface. Covering the handling area, not just one point, is what stops it coming back.</p>
+            <p>Compare readings before and after the part leaves its tray. If the reading changes at separation, include the handoff in the trial. <a href="/blog/static-returns-after-ionization">Trace the next contact point</a> before adjusting the blower.</p>
           </li>
         </ul>
       </section>
 
       <section class="detail-block pd-section">
         <h2>How It Works</h2>
-        <p>Corona discharge at the emitter points produces positive and negative ions, and the fan pushes them horizontally across the work area rather than down onto it. Airflow adjusts from 70 to 120 CFM, and ion balance is held at 0 V ±10 V. The high-voltage generator is built in, and a real-time ion-balance monitoring and alarm system can be fitted on request.</p>
+        <p>Corona discharge at the emitter points produces positive and negative ions, and the fan pushes them horizontally across the work area rather than down onto it. Airflow adjusts from 70 to 120 CFM, and the listed ion balance is 0 V ±10 V. The high-voltage generator is built in, and a real-time ion-balance monitoring and alarm system can be fitted on request.</p>
         <p>
           On a shared bench, tools or a parts bin can block airflow to one operator. Check both work positions with the bench set up for production.
         </p>
@@ -104,10 +104,10 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
         </div>
       </section>
 
-      <section class="detail-block pd-section">
-        <h2>Decay Time &mdash; Measured</h2>
+      <section class="detail-block pd-section" id="decay-map">
+        <h2>ST104A decay time by distance and bench position</h2>
         <p>The table shows measurements on the centreline and 300 mm to either side. The column headings give the distance from the blower.</p>
-        <div class="spec-table-wrap">
+        <div class="spec-table-wrap" role="region" aria-label="ST104A decay times by test position" tabindex="0">
           <table class="decay-table">
             <thead>
               <tr><th>Position</th><th>300 mm</th><th>600 mm</th><th>900 mm</th><th>1200 mm</th></tr>
@@ -120,7 +120,14 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
           </table>
         </div>
         <p class="decay-note">Charge decay measured from 1 kV to 100 V, unit running on 110/220 V, ambient 22 &deg;C and 75 %RH.</p>
-        <p>At 900 mm, decay took 3.9 s on the left, 3.6 s at the centre and 3.8 s on the right. For a shared bench, check the actual part locations even if they fall within the listed coverage area.</p>
+        <p>At 900 mm, the centre reading is 3.6 s and the left reading is 3.9 s. If a station allowed 3.7 s in a comparable test, the centre reading alone would miss the slower point. This example uses a hypothetical time limit. The published table does not identify the fan setting or polarity.</p>
+        <h3>Check a shared bench in its normal layout</h3>
+        <ol class="feature-list">
+          <li>Mark the left and right pickup points. Add the centre and any spot behind a tray or fixture. Record the outlet distance and lateral offset at each point.</li>
+          <li>Use the same fan setting and plate configuration at each location. Record both discharge polarities and offset voltage against your approved limits. Keep the results for each point separate.</li>
+          <li>If a position falls outside the limit, check the airflow path. After an approved layout change, repeat all positions and check that lightweight parts stay in place.</li>
+        </ol>
+        <p><a href="/downloads/ionizing-blower-bench-check.csv" download>Download the bench check sheet (CSV)</a>. Use one row per position and repeat. Record part readings separately from the plate test. See the <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">test conditions to compare</a>.</p>
       </section>
 
 
@@ -138,7 +145,7 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
         <div class="scenario-list">
           <div class="scenario-item">
             <h3>Two-operator benches</h3>
-            <p>Where a single desktop unit runs out of coverage before the bench does.</p>
+            <p>Check the pickup point on each side of the parts tray, including the position farthest from the outlet.</p>
           </div>
           <div class="scenario-item">
             <h3>SMT and PCB handling</h3>
@@ -173,8 +180,8 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
             <p class="faq-answer">70 to 120 CFM, adjustable.</p>
           </details>
           <details class="faq-item">
-            <summary><h3 class="faq-question">What ion balance does it hold?</h3></summary>
-            <p class="faq-answer">0 V ±10 V.</p>
+            <summary><h3 class="faq-question">How should I read the ST104A ion balance rating?</h3></summary>
+            <p class="faq-answer">The listed ion balance is 0 V ±10 V. Check offset voltage at each work position and measure the part separately.</p>
           </details>
           <details class="faq-item">
             <summary><h3 class="faq-question">How is it mounted?</h3></summary>
@@ -284,10 +291,10 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
     },
     {
       "@type": "Question",
-      "name": "What ion balance does it hold?",
+      "name": "How should I read the ST104A ion balance rating?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "0 V ±10 V."
+        "text": "The listed ion balance is 0 V ±10 V. Check offset voltage at each work position and measure the part separately."
       }
     },
     {

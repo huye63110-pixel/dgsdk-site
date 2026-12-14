@@ -1,9 +1,36 @@
 ---
 import ProductLayout from '../../../layouts/ProductLayout.astro';
+
+const faqItems = [
+  {
+    question: 'What film types can I submit for an STFK trial?',
+    answer: 'Typical candidates include diffuser sheets, prism sheets, polarizers and coated optical films. Identify the exact grade and the layers exposed on each face so the team can review every point of contact.'
+  },
+  {
+    question: 'Which STFK cleaning widths are available?',
+    answer: 'The listed widths are 338 mm, 448 mm, 738 mm and 948 mm. Allow for sheet width tolerance and lateral movement when checking coverage. Confirm the usable cleaning width and the clearance for guides or carriers separately.'
+  },
+  {
+    question: 'How do I check whether contact will mark my coating?',
+    answer: 'Establish that the film supplier permits contact first. Compare images of the same areas before and after an approved pass. Include a sheet that undergoes the same handling without cleaning. Review any new stripe, gloss change or coating lift before proceeding.'
+  },
+  {
+    question: 'Can I use very thin optical film?',
+    answer: 'Send the minimum and maximum thickness, liner configuration and sheet dimensions. Test the thinnest intended sheet at the required speed and check for skew, wrinkling and edge lift before selecting a setup.'
+  },
+  {
+    question: 'Does the STFK Series include static elimination?',
+    answer: 'Yes. The machine includes an integrated static eliminator. To check the result, record readings on the sheet before and after the pass using the same instrument and measurement geometry. Apply the limits specified for your process.'
+  },
+  {
+    question: 'When should I compare the STFK with a polarizer cleaner?',
+    answer: 'For polarizer preparation before lamination, include the ST-F7x40 polarizer series in the comparison. Supply the same sheet drawing, layer details and appearance limits for both machines so the trials address the same requirements.'
+  }
+];
 ---
 
-<ProductLayout title="Optical Film Cleaning Machine | Large Format Film Cleaner | Shidike"
-  description="Large-format optical film cleaning machine for display and optical manufacturing. Removes particles and static from wide optical film and glass substrates."
+<ProductLayout title="Optical Film Cleaning Machine | STFK Series | Shidike"
+  description="Compare four STFK optical film cleaning widths from 338 to 948 mm. Check sheet tolerances, roller contact and finish requirements before a sample trial."
   image="/assets/img/cleaning-machine/optical.jpg">
   <section class="product-detail-page">
     <div class="container">
@@ -28,9 +55,9 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
         <div class="product-summary">
           <h1>Large Size Optical Film Cleaning Machine</h1>
           <p class="product-short-desc">
-            STFK Series (STFK338 / STFK448 / STFK738 / STFK948) — large size optical film cleaning
-            machine with magnetic levitation drive, precision adhesive rollers, and integrated intelligent
-            static elimination for display and optical film manufacturing.
+            The STFK Series uses adhesive rollers to pick up loose particles on optical film sheets.
+            Compare four cleaning widths, then check which faces of your film can touch the rollers and supports.
+            <a href="#stfk-width">Check your sheet width</a>.
           </p>
 
           <div class="product-actions">
@@ -40,61 +67,48 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
 
           <div class="product-highlights">
             <div class="highlight-item">
-              <h4>Multiple Width Options</h4>
-              <p>Available in 338mm, 448mm, 738mm, and 948mm cleaning widths for various film sizes.</p>
+              <h4>Four Cleaning Widths</h4>
+              <p>338 mm, 448 mm, 738 mm and 948 mm for different sheet formats.</p>
             </div>
             <div class="highlight-item">
               <h4>Magnetic Levitation Drive</h4>
-              <p>Smooth, stable transport designed to keep handling loads off coated film surfaces.</p>
+              <p>The drive transports the sheet while adhesive rollers contact the cleaning face.</p>
             </div>
             <div class="highlight-item">
               <h4>Integrated Static Elimination</h4>
-              <p>Removes static charge from optical film surfaces to prevent contamination defects.</p>
+              <p>Check the static reading on your film at the intended line speed.</p>
             </div>
           </div>
         </div>
       </div>
 
-      <section class="detail-block">
-        <h2>Product Description</h2>
-        <p>
-          The Large Size Optical Film Cleaning Machine STFK Series is designed for cleaning optical films,
-          diffuser sheets, prism sheets, polarizers, and other large-format display materials. Available in
-          four width configurations (STFK338, STFK448, STFK738, STFK948), the series covers a wide range
-          of film sizes used in display and optical manufacturing.
-        </p>
-        <p>
-          The all-new magnetic levitation drive is designed for smooth, stable transport, and the thin
-          cleaning layer keeps contact pressure low across delicate optical film. Special precision adhesive
-          cleaning rollers deliver high efficiency cleaning that improves optical film yield rate, while the
-          integrated intelligent static eliminator removes static charge from film surfaces.
-        </p>
+      <section class="detail-block" id="stfk-width">
+        <h2>Which STFK width fits your sheet?</h2>
+        <p>Use the dimension across the direction of travel. For full-width cleaning, start with the widest sheet allowed by the drawing. Include the distance the sheet can move to either side of the nominal centreline. Confirm how much of the roller is usable and whether the sheet and any carrier will clear the guides.</p>
+        <p><strong>Example for a centred sheet.</strong> A 444 mm sheet with a width tolerance of ±1 mm can be 445 mm wide. If its centre can shift 2 mm in either direction, the cleaning area must cover 445 + 2 + 2 = <strong>449 mm</strong>. The 448 mm STFK448 falls short. The STFK738 is the next listed width to review, subject to transport and contact checks.</p>
+        <p>These are example sheet tolerances. For an edge-guided line, send the minimum and maximum positions of both edges relative to the fixed guide. Include any zones that the roller must avoid.</p>
       </section>
 
       <section class="detail-block">
-        <h2>Product Features</h2>
-        <ul class="feature-list">
-          <li>All-new magnetic levitation drive design — smooth, stable operation</li>
-          <li>Thin cleaning layer — low contact pressure across optical film materials</li>
-          <li>Special precision adhesive cleaning rollers — high efficiency cleaning, improves optical film yield rate</li>
-          <li>Integrated intelligent static elimination — removes static charge from optical film surfaces</li>
-        </ul>
+        <h2>Where contact cleaning fits</h2>
+        <p>Consider the STFK for loose dust on an approved contact face before coating or display assembly. If the issue is a bonded deposit, adhesive transfer or an existing scratch, identify it before requesting a particle removal trial.</p>
+        <p>Magnetic levitation describes the drive. The adhesive roller still touches the film. If an exposed face cannot tolerate contact, review <a href="/guides/what-is-web-cleaning#methods">alternative cleaning methods</a> and how the sheet would be supported.</p>
       </section>
 
       <section class="detail-block">
-        <h2>Technical Advantages</h2>
+        <h2>What to check on a sample</h2>
         <div class="advantage-grid">
           <div class="advantage-card blue">
-            <h3>Multiple Widths</h3>
-            <p>Four model variants cover 338mm to 948mm optical film widths for display manufacturing.</p>
+            <h3>Edge coverage</h3>
+            <p>Count particles in matching left, centre and right windows before and after the pass. Include the outermost area required by your drawing.</p>
           </div>
           <div class="advantage-card yellow">
-            <h3>Low Contact Pressure</h3>
-            <p>A magnetic levitation transport and a thin cleaning layer keep contact pressure low. Whether a particular coating or protective film tolerates that contact is established on your own sample.</p>
+            <h3>Surface finish</h3>
+            <p>Inspect both faces under the same lighting. Compare any new stripe or gloss change with an uncleaned sheet that underwent the same handling.</p>
           </div>
           <div class="advantage-card green">
-            <h3>Integrated Static Control</h3>
-            <p>An intelligent static eliminator runs alongside the cleaning pass to reduce the charge on the film, and with it the electrostatic attraction that pulls particles back to a cleaned surface. How much charge is actually left, and whether dust settles again, are confirmed separately on your own material at your own line speed and conditions. Neither is guaranteed by the eliminator being fitted.</p>
+            <h3>Static control</h3>
+            <p>If static is part of acceptance, record the film reading at the exit and again at the next process. Note the time and handling between readings.</p>
           </div>
         </div>
       </section>
@@ -107,9 +121,9 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
             <tr><td>Application</td><td>Large size optical film surface cleaning</td></tr>
             <tr><td>Drive System</td><td>Magnetic Levitation</td></tr>
             <tr><td>Cleaning Method</td><td>Adhesive roller</td></tr>
-            <tr><td>Material Compatibility</td><td>Optical films, diffuser sheets, prism sheets, polarizers</td></tr>
+            <tr><td>Materials for Evaluation</td><td>Optical films, diffuser sheets, prism sheets, polarizers</td></tr>
             <tr><td>Static Elimination</td><td>Integrated intelligent static eliminator</td></tr>
-            <tr><td>Available Widths</td><td>338mm / 448mm / 738mm / 948mm</td></tr>
+            <tr><td>Listed Cleaning Widths</td><td>STFK338 — 338 mm<br />STFK448 — 448 mm<br />STFK738 — 738 mm<br />STFK948 — 948 mm</td></tr>
             <tr><td>Power Supply</td><td>220V / 50Hz</td></tr>
           </table>
         </div>
@@ -130,64 +144,40 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
         <h2>Application Scenarios</h2>
         <div class="scenario-list">
           <div class="scenario-item">
-            <h3>Large-Format Display Film Manufacturing</h3>
-            <p>Optical films for large displays — 32-inch, 55-inch, and larger — present a serious cleaning challenge because conventional cleaning equipment cannot cover the full film width in a single pass without seaming artifacts. The STFK series is available in widths from 338mm to 948mm, with each model providing full-width cleaning that eliminates the need for multi-pass cleaning and the seam defects it causes.</p>
+            <h3>Large-Format Display Film</h3>
+            <p>Send the cut sheet dimensions and feed orientation. A display diagonal alone leaves the cross-machine width unknown.</p>
           </div>
           <div class="scenario-item">
-            <h3>Diffuser, Prism, and Polarizer Film Preparation</h3>
-            <p>Optical films including diffuser sheets, brightness enhancement films (BEF), and polarizers must be free of particles before lamination into a display module. A single particle trapped between film layers creates a visible hotspot or dark spot defect in the finished display. The STFK Series removes particles across the full film width before the lamination stage, protecting display quality from the film manufacturing side.</p>
+            <h3>Diffusers, Prism Sheets and Polarizers</h3>
+            <p>Identify the textured face, the backing and any removable liner. For pre-lamination polarizer work, compare the <a href="/products/cleaning-machine/polarizer-cleaner">ST-F7x40 polarizer cleaner</a> against the same inspection criteria.</p>
           </div>
           <div class="scenario-item">
-            <h3>Optical Coating Pre-Treatment</h3>
-            <p>Anti-reflection, anti-glare, and hard-coat optical films require a perfectly clean substrate surface before the coating process. Surface particles cause coating voids and adhesion failures that reduce the effectiveness of the coating and create visible defects. The STFK Series removes loose surface particles ahead of the coating step. What counts as clean enough for your coating is set by your own acceptance criterion and confirmed on a sample.</p>
+            <h3>Optical Coating Preparation</h3>
+            <p>Check the substrate immediately after cleaning and at the coating station. If the count rises between those points, review the intervening transfers and exposure time.</p>
           </div>
         </div>
       </section>
 
-      <section class="detail-block">
-        <h2>Choosing the Right STFK Model Width</h2>
-        <p>The STFK series is available in four cleaning widths: 338mm, 448mm, 738mm, and 948mm. Select the model whose cleaning width equals or exceeds your maximum film width. Using a model narrower than your film requires multiple passes, which risks alignment errors and seam artifacts. Contact us if your film width falls between standard model sizes — custom widths are available on request. For polarizer film applications requiring precision grade cleaning, see our dedicated <a href="/products/cleaning-machine/polarizer-cleaner">Polarizer Precision Cleaning Machine</a>. For the procedure itself &mdash; the order the steps go in and what each one is for &mdash; see <a href="/blog/optical-film-cleaner-tutorial">optical film dust removal in nine steps</a>.</p>
-      </section>
-
-      <section class="detail-block">
-        <h2>What to Send for a Film Trial</h2>
-        <p>Optical film is where a cleaner is accepted or rejected on the surface, not on the particle count, so the trial has to record both. Send with the sample:</p>
-        <ul>
-          <li>Which face is which &mdash; coated side, protective film, adhesive side &mdash; and which of them the cleaner may touch at all.</li>
-          <li>The contamination you are trying to remove, with the particle size range that matters to your process.</li>
-          <li>Your film thickness and width, and the line speed you need.</li>
+      <section class="detail-block" id="stfk-trial">
+        <h2>What to send for a film trial</h2>
+        <ul class="feature-list">
+          <li>A drawing with sheet dimensions, thickness range, feed direction, lateral movement and required speed.</li>
+          <li>A map of coatings, liners and approved contact areas on each face. Use the <a href="/blog/coated-optical-film-cleaning-trial-samples#handover-worksheet">film sample worksheet</a> to label the sheets.</li>
+          <li>The particle size range, inspection area, optical requirements and a photo of the defect you need to detect.</li>
         </ul>
-        <p>Judge the result as three separate checks, not one: particle count before and after; the film surface itself, inspected for marks, gloss change or coating lift; and residual surface voltage, measured with a static field meter against the limit your own process sets. A pass on particles with a mark on the coating is not a pass.</p>
-        <p>The general method &mdash; how to classify a cleaner, and what to record during a trial &mdash; is set out in <a href="/guides/what-is-web-cleaning#validation">how to test and maintain cleaning performance</a>.</p>
+        <p>Follow the <a href="/blog/optical-film-cleaner-tutorial">nine-step optical film cleaning trial</a> to compare the same areas on each pass. The <a href="/blog/optical-film-cleaner-tutorial#verification">worked example</a> shows why a new stripe can put a sheet on hold even when all three particle counts meet the limit.</p>
+        <p>For continuous roll material, see the <a href="/guides/what-is-web-cleaning#validation">web cleaning trial record</a> for line speed, tension and downstream checks.</p>
       </section>
 
       <section class="detail-block faq-block">
         <h2>Frequently Asked Questions</h2>
         <div class="faq-list">
-          <details class="faq-item">
-            <summary><h3 class="faq-question">What film types can the STFK Series clean?</h3></summary>
-            <p class="faq-answer">The STFK Series handles optical films including diffuser sheets, prism sheets (BEF), polarizer films, TAC films, protective films, and other optical substrates used in LCD and display manufacturing. Whether a given film tolerates roller contact depends on its coating, the roller tack and the transport pressure, so the tack is graded to the film and confirmed on a sample before a production roll is committed.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">What cleaning widths are available?</h3></summary>
-            <p class="faq-answer">The STFK Series is available in four standard widths: 338mm, 448mm, 738mm, and 948mm. Custom widths are available on request for non-standard film dimensions.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">Does the cleaning process damage optical film coatings?</h3></summary>
-            <p class="faq-answer">Not by design. The adhesive roller lifts particles through controlled contact, with no abrasives, solvents or UV exposure, and the transport uses a magnetic levitation drive. Whether a particular film tolerates that contact still depends on its coating and the roller tack, so the tack is graded to the film and confirmed on a sample before a production roll is committed.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">Can the machine handle very thin optical films?</h3></summary>
-            <p class="faq-answer">Yes. The transport and cleaning pressure systems are designed for thin, flexible optical film materials, and the transport uses a magnetic levitation drive. The thinnest gauge a given film runs at is confirmed on a sample.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">Does the STFK Series include static elimination?</h3></summary>
-            <p class="faq-answer">Yes. Integrated intelligent static elimination is included, neutralizing electrostatic charge on film surfaces simultaneously with particle removal. This is essential for optical films, which are highly susceptible to electrostatic particle re-attraction.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">What is the difference between the optical film cleaner and the polarizer cleaner?</h3></summary>
-            <p class="faq-answer">The STFK optical film cleaner is optimized for large-format film cleaning across widths up to 948mm. The polarizer precision cleaner (ST-F7x40 series) is configured specifically for polarizer film dimensions and pre-lamination precision cleaning. If you clean both film types, they are typically handled by separate dedicated machines for each process stage.</p>
-          </details>
+          {faqItems.map(item => (
+            <details class="faq-item">
+              <summary><h3 class="faq-question">{item.question}</h3></summary>
+              <p class="faq-answer">{item.answer}</p>
+            </details>
+          ))}
         </div>
       </section>
 
@@ -219,18 +209,12 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
     </div>
   </section>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type":"Question","name":"What film types can the STFK Series clean?","acceptedAnswer":{"@type":"Answer","text":"The STFK Series handles optical films including diffuser sheets, prism sheets (BEF), polarizer films, TAC films, protective films, and other optical substrates used in LCD and display manufacturing. Whether a given film tolerates roller contact depends on its coating, the roller tack and the transport pressure, so the tack is graded to the film and confirmed on a sample before a production roll is committed."}},
-    {"@type":"Question","name":"What cleaning widths are available?","acceptedAnswer":{"@type":"Answer","text":"The STFK Series is available in four standard widths: 338mm, 448mm, 738mm, and 948mm. Custom widths are available on request for non-standard film dimensions."}},
-    {"@type":"Question","name":"Does the cleaning process damage optical film coatings?","acceptedAnswer":{"@type":"Answer","text":"Not by design. The adhesive roller lifts particles through controlled contact, with no abrasives, solvents or UV exposure, and the transport uses a magnetic levitation drive. Whether a particular film tolerates that contact still depends on its coating and the roller tack, so the tack is graded to the film and confirmed on a sample before a production roll is committed."}},
-    {"@type":"Question","name":"Can the machine handle very thin optical films?","acceptedAnswer":{"@type":"Answer","text":"Yes. The transport and cleaning pressure systems are designed for thin, flexible optical film materials, and the transport uses a magnetic levitation drive. The thinnest gauge a given film runs at is confirmed on a sample."}},
-    {"@type":"Question","name":"Does the STFK Series include static elimination?","acceptedAnswer":{"@type":"Answer","text":"Yes. Integrated intelligent static elimination is included, neutralizing electrostatic charge on film surfaces simultaneously with particle removal. This is essential for optical films, which are highly susceptible to electrostatic particle re-attraction."}},
-    {"@type":"Question","name":"What is the difference between the optical film cleaner and the polarizer cleaner?","acceptedAnswer":{"@type":"Answer","text":"The STFK optical film cleaner is optimized for large-format film cleaning across widths up to 948mm. The polarizer precision cleaner (ST-F7x40 series) is configured specifically for polarizer film dimensions and pre-lamination precision cleaning. If you clean both film types, they are typically handled by separate dedicated machines for each process stage."}}
-  ]
-}
-</script>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map(item => ({
+      '@type': 'Question', name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer }
+    }))
+  })} />
 </ProductLayout>

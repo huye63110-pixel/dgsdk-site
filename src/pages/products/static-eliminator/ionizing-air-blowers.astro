@@ -170,9 +170,10 @@ const schema = {
           <li><strong>Allow for the operator and the process.</strong> Test whether airflow moves light parts, disturbs inspection or conflicts with extraction and cleanroom flow. Leave access to the inlet and emitter points for maintenance.</li>
           <li><strong>Confirm mounting and power.</strong> Check the body dimensions, support load and supply voltage. ST-S200 uses DC 24 V; the three larger units list 110 V / 60 Hz or 220 V / 50 Hz versions.</li>
         </ol>
-        <h3>Verify an ESD ionizer fan at the point of use</h3>
+        <h3 id="bench-check">How to check an ionizing air blower at a shared bench</h3>
+        <p>Two operators can sit the same distance from the outlet and receive different airflow. Check each pickup point, including the one behind the tray. The <a href="/products/static-eliminator/st-104a#decay-map">ST104A decay table</a> shows how results vary across three positions at four distances.</p>
         <p>Use a charged plate monitor to evaluate positive and negative decay time and offset voltage. Record the distance, fan setting, test positions, plate setup, temperature and humidity so later checks use the same conditions. Confirm actual material charge separately using a suitable field meter and its specified measurement geometry.</p>
-        <p>Set acceptance limits for the components and process being protected. A blower complements grounding, wrist straps and other controls; it does not establish a complete ESD control program by itself.</p>
+        <p><a href="/downloads/ionizing-blower-bench-check.csv" download>Download the blower check sheet (CSV)</a> to compare positions against the limits in your ESD control plan. Keep grounding and other required controls in place.</p>
         <p class="small">Use the <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">ionizer comparison worksheet</a> to record test conditions and results. For background on ionization and ESD controls, see the <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/">EOS/ESD Association guide</a>.</p>
 
         <h3>When an ionizing bar or a cleaner is the better fit</h3>
@@ -187,7 +188,7 @@ const schema = {
     <div class="container">
       <h2>Match a blower to your process</h2>
       <p>Send a photo or layout, target area, material, outlet-to-target distance, cycle time and power supply. Include measured charge and required decay or balance limits when available.</p>
-      <p><a class="send-cta" href="/contact?type=selection&amp;product=Ionizing%20Air%20Blowers">Request a model recommendation →</a></p>
+      <p><a class="send-cta" href="/contact?type=selection&amp;product=Ionizing%20Air%20Blowers#ct-form">Request a model recommendation →</a></p>
       <h2>Ionizing blower questions</h2>
       <div class="faq-list">
         {faqs.map(faq => (
