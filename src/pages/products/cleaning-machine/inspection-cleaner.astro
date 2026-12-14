@@ -1,9 +1,36 @@
 ---
 import ProductLayout from '../../../layouts/ProductLayout.astro';
+
+const faq = [
+  {
+    question: 'Why clean a panel before automated optical inspection?',
+    answer: 'A loose particle can obscure a feature or appear as a dark spot. Review flagged images under magnification to see how many calls come from loose dust, scratches or defects in the panel itself.'
+  },
+  {
+    question: 'Will roller cleaning remove a scratch or a cured adhesive spot?',
+    answer: 'A tacky roller picks up loose particles. A scratch is part of the surface, and cured adhesive may need a separate process. Identify the mark before increasing roller contact.'
+  },
+  {
+    question: 'Can the cleaner fit directly before an existing AOI machine?',
+    answer: 'Share the conveyor height, available length, panel dimensions and line speed. Check how the leading edge crosses the gap and whether the transfer touches the cleaned face.'
+  },
+  {
+    question: 'Can the inspection cleaner handle coated film?',
+    answer: 'Check which faces permit contact. Run a representative sample with the production coating and inspect it for marks, haze and lifting at the edges before approving the setup.'
+  },
+  {
+    question: 'How can I tell whether dust returns after cleaning?',
+    answer: 'Compare particle counts at the cleaner exit and the camera entrance using the same area and lighting. If the count rises during transfer, check nearby rollers, exposed travel and surface charge at both points.'
+  },
+  {
+    question: 'What should I send for an application review?',
+    answer: 'Include the material, thickness range, working width, line speed and the smallest particle you need to detect. An annotated inspection image helps distinguish a recurring mark from scattered dust.'
+  }
+];
 ---
 
-<ProductLayout title="Inspection Stage Cleaning Machine | PCB Surface Cleaner | Shidike"
-  description="STXT Series inspection stage cleaning machine for PCB and panel surface cleaning before optical inspection. Reduces false rejects caused by surface contamination."
+<ProductLayout title="Inspection Stage Cleaning Machine for AOI | Shidike"
+  description="Evaluate a roller cleaner before automated optical inspection (AOI). Check panel transport, surface contact and false rejects with a controlled line trial."
   image="/assets/img/cleaning-machine/inspection-cleaner.jpg">
   <section class="product-detail-page">
     <div class="container">
@@ -13,7 +40,7 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
         <span>/</span>
         <a href="/products/cleaning-machine">Cleaning Machine</a>
         <span>/</span>
-        <span>Inspection Stage Cleaning Machine (STXT Series)</span>
+        <span>Inspection Stage Cleaning Machine</span>
       </div>
 
       <div class="product-top">
@@ -23,7 +50,7 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
             <img
               id="mainProductImage"
               src="/assets/img/cleaning-machine/inspection-cleaner.jpg"
-              alt="Inspection Stage Cleaning Machine (STXT Series)"
+              alt="Inspection Stage Cleaning Machine"
             />
             <button class="slider-arrow right" id="nextImage">›</button>
           </div>
@@ -32,24 +59,24 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
             <img
               class="thumb-image active-thumb"
               src="/assets/img/cleaning-machine/inspection-cleaner.jpg"
-              alt="Inspection Stage Cleaning Machine (STXT Series) Thumbnail 1"
+              alt="Inspection Stage Cleaning Machine Thumbnail 1"
               data-full="/assets/img/cleaning-machine/inspection-cleaner.jpg"
             />
             <picture><source srcset="/assets/img/cleaning-machine/inspection-cleaner-2.webp" type="image/webp" /><img
               class="thumb-image"
               src="/assets/img/cleaning-machine/inspection-cleaner-2.jpg"
-              alt="Inspection Stage Cleaning Machine (STXT Series) Thumbnail 2"
+              alt="Inspection Stage Cleaning Machine Thumbnail 2"
               data-full="/assets/img/cleaning-machine/inspection-cleaner-2.jpg"
             /></picture>
           </div>
         </div>
 
         <div class="product-summary">
-          <h1>Inspection Stage Cleaning Machine (STXT Series)</h1>
+          <h1>Inspection Stage Cleaning Machine</h1>
           <p class="product-short-desc">
-            ST-XT Series — inspection table cleaning machine with magnetic levitation drive, integrated
-            RPP0-grade anti-static DK system, and particle detection capability for polarizer, optical
-            film, and precision inspection line applications.
+            Use an adhesive roller to lift loose particles from panels or optical film before automated
+            optical inspection (AOI). A trial with a fixed camera recipe can show whether dust contributes
+            to false rejects on your line.
           </p>
 
           <div class="product-actions">
@@ -63,8 +90,8 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
               <p>Smooth, stable operation for precise surface cleaning at the inspection stage.</p>
             </div>
             <div class="highlight-item">
-              <h4>RPP0 Anti-Static DK System</h4>
-              <p>Integrated RPP0-grade (or higher) anti-static DK system prevents charge accumulation.</p>
+              <h4>Integrated Static Control</h4>
+              <p>Check surface charge at the cleaner exit and again at the camera.</p>
             </div>
             <div class="highlight-item">
               <h4>Particle Detection Integration</h4>
@@ -75,38 +102,19 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
       </div>
 
       <section class="detail-block">
-        <h2>Product Description</h2>
-        <p>
-          The Inspection Table Cleaning Machine ST-XT Series is developed for inspection-stage surface
-          cleaning and particle detection in precision production lines. The all-new magnetic levitation
-          drive provides smooth, stable operation, while special precision cleaning rollers deliver
-          superior cleaning results before optical inspection.
-        </p>
-        <p>
-          The integrated RPP0-grade (or higher) anti-static DK system prevents charge accumulation
-          on sensitive film and display surfaces. Particle detection is combined with cleaning to
-          support quality control processes, making the ST-XT Series particularly suited for
-          polarizer, optical film, and precision inspection lines.
-        </p>
-      </section>
-
-      <section class="detail-block">
-        <h2>Product Features</h2>
-        <ul class="feature-list">
-          <li>All-new magnetic levitation drive design — smooth, stable operation</li>
-          <li>Special precision cleaning rollers — superior cleaning results</li>
-          <li>Integrated RPP0 (or higher grade) anti-static DK system — prevents charge accumulation</li>
-          <li>Effective particle detection combined with cleaning, supports quality control processes</li>
-          <li>Suitable for polarizer, optical film, and other precision inspection line applications</li>
-        </ul>
+        <h2>Where the cleaner fits</h2>
+        <p>Place the cleaning step close to the inspection station. A long transfer leaves more opportunities
+          for dust to settle. Map the rollers, guides and stops that can touch the inspected face after cleaning.</p>
+        <p>For a coated surface, establish whether roller contact is permitted. If the finish is sensitive,
+          check a sample under production lighting for marks or haze before judging particle removal.</p>
       </section>
 
       <section class="detail-block">
         <h2>Technical Advantages</h2>
         <div class="advantage-grid">
           <div class="advantage-card blue">
-            <h3>Anti-Static DK</h3>
-            <p>RPP0-grade anti-static DK system eliminates charge buildup on optical and polarizer materials.</p>
+            <h3>Static Control</h3>
+            <p>Measure surface charge at a fixed distance to check whether the transfer adds charge.</p>
           </div>
 
           <div class="advantage-card yellow">
@@ -115,8 +123,8 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
           </div>
 
           <div class="advantage-card green">
-            <h3>Inspection-Grade</h3>
-            <p>Optimized for polarizer and optical film inspection lines where surface quality is critical.</p>
+            <h3>Surface Contact</h3>
+            <p>Check the inspected face and the back face separately when testing polarizer and optical film.</p>
           </div>
         </div>
       </section>
@@ -125,11 +133,10 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
         <h2>Technical Specifications</h2>
         <div class="spec-table-wrap">
           <table class="spec-table">
-            <tr><td>Model</td><td>ST-XT Series</td></tr>
             <tr><td>Application</td><td>Inspection stage surface cleaning and particle detection</td></tr>
             <tr><td>Drive System</td><td>Magnetic Levitation</td></tr>
             <tr><td>Cleaning Method</td><td>Precision adhesive roller with inspection integration</td></tr>
-            <tr><td>Static Control</td><td>Anti-static RPP0 grade DK system</td></tr>
+            <tr><td>Static Control</td><td>Integrated static control</td></tr>
             <tr><td>Integration</td><td>Suitable for inline inspection production lines</td></tr>
             <tr><td>Power Supply</td><td>220V / 50Hz</td></tr>
           </table>
@@ -148,55 +155,29 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
 
 
       <section class="detail-block">
-        <h2>Application Scenarios</h2>
-        <div class="scenario-list">
-          <div class="scenario-item">
-            <h3>Pre-AOI Cleaning to Reduce False Rejects</h3>
-            <p>An automated optical inspection (AOI) system reads a loose particle resting on the substrate the same way it reads a defect in the substrate itself, unless it has been set up to tell the two apart. In high-throughput lines, this causes false rejection rates that increase rework costs and reduce effective yield. Positioning the STXT Series inspection cleaner immediately before the AOI station removes transient surface particles before the camera reads the substrate, which takes loose dust out of the frame. How the AOI then classifies what is left is a function of its recipe and thresholds, not of the cleaner.</p>
-          </div>
-          <div class="scenario-item">
-            <h3>Pre-Bonding Inspection Stage Cleaning</h3>
-            <p>Before ACF bonding or lamination in display manufacturing, the substrate must pass both a cleanliness check and a surface condition inspection. The STXT Series integrates cleaning with inspection readiness, ensuring the substrate arrives at the inspection camera or operator station in the cleanest possible state for accurate assessment.</p>
-          </div>
-          <div class="scenario-item">
-            <h3>Inline Quality Gate for Display Panel Lines</h3>
-            <p>In display panel production, the inspection stage is the final quality gate before components are committed to assembly. Surface particles that pass through inspection become permanent defects in the finished display. The STXT Series acts as an inline contamination barrier, giving inspection equipment the best possible surface condition to work with.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="detail-block">
-        <h2>The Cost of Skipping Pre-Inspection Cleaning</h2>
-        <p>Without a cleaning step before inspection, loose particles are read as defects and panels with nothing wrong with them go to rework. How often that happens depends on your particle load, optical setup and defect thresholds, so measure it on your own line rather than working from an industry figure. At high production volumes it translates directly into wasted rework hours on panels that have no genuine defects. More seriously, particles that are missed and passed through inspection become permanent assembly defects. The STXT Series pre-inspection cleaner addresses both problems — reducing false rejects and preventing genuine contamination from reaching final assembly.</p>
+        <h2 id="aoi-trial">How to test whether cleaning reduces false rejects</h2>
+        <ol>
+          <li>Split panels from one lot into two comparable groups. Use the current process for one group and add cleaning before AOI for the other.</li>
+          <li>Keep the camera recipe, lighting, transport speed and inspection area fixed. Save the panel ID and an image for each flagged location.</li>
+          <li>Review every rejected panel under magnification. Separate loose particles from fixed defects and record any new contact marks. Check a sample of passes for missed defects.</li>
+          <li>For each group, divide the number of good panels incorrectly rejected by the number inspected. Count a panel once even if it has several flags.</li>
+        </ol>
+        <p>For example, if 12 of 500 panels are rejected and review confirms 9 defective panels,
+          3 good panels were rejected. That is 0.6% of the inspected lot. The overall reject rate of
+          2.4% includes the genuine defects. These figures illustrate the calculation.</p>
+        <p>Use the <a href="/blog/surface-particle-inspection-report">particle inspection checklist</a> to record both groups.
+          For a fit check, <a href="/contact?type=selection&amp;product=Pre-AOI%20Surface%20Cleaning#ct-form">send your panel dimensions and AOI line speed</a>.</p>
       </section>
 
       <section class="detail-block faq-block">
         <h2>Frequently Asked Questions</h2>
         <div class="faq-list">
-          <details class="faq-item">
-            <summary><h3 class="faq-question">Why is cleaning needed before optical inspection?</h3></summary>
-            <p class="faq-answer">Automated optical inspection systems detect surface anomalies, and a loose dust particle registers as one unless the system is set up to tell it from a defect. Without pre-inspection cleaning, transient particles cause false rejections that increase rework costs and waste production capacity. Cleaning immediately before inspection removes that class of interference; what the AOI reports after that depends on how its recipe and thresholds are set.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">What does the anti-static RPP0 grade DK system do?</h3></summary>
-            <p class="faq-answer">The RPP0 grade DK anti-static system provides high-performance static charge neutralization on the substrate surface before inspection. Substrates carrying electrostatic charge actively attract airborne dust after cleaning. Neutralizing the charge immediately before inspection prevents re-contamination during the transit from the cleaner to the inspection camera.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">Can the STXT Series be installed directly before an existing AOI machine?</h3></summary>
-            <p class="faq-answer">Yes. The STXT Series is designed for inline installation immediately upstream of inspection equipment. It can be configured to match the conveyor speed, board width, and transport height of your existing inspection line. Contact us with your AOI machine model and line specifications.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">How does the machine handle substrates of different thicknesses?</h3></summary>
-            <p class="faq-answer">The adhesive roller and transport system are adjustable to accommodate substrates of varying thickness. Specific thickness ranges are confirmed during the application specification review before order.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">Does the inspection cleaner also remove static charge?</h3></summary>
-            <p class="faq-answer">Yes. The integrated anti-static system neutralizes electrostatic charge on the substrate surface as part of the cleaning process, preventing re-attraction of particles immediately after the cleaning pass.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">What industries use the STXT Series inspection cleaner?</h3></summary>
-            <p class="faq-answer">The STXT Series is used in LCD and OLED display manufacturing, FPC assembly, PCB fabrication, optical film production, and any electronics manufacturing process where pre-inspection surface cleanliness directly impacts yield and inspection accuracy.</p>
-          </details>
+          {faq.map(item => (
+            <details class="faq-item">
+              <summary><h3 class="faq-question">{item.question}</h3></summary>
+              <p class="faq-answer">{item.answer}</p>
+            </details>
+          ))}
         </div>
       </section>
 
@@ -229,18 +210,13 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
     </div>
   </section>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type":"Question","name":"Why is cleaning needed before optical inspection?","acceptedAnswer":{"@type":"Answer","text":"Automated optical inspection systems detect surface anomalies, and a loose dust particle registers as one unless the system is set up to tell it from a defect. Without pre-inspection cleaning, transient particles cause false rejections that increase rework costs and waste production capacity. Cleaning immediately before inspection removes that class of interference; what the AOI reports after that depends on how its recipe and thresholds are set."}},
-    {"@type":"Question","name":"What does the anti-static RPP0 grade DK system do?","acceptedAnswer":{"@type":"Answer","text":"The RPP0 grade DK anti-static system provides high-performance static charge neutralization on the substrate surface before inspection. Substrates carrying electrostatic charge actively attract airborne dust after cleaning. Neutralizing the charge immediately before inspection prevents re-contamination during the transit from the cleaner to the inspection camera."}},
-    {"@type":"Question","name":"Can the STXT Series be installed directly before an existing AOI machine?","acceptedAnswer":{"@type":"Answer","text":"Yes. The STXT Series is designed for inline installation immediately upstream of inspection equipment. It can be configured to match the conveyor speed, board width, and transport height of your existing inspection line. Contact us with your AOI machine model and line specifications."}},
-    {"@type":"Question","name":"How does the machine handle substrates of different thicknesses?","acceptedAnswer":{"@type":"Answer","text":"The adhesive roller and transport system are adjustable to accommodate substrates of varying thickness. Specific thickness ranges are confirmed during the application specification review before order."}},
-    {"@type":"Question","name":"Does the inspection cleaner also remove static charge?","acceptedAnswer":{"@type":"Answer","text":"Yes. The integrated anti-static system neutralizes electrostatic charge on the substrate surface as part of the cleaning process, preventing re-attraction of particles immediately after the cleaning pass."}},
-    {"@type":"Question","name":"What industries use the STXT Series inspection cleaner?","acceptedAnswer":{"@type":"Answer","text":"The STXT Series is used in LCD and OLED display manufacturing, FPC assembly, PCB fabrication, optical film production, and any electronics manufacturing process where pre-inspection surface cleanliness directly impacts yield and inspection accuracy."}}
-  ]
-}
-</script>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map(item => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer }
+    }))
+  })} />
 </ProductLayout>

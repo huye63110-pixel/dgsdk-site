@@ -67,12 +67,12 @@
     },
     {
       "source": "/blog/ccl-multilayer-roller-cleaner-guide",
-      "destination": "/products/cleaning-machine",
+      "destination": "/products/cleaning-machine/ccl-cleaner",
       "permanent": true
     },
     {
       "source": "/zh/blog/ccl-multilayer-roller-cleaner-guide",
-      "destination": "/products/cleaning-machine",
+      "destination": "/products/cleaning-machine/ccl-cleaner",
       "permanent": true
     },
     {
@@ -97,7 +97,7 @@
     },
     {
       "source": "/zh/blog/optical-film-cleaner-tutorial",
-      "destination": "/products/cleaning-machine",
+      "destination": "/blog/optical-film-cleaner-tutorial",
       "permanent": true
     },
     {
@@ -107,32 +107,32 @@
     },
     {
       "source": "/blog/polarizer-cleaner-manufacturer-guide",
-      "destination": "/products/cleaning-machine",
+      "destination": "/products/cleaning-machine/polarizer-cleaner",
       "permanent": true
     },
     {
       "source": "/zh/blog/polarizer-cleaner-manufacturer-guide",
-      "destination": "/products/cleaning-machine",
+      "destination": "/products/cleaning-machine/polarizer-cleaner",
       "permanent": true
     },
     {
       "source": "/blog/polarizer-cleaner-selection-guide",
-      "destination": "/products/cleaning-machine",
+      "destination": "/products/cleaning-machine/polarizer-cleaner",
       "permanent": true
     },
     {
       "source": "/zh/blog/polarizer-cleaner-selection-guide",
-      "destination": "/products/cleaning-machine",
+      "destination": "/products/cleaning-machine/polarizer-cleaner",
       "permanent": true
     },
     {
       "source": "/blog/polarizer-cleaner-tutorial",
-      "destination": "/products/cleaning-machine",
+      "destination": "/products/cleaning-machine/polarizer-cleaner",
       "permanent": true
     },
     {
       "source": "/zh/blog/polarizer-cleaner-tutorial",
-      "destination": "/products/cleaning-machine",
+      "destination": "/products/cleaning-machine/polarizer-cleaner",
       "permanent": true
     },
     {
