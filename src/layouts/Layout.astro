@@ -95,6 +95,21 @@ const path = new URL(canonical).pathname;
     <link rel="stylesheet" href="/css/site-chrome.css" />
     <slot name="head" />
     <style is:global>
+      /* Leave the narrow-screen form fields and range results unobstructed. */
+      @media (max-width: 800px) {
+        body:has(#ct-form, #fpc-selection) .floating-social.floating-top-only {
+          position: static;
+          transform: none !important;
+          width: fit-content;
+          margin: 16px auto;
+          background: transparent;
+          box-shadow: none;
+        }
+        body:has(#ct-form, #fpc-selection) .floating-top-only .float-btn.top {
+          background: #344c63;
+        }
+      }
+
       @media (max-width: 767px) {
         html,
         body {
@@ -429,7 +444,9 @@ const path = new URL(canonical).pathname;
     <!-- BACK TO TOP (social moved into the footer and the contact page) -->
     <div class="floating-social floating-top-only">
       <a href="#page-top" aria-label="Back to Top" class="float-btn top">
-        <i class="fas fa-arrow-up"></i>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20V4m-7 7 7-7 7 7" />
+        </svg>
       </a>
     </div>
 
