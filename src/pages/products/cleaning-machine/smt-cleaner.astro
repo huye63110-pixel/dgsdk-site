@@ -121,7 +121,7 @@ const faqItems = [
       <section class="detail-block">
         <h2>How the SMT600 removes particles</h2>
         <ul class="feature-list">
-          <li>An antistatic brush and vacuum suction help collect loose debris.</li>
+          <li>An antistatic brush loosens debris for vacuum collection.</li>
           <li>Adhesive rollers lift particles from the board and transfer them to low-static adhesive paper.</li>
           <li>Static eliminators at the inlet and outlet help reduce the charge that attracts dust.</li>
         </ul>
@@ -174,12 +174,16 @@ const faqItems = [
         </div>
       </section>
 
-      <section class="detail-block">
-        <h2>What to check in a board trial</h2>
+      <section class="detail-block" id="board-trial">
+        <h2>How to test an inline PCB cleaner before solder paste printing</h2>
+        <p>
+          <a href="/downloads/bare-pcb-cleaning-trial-record.pdf" download><strong>Download the bare PCB cleaning trial record (fillable PDF, 1 page)</strong></a>.
+          Use one copy per panel design, face, cleaning mode and particle size band. Keep the inspection areas and method the same for each run.
+        </p>
         <div class="scenario-list">
           <div class="scenario-item">
             <h3>Particle removal at the printer</h3>
-            <p>Mark inspection areas on a board drawing. Count particles in those areas before cleaning, at the cleaner exit and at the printer infeed using the same lighting and magnification. A rise after the exit points to the transfer path for further inspection.</p>
+            <p>Mark three equal areas on a drawing of the print face. Count particles in each area before cleaning, at the cleaner exit and at the printer infeed. Keep lighting and magnification consistent. If counts rise after the exit, check sample matching and the transfer path.</p>
           </div>
           <div class="scenario-item">
             <h3>Surface condition and static</h3>
@@ -187,10 +191,13 @@ const faqItems = [
           </div>
           <div class="scenario-item">
             <h3>Line timing</h3>
-            <p>Run the smallest and largest panels at production spacing. Record board intervals, any stops at handoff and the time needed to change the paper roll. Compare the results with the printer cycle and planned service window.</p>
+            <p>Time consecutive panels at production spacing from the first leading edge to the last at the printer infeed. For example, 11 panels arriving over 60 seconds span 10 intervals, averaging 6 seconds per panel. Record stops separately and compare the measured interval with the printer cycle.</p>
           </div>
         </div>
-        <p>Use the <a href="/guides/what-is-web-cleaning#validation">cleaning trial checklist</a> to document the setup and compare repeat runs.</p>
+        <p>
+          A low count at the cleaner exit can hide a dusty handoff. Check the agreed limit at the printer infeed for each zone.
+          Use the <a href="/blog/dry-pcb-cleaning-vs-flux-removal#trial-record">PCB trial checklist</a> to document board support, contact restrictions and inspection criteria.
+        </p>
       </section>
 
       <section class="detail-block">
@@ -202,6 +209,7 @@ const faqItems = [
           <li><strong>Machine interfaces.</strong> Share the upstream and downstream handshake signals and I/O requirements so compatibility can be checked before quotation.</li>
           <li><strong>Trial criteria.</strong> Specify the inspection method and acceptance limits at the printer infeed.</li>
         </ul>
+        <p><a href="/contact?type=selection&amp;product=SMT600%20Inline%20PCB%20Cleaning%20Machine#ct-form">Discuss an SMT600 trial with Shidike</a> using your panel dimensions and target cycle time.</p>
         <p>For layouts that require boards to travel on edge, compare the <a href="/products/cleaning-machine/pcb-vertical-cleaner">vertical PCB cleaner</a>.</p>
       </section>
 

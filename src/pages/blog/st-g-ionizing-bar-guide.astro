@@ -7,28 +7,28 @@ const title = 'The ST-G Ionizing Bar: How to Specify, Mount and Verify an Anti S
 // Shorter than `title` so the <title> tag stays inside the 75-character
 // limit; `title` still carries the full headline into the Article markup.
 const seoTitle = 'ST-G Ionizing Bar: How to Specify, Mount and Verify';
-const description = 'What ±50 V ion balance means on a real line, why the ST-G generates its high voltage inside the bar from 24 V DC, how to calculate the mounting pitch for any bar length, and how to verify the bar is working.';
+const description = 'Specify an ST-G ionizing bar, check the mounting pitch and verify its performance. Learn how ±50 V ion balance differs from charge left on a board or film.';
 
 const faqItems = [
   {
-    question: 'What ion balance does an anti static bar need?',
-    answer: 'It depends on what the material is worth. For general packaging, plastics and textile work, a few hundred volts of residual offset is harmless. For PCB, FPC, SMT and optical film work the target is under 100 V, because that is the range where residual charge stops attracting particles back onto a surface you have just cleaned. The ST-G holds ±50 V, the tightest of the three Shidike bar series.'
+    question: 'Does ±50 V ion balance mean the ST-G leaves my board within ±50 V?',
+    answer: 'No. The rating describes the ionizer’s offset voltage on a test plate. Measure your board at the process step where charge matters, with the actual fixture and line speed. Use the limit specified for that measurement.'
   },
   {
     question: 'How far from the material should the bar be mounted?',
-    answer: 'Anywhere from 30 mm to 1000 mm. Closer is faster, so mount as close as the mechanics and the safety clearance allow. The 1 m upper limit is what lets a single bar cover a gantry or an overhead position where a closer mount is impossible.'
+    answer: 'The ST-G lists a working distance of 30–1000 mm. Check the nearest and farthest positions as the material moves, then test the proposed gap at production speed. The 1 s decay rating has no published test distance.'
   },
   {
     question: 'Does the ST-G need compressed air?',
-    answer: 'No. Within the 1 m working range the ions reach the surface without assistance. Air assistance is only specified when the target sits beyond that range.'
+    answer: 'Confirm the air requirements for the selected configuration. Check coverage with the line’s fans and extraction running. If you use air assistance, record the settings and repeat the trial at production speed.'
   },
   {
     question: 'What length of bar should I order?',
-    answer: 'The bar should cover the full charged width of the material, not just the middle of it. Bars are made to order from 300 mm to 3 m, so give us the material width and we cut to it.'
+    answer: 'Measure the charged width and allow for side-to-side movement. Request the active emitter span, housing length and mounting pitch on the drawing. The shortest listed bar is 300 mm long.'
   },
   {
-    question: 'How do I know the bar is actually working?',
-    answer: 'Measure. Take a surface voltage reading with a static field meter before the bar and after it, at the real line speed with the real material. A bar that has drifted, is mounted too far away, or has contaminated emitter pins will still look like it is running. The only proof is the reading.'
+    question: 'How do I check whether the bar is working?',
+    answer: 'Use a charged plate monitor to check offset voltage and discharge time for both polarities. Check the material separately before and after the bar and at the next process. If dust is the concern, compare particle counts over matching areas at those locations.'
   }
 ];
 ---
@@ -38,7 +38,7 @@ const faqItems = [
   description={description}
   image="/assets/img/static-eliminator/st-g.jpg"
 >
-  <script type="application/ld+json" set:html={JSON.stringify({
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
@@ -47,7 +47,7 @@ const faqItems = [
       { '@type': 'ListItem', position: 3, name: 'The ST-G Ionizing Bar', item: url }
     ]
   })} />
-  <script type="application/ld+json" set:html={JSON.stringify({
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: title,
@@ -60,10 +60,10 @@ const faqItems = [
       legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.'
     },
     datePublished: '2026-09-01',
-    dateModified: '2026-09-27',
+    dateModified: '2026-12-14',
     mainEntityOfPage: url
   })} />
-  <script type="application/ld+json" set:html={JSON.stringify({
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: faqItems.map(i => ({
@@ -86,13 +86,13 @@ const faqItems = [
         </div>
         <h1>The ST-G Ionizing Bar: How to Specify, Mount and Verify an Anti Static Bar</h1>
         <p class="post-lead">
-          Most anti static bars fail on a line for one of three reasons: the bar is mounted where the charge
-          <em>isn't</em>, the ion balance is too loose for the material, or nobody ever measured whether it worked.
-          None of those are catalogue problems. This is what the ST-G actually does, and the four decisions you
-          have to get right when you fit one.
+          The ST-G has a rated ion balance of <strong>±50 V</strong>. That figure tells you the offset of
+          the ionizer on a test plate. How much charge remains on a moving sheet depends on where you mount
+          the bar, how fast the sheet travels and what it touches next. Start with the point where static
+          interferes with your process and work back to a mounting position you can test.
         </p>
         <div class="post-info">
-          <span>September 1, 2026</span><span>Shidike Technical Team</span><span>9 min read</span>
+          <span>September 1, 2026</span><span>Updated December 14, 2026</span><span>Shidike Technical Team</span><span>9 min read</span>
         </div>
       </div>
     </header>
@@ -103,86 +103,85 @@ const faqItems = [
         <img src="/assets/img/static-eliminator/st-g.jpg" alt="Shidike ST-G intelligent ionizing bar" width="1180" height="885" decoding="async" />
       </picture>
 
-      <h2>The charge is created where material separates</h2>
+      <h2>Find where the material picks up charge</h2>
       <p>
-        Static on a production line is not ambient. It is generated at a specific point, at the moment two surfaces
-        separate: film peeling off a roller, a sheet lifting off a stack, a moulded part releasing from a tool, a
-        panel coming off a belt. That separation is where the bar belongs.
+        On a film line, look for the points where a liner peels away or a web leaves a roller. On a sheet line,
+        check where a panel lifts off a stack or separates from a belt. Compare readings on the same face
+        upstream and downstream of each suspected source. Changes in backing or nearby metalwork can also
+        change the reading, so record the geometry at each point.
       </p>
       <p>
-        This is the single most common installation mistake. A bar mounted after a cleaning station, downstream of
-        the separation point, is neutralizing a surface that will simply recharge at the next roller. The material
-        arrives at the customer's inspection step charged again, and the conclusion is that the bar does not work.
-        Put the bar at the separation point, and if the web separates at several points, expect to need more than one.
+        Suppose a film leaves a cleaning station with a low reading but reaches the laminator with a high one.
+        Check the intervening rollers and peel points before adding another bar. If the rise follows a particular
+        separation, test a position just downstream where ions can reach the affected face before lamination.
       </p>
 
-      <h2>Ion balance is the number that decides whether it holds</h2>
+      <h2>What the ST-G ion balance tells you</h2>
       <p>
-        An ionizing bar produces positive and negative ions by corona discharge, and the charged surface pulls
-        whichever polarity it needs until it reaches neutral. The process is self-limiting — once the surface is
-        neutral, ion uptake stops.
+        The ST-G uses pulsed AC. Each emitter pin alternates between positive and negative high voltage,
+        producing ions of both polarities by corona discharge. Airflow, guards and the gap to the material
+        affect how many ions reach the surface. See <a href="/guides/what-is-an-ionizing-bar">how an ionizing bar works</a>
+        for the role of each component.
       </p>
       <p>
-        The mechanism is covered in more depth in <a href="/guides/what-is-an-ionizing-bar">what is an ionizing bar</a>. What matters here is how close to zero the bar can actually hold that surface. That is the ion balance figure,
-        and it is where the three Shidike bar series differ:
+        A charged plate monitor lets you check two separate characteristics. <strong>Ion balance</strong>
+        is the offset voltage measured on the isolated plate in ionized air. <strong>Discharge time</strong>
+        measures how long a charged plate takes to move between two specified voltages. Compare bars at
+        the same distance, airflow and measurement positions, using the same voltage endpoints.
+        <a href="https://www.esda.org/store/standards/product/264/ansiesd-stm3-1-2024/">ANSI/ESD STM3.1</a>
+        describes the test methods for ionizer offset and discharge time.
       </p>
 
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Series</th><th>Ion balance</th><th>Method</th><th>Specified when</th></tr>
+            <tr><th>Series</th><th>Rated ion balance</th><th>Method</th><th>What to check on the line</th></tr>
           </thead>
           <tbody>
             <tr>
               <td><a href="/products/static-eliminator/st-g-series">ST-G</a></td>
               <td><strong>±50 V</strong></td>
-              <td>Pulsed AC, single emitter pin</td>
-              <td>The default. Tightest balance in the range.</td>
+              <td>Pulsed AC, both polarities on each pin</td>
+              <td>Tightest listed balance of the three. Verify the offset at the working gap.</td>
             </tr>
             <tr>
               <td><a href="/products/static-eliminator/st-e-series">ST-E</a></td>
               <td>±80 V</td>
               <td>High-frequency pulsed DC, alternating fixed-polarity pins</td>
-              <td>Wide or long spans, where ordinary bars drift at the edges.</td>
+              <td>On a wide web, compare both edges with the centre.</td>
             </tr>
             <tr>
               <td><a href="/products/static-eliminator/st-f-series">ST-F</a></td>
               <td>±100 V</td>
               <td>Pulsed DC, Hibweer L.C.C.</td>
-              <td>High line speed — neutralizes 2.5&times; faster.</td>
+              <td>On a fast line, check the material at the highest planned speed.</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <p>
-        The ST-G reaches ±50 V by applying alternating positive and negative high voltage to a <em>single</em>
-        emitter pin, rather than splitting the job across pins of fixed polarity. One pin producing both polarities
-        means both ion clouds originate at the same point, which is what removes the striping — the alternating
-        over- and under-neutralized bands along the web that conventional AC bars are known for. Pulse frequency is
-        adjustable, so the same bar suits a web moving at speed and a stationary workspace.
+        The ST-G catalogue lists a <strong>1 s</strong> static elimination time. It gives no starting voltage,
+        end voltage, test distance or air speed for that figure. You cannot use it to predict a one-second
+        result across the full 30–1000 mm working range or to set a conveyor speed.
       </p>
       <p>
-        Under 100 V is the practical threshold for PCB, FPC, SMT, polarizer and optical film work. Above it,
-        residual charge is still strong enough to pull particles back out of the air onto a surface you have just
-        cleaned — which is why a cleaning machine without static control solves about half the problem.
+        For example, a sheet travelling at 30 m/min covers 0.5 m in one second. If the bar sits 0.5 m
+        before a transfer, that second is the travel time to the transfer. The sheet may spend only part of
+        it within reach of the ions. Check the sheet at the transfer at the intended speed.
       </p>
 
       <h2>The high voltage is generated inside the bar</h2>
       <p>
-        A conventional ionizing bar is fed from a separate high-voltage power supply box, connected by a shielded
-        high-voltage cable. That box needs panel space, and the cable has a fixed length and a bend radius, which
-        together decide where the bar can physically go.
+        The ST-G uses a <strong>24 V DC</strong> supply and has a rated power of 12 W. Its internal generator produces
+        the high voltage for the emitter pins, so the installation needs no separate high-voltage supply
+        box or external high-voltage cable.
       </p>
       <p>
-        The ST-G takes a <strong>DC 24 V</strong> supply and generates its 6.5 kV pulse output internally, drawing
-        12 W. There is no external supply box and no high-voltage cable to route, so the bar mounts where the
-        process needs it rather than where the cable reaches. On a retrofit into a machine that is already
-        running, this is usually the difference between a straightforward installation and a rebuild.
-      </p>
-      <p>
-        The full explanation of what that figure means, and why it is the wrong number to compare bars on, is in <a href="/guides/ionizing-bar-voltage-output">ionizing bar voltage output</a>. It also self-monitors: abnormal discharge raises an alarm and cuts the high voltage automatically, so a
-        contaminated or damaged bar announces itself instead of silently under-performing.
+        The catalogue lists 6.5 kV output without specifying the waveform measurement convention.
+        See <a href="/guides/ionizing-bar-voltage-output">ionizing bar voltage output</a> for how to read
+        that figure. If the ST-G detects abnormal discharge, it raises an alarm and cuts the high voltage.
+        A clear alarm panel cannot tell you whether the workpiece meets your limit.
       </p>
 
       <h2>Specifications</h2>
@@ -192,39 +191,49 @@ const faqItems = [
             <tr><th>Input voltage</th><td>DC 24 V</td><th>Power</th><td>12 W</td></tr>
             <tr><th>Output</th><td>6.5 kV pulse (pulsed AC)</td><th>Ion generation</th><td>Corona discharge</td></tr>
             <tr><th>Ion balance</th><td>±50 V</td><th>Static decay time</th><td>1 s, rated</td></tr>
-            <tr><th>Working distance</th><td>30–1000 mm</td><th>Bar length</th><td>300 mm – 3 m, made to order</td></tr>
-            <tr><th>Cross-section</th><td>30 × 82 mm</td><th>Compressed air</th><td>Not required</td></tr>
-            <tr><th>Temperature</th><td>0–45 °C, no condensation</td><th>Humidity</th><td>15–75 % RH</td></tr>
+            <tr><th>Working distance</th><td>30–1000 mm</td><th>Minimum bar length</th><td>300 mm</td></tr>
+            <tr><th>Listed dimensions</th><td>30 × 82 × 300 mm</td><th>Compressed air</th><td>Confirm for the selected configuration</td></tr>
+            <tr><th>Temperature</th><td>0–45 °C</td><th>Humidity</th><td>15–75% RH, no condensation</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2>Working out the mounting pitch</h2>
       <p>
-        Because bars are cut to length, the mounting holes are not at a fixed catalogue spacing — but they are
-        predictable. The distance between the two mounting points is:
+        For the two-hole arrangement shown in the ST-G installation drawing, use the overall bar length
+        <strong>L</strong> to estimate the centre-to-centre mounting pitch <strong>P</strong>.
       </p>
       <p class="formula">P = L &minus; 120 mm</p>
       <p>
-        where <strong>L</strong> is the ordered bar length and <strong>P</strong> is the mounting pitch. A 1500 mm
-        bar mounts on 1380 mm centres; a 2400 mm bar on 2280 mm centres. You can drill the machine frame from the
-        order confirmation, before the bar arrives, which takes the installation off the critical path.
+        A 1500 mm bar has a 1380 mm pitch in this arrangement. A 2400 mm bar has a 2280 mm pitch.
+        Check the bracket positions and service clearance against the drawing for the ordered configuration
+        before drilling the frame.
       </p>
       <p>
-        Size the bar to the full charged width of the material, not the middle of it. Charge does not stop at the
-        edge of the useful area, and an undersized bar leaves charged margins that will still attract contamination.
+        Specify the <strong>active emitter span</strong> separately. The housing can extend beyond the
+        outermost pins. Check that the charged area stays within the effective coverage as the web tracks
+        sideways, and verify both edges at the installed gap.
       </p>
 
-      <h2>Verify it, do not assume it</h2>
+      <h2>Verify the bar, the material and the cleaning result</h2>
       <p>
-        A running bar and a working bar are not the same thing. Emitter pins collect contamination, mounting gets
-        moved during maintenance, and line speed changes after commissioning. None of that shows on the front panel.
+        <strong>At the bar,</strong> record the offset and the positive and negative discharge times at
+        the working distance. Include the test locations, voltage endpoints and airflow settings. Repeat
+        under the same conditions after service to spot a change in performance.
       </p>
       <p>
-        Take a surface voltage reading with a static field meter, at the real line speed with the real material,
-        at two points: immediately before the bar and immediately after it. Record both. That before-and-after pair
-        is the only evidence that the installation is doing its job, and it is what turns a static problem from an
-        argument into a number. Re-check it whenever the material, the speed or the mounting changes.
+        <strong>On the material,</strong> take readings from safe, fixed positions before the bar, just
+        beyond it and at the next operation. Keep the instrument, sensing distance, angle and backing
+        consistent where possible. Record the units the instrument reports. Compare a field reading with
+        a field limit and a surface voltage reading with a voltage limit for that setup.
+      </p>
+      <p>
+        <strong>For loose dust on bare PCBs before solder paste printing,</strong> count particles in
+        matching areas at the cleaner inlet, outlet and printer infeed. Use the same size bands, lighting and
+        magnification. A low voltage reading cannot tell you whether fibres remain on a pad. For this
+        application, the <a href="/products/cleaning-machine/smt-cleaner#board-trial">SMT600 board trial</a>
+        also covers surface marks and transfer timing. Judge cleanliness at the printer against the agreed
+        particle limit, separately from the electrical checks.
       </p>
 
       <h2>Common questions</h2>
