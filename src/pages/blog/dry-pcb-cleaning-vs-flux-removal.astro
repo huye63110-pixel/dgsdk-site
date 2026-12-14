@@ -42,7 +42,7 @@ const faqItems = [
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
     datePublished: '2026-09-30',
-    dateModified: '2026-10-04',
+    dateModified: '2026-12-14',
     mainEntityOfPage: url
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
@@ -61,7 +61,7 @@ const faqItems = [
         <div class="post-tags"><span class="blog-tag">PCB Cleaning</span><span class="blog-tag">SMT</span><span class="blog-tag">Process Selection</span></div>
         <h1>{title}</h1>
         <p class="post-lead">Loose particles before solder paste printing and flux residues after soldering are different cleaning problems. Start with the board's production stage, the contamination and the evidence you need at acceptance.</p>
-        <div class="post-info"><span>September 30, 2026</span><span>Updated October 4, 2026</span><span>Shidike Technical Team</span><span>8 min read</span></div>
+        <div class="post-info"><span>September 30, 2026</span><span>Updated December 14, 2026</span><span>Shidike Technical Team</span><span>8 min read</span></div>
       </div>
     </header>
 
@@ -98,8 +98,8 @@ const faqItems = [
       <section id="pre-print-cleaning">
         <h2>Where dry PCB cleaning fits before solder paste printing</h2>
         <p>For a pre-print trial, map the board path from unpacking or loading through any marking and handling steps to the printer. Identify where particles appear, then evaluate cleaning after the relevant source and before printing. Also inspect the short transfer after cleaning: guides, conveyor contact and handling can introduce contamination again.</p>
-        <p>The <a href="/products/cleaning-machine/smt-cleaner">Shidike SMT inline cleaner</a> uses a dry contact-cleaning approach for loose particles on bare boards. Review the surfaces that the rollers will touch, board support, thickness and warp with the supplier. A board that fits the conveyor is not automatically suitable for roller contact.</p>
-        <p>Keep the application boundary clear: this is a <strong>before-paste-printing</strong> discussion. Fresh solder paste must not be treated as another dusty surface. Populated boards also need a separate review of component height, underside clearance and contact risks. See our <a href="/guides/what-is-web-cleaning#validation">cleaning-trial guide</a> for the broader principle of matching particle-removal methods to the material.</p>
+        <p>The <a href="/products/cleaning-machine/smt-cleaner">Shidike SMT600 inline PCB cleaner</a> uses a dry contact-cleaning approach for loose particles on bare boards. Review the surfaces that the rollers will touch, board support, thickness and warp with the supplier. A board that fits the conveyor is not automatically suitable for roller contact.</p>
+        <p>Keep contact rollers clear of fresh solder paste. When parts are already mounted on the underside, review component height and support clearances before a second-side pass. Use the <a href="#trial-record">bare PCB trial record</a> to compare particle counts on the face selected for inspection.</p>
       </section>
 
       <section id="no-clean-flux">
@@ -130,8 +130,10 @@ const faqItems = [
       </section>
 
       <section id="trial-record">
-        <h2>Prepare a useful PCB cleaning trial brief</h2>
-        <p>Before requesting a machine configuration, prepare a short record that the production engineer, quality team and supplier can all review:</p>
+        <h2>How to record a bare PCB cleaning trial</h2>
+        <p><a href="/downloads/bare-pcb-cleaning-trial-record.pdf" download><strong>Download the bare PCB cleaning trial record (fillable PDF, 1 page)</strong></a>. Track loose particles in the same three areas of a panel before cleaning, at the cleaner exit and at the printer infeed.</p>
+        <p>Suppose fibers disappear at the cleaner exit but reappear near one edge at the printer. Check whether that edge touches a guide during transfer. Compare another matched panel and log the guide position. A pattern confined to one edge can help narrow the search for the source.</p>
+        <p>Attach the following details when sharing trial results with the production engineer and equipment supplier.</p>
         <ol>
           <li><strong>Board state:</strong> dimensions, thickness, warp, surface finish, coating and whether paste or components are present.</li>
           <li><strong>Contamination:</strong> observed material, suspected source, affected side and locations, with representative samples or images.</li>
@@ -140,7 +142,7 @@ const faqItems = [
           <li><strong>Acceptance:</strong> separate criteria and methods for particles, surface condition, static and chemical residues, marking each as applicable or not applicable.</li>
           <li><strong>Trial record:</strong> sample IDs, machine configuration, consumable condition, operating settings and results for each agreed check.</li>
         </ol>
-        <p>This brief helps distinguish a particle-cleaning equipment enquiry from a defluxing or rework requirement. It also makes a failed trial useful: you can identify which requirement was missed instead of treating every result as simply “clean” or “dirty”.</p>
+        <p>See the <a href="/products/cleaning-machine/smt-cleaner#board-trial">SMT600 board trial example</a> for a way to measure panel intervals at the printer. A particle count cannot establish whether flux or ionic residues meet your assembly specification.</p>
       </section>
 
       <section id="faq">
@@ -153,7 +155,7 @@ const faqItems = [
       <div class="post-cta">
         <h2>Planning dry PCB cleaning before your paste printer?</h2>
         <p>Send the board details, contamination examples and line position to our team. We can review whether a dry contact-cleaning trial fits the application and which information is needed for a configuration proposal.</p>
-        <p><a class="send-cta" href="/products/cleaning-machine/smt-cleaner">View the SMT Inline Cleaner &rarr;</a><a class="send-alt" href="/contact">Discuss Your Application &rarr;</a></p>
+        <p><a class="send-cta" href="/products/cleaning-machine/smt-cleaner">View the SMT600 &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=SMT600%20Inline%20PCB%20Cleaning%20Machine#ct-form">Discuss a Board Trial &rarr;</a></p>
       </div>
     </div>
   </article>
