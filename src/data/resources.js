@@ -199,8 +199,8 @@ export const posts = [
   {
     slug: 'ionizer-maintenance-records',
     category: 'Static Control',
-    title: 'Ionizer Maintenance Records: Separate Work from Verification',
-    excerpt: 'Connect work performed, a separate verification report and a named review decision. Use a proposed record table to make missing evidence visible.',
+    title: 'Ionizer Maintenance Record Template and Verification Checklist',
+    excerpt: 'Download a blank ionizer maintenance record in CSV format. Link one service visit to the correct test report and flag missing evidence for follow-up.',
     date: 'October 22, 2026',
     datePublished: '2026-10-22',
     tags: ['Static Control', 'Maintenance Records', 'Verification'],
