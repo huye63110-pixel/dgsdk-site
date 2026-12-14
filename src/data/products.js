@@ -85,7 +85,7 @@ const sheetProducts = [
     name: 'CCL Cleaning Machine', slug: 'ccl-cleaner', cat: 'Sheet & Board', code: 'ST-DT1340',
     url: canonical + '/ccl-cleaner', image: base + '/assets/img/cleaning-machine/ccl-cleaner.jpg',
     img: '/assets/img/cleaning-machine/ccl-cleaner',
-    specs: ['0.05–3 mm', '99.9 % rated removal', '0–70 m/min', '350 W']
+    specs: ['0.05–3 mm laminate', 'Adhesive rollers', '0–70 m/min conveyor speed', '350 W']
   },
   {
     name: 'Inline PCB Cleaner for SMT', slug: 'smt-cleaner', cat: 'Sheet & Board', code: 'SMT600',

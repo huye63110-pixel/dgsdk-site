@@ -1,9 +1,36 @@
 ---
 import ProductLayout from '../../../layouts/ProductLayout.astro';
+
+const faqs = [
+  {
+    question: 'What is CCL and why clean it before imaging?',
+    answer: 'Copper clad laminate has copper foil bonded to an insulating core. Check for loose particles on the copper before applying photoresist. Compare the same areas at the cleaner exit and immediately before coating to identify any pickup during transfer.'
+  },
+  {
+    question: 'What is the maximum cleaning width of the ST-DT1340?',
+    answer: 'The listed maximum cleaning width is 1,400 mm. The roller span is configured for the material. Confirm the usable span and the opening between the guides separately. Include the carrier, side tabs and clearance requirements when checking whether a panel will fit.'
+  },
+  {
+    question: 'Does magnetic levitation mean the panel stays untouched?',
+    answer: 'Magnetic levitation describes the drive. The cleaning rollers touch the copper. Mark the areas where rollers and supports may touch each face on a panel drawing.'
+  },
+  {
+    question: 'Can the ST-DT1340 handle very thin copper foil?',
+    answer: 'Specify the foil gauge, total laminate thickness and support arrangement separately. Trial the thinnest intended panel and inspect the corners and both faces for lifting, folds and marks. A trial on bonded copper cannot establish suitability for unsupported foil.'
+  },
+  {
+    question: 'Does the cleaning pass require water or solvents?',
+    answer: 'The adhesive rollers lift loose dry particles without a liquid wash. If oil, bonded residue or ionic contamination is the issue, review the cleaning process and acceptance test for that contaminant separately.'
+  },
+  {
+    question: 'What does the supplier need to check automated line integration?',
+    answer: 'Send the conveyor height, feed direction, panel spacing, support points, cycle time and required signals. Confirm the PLC interface, available service space and transfer sequence on the proposed line drawing.'
+  }
+];
 ---
 
 <ProductLayout title="CCL Cleaning Machine | Copper Clad Laminate PCB Cleaner | Shidike"
-  description="ST DT1340 CCL cleaning machine for copper clad laminate and PCB surface preparation. Removes dust and contamination for reliable circuit board manufacturing."
+  description="Review the ST-DT1340 copper clad laminate cleaner. Check roller coverage, panel clearance and thin copper foil handling before a PCB line trial."
   image="/assets/img/cleaning-machine/ccl-cleaner.jpg">
   <section class="product-detail-page">
     <div class="container">
@@ -41,9 +68,9 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
         <div class="product-summary">
           <h1>CCL Cleaning Machine ST DT1340</h1>
           <p class="product-short-desc">
-            Model ST-DT1340 — CCL surface cleaning machine featuring all-new magnetic levitation
-            drive design, special precision adhesive rollers, and integrated intelligent static
-            elimination for high-yield copper clad laminate processing.
+            The ST-DT1340 uses adhesive rollers to lift loose particles from copper clad laminate
+            before PCB processing. Check the copper area that needs cleaning and the full width
+            of the panel and carrier <a href="#width-check">before selecting a configuration</a>.
           </p>
 
           <div class="product-actions">
@@ -54,62 +81,50 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
           <div class="product-highlights">
             <div class="highlight-item">
               <h4>Magnetic Levitation Drive</h4>
-              <p>Magnetic levitation transport, specified for smooth, stable operation.</p>
+              <p>Check how the panel enters and leaves the cleaning rollers.</p>
             </div>
             <div class="highlight-item">
               <h4>Precision Adhesive Rollers</h4>
-              <p>Special high-efficiency adhesive rollers improve post-cleaning CCL yield.</p>
+              <p>Inspect both copper faces for particle pickup and any new marks.</p>
             </div>
             <div class="highlight-item">
               <h4>Integrated Static Elimination</h4>
-              <p>Intelligent static eliminator rapidly clears surface charge from copper foil materials.</p>
+              <p>Compare charge readings at the cleaner exit and the next station.</p>
             </div>
           </div>
         </div>
       </div>
 
       <section class="detail-block">
-        <h2>Product Description</h2>
-        <p>
-          The CCL Cleaning Machine ST-DT1340 is developed specifically for copper clad laminate
-          (CCL) surface cleaning applications. Its magnetic levitation drive is designed for smooth,
-          stable transport, and the thin cleaning layer keeps contact pressure low, so handling marks and
-          corner folds are less likely on thin copper foil. How a given foil gauge behaves is confirmed
-          on a sample.
-        </p>
-        <p>
-          Special precision adhesive cleaning rollers provide high dust removal efficiency, while
-          the integrated intelligent static elimination unit rapidly neutralizes surface charge —
-          together improving post-cleaning CCL yield for PCB manufacturing and electronics production.
-        </p>
+        <h2>How the ST-DT1340 cleans copper clad laminate</h2>
+        <p>The drive transports the panel through the cleaning section. Loose particles transfer from the copper to the cleaning roller, then to the adhesive paper roll. The integrated static eliminator helps control charge during handling.</p>
+        <p>For the board configuration, see the <a href="/products/cleaning-machine/contact-cleaning-machine#board-specifications">ST-DT1340 and SMT600 specification table</a>. The ST-DT1340 thickness range of 0.05–3 mm applies to the laminate. State the copper foil gauge separately. For a continuous roll, review the <a href="/guides/what-is-web-cleaning#integration">web path and tension requirements</a> separately from panel transport.</p>
       </section>
 
-      <section class="detail-block">
-        <h2>Product Features</h2>
+      <section class="detail-block" id="width-check">
+        <h2>Will the panel and its carrier fit?</h2>
+        <p>Start with a drawing viewed from above. Mark the feed direction and measure across the panel at right angles to travel.</p>
         <ul class="feature-list">
-          <li>All-new magnetic levitation drive design — smooth, stable operation</li>
-          <li>Thin cleaning layer material — low contact pressure across thin copper foil</li>
-          <li>Special precision adhesive cleaning rollers — high dust removal efficiency, improves post-cleaning CCL yield</li>
-          <li>Integrated intelligent static elimination unit — rapidly eliminates surface static from materials</li>
+          <li>Mark the copper area that requires cleaning, including its position relative to the panel edges.</li>
+          <li>Draw the full outline of the carrier, including tabs or clamps that project past either edge.</li>
+          <li>Check the usable roller span, guide opening, height clearance and permitted contact areas on the machine drawing.</li>
         </ul>
       </section>
 
       <section class="detail-block">
-        <h2>Technical Advantages</h2>
+        <h2>Example of a carrier clearance check</h2>
         <div class="advantage-grid">
           <div class="advantage-card blue">
-            <h3>Magnetic Levitation</h3>
-            <p>Magnetic levitation transport, specified for gentle, stable material handling.</p>
+            <h3>1,320 mm of copper</h3>
+            <p>Suppose the area to clean is 1,320 mm wide on a 1,360 mm panel. Check that the rollers reach the entire target area in its actual position.</p>
           </div>
-
           <div class="advantage-card yellow">
-            <h3>High Yield</h3>
-            <p>Precision adhesive rollers and static elimination work together to reduce contamination defects.</p>
+            <h3>1,410 mm overall</h3>
+            <p>Carrier tabs extend 25 mm past each edge. The assembly spans 1,360 + 25 + 25 = 1,410 mm before any allowance for running clearance.</p>
           </div>
-
           <div class="advantage-card green">
-            <h3>Low Contact Pressure</h3>
-            <p>Thin cleaning layer design keeps contact pressure low on delicate copper foil.</p>
+            <h3>Check the guides</h3>
+            <p>A hypothetical 1,400 mm guide opening would be 10 mm too narrow. The cleaning width in the table below describes roller coverage. The actual guide opening needs a separate dimension.</p>
           </div>
         </div>
       </section>
@@ -147,51 +162,33 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
         <div class="scenario-list">
           <div class="scenario-item">
             <h3>CCL Surface Preparation Before PCB Imaging</h3>
-            <p>Copper clad laminate surfaces must be free of dust and particulate contamination before the photoresist coating and UV imaging steps in PCB manufacturing. Even sub-micron particles on the copper foil surface create pinholes in the resist layer, causing open circuits or shorts in the finished board. The ST-DT1340 lifts dry particles across a 1400mm cleaning width in a single inline pass.</p>
+            <p>Inspect equal areas before cleaning, at the exit and before resist application. If counts rise after the exit, check the transfer path and separators before changing the roller specification.</p>
           </div>
           <div class="scenario-item">
-            <h3>Thin Film CCL for High-Density Interconnect PCBs</h3>
-            <p>HDI and high-frequency PCB substrates use thinner copper foils (sometimes below 12 microns) that are especially vulnerable to contamination-induced defects. The magnetic levitation drive is designed to keep the vibration a geared or belt transport introduces out of the cleaning path. We do not publish measured vibration or micro-crack data at these foil thicknesses, so qualify the machine on your own substrate before committing production.</p>
+            <h3>Thin copper on supported panels</h3>
+            <p>Keep an unprocessed panel from the same lot as a reference. Photograph the leading corners and edges, then check for new folds or roller marks under the same lighting after the trial.</p>
           </div>
           <div class="scenario-item">
-            <h3>High-Volume CCL Processing Lines</h3>
-            <p>With intelligent PLC control and a cleaning width up to 1400mm, the ST-DT1340 handles large-format CCL panels at production speeds compatible with continuous PCB manufacturing lines. The quick-change window structure minimizes roller changeover time, keeping the line running with minimal interruption.</p>
+            <h3>Repeated panel runs</h3>
+            <p>Run a representative batch at the proposed panel spacing. Record entry and exit alignment, rejected panels and time spent renewing the collection surface. Inspect early and late panels for changes in pickup.</p>
           </div>
         </div>
       </section>
 
       <section class="detail-block">
-        <h2>Why Clean CCL Before PCB Processing?</h2>
-        <p>CCL is the base material for all printed circuit boards. Contamination on the copper surface at this stage propagates through every subsequent manufacturing step — etching, plating, lamination, and final testing. Catching and removing contamination at the CCL stage is far more cost-effective than discovering defective boards at the end of the production line. The ST-DT1340's combined adhesive roller and static elimination approach removes both physical particles and the electrostatic charge that attracts them.</p>
+        <h2>What to record for a CCL trial</h2>
+        <p>Agree on the inspection area, particle size range and permitted surface marks. Compare the two faces separately using the <a href="/downloads/rigid-pcb-face-check.csv" download>two-sided panel inspection sheet (CSV)</a>. Keep the images, panel drawing and measured charge readings with the trial record.</p>
       </section>
 
       <section class="detail-block faq-block">
         <h2>Frequently Asked Questions</h2>
         <div class="faq-list">
-          <details class="faq-item">
-            <summary><h3 class="faq-question">What is CCL and why does it need cleaning?</h3></summary>
-            <p class="faq-answer">CCL (Copper Clad Laminate) is the base substrate for printed circuit boards, consisting of a fiberglass or resin core laminated with copper foil. Dust and particles on the copper surface during PCB manufacturing cause photoresist defects, etching errors, and plating voids that lead to electrical failures in the finished board.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">What is the maximum cleaning width of the ST-DT1340?</h3></summary>
-            <p class="faq-answer">The ST-DT1340 handles CCL panels up to 1400mm in width, making it suitable for large-format PCB manufacturing and high-density multilayer board production.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">How does magnetic levitation improve the cleaning process?</h3></summary>
-            <p class="faq-answer">Magnetic levitation is the transport design specified for the ST-DT1340, intended to give a quieter, steadier board path than a driven-roller transport. Vibration and drive-borne particles both work against the cleaning step in CCL production, which is why the transport design matters. We do not publish the drive’s internal construction, or measured particle and vibration figures for it; if your process sets a limit, tell us and we will confirm what can be verified.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">Can the ST-DT1340 handle very thin copper foil?</h3></summary>
-            <p class="faq-answer">Yes. The adhesive roller cleaning method applies controlled, even pressure without impact loads, making it suitable for thin-film CCL materials used in HDI and high-frequency PCB substrates.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">Does the machine require chemical solvents?</h3></summary>
-            <p class="faq-answer">No. The ST-DT1340 uses dry adhesive roller cleaning combined with integrated static elimination, with no solvents or water. This eliminates chemical handling requirements, drying steps, and the risk of substrate warping from moisture.</p>
-          </details>
-          <details class="faq-item">
-            <summary><h3 class="faq-question">Can this machine be integrated with an automated PCB production line?</h3></summary>
-            <p class="faq-answer">Yes. The intelligent PLC control system is compatible with standard production line communication protocols. Contact us with your line layout and throughput requirements for integration specifications.</p>
-          </details>
+          {faqs.map(({ question, answer }) => (
+            <details class="faq-item">
+              <summary><h3 class="faq-question">{question}</h3></summary>
+              <p class="faq-answer">{answer}</p>
+            </details>
+          ))}
         </div>
       </section>
 
@@ -224,18 +221,13 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
     </div>
   </section>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type":"Question","name":"What is CCL and why does it need cleaning?","acceptedAnswer":{"@type":"Answer","text":"CCL (Copper Clad Laminate) is the base substrate for printed circuit boards, consisting of a fiberglass or resin core laminated with copper foil. Dust and particles on the copper surface during PCB manufacturing cause photoresist defects, etching errors, and plating voids that lead to electrical failures in the finished board."}},
-    {"@type":"Question","name":"What is the maximum cleaning width of the ST-DT1340?","acceptedAnswer":{"@type":"Answer","text":"The ST-DT1340 handles CCL panels up to 1400mm in width, making it suitable for large-format PCB manufacturing and high-density multilayer board production."}},
-    {"@type":"Question","name":"How does magnetic levitation improve the cleaning process?","acceptedAnswer":{"@type":"Answer","text":"Magnetic levitation is the transport design specified for the ST-DT1340, intended to give a quieter, steadier board path than a driven-roller transport. Vibration and drive-borne particles both work against the cleaning step in CCL production, which is why the transport design matters. We do not publish the drive’s internal construction, or measured particle and vibration figures for it; if your process sets a limit, tell us and we will confirm what can be verified."}},
-    {"@type":"Question","name":"Can the ST-DT1340 handle very thin copper foil?","acceptedAnswer":{"@type":"Answer","text":"Yes. The adhesive roller cleaning method applies controlled, even pressure without impact loads, making it suitable for thin-film CCL materials used in HDI and high-frequency PCB substrates."}},
-    {"@type":"Question","name":"Does the machine require chemical solvents?","acceptedAnswer":{"@type":"Answer","text":"No. The ST-DT1340 uses dry adhesive roller cleaning combined with integrated static elimination, with no solvents or water. This eliminates chemical handling requirements, drying steps, and the risk of substrate warping from moisture."}},
-    {"@type":"Question","name":"Can this machine be integrated with an automated PCB production line?","acceptedAnswer":{"@type":"Answer","text":"Yes. The intelligent PLC control system is compatible with standard production line communication protocols. Contact us with your line layout and throughput requirements for integration specifications."}}
-  ]
-}
-</script>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(({ question, answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer }
+    }))
+  })} />
 </ProductLayout>
