@@ -108,12 +108,14 @@ const sheetProducts = [
   },
   {
     name: 'FPC 4-Axis Cleaner', slug: 'fpc-4-axis-cleaner', cat: 'Sheet & Board', code: 'STXT',
+    fpcRange: { minMm: 0.022, maxMm: 0.34, maxMpm: 50 },
     url: canonical + '/fpc-4-axis-cleaner', image: base + '/assets/img/cleaning-machine/fpc-4-axis-cleaner.jpg',
     img: '/assets/img/cleaning-machine/fpc-4-axis-cleaner',
     specs: ['0.022–0.34 mm', '4 tacky rollers', '0–50 m/min', 'Static <200 V']
   },
   {
     name: 'FPC 8-Axis Cleaner', slug: 'fpc-8-axis-cleaner', cat: 'Sheet & Board', code: 'STXS',
+    fpcRange: { minMm: 0.028, maxMm: 2, maxMpm: 35 },
     url: canonical + '/fpc-8-axis-cleaner', image: base + '/assets/img/cleaning-machine/fpc-8-axis-cleaner.jpg',
     img: '/assets/img/cleaning-machine/fpc-8-axis-cleaner',
     specs: ['0.028–2 mm', '8 tacky rollers', '0–35 m/min', 'Static <200 V']

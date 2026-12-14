@@ -4,6 +4,7 @@ import { sheetProducts, webProducts } from '../../../data/products.js';
 
 const base = 'https://www.dg-sdk.com';
 const canonical = base + '/products/cleaning-machine';
+const fpcSeries = sheetProducts.filter(item => item.fpcRange);
 const allCleaningProducts = [...sheetProducts, ...webProducts];
 const title = 'Dry PCB Cleaning Equipment, FPC & Film Cleaners';
 const description = 'Compare dry PCB cleaning equipment for bare boards before solder paste printing, plus FPC and film cleaners. Choose by process stage, contact method and width.';
@@ -131,7 +132,7 @@ const faqItems = [
         <section class="pl-group" id="types">
           <div class="pl-group-head">
             <h2>Adhesive Roller or Brush and Vacuum?</h2>
-            <p>Start with the debris. Test roller pickup on flat surfaces or brush extraction for dry machining dust. Check every contact point for marks. Compare <a href="#sheet">PCB and sheet equipment</a> or review <a href="#web">continuous film handling</a>.</p>
+            <p>Start with the debris. Test roller pickup on flat surfaces or brush extraction for dry machining dust. Check every contact point for marks. Compare <a href="#sheet">PCB and sheet equipment</a>, <a href="#fpc-selection">check FPC thickness and speed</a> or review <a href="#web">continuous film handling</a>.</p>
           </div>
           <div class="pcard-grid">
             <a href="/products/cleaning-machine/contact-cleaning-machine" class="pcard">
@@ -193,7 +194,7 @@ const faqItems = [
                 <dd><a href="/products/cleaning-machine/non-contact-cleaning-machine">STMT750 brush and vacuum machine</a> · Check dust collection and test contact on the actual finish.</dd>
               </div>
             </dl>
-            <p>For flexible circuits, include the thinnest sample and any carrier in the trial. <a href="/contact?type=selection&amp;product=PCB%20cleaning%20equipment">Ask for help matching the board to a machine</a>.</p>
+            <p>For flexible circuits, <a href="#fpc-selection">compare four and eight rollers</a>. <a href="/contact?type=selection&amp;product=PCB%20cleaning%20equipment">Ask for help matching the board to a machine</a>.</p>
           </div>
           <div class="pcard-grid">
             {sheetProducts.map(item => (
@@ -211,6 +212,31 @@ const faqItems = [
                 </div>
               </a>
             ))}
+          </div>
+        </section>
+
+        <section class="pl-group" id="fpc-selection" aria-labelledby="fpc-heading">
+          <div class="pl-group-head">
+            <h2 id="fpc-heading">Which FPC cleaner fits your thickness and speed?</h2>
+            <p>Enter the thickness through the rollers, including any carrier. For a stepped part, check the thinnest section and the thickest stiffener separately.</p>
+          </div>
+          <div class="fpc-check">
+            <div class="fpc-inputs" hidden>
+              <label>Thickness (mm)<input id="fpc-mm" type="number" step="any" min="0" inputmode="decimal" placeholder="e.g. 0.10" /></label>
+              <label>Line speed (m/min)<input id="fpc-speed" type="number" step="any" min="0" inputmode="decimal" placeholder="e.g. 30" /></label>
+            </div>
+            <div class="fpc-list">
+              {fpcSeries.map(({slug, name, code, fpcRange: range}) => (
+                <div class="fpc-item" data-low={range.minMm} data-high={range.maxMm} data-speed={range.maxMpm}>
+                  <a href={'/products/cleaning-machine/' + slug}>{code} · {name}</a>
+                  <span>{range.minMm}–{range.maxMm} mm · 0–{range.maxMpm} m/min</span>
+                  <strong></strong>
+                </div>
+              ))}
+            </div>
+            <p class="fpc-result" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+            <p>These ranges narrow the choice for a sample trial. Check feed width, roller contact and release on both faces before ordering.
+              <a href="/contact?type=selection&amp;product=FPC%20Roller%20Cleaning#ct-form">Ask about a sample trial</a>.</p>
           </div>
         </section>
 
@@ -316,7 +342,59 @@ const faqItems = [
   </section>
 
 
+  <script is:inline>
+    (() => {
+      const root = document.getElementById('fpc-selection');
+      const thickness = root.querySelector('#fpc-mm');
+      const speed = root.querySelector('#fpc-speed');
+      const items = root.querySelectorAll('.fpc-item');
+      const result = root.querySelector('.fpc-result');
+      const update = () => {
+        const mm = thickness.valueAsNumber;
+        const rate = speed.valueAsNumber;
+        const invalid = [thickness, speed].some(input => input.validity.badInput ||
+          (input.value && !(input.valueAsNumber > 0)));
+        const ready = !invalid && Number.isFinite(mm) && Number.isFinite(rate);
+        const matches = [];
+        for (const item of items) {
+          const reasons = [];
+          if (mm < Number(item.dataset.low) || mm > Number(item.dataset.high)) reasons.push('thickness');
+          if (rate > Number(item.dataset.speed)) reasons.push('speed');
+          const match = ready && !reasons.length;
+          item.classList.toggle('in-range', match);
+          item.querySelector('strong').textContent = !ready ? '' : match ? 'In range' : 'Outside range for ' + reasons.join(' and ');
+          if (match) matches.push(item.querySelector('a').textContent.split(' · ')[0]);
+        }
+        result.hidden = false;
+        if (invalid) result.textContent = 'Use positive numbers for thickness and running speed.';
+        else if (!ready) result.textContent = 'Enter both values to check the two catalogue ranges.';
+        else if (!matches.length) result.textContent = 'Neither series covers both values. Send the dimensions and speed for an application review.';
+        else if (matches.length === 1) result.textContent = matches[0] + ' covers both values. Test the material at the required speed.';
+        else result.textContent = 'Both series cover these values. Compare particle counts and surface marks on the same lot.';
+      };
+      root.querySelector('.fpc-inputs').hidden = false;
+      root.addEventListener('input', update);
+      update();
+    })();
+  </script>
+
   <style>
+    .fpc-check { background: #f5f9fc; border: 1px solid var(--hairline); padding: clamp(16px, 3vw, 28px); }
+    .fpc-check p { margin: 14px 0 0; color: #405564; font-size: 15px; line-height: 1.6; }
+    .fpc-check a { color: #075d86; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+    .fpc-inputs:not([hidden]), .fpc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .fpc-inputs { margin-bottom: 16px; }
+    .fpc-inputs label { font-size: 14px; font-weight: 600; color: var(--navy); }
+    .fpc-inputs input { display: block; margin-top: 6px; padding: 11px; width: 100%; box-sizing: border-box; background: white; border: 1px solid #9aaeba; border-radius: 5px; color: var(--navy); font: inherit; font-size: 16px; font-weight: 400; }
+    .fpc-item { display: flex; flex-direction: column; gap: 6px; padding: 15px; background: white; border: 1px solid #d1dce2; color: #405564; font-size: 15px; line-height: 1.5; }
+    .fpc-item strong:empty { display: none; }
+    .fpc-item strong { color: #824324; }
+    .fpc-item.in-range { border-color: #198361; }
+    .fpc-item.in-range strong { color: #12674d; }
+    .fpc-check .fpc-result { color: var(--navy); font-weight: 600; }
+    @media (max-width: 660px) {
+      .fpc-inputs:not([hidden]), .fpc-list { grid-template-columns: minmax(0, 1fr); }
+    }
     .process-routes { margin: 18px 0; font-size: 15px; line-height: 1.55; }
     .process-routes div { display: grid; grid-template-columns: minmax(155px, 1fr) 3fr; gap: 16px; padding: 12px 0; border-top: 1px solid var(--hairline); }
     .process-routes div:last-child { border-bottom: 1px solid var(--hairline); }
