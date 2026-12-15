@@ -10,6 +10,17 @@
 // reword it here too.
 export const posts = [
   {
+    slug: 'what-is-corona-treatment',
+    category: 'Static Control',
+    title: 'What Is Corona Treatment, and Why Can Film Still Hold Static?',
+    excerpt: 'A film can pass its dyne test and still pick up dust. Learn when to check wetting, measure the electric field or trace particles back to a roller.',
+    date: 'December 15, 2026',
+    datePublished: '2026-12-15',
+    tags: ['Film Converting', 'Corona Treatment', 'Static Control'],
+    image: '/assets/img/blog/clear-film-roller',
+    readTime: '4 min read',
+  },
+  {
     slug: 'particle-contamination-inspections-identity-source',
     category: 'Surface Cleaning',
     title: 'Particle Contamination Inspections: Identity vs Source',
