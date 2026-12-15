@@ -3,9 +3,9 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/what-is-corona-treatment';
-const title = 'What Is Corona Treatment, and Why Can Film Still Hold Static?';
-const seoTitle = 'What Is Corona Treatment on Plastic Film?';
-const description = 'Learn how corona treatment helps ink wet plastic film and how to check for static and dust when a roll passes its dyne test but still picks up particles.';
+const title = 'What Is Corona Treatment, and Why Does Dust Still Stick?';
+const seoTitle = 'What Is Corona Treatment? Film Wetting and Static';
+const description = 'Why does film still attract dust after corona treatment? Check ink wetting, then compare electric field readings and particle counts before printing.';
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
@@ -32,8 +32,8 @@ const description = 'Learn how corona treatment helps ink wet plastic film and h
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Corona Treatment on Film</div>
         <div class="post-tags"><span class="blog-tag">Film Converting</span><span class="blog-tag">Corona Treatment</span><span class="blog-tag">Static Control</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">Corona treatment uses an electrical discharge to change the surface of plastic film so ink, coatings or adhesives can spread more easily. A roll can pass its wetting test and still attract dust after unwinding. If that happens, check the electric field and count particles where the dust first appears.</p>
-        <div class="post-info"><span>December 15, 2026</span><span>Shidike Technical Team</span><span>4 min read</span></div>
+        <p class="post-lead">Corona treatment uses an electrical discharge to help ink spread on plastic film. The film can still acquire static charge as it unwinds. If a roll passes its dyne test but collects dust, measure the electric field and count particles where the dust first appears.</p>
+        <div class="post-info"><span>December 15, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
       </div>
     </header>
     <div class="container post-col post-body">
@@ -43,38 +43,38 @@ const description = 'Learn how corona treatment helps ink wet plastic film and h
         <source srcset="/assets/img/blog/clear-film-roller.webp" type="image/webp" />
         <img src="/assets/img/blog/clear-film-roller.jpg" alt="A clear plastic web leaves a steel roller with a small fiber visible on the film." width="1440" height="810" fetchpriority="high" decoding="async" />
       </picture>
-      <p><em>Where did the fiber first appear? Compare the film on either side of the roller before attributing the pickup to static. AI-generated illustration.</em></p>
+      <p><em>Compare the print face before and after the guide roller to locate the first sign of debris. AI-generated illustration.</em></p>
       <section class="py-0" id="surface-treatment">
         <h2>How does corona treatment work on plastic film?</h2>
-        <p>As the film passes through a treatment station, the discharge creates reactive molecules in the air. They react with the outermost layer of the film. These changes can help a liquid spread across the film instead of pulling into beads.</p>
-        <p>In a <a href="https://www.mdpi.com/2079-6412/10/12/1195" target="_blank" rel="noopener noreferrer">study of biaxially oriented polypropylene (BOPP)</a>, researchers identified polar chemical groups on the treated surface. These groups can make the surface more attractive to a polar liquid such as water. For water drops of the same volume, a smaller contact angle generally means better wetting.</p>
-        <p>For a roll treated on one side, mark the print face on your sample. Testing the reverse face could lead you to reject a usable roll.</p>
+        <p>Corona is one of several surface treatments that help ink spread on plastic films. In a <a href="https://ris.utwente.nl/ws/files/6077351/t0000021.pdf#page=17" target="_blank" rel="noopener noreferrer">typical corona station</a>, a grounded roll supports the moving film. A discharge in the air gap modifies the side facing the electrode.</p>
+        <p>Researchers studying <a href="https://res.mdpi.com/d_attachment/coatings/coatings-10-01195/article_deploy/coatings-10-01195-v2.pdf" target="_blank" rel="noopener noreferrer">biaxially oriented polypropylene (BOPP)</a> found polar chemical groups on the treated surface. These groups can increase the surface energy of the film and improve wetting.</p>
+        <p>On a roll treated on one side, mark the print face before cutting samples. Testing the other side could lead you to reject a usable roll.</p>
       </section>
       <section class="py-0" id="dust-pickup">
         <h2>Why can treated film still attract dust?</h2>
-        <p>A surface that wets well can still hold an electric charge. The wetting test tells you how a liquid spreads. It cannot tell you how much charge the film acquires as two surfaces separate. Layers peel apart at the unwind, and the moving sheet, or web, leaves a succession of rollers. The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/" target="_blank" rel="noopener noreferrer">EOS/ESD Association describes this contact and separation</a> as a common source of static charge.</p>
-        <p>A useful clue is where the first specks appear. If you can already see them on incoming film, start with that roll. If they first appear between the last guide roller and the press, look for both a local source of particles and an electric field that could draw them to the web.</p>
+        <p>When film layers separate at the unwind, they can <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/" target="_blank" rel="noopener noreferrer">generate static charge</a>. The same process can occur as film leaves a guide roller. A dyne test measures wetting tension. It cannot tell you how much charge the film carries downstream.</p>
+        <p>A charged film can attract airborne particles. If the incoming film is already dusty, trace the contamination upstream. If specks first appear after a roller, inspect its surface and measure the field downstream.</p>
       </section>
       <section class="py-0" id="film-tests">
         <h2>Which test should you run before printing?</h2>
-        <p>For ink that beads up, check wetting on the print face. For dust pickup, pair a field reading with a particle inspection at the same point on the line.</p>
+        <p>For ink beading, test wetting on the print face. For dust pickup, compare field readings and particle counts at the same station.</p>
         <picture class="post-figure">
           <source media="(max-width: 600px)" srcset="/assets/img/blog/film-wetting-and-static-mobile.webp" type="image/webp" width="800" height="1460" />
           <source media="(max-width: 600px)" srcset="/assets/img/blog/film-wetting-and-static-mobile.jpg" type="image/jpeg" width="800" height="1460" />
           <source srcset="/assets/img/blog/film-wetting-and-static.webp" type="image/webp" />
           <img src="/assets/img/blog/film-wetting-and-static.jpg" alt="A contact angle at the edge of a droplet and a field meter at a fixed gap illustrate separate checks on the same film." width="1440" height="884" loading="lazy" decoding="async" />
         </picture>
-        <p><em>The angle describes how a drop meets the film. The meter measures the electric field. The plus signs illustrate one possible polarity.</em></p>
-        <h3>How well does a liquid wet the print face?</h3>
-        <p>Use the method specified for the job. <a href="https://store.astm.org/d2578-23.html" target="_blank" rel="noopener noreferrer">ASTM D2578</a> covers wetting tension on polyethylene and polypropylene films. Record a dyne test result in dynes per centimeter (dyn/cm). A <a href="https://store.astm.org/standards/d5946" target="_blank" rel="noopener noreferrer">water contact angle test</a> gives an angle in degrees. Check several spots across the web because wetting can vary from one spot to the next. Record the liquid, method, film face and time since treatment.</p>
-        <p>If the print wets evenly but rubs off after curing, check adhesion with the actual ink and film under the agreed cure conditions. A passing dyne result alone cannot certify that bond.</p>
-        <h3>Is there an electric field where the dust appears?</h3>
-        <p>Compare readings at the same point across the web on successive runs. Use the <a href="https://www.esda.org/assets/Issue-3-Feb-2014-PDF-v2.pdf#page=4" target="_blank" rel="noopener noreferrer">meter’s specified measuring distance</a> and keep the backing and nearby metalwork consistent. A reading over a metal roll and one over a free span can differ because the geometry changed.</p>
-        <p>Log the sign, value and displayed unit. A field reading in kV/m and a voltage in kV describe different quantities. Use the same instrument mode for each comparison. The <a href="/downloads/film-resistance-and-voltage.csv" download>film measurement sheet (CSV)</a> has space for the instrument, gap and web position. For a lamination line, use these <a href="/guides/how-to-prevent-static#film-checks">three measurement points from liner removal to lamination</a>.</p>
+        <p><em>The droplet shows the contact angle. The meter measures the field at a fixed gap. The plus signs illustrate one possible polarity.</em></p>
+        <h3>Does the ink spread evenly?</h3>
+        <p>For polyethylene or polypropylene film, <a href="https://store.astm.org/d2578-23.html" target="_blank" rel="noopener noreferrer">ASTM D2578-23</a> covers wetting tension (dyn/cm). <a href="https://store.astm.org/d5946-24.html" target="_blank" rel="noopener noreferrer">ASTM D5946-24</a> covers water contact angle in degrees. A smaller angle generally indicates better wetting by water.</p>
+        <p>Check several positions across the film. Record the face, test liquid, method and time since treatment. If ink spreads evenly but rubs off after curing, check adhesion with the actual ink and film under production conditions.</p>
+        <h3>Does the electric field change between runs?</h3>
+        <p>Use the same meter mode, position and <a href="https://www.esda.org/assets/Issue-3-Feb-2014-PDF-v2.pdf#page=4" target="_blank" rel="noopener noreferrer">specified measuring distance</a>. Keep the backing constant. Moving from a metal roller to an unsupported span can change the reading.</p>
+        <p>Log polarity and units in the “Line” rows of the <a href="/downloads/film-resistance-and-voltage.csv" download>film measurement sheet (CSV)</a>. Record field strength (kV/m) separately from voltage (kV). For lamination, <a href="/guides/how-to-prevent-static#film-checks">compare three stations along the web</a>.</p>
       </section>
       <section class="py-0" id="field-and-counts">
-        <h2>What if the field falls but the particle count barely changes?</h2>
-        <p>Check where particles enter the process before changing the corona treatment. Consider this hypothetical comparison at the center of the print face just before the press. Both runs use the same roll, speed, meter position and inspection method. The team changes one static control setting between runs. Both samples meet the same wetting requirement for this print job.</p>
+        <h2>What if the field drops but dust remains?</h2>
+        <p>Trace the particle source before changing the treatment. In this hypothetical press trial, only the static control setting changes. Both runs use the same roll, speed, measurement position and inspection method.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Two hypothetical runs and a blank record for the next trial">
           <table>
             <thead><tr><th scope="col">Check</th><th scope="col">Run A</th><th scope="col">Run B</th><th scope="col">Repeat</th></tr></thead>
@@ -85,18 +85,18 @@ const description = 'Learn how corona treatment helps ink wet plastic film and h
             </tbody>
           </table>
         </div>
-        <p>The field magnitude fell by 75%, from 12 to 3 kV/m. The inspector counted one fewer particle. With only one sample per run, you cannot tell whether that small difference exceeds normal variation.</p>
-        <p>Repeat the counts over equal areas using the same lighting, magnification and minimum particle size. Then compare samples taken just before and after the suspect roller. If the incoming count is already high, investigate upstream. If counts consistently rise across the roller, check the roller surface and nearby sources of debris.</p>
+        <p>The field magnitude fell 75%, from 12 to 3 kV/m. The count fell by one particle. One sample per run cannot establish whether that difference exceeds normal variation.</p>
+        <p>Repeat the counts over <a href="/blog/surface-particle-inspection-report#count-and-area">equal inspection areas</a> with the same lighting, magnification and minimum particle size. Compare samples immediately before and after the roller. A consistent increase narrows the search to that section of the line.</p>
       </section>
       <div class="post-cta">
         <h2>When is an ionizing bar worth testing?</h2>
-        <p>Consider a trial when repeated checks link dust pickup to a charged span of film. An <a href="/guides/what-is-an-ionizing-bar">ionizing bar</a> supplies positive and negative air ions. <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/" target="_blank" rel="noopener noreferrer">Ions of the opposite polarity</a> help neutralize the charge. To judge the trial, check both the field and the particle count at the press.</p>
+        <p>Consider a trial if higher field readings repeatedly coincide with more dust. An <a href="/guides/what-is-an-ionizing-bar">ionizing bar</a> supplies positive and negative air ions that <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/" target="_blank" rel="noopener noreferrer">neutralize surface charge</a>. Verify the result at the press with both measurements.</p>
         <picture class="post-figure">
           <source srcset="/assets/img/static-eliminator/st-g2.webp" type="image/webp" width="800" height="600" />
           <img src="/assets/img/static-eliminator/st-g2.jpg" alt="Two views of the Shidike ST-G ionizing bar showing the housing and the row of emitters." width="800" height="600" loading="lazy" decoding="async" />
         </picture>
-        <p><em>The <a href="/products/static-eliminator/st-g-series">Shidike ST-G</a> is one example of a bar for static control. A corona treater prepares the film surface for ink.</em></p>
-        <p>For help planning a trial, share the web width, line speed, last roller position and readings where dust first appears.</p>
+        <p><em>The <a href="/products/static-eliminator/st-g-series">Shidike ST-G</a> is an ionizing bar for static control.</em></p>
+        <p>For a trial review, share the web width, speed, roller position and readings.</p>
         <p><a class="send-cta" href="/products/static-eliminator#bars">Compare ionizing bars &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Film%20Static%20Control#ct-form">Discuss a film trial &rarr;</a></p>
       </div>
     </div>
