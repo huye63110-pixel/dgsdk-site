@@ -1,20 +1,23 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+
+const headline = 'How to Prevent Static Buildup on Production Lines';
+const description = 'Control static electricity at an electronics bench or on a film line. Check grounding and use a worksheet to track charge from liner removal to lamination.';
+const image = '/assets/img/guides/how-to-prevent-static.jpg';
 ---
 
-<Layout title="How to Prevent Static Electricity | Shidike"
-  description="Prevent static electricity on film lines and electronics benches. Find where charge builds up, choose grounding or ionization and check the result.">
+<Layout title={`${headline} | Shidike`} description={description} image={image}>
   <link slot="head" rel="stylesheet" href="/css/equipment-hero.css" />
-  <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.dg-sdk.com"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.dg-sdk.com/guides"}, {"@type": "ListItem", "position": 3, "name": "How to Prevent Static Electricity in Industrial Environments", "item": "https://www.dg-sdk.com/guides/how-to-prevent-static"}]})} />
-  <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context": "https://schema.org", "@type": "Article", "headline": "How to Prevent Static Electricity in Industrial Environments", "description": "Prevent static electricity on film lines and electronics benches. Find where charge builds up, choose grounding or ionization and check the result.", "url": "https://www.dg-sdk.com/guides/how-to-prevent-static", "image": "https://www.dg-sdk.com/assets/img/guides/how-to-prevent-static.jpg", "datePublished": "2026-05-26", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "Shidike", "url": "https://www.dg-sdk.com"}, "publisher": {"@type": "Organization", "name": "Shidike", "legalName": "Dongguan Shidike Intelligent Equipment Co., Ltd."}, "mainEntityOfPage": "https://www.dg-sdk.com/guides/how-to-prevent-static", "inLanguage": "en"})} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.dg-sdk.com"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.dg-sdk.com/guides"}, {"@type": "ListItem", "position": 3, "name": headline, "item": "https://www.dg-sdk.com/guides/how-to-prevent-static"}]})} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context": "https://schema.org", "@type": "Article", "headline": headline, "description": description, "url": "https://www.dg-sdk.com/guides/how-to-prevent-static", "image": `https://www.dg-sdk.com${image}`, "datePublished": "2026-05-26", "dateModified": "2026-12-15", "author": {"@type": "Organization", "name": "Shidike", "url": "https://www.dg-sdk.com"}, "publisher": {"@type": "Organization", "name": "Shidike", "legalName": "Dongguan Shidike Intelligent Equipment Co., Ltd."}, "mainEntityOfPage": "https://www.dg-sdk.com/guides/how-to-prevent-static", "inLanguage": "en"})} />
   <section
     class="products-hero equipment-hero"
     style="background: linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.18)), url('/assets/img/static-eliminator/bg-2.jpg') center/cover no-repeat; background-attachment: fixed;">
     <div class="container products-hero-inner">
       <span class="products-hero-kicker" data-aos="fade-down" data-aos-duration="600">Static Control Guide</span>
-      <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">How to Prevent Static Electricity in Industrial Environments</h1>
+      <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">{headline}</h1>
       <p>
-        Reduce contact and separation where possible. Ground personnel and conductive equipment under your ESD control plan. For insulating film that must stay in the process, evaluate ionization where the charge causes trouble.
+        To control static electricity, reduce unnecessary contact and separation. Ground people and conductive equipment under your ESD plan. If insulating film stays charged after a peel, check whether an ionizer can reach the exposed face.
       </p>
     </div>
   </section>
@@ -23,12 +26,16 @@ import Layout from '../../layouts/Layout.astro';
     <div class="container" style="max-width:900px;">
 
       <p>
-        Start at the step where the problem appears. Is an operator handling an exposed circuit board, a sheet sticking to a guide, or dust returning to a film just before lamination? Identify what carries the charge and where it first appears. A grounded workbench can still hold a charged plastic tray.
+        A plastic tray can stay charged on a grounded workbench. If parts cling as you lift them out, check the tray and the part separately. Compare readings on each surface before contact and after separation.
+      </p>
+      <p>
+        At an <a href="#bench-grounding">electronics bench</a>, start with the ground path.
+        On a <a href="#film-checks">film line</a>, compare readings after the peel, after ionization and at the laminator.
       </p>
 
       <picture>
         <source srcset="/assets/img/guides/how-to-prevent-static.webp" type="image/webp" />
-        <img src="/assets/img/guides/how-to-prevent-static.jpg" alt="Operator at an electronics workbench with an ionizing blower overhead" style="width:100%;max-width:640px;border-radius:8px;margin:24px auto;display:block;" loading="lazy" />
+        <img src={image} alt="Operator at an electronics workbench with an ionizing blower overhead" style="width:100%;max-width:640px;border-radius:8px;margin:24px auto;display:block;" loading="lazy" />
       </picture>
 
       <h2>Find the contact point that generates charge</h2>
@@ -44,7 +51,7 @@ import Layout from '../../layouts/Layout.astro';
         the reading to contact. See <a href="/blog/electrostatic-induction-near-charged-film">how charged film affects a metal roller</a>.
       </p>
 
-      <h2>Ground personnel, work surfaces and conductive equipment</h2>
+      <h2 id="bench-grounding">How to prevent static buildup at an electronics bench</h2>
       <p>
         At an electronics bench, check the grounding records for the operator, work surface and equipment.
         A grounded mat provides a path for charge on compatible items in contact with it. An insulating liner between
@@ -97,10 +104,12 @@ import Layout from '../../layouts/Layout.astro';
         before changing the room conditions.
       </p>
 
-      <h2>Check the result where the process needs it</h2>
+      <h2 id="film-checks">How to check static electricity on film before lamination</h2>
       <p>
         Consider a film line where dust returns before lamination. Mark three positions on the drawing and use the same
         material, web speed and inspection method for each trial.
+        Download the <a href="/downloads/film-resistance-and-voltage.csv" download>film measurement sheet (CSV)</a>
+        and fill in the “Line” rows. Use a separate copy for each run and position.
       </p>
       <p>
         <strong>After liner removal.</strong> Record the static reading on the exposed face. Include the instrument,
@@ -121,9 +130,12 @@ import Layout from '../../layouts/Layout.astro';
 
       <h2>Request a static control recommendation</h2>
       <p>
+        If the exposed surface still holds charge, <a href="/guides/industrial-static-eliminator#bar-or-blower">compare an ionizing bar with a blower</a> for that station.
         Send a marked drawing, the material and exposed face, working width, line speed or cycle time, available
         mounting distance and measurements at the affected step. Include the acceptance criteria your process requires.
-        <a href="/contact?type=selection&amp;product=Industrial%20Static%20Control">Discuss your application with Shidike</a>.
+      </p>
+      <p>
+        <a href="/contact?type=selection&amp;product=Industrial%20Static%20Control#ct-form">Ask Shidike for selection help</a>
       </p>
 
     </div>
