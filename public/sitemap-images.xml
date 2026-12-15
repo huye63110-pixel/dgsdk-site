@@ -229,6 +229,15 @@
 
   <!-- ========== Blog / Tutorial Pages ========== -->
   <url>
+    <loc>https://www.dg-sdk.com/blog/what-is-corona-treatment</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/clear-film-roller.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/film-wetting-and-static.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.dg-sdk.com/blog/optical-film-cleaner-tutorial</loc>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/cleaning-machine/optical.jpg</image:loc>

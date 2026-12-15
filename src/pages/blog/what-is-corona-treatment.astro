@@ -1,0 +1,177 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const base = 'https://www.dg-sdk.com';
+const url = base + '/blog/what-is-corona-treatment';
+const title = 'What Is Corona Treatment, and Why Can Film Still Hold Static?';
+const seoTitle = 'What Is Corona Treatment on Plastic Film?';
+const description = 'Learn how corona treatment helps ink wet plastic film and how to check for static and dust when a roll passes its dyne test but still picks up particles.';
+---
+
+<Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
+  image="/assets/img/blog/clear-film-roller.jpg">
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: base },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: base + '/blog' },
+      { '@type': 'ListItem', position: 3, name: title, item: url }
+    ]
+  })} />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
+    image: base + '/assets/img/blog/clear-film-roller.jpg',
+    author: { '@type': 'Organization', name: 'Shidike', url: base },
+    publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
+    datePublished: '2026-12-15', dateModified: '2026-12-15', mainEntityOfPage: url
+  })} />
+
+  <article class="post">
+    <header class="post-head">
+      <div class="container post-col">
+        <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Corona Treatment on Film</div>
+        <div class="post-tags"><span class="blog-tag">Film Converting</span><span class="blog-tag">Corona Treatment</span><span class="blog-tag">Static Control</span></div>
+        <h1>{title}</h1>
+        <p class="post-lead">Corona treatment uses an electrical discharge to change the surface of plastic film so ink, coatings or adhesives can spread more easily. A roll can pass its wetting test and still attract dust after unwinding. If that happens, check the electric field and count particles where the dust first appears.</p>
+        <div class="post-info"><span>December 15, 2026</span><span>Shidike Technical Team</span><span>4 min read</span></div>
+      </div>
+    </header>
+    <div class="container post-col post-body">
+      <picture class="post-figure">
+        <source media="(max-width: 600px)" srcset="/assets/img/blog/clear-film-roller-mobile.webp" type="image/webp" width="800" height="450" />
+        <source media="(max-width: 600px)" srcset="/assets/img/blog/clear-film-roller-mobile.jpg" type="image/jpeg" width="800" height="450" />
+        <source srcset="/assets/img/blog/clear-film-roller.webp" type="image/webp" />
+        <img src="/assets/img/blog/clear-film-roller.jpg" alt="A clear plastic web leaves a steel roller with a small fiber visible on the film." width="1440" height="810" fetchpriority="high" decoding="async" />
+      </picture>
+      <p><em>Where did the fiber first appear? Compare the film on either side of the roller before attributing the pickup to static. AI-generated illustration.</em></p>
+      <section id="surface-treatment">
+        <h2>How does corona treatment work on plastic film?</h2>
+        <p>As the film passes through a treatment station, the discharge creates reactive molecules in the air. They react with the outermost layer of the film. These changes can help a liquid spread across the film instead of pulling into beads.</p>
+        <p>In a <a href="https://www.mdpi.com/2079-6412/10/12/1195" target="_blank" rel="noopener noreferrer">study of biaxially oriented polypropylene (BOPP)</a>, researchers identified polar chemical groups on the treated surface. These groups can make the surface more attractive to a polar liquid such as water. For water drops of the same volume, a smaller contact angle generally means better wetting.</p>
+        <p>For a roll treated on one side, mark the print face on your sample. Testing the reverse face could lead you to reject a usable roll.</p>
+      </section>
+      <section id="dust-pickup">
+        <h2>Why can treated film still attract dust?</h2>
+        <p>A surface that wets well can still hold an electric charge. The wetting test tells you how a liquid spreads. It cannot tell you how much charge the film acquires as two surfaces separate. Layers peel apart at the unwind, and the moving sheet, or web, leaves a succession of rollers. The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/" target="_blank" rel="noopener noreferrer">EOS/ESD Association describes this contact and separation</a> as a common source of static charge.</p>
+        <p>A useful clue is where the first specks appear. If you can already see them on incoming film, start with that roll. If they first appear between the last guide roller and the press, look for both a local source of particles and an electric field that could draw them to the web.</p>
+      </section>
+      <section id="film-tests">
+        <h2>Which test should you run before printing?</h2>
+        <p>For ink that beads up, check wetting on the print face. For dust pickup, pair a field reading with a particle inspection at the same point on the line.</p>
+        <picture class="post-figure">
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/film-wetting-and-static-mobile.webp" type="image/webp" width="800" height="1460" />
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/film-wetting-and-static-mobile.jpg" type="image/jpeg" width="800" height="1460" />
+          <source srcset="/assets/img/blog/film-wetting-and-static.webp" type="image/webp" />
+          <img src="/assets/img/blog/film-wetting-and-static.jpg" alt="A contact angle at the edge of a droplet and a field meter at a fixed gap illustrate separate checks on the same film." width="1440" height="884" loading="lazy" decoding="async" />
+        </picture>
+        <p><em>The angle describes how a drop meets the film. The meter measures the electric field. The plus signs illustrate one possible polarity.</em></p>
+        <h3>How well does a liquid wet the print face?</h3>
+        <p>Use the method specified for the job. <a href="https://store.astm.org/d2578-23.html" target="_blank" rel="noopener noreferrer">ASTM D2578</a> covers wetting tension on polyethylene and polypropylene films. Record a dyne test result in dynes per centimeter (dyn/cm). A <a href="https://store.astm.org/standards/d5946" target="_blank" rel="noopener noreferrer">water contact angle test</a> gives an angle in degrees. Check several spots across the web because wetting can vary from one spot to the next. Record the liquid, method, film face and time since treatment.</p>
+        <p>If the print wets evenly but rubs off after curing, check adhesion with the actual ink and film under the agreed cure conditions. A passing dyne result alone cannot certify that bond.</p>
+        <h3>Is there an electric field where the dust appears?</h3>
+        <p>Compare readings at the same point across the web on successive runs. Use the <a href="https://www.esda.org/assets/Issue-3-Feb-2014-PDF-v2.pdf#page=4" target="_blank" rel="noopener noreferrer">meter’s specified measuring distance</a> and keep the backing and nearby metalwork consistent. A reading over a metal roll and one over a free span can differ because the geometry changed.</p>
+        <p>Log the sign, value and displayed unit. A field reading in kV/m and a voltage in kV describe different quantities. Use the same instrument mode for each comparison. The <a href="/downloads/film-resistance-and-voltage.csv" download>film measurement sheet (CSV)</a> has space for the instrument, gap and web position. For a lamination line, use these <a href="/guides/how-to-prevent-static#film-checks">three measurement points from liner removal to lamination</a>.</p>
+      </section>
+      <section id="field-and-counts">
+        <h2>What if the field falls but the particle count barely changes?</h2>
+        <p>Check where particles enter the process before changing the corona treatment. Consider this hypothetical comparison at the center of the print face just before the press. Both runs use the same roll, speed, meter position and inspection method. The team changes one static control setting between runs. Both samples meet the same wetting requirement for this print job.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Two hypothetical runs and a blank record for the next trial">
+          <table>
+            <thead><tr><th scope="col">Check</th><th scope="col">Run A</th><th scope="col">Run B</th><th scope="col">Repeat</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Wetting test</th><td>Pass</td><td>Pass</td><td>___</td></tr>
+              <tr><th scope="row">Field (kV/m)</th><td>+12</td><td>+3</td><td>___</td></tr>
+              <tr><th scope="row">Particles per 100 cm²</th><td>9</td><td>8</td><td>___</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The field magnitude fell by 75%, from 12 to 3 kV/m. The inspector counted one fewer particle. With only one sample per run, you cannot tell whether that small difference exceeds normal variation.</p>
+        <p>Repeat the counts over equal areas using the same lighting, magnification and minimum particle size. Then compare samples taken just before and after the suspect roller. If the incoming count is already high, investigate upstream. If counts consistently rise across the roller, check the roller surface and nearby sources of debris.</p>
+      </section>
+      <div class="post-cta">
+        <h2>When is an ionizing bar worth testing?</h2>
+        <p>Consider a trial when repeated checks link dust pickup to a charged span of film. An <a href="/guides/what-is-an-ionizing-bar">ionizing bar</a> supplies positive and negative air ions. <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/" target="_blank" rel="noopener noreferrer">Ions of the opposite polarity</a> help neutralize the charge. To judge the trial, check both the field and the particle count at the press.</p>
+        <picture class="post-figure">
+          <source srcset="/assets/img/static-eliminator/st-g2.webp" type="image/webp" width="800" height="600" />
+          <img src="/assets/img/static-eliminator/st-g2.jpg" alt="Two views of the Shidike ST-G ionizing bar showing the housing and the row of emitters." width="800" height="600" loading="lazy" decoding="async" />
+        </picture>
+        <p><em>The <a href="/products/static-eliminator/st-g-series">Shidike ST-G</a> is one example of a bar for static control. A corona treater prepares the film surface for ink.</em></p>
+        <p>For help planning a trial, share the web width, line speed, last roller position and readings where dust first appears.</p>
+        <p><a class="send-cta" href="/products/static-eliminator#bars">Compare ionizing bars &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Film%20Static%20Control#ct-form">Discuss a film trial &rarr;</a></p>
+      </div>
+    </div>
+  </article>
+  <style>
+    .post-col { max-width: 780px; }
+    .post-head { background: #f7f8fa; padding: 48px 0 34px; border-bottom: 1px solid var(--hairline); }
+    .post-head .breadcrumb { font-size: 13px; color: #7d8d97; margin-bottom: 18px; }
+    .post-head .breadcrumb a { color: var(--brand-deep); text-decoration: none; }
+    .post-head .breadcrumb span { margin: 0 8px; }
+    .post-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .blog-tag {
+      font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      background: #eef4f8; color: #4a6373; padding: 4px 9px; border-radius: 999px;
+    }
+    .post-head h1 {
+      font-size: clamp(1.7rem, 3.4vw, 2.5rem); line-height: 1.2; font-weight: 800;
+      letter-spacing: -.02em; color: var(--navy); margin: 0 0 14px;
+    }
+    .post-lead { font-size: 1.05rem; line-height: 1.75; color: #46545f; margin: 0 0 18px; }
+    .post-info { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: #8a99a4; }
+
+    .post-body { padding: 34px 0 70px; }
+    .post-figure { display: block; margin: 0 0 30px; }
+    .post-figure img {
+      display: block; width: 100%; height: auto; border: 1px solid var(--hairline); border-radius: 8px;
+    }
+    .post-body h2 {
+      font-size: 1.42rem; font-weight: 700; letter-spacing: -.01em; color: var(--navy);
+      margin: 34px 0 12px;
+    }
+    .post-body p { font-size: 16px; line-height: 1.78; color: #3d4a54; margin: 0 0 15px; }
+    .post-body a { color: var(--brand-deep); }
+    .post-body h3 {
+      font-size: 1.12rem; font-weight: 700; color: var(--navy); margin: 26px 0 10px;
+    }
+    .post-body ul, .post-body ol { margin: 0 0 15px; padding-left: 22px; }
+    .post-body li { font-size: 16px; line-height: 1.78; color: #3d4a54; margin: 0 0 7px; }
+    .post-body blockquote, .post-body .blog-quote {
+      margin: 0 0 18px; padding: 13px 16px; background: #f2f6f9;
+      border-left: 3px solid var(--brand-deep); border-radius: 0 8px 8px 0;
+    }
+    .post-body .blog-quote p:last-child { margin-bottom: 0; }
+    .post-body .step-block { margin: 0 0 22px; }
+    .post-body .step-num {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em;
+      text-transform: uppercase; background: var(--navy); color: #fff;
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .formula {
+      font-size: 1.2rem !important; font-weight: 700; text-align: center; color: var(--navy) !important;
+      background: #f2f6f9; border: 1px solid var(--hairline); border-radius: 8px; padding: 14px;
+    }
+
+    .table-wrap { overflow-x: auto; margin: 0 0 20px; }
+    .post-body table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    .post-body th, .post-body td {
+      text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top;
+    }
+    .post-body thead th { background: #f2f6f9; font-weight: 700; color: var(--navy); }
+    .post-body tbody th { width: 22%; font-weight: 700; color: var(--navy); background: #fafbfc; }
+
+    .faq-list { display: flex; flex-direction: column; margin: 6px 0 0; border-top: 1px solid var(--hairline); }
+    .faq-item { padding: 15px 4px; border-bottom: 1px solid var(--hairline); }
+    .faq-item summary { cursor: pointer; font-weight: 700; color: var(--navy); font-size: 15.5px; }
+    .faq-item p { margin: 10px 0 0; }
+
+    .post-cta {
+      margin-top: 40px; padding: 26px 26px 22px; background: #f7f8fa;
+      border: 1px solid var(--hairline); border-radius: 10px;
+    }
+    .post-cta h2 { margin-top: 0; font-size: 1.25rem; }
+    .send-cta, .send-alt { display: inline-block; font-weight: 700; margin-right: 22px; }
+    @media (max-width: 767px) {
+      .post-body { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</Layout>
