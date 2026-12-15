@@ -1,7 +1,10 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 
-const description = 'Choose an industrial static eliminator for film, boards or molded parts. Compare bars and blowers, check grounding and decide when dust needs separate cleaning.';
+const headline = 'How to Choose an Industrial Static Control System';
+const description = 'Compare ionizing bars for moving film with blowers for workbenches. Check coverage, working distance and charge at the next step before choosing a system.';
+const image = '/assets/img/guides/industrial-dust-removal.jpg';
+
 const faqs = [
   {
     question: 'What is the difference between an industrial static eliminator and an anti-static mat?',
@@ -18,11 +21,10 @@ const faqs = [
 ];
 ---
 
-<Layout title="Industrial Static Eliminators: Manufacturing Guide | Shidike"
-  description={description}>
+<Layout title={`${headline} | Shidike`} description={description} image={image}>
   <link slot="head" rel="stylesheet" href="/css/equipment-hero.css" />
-  <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.dg-sdk.com"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.dg-sdk.com/guides"}, {"@type": "ListItem", "position": 3, "name": "Industrial Static Eliminators for Manufacturing", "item": "https://www.dg-sdk.com/guides/industrial-static-eliminator"}]})} />
-  <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context": "https://schema.org", "@type": "Article", "headline": "Industrial Static Eliminators for Manufacturing", "description": description, "url": "https://www.dg-sdk.com/guides/industrial-static-eliminator", "image": "https://www.dg-sdk.com/assets/img/guides/industrial-dust-removal.jpg", "datePublished": "2026-05-26", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "Shidike", "url": "https://www.dg-sdk.com"}, "publisher": {"@type": "Organization", "name": "Shidike", "legalName": "Dongguan Shidike Intelligent Equipment Co., Ltd."}, "mainEntityOfPage": "https://www.dg-sdk.com/guides/industrial-static-eliminator", "inLanguage": "en"})} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.dg-sdk.com"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.dg-sdk.com/guides"}, {"@type": "ListItem", "position": 3, "name": headline, "item": "https://www.dg-sdk.com/guides/industrial-static-eliminator"}]})} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context": "https://schema.org", "@type": "Article", "headline": headline, "description": description, "url": "https://www.dg-sdk.com/guides/industrial-static-eliminator", "image": `https://www.dg-sdk.com${image}`, "datePublished": "2026-05-26", "dateModified": "2026-12-15", "author": {"@type": "Organization", "name": "Shidike", "url": "https://www.dg-sdk.com"}, "publisher": {"@type": "Organization", "name": "Shidike", "legalName": "Dongguan Shidike Intelligent Equipment Co., Ltd."}, "mainEntityOfPage": "https://www.dg-sdk.com/guides/industrial-static-eliminator", "inLanguage": "en"})} />
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -36,12 +38,10 @@ const faqs = [
     class="products-hero equipment-hero"
     style="background: linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.18)), url('/assets/img/static-eliminator/bg-2.jpg') center/cover no-repeat; background-attachment: fixed;">
     <div class="container products-hero-inner">
-      <span class="products-hero-kicker" data-aos="fade-down" data-aos-duration="600">Industrial Static Control</span>
-      <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">Industrial Static Eliminators for Manufacturing</h1>
+      <span class="products-hero-kicker" data-aos="fade-down" data-aos-duration="600">Equipment Selection Guide</span>
+      <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">{headline}</h1>
       <p>
-        Start with the surface that holds charge. Check the ground path on metal fixtures.
-        For insulating film, consider an ionizing bar across the web. For parts handled at a bench,
-        check whether a blower can reach the charged face.
+        Check grounding on conductive fixtures first. For an insulating surface, consider an ionizing bar if the material follows a fixed path or a blower if the part moves around a workbench.
       </p>
     </div>
   </section>
@@ -49,9 +49,17 @@ const faqs = [
   <section class="category-info-block">
     <div class="container" style="max-width:900px;">
 
+      <p>
+        A display panel may need different checks at two stations. As the liner peels off, can a bar cover both edges of the moving panel? At inspection, can air from a blower reach the same face when the panel sits in its fixture?
+      </p>
+      <p>
+        If you know where charge appears, <a href="#bar-or-blower">compare bars and blowers</a>.
+        If you work with film and the source is unclear, <a href="/guides/how-to-prevent-static#film-checks">trace the film from peel to lamination</a> before choosing equipment.
+      </p>
+
       <picture>
         <source srcset="/assets/img/guides/industrial-dust-removal.webp" type="image/webp" />
-        <img src="/assets/img/guides/industrial-dust-removal.jpg" alt="Conveyor illustration showing ionizing bars on either side of a surface cleaning machine" style="width:100%;max-width:640px;border-radius:8px;margin:24px auto;display:block;" loading="lazy" />
+        <img src={image} alt="Conveyor illustration showing ionizing bars on either side of a surface cleaning machine" style="width:100%;max-width:640px;border-radius:8px;margin:24px auto;display:block;" loading="lazy" />
       </picture>
 
       <h2>Do you need grounding, ionization or particle removal?</h2>
@@ -128,7 +136,7 @@ const faqs = [
         then inspect a sample at the coating station under the agreed lighting and magnification.
       </p>
 
-      <h2>How to choose an ionizing bar or an air blower</h2>
+      <h2 id="bar-or-blower">When to use an ionizing bar or an air blower</h2>
       <p>
         <strong>Choose a bar for a repeatable path across a known width.</strong> Check the active
         emitter span against the web at its leftmost and rightmost positions. Include the available
@@ -227,7 +235,7 @@ const faqs = [
       <p>
         Send a drawing showing the charged face, travel direction, working width, mounting gap and
         inspection point. Include line speed or handling time and the measured problem at that point.
-        <a href="/contact?type=selection&amp;product=Industrial%20Static%20Eliminator">Discuss your application with Shidike</a>.
+        <a href="/contact?type=selection&amp;product=Industrial%20Static%20Eliminator#ct-form">Discuss your application with Shidike</a>.
       </p>
 
     </div>
