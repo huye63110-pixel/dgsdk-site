@@ -1,0 +1,235 @@
+---
+import { models } from '../data/blowers.js';
+import CatalogIcon from './CatalogIcon.astro';
+import CatalogTools from './CatalogTools.astro';
+
+interface Props { dedicated?: boolean }
+const { dedicated = false } = Astro.props;
+const category = '/products/static-eliminator';
+const guide = dedicated ? '' : category + '/ionizing-air-blowers';
+---
+
+<section id="blowers" class:list={{ nextgroup: !dedicated }} aria-labelledby="blower-heading">
+  <div class="nav-top">
+    <div class="headline">
+      <h2 id="blower-heading">Ionizing air blowers for benches and enclosures</h2>
+      <p>Start with the work area. Check airflow at the farthest point with fixtures in place.</p>
+    </div>
+    <button class="compare" type="button" aria-controls="fan-specs" aria-expanded="false">
+      <span class="open-label"><CatalogIcon name="compare" /> Compare {models.length} blowers</span>
+      <span class="close-label"><CatalogIcon name="close" /> Hide comparison</span>
+    </button>
+  </div>
+  <div class="fold" id="fan-specs" hidden>
+    <table aria-label="Blower dimensions and weights">
+      <thead><tr><th scope="col">Model</th><th scope="col">L × W × H (mm)</th><th scope="col">Weight</th></tr></thead>
+      <tbody>
+        {models.map(model => (
+          <tr><th scope="row">{model.name}</th><td>{model.dimensions.replace(/ mm$/, '')}</td><td>{model.weight}</td></tr>
+        ))}
+      </tbody>
+    </table>
+    <p>Coverage is a sizing reference. Confirm working distance and decay time on your own setup.</p>
+    <a class="more" href={guide + '#compare'}>Full specification table and test conditions <CatalogIcon name={dedicated ? 'down' : 'arrow'} /></a>
+  </div>
+
+  <div class="fan-list">
+    <div class="fan-head" aria-hidden="true">
+      <span>Product view</span>
+      <div class="fan-values"><span>Model</span><span>Air coverage</span><span>Airflow</span></div>
+    </div>
+    {models.map(model => (
+      <div class="fan-row">
+        <button type="button" class="fan-photo" aria-label={`Enlarge ${model.name} photo`} aria-haspopup="dialog"
+          data-dimensions={model.dimensions} data-use={model.use}>
+          <picture>
+            <source srcset={`/assets/img/static-eliminator/${model.slug}.webp`} type="image/webp" />
+            <img src={`/assets/img/static-eliminator/${model.slug}.jpg`} alt={`Shidike ${model.type}`}
+              width={model.imageWidth} height={model.imageHeight} loading="lazy" decoding="async"
+              class:list={{ 'wide-photo': model.type.toLowerCase().includes('horizontal') }} />
+          </picture>
+          <span class="zoom"><CatalogIcon name="zoom" /></span>
+        </button>
+        <a class="fan-values" href={`${category}/${model.slug}`}>
+          <div><h3>{model.name}</h3><small>{model.type}</small></div>
+          <span><em>Coverage</em>{model.area}</span>
+          <span><em>Airflow</em>{model.airflow.split(';')[0]}</span>
+          <CatalogIcon name="arrow" />
+        </a>
+      </div>
+    ))}
+  </div>
+
+  <CatalogTools title="Blower selection and setup" items={[
+    { icon: 'fan', label: 'Installation guide', href: guide + '#installation' },
+    { icon: 'check', label: 'Bench check', href: guide + '#bench-check' },
+    { icon: 'drawing', label: 'Comparison worksheet', href: '/blog/comparing-ionizer-datasheets#comparison-worksheet' },
+  ]} />
+
+  <dialog id="blower-viewer" aria-labelledby="fan-title" aria-describedby="fan-type fan-caption">
+    <div class="viewer-head">
+      <div aria-live="polite" aria-atomic="true"><strong id="fan-title"></strong><span id="fan-type"></span></div>
+      <button type="button" autofocus aria-label="Close product view"><CatalogIcon name="close" /></button>
+    </div>
+    <div class="viewer-body">
+      <div class="viewer-image"></div>
+      <p id="fan-caption"></p>
+      <p id="fan-use"></p>
+    </div>
+    <div class="viewer-foot">
+      <a class="more"><span></span> <CatalogIcon name="arrow" /></a>
+      <div>
+        <button class="prev" type="button" aria-label="Previous blower"><CatalogIcon name="arrow" /></button>
+        <span class="counter"></span>
+        <button class="next" type="button" aria-label="Next blower"><CatalogIcon name="arrow" /></button>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('#blower-viewer');
+  if (viewer) {
+    const photos = [...document.querySelectorAll<HTMLButtonElement>('#blowers .fan-photo')];
+    const more = viewer.querySelector<HTMLAnchorElement>('.more')!;
+    let current = 0;
+    const showPhoto = (index: number) => {
+      current = (index + photos.length) % photos.length;
+      const photo = photos[current];
+      const link = photo.parentElement!.querySelector('a')!;
+      const name = link.querySelector('h3')!.textContent;
+      const enlarged = photo.querySelector('picture')!.cloneNode(true) as HTMLPictureElement;
+      enlarged.querySelector('img')!.loading = 'eager';
+      viewer.querySelector('.viewer-image')!.replaceChildren(enlarged);
+      viewer.querySelector('#fan-title')!.textContent = name;
+      viewer.querySelector('#fan-type')!.textContent = link.querySelector('small')!.textContent;
+      viewer.querySelector('#fan-caption')!.textContent = photo.dataset.dimensions + ' (L × W × H)';
+      viewer.querySelector('#fan-use')!.textContent = photo.dataset.use || '';
+      viewer.querySelector('.counter')!.textContent = `${current + 1} / ${photos.length}`;
+      more.href = link.href;
+      more.querySelector('span')!.textContent = 'View ' + name;
+      if (!viewer.open) viewer.showModal();
+    };
+    photos.forEach((photo, index) => photo.addEventListener('click', () => showPhoto(index)));
+    viewer.querySelector('.viewer-head button')!.addEventListener('click', () => viewer.close());
+    viewer.querySelector('.prev')!.addEventListener('click', () => showPhoto(current - 1));
+    viewer.querySelector('.next')!.addEventListener('click', () => showPhoto(current + 1));
+    viewer.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        showPhoto(current + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
+    viewer.addEventListener('click', event => {
+      if (event.target !== viewer) return;
+      const { left, top, right, bottom } = viewer.getBoundingClientRect();
+      if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) viewer.close();
+    });
+  }
+</script>
+
+<style>
+  .fan-list {
+    --visual: clamp(166px,15.6vw,208px);
+    --gap: clamp(14px,1.7vw,26px);
+    --cols: minmax(135px,1.18fr) minmax(115px,1fr) minmax(112px,.89fr) 22px;
+    margin-top: 19px; border-top: 1px solid var(--edge);
+  }
+  .fan-head, .fan-row {
+    display: grid; grid-template-columns: var(--visual) minmax(0,1fr); align-items: center;
+    gap: var(--gap); border-bottom: 1px solid var(--edge); padding: 0 10px;
+  }
+  .fan-head { color: var(--hint); background: var(--mist); font-size: 14px; font-weight: 600; padding-block: 10px; }
+  .fan-head > span { text-align: center; }
+  .fan-values { display: grid; align-items: center; grid-template-columns: var(--cols); gap: 11px; }
+  .fan-row:is(:hover,:focus-within) { background: #f6fafe; }
+  .fan-row .fan-values {
+    align-self: stretch; color: var(--navy1); text-decoration: none;
+    font-size: 15px; font-variant-numeric: tabular-nums;
+  }
+  .fan-values h3 { margin: 0; color: inherit; font-size: 18px; font-weight: 650; line-height: 1.45; letter-spacing: -.02em; }
+  .fan-values small { display: block; color: var(--hint); font-size: 14px; line-height: 1.4; margin-top: 2px; }
+  .fan-values :global(svg) { color: var(--ocean); }
+  .fan-values:hover h3 { color: var(--ocean); text-decoration: underline; text-underline-offset: 4px; }
+  @media(min-width: 701px) {
+    .fan-values em { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); }
+  }
+  button.fan-photo {
+    position: relative; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; width: 100%; height: 110px;
+    padding: 6px 0; border: 0; background: none; cursor: zoom-in;
+  }
+  .fan-photo picture, .viewer-image picture { display: block; width: 100%; min-width: 0; }
+  .fan-photo img { display: block; width: 100%; height: 98px; object-fit: contain; mix-blend-mode: multiply; }
+  /* Only trim the upper and lower white margins of the two horizontal photographs. */
+  .fan-photo .wide-photo { height: auto; aspect-ratio: 2.2; object-fit: cover; }
+  .fan-photo .zoom {
+    width: 22px; height: 22px; display: grid; place-items: center;
+    position: absolute; bottom: 6px; right: 1px; color: #4a6a82;
+  }
+  .fan-photo .zoom :global(svg) { width: 17px; height: 17px; }
+  .fan-photo:hover .zoom { color: var(--ocean); background: #deeffc; border-radius: 2px; }
+  :global(body:has(#blower-viewer[open])) { overflow: hidden; }
+  #blower-viewer {
+    color: var(--navy1); background: white; padding: 0; border: 0; border-radius: 5px;
+    width: min(92vw,830px); max-height: 92dvh; box-shadow: 0 18px 55px #00132347; margin: auto;
+  }
+  #blower-viewer::backdrop { background: rgba(7,27,45,.64); }
+  .viewer-head, .viewer-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 22px;
+  }
+  .viewer-head { border-bottom: 1px solid var(--edge); }
+  .viewer-head strong { display: block; font-size: 22px; line-height: 1.35; }
+  .viewer-head span { color: var(--hint); font-size: 15px; }
+  .viewer-foot { border-top: 1px solid var(--edge); font-size: 15px; }
+  .viewer-foot div { display: flex; gap: 9px; align-items: center; }
+  #blower-viewer button {
+    display: grid; place-items: center; color: var(--navy1); background: none;
+    width: 42px; height: 42px; flex: none; padding: 0; border: 1px solid var(--edge); border-radius: 3px;
+  }
+  #blower-viewer button:hover { background: var(--mist); color: var(--ocean); }
+  #blower-viewer .viewer-head button { border-color: transparent; }
+  .viewer-foot .prev :global(svg) { transform: rotate(180deg); }
+  .viewer-foot .counter { font-size: 14px; color: var(--hint); min-width: 39px; text-align: center; font-variant-numeric: tabular-nums; }
+  .viewer-body { padding: 14px 20px; display: grid; place-items: center; gap: 6px; text-align: center; }
+  .viewer-image { width: 100%; min-width: 0; margin-bottom: 6px; }
+  .viewer-image img { display: block; width: 100%; height: clamp(150px,50dvh,450px); object-fit: contain; }
+  .viewer-image .wide-photo { height: auto; aspect-ratio: 2.5; object-fit: cover; }
+  .viewer-body p { font-size: 14px; color: var(--hint); margin: 0; line-height: 1.5; }
+  @media(min-width: 901px) and (max-width: 1100px) {
+    .fan-list { --visual: 145px; --gap: 14px; --cols: 1.08fr 1fr .95fr 18px; }
+    .fan-row .fan-values { font-size: 14px; }
+  }
+  @media(max-width: 700px) {
+    .fan-list { --visual: 36%; --gap: 13px; }
+    .fan-head { display: none; }
+    .fan-row { padding: 0; min-height: 126px; }
+    .fan-row .fan-values {
+      grid-template-columns: minmax(0,1fr) 16px; gap: 1px 3px; align-content: center;
+      font-size: 14px; line-height: 1.5; padding: 12px 0;
+    }
+    .fan-values h3 { font-size: 17px; }
+    .fan-values small { font-size: 13px; margin: 0 0 6px; }
+    .fan-values :global(svg) { width: 16px; grid-column: 2; grid-row: 1; align-self: start; margin-top: 4px; }
+    .fan-values > span {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 6px; grid-column: 1/-1; flex-wrap: wrap;
+    }
+    .fan-values em { font-size: 13px; color: var(--hint); font-style: normal; }
+    button.fan-photo { height: 114px; padding: 3px 0; }
+    .fan-photo img { height: 92px; }
+    .fan-photo .zoom { right: 0; bottom: 3px; width: 17px; height: 17px; }
+    .fan-photo .zoom :global(svg) { width: 15px; height: 15px; }
+    .viewer-head, .viewer-foot { padding: 12px 14px; gap: 8px; }
+    .viewer-body { padding: 10px; }
+    .viewer-head strong { font-size: 19px; }
+    .viewer-head span, .viewer-body p { font-size: 13px; }
+    .viewer-image img { height: min(43dvh,85vw); }
+    .viewer-foot div { gap: 4px; }
+    .viewer-foot .more { font-size: 14px; gap: 3px; }
+  }
+  @media(max-width: 380px) {
+    .fan-list { --gap: 9px; --visual: 34%; }
+    .fan-row .fan-values { font-size: 13px; }
+    .fan-values em { font-size: 12px; }
+  }
+</style>

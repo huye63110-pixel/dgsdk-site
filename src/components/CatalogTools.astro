@@ -1,0 +1,41 @@
+---
+import CatalogIcon from './CatalogIcon.astro';
+
+interface Props {
+  title: string;
+  items: { icon: 'check' | 'calc' | 'drawing' | 'fan'; label: string; href: string }[];
+}
+const {title, items} = Astro.props;
+---
+<div class="tools">
+  <h3>{title}</h3>
+  <div class="toolset">
+    {items.map(({icon, label, href}) => (
+      <a href={href} class="resource">
+        <CatalogIcon name={icon} /><span>{label}</span>
+        <CatalogIcon name={href.startsWith('#') ? 'down' : 'open'} />
+      </a>
+    ))}
+  </div>
+</div>
+<style>
+  .tools { margin-top: 26px; }
+  .tools h3 { font-size: 19px; letter-spacing: -.015em; font-weight: 600; margin: 0 0 10px; }
+  .toolset { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; }
+  .toolset .resource {
+    display: flex; align-items: center; gap: 10px; line-height: 1.38; min-height: 70px;
+    padding: 14px 16px; background: var(--mist); color: var(--ocean); font-size: 15px;
+    border-block: 1px solid #dceaf4; font-weight: 600; text-decoration: none;
+  }
+  .resource :global(svg:first-child) { width: 23px; height: 23px; }
+  .resource :global(svg:last-child) { width: 15px; margin-left: auto; color: #4c7590; }
+  .resource:hover { background: #e0f1fc; }
+  @media(max-width: 1080px) {
+    .toolset .resource { padding: 12px; gap: 7px; font-size: 14px; }
+    .resource :global(svg:first-child) { width: 19px; }
+  }
+  @media(max-width: 700px) {
+    .toolset { grid-template-columns: 1fr; }
+    .toolset .resource { min-height: 50px; padding: 12px 15px; gap: 13px; font-size: 15px; }
+  }
+</style>

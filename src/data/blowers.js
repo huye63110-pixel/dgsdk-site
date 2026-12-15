@@ -1,0 +1,20 @@
+// Shared by the two blower listings and the detailed comparison table.
+export const models = [
+  { name: 'ST-S200', slug: 'st-s200', type: 'Mini ionizer fan', imageWidth: 1200, imageHeight: 900,
+    use: 'A compact machine installation or a small work area with limited mounting space.',
+    area: '450 × 450 mm', airflow: '≤48.2 CFM; three speeds', dimensions: '128 × 53.5 × 180 mm',
+    weight: '400 g net', supply: 'DC 24 V', power: 'Fan 12 W + ion generator 5 W',
+    balance: 'Offset voltage not specified; confirm before selection' },
+  { name: 'ST101A', slug: 'st-101a', type: 'Desktop ionizing air blower', imageWidth: 1136, imageHeight: 855,
+    use: 'One operator position, an inspection table or a rework bench.',
+    area: '40 × 60 cm', airflow: '45–110 CFM; adjustable', dimensions: '90 × 170 × 260 mm',
+    weight: '3.3 kg', supply: '110 V / 60 Hz or 220 V / 50 Hz', power: '7.5–25 W', balance: '0 V ±10 V' },
+  { name: 'ST104A', slug: 'st-104a', type: 'Horizontal ionizing blower', imageWidth: 1200, imageHeight: 900,
+    use: 'A wider bench, a packing station or the accessible side of a conveyor.',
+    area: '60 × 120 cm', airflow: '70–120 CFM; adjustable', dimensions: '400 × 220 × 190 mm',
+    weight: '5.8 kg', supply: '110 V / 60 Hz or 220 V / 50 Hz', power: '16–34 W', balance: '0 V ±10 V' },
+  { name: 'ST1200', slug: 'st-1200', type: 'Wide horizontal ion fan', imageWidth: 1180, imageHeight: 885,
+    use: 'A broad process area with room for a 1280 mm body, overhead or on a bench.',
+    area: '140 × 120 cm', airflow: '150–360 CFM; adjustable', dimensions: '1280 × 215 × 190 mm',
+    weight: '14.5 kg', supply: '110 V / 60 Hz or 220 V / 50 Hz', power: '40–80 W', balance: '0 V ±10 V' },
+];

@@ -1,0 +1,93 @@
+---
+import { barProducts } from '../data/products.js';
+import CatalogIcon from './CatalogIcon.astro';
+import CatalogTools from './CatalogTools.astro';
+
+const bars = barProducts.map(({ code, slug, name, img, specs, method }) => ({
+  code, slug, name, img,
+  method: code === 'ST-E' ? 'High-frequency pulsed DC' : method,
+  balance: specs[0].replace('Ion balance ', ''),
+  output: specs[1].replace(' output', ''),
+  distance: specs[2],
+}));
+---
+<section id="bars" aria-labelledby="bar-heading">
+  <div class="nav-top">
+    <div class="headline">
+      <h2 id="bar-heading">Ionizing bars for webs and assembly lines</h2>
+      <p>Check the width of your web and the ion balance required at the work surface.</p>
+    </div>
+    <button type="button" class="compare" aria-controls="bar-specs" aria-expanded="false">
+      <span class="open-label"><CatalogIcon name="compare" />Compare {bars.length} bars</span>
+      <span class="close-label"><CatalogIcon name="close" />Hide comparison</span>
+    </button>
+  </div>
+  <div class="fold" id="bar-specs" hidden>
+    <table aria-label="Ionizing bar comparison">
+      <thead><tr><th scope="col">Model</th><th scope="col">Method</th><th scope="col" class="output">Output</th><th scope="col">Ion balance</th></tr></thead>
+      <tbody>
+        {bars.map(bar => (
+          <tr>
+            <th scope="row">{bar.code}</th><td>{bar.method}</td><td class="output">{bar.output}</td><td>{bar.balance}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p>All three have a 6.5 kV pulse output and use a 24 V DC supply at 12 W. Ion balance is measured on a test plate. Check charge on the actual material at the centre and both edges at production speed.</p>
+    <a class="more" href="/guides/ionizing-bar-voltage-output#compare">How to interpret these ratings<CatalogIcon name="open" /></a>
+  </div>
+  <div class="bars-grid">
+    {bars.map(bar => (
+      <a href={'/products/static-eliminator/' + bar.slug} class="bar-model">
+        <img src={bar.img + '.webp'} alt={bar.name} width="1200" height="900" loading="lazy" />
+        <h3>{bar.code}</h3>
+        <span class="bar-type">{bar.method}</span>
+        <dl>
+          <div><dt>Ion balance</dt><dd>{bar.balance}</dd></div>
+          <div><dt>Distance</dt><dd>{bar.distance}</dd></div>
+        </dl>
+        <span class="bar-view">View {bar.code}<CatalogIcon name="arrow" /></span>
+      </a>
+    ))}
+  </div>
+  <CatalogTools title="Plan your installation" items={[
+    { icon: 'check', label: 'Mounting checklist', href: '/blog/ionizing-bar-retrofit-planning' },
+    { icon: 'calc', label: 'Web travel time calculator', href: '/blog/ionizing-bar-line-speed-travel-time#web-travel-time' },
+    { icon: 'drawing', label: 'Drawing requirements', href: '/static-eliminator-manufacturer#quotation' },
+  ]} />
+</section>
+<style>
+  .bars-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 25px; border-block: 1px solid var(--edge); }
+  .bar-model {
+    display: flex; flex-direction: column; min-width: 0; padding: 8px clamp(14px,1.6vw,26px) 19px;
+    color: var(--navy1); text-decoration: none;
+  }
+  .bar-model + .bar-model { border-left: 1px solid var(--edge); }
+  .bar-model img { display: block; width: 100%; height: clamp(85px,7.8vw,123px); object-fit: cover; margin: 0 auto 5px; mix-blend-mode: multiply; }
+  .bar-model h3 { margin: 0; font-size: 24px; font-weight: 650; line-height: 1.3; letter-spacing: -.025em; }
+  .bar-type { font-size: 14px; color: var(--hint); margin: 1px 0 auto; }
+  .bar-model dl { margin: 16px 0 19px; font-size: 14px; }
+  .bar-model dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px 8px; padding: 6px 0; border-top: 1px solid #e2e8ec; }
+  .bar-model dt { color: var(--hint); font-weight: 400; }
+  .bar-model dd { font-weight: 600; font-variant-numeric: tabular-nums; margin: 0; }
+  .bar-view { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--ocean); font-size: 15px; font-weight: 600; }
+  .bar-model:hover { background: #f6fbff; box-shadow: inset 0 2px var(--ocean); }
+  @media(max-width: 1080px) {
+    .bar-model { padding-inline: 13px; }
+    .bar-model dl div { font-size: 13px; }
+  }
+  @media(max-width: 700px) {
+    .output { display: none; }
+    .bars-grid { grid-template-columns: 1fr; margin-top: 18px; }
+    .bar-model + .bar-model { border-left: 0; border-top: 1px solid var(--edge); }
+    .bar-model { display: grid; grid-template-columns: 36% 1fr; gap: 2px 14px; padding: 15px 0 13px; align-items: center; }
+    .bar-model img { grid-row: 1/5; height: 88px; object-fit: contain; margin: 0; }
+    .bar-model h3 { font-size: 20px; }
+    .bar-model dl { margin: 3px 0 5px; }
+    .bar-model dl div { padding: 3px 0; line-height: 1.4; }
+    .bar-view { font-size: 14px; }
+  }
+  @media(max-width:370px) {
+    .bar-model { grid-template-columns: 31% 1fr; gap: 3px 10px; }
+  }
+</style>
