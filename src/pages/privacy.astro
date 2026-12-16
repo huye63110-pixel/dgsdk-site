@@ -10,7 +10,7 @@ import Layout from '../layouts/Layout.astro';
   <section class="privacy-hero">
     <div class="container">
       <h1>Privacy Policy</h1>
-      <p>Last updated: April 2026</p>
+      <p>Last updated December 2026</p>
     </div>
   </section>
 
@@ -27,28 +27,57 @@ import Layout from '../layouts/Layout.astro';
         </p>
 
         <h2>2. Information We Collect</h2>
-        <p>We may collect the following types of information:</p>
+        <p>What we collect depends on how you use the site and the choices you make.</p>
         <ul>
           <li><strong>Contact information</strong> – name, email address, phone number, company name, and country, when you submit an inquiry or contact form.</li>
-          <li><strong>Usage data</strong> – IP address, browser type, pages visited, and time spent on pages, collected automatically through analytics tools (Vercel Analytics).</li>
+          <li><strong>Site usage and performance</strong> – aggregate information about visits and page performance, separate from the optional measurement described below.</li>
+          <li><strong>Optional measurement</strong> – depending on your choices, website events or campaign information associated with an inquiry.</li>
           <li><strong>Communication records</strong> – messages you send us via email, WhatsApp, or our contact forms.</li>
         </ul>
 
         <h2>3. How We Use Your Information</h2>
-        <p>We use the information we collect to:</p>
+        <p>We use this information for the following purposes.</p>
         <ul>
           <li>Respond to your product inquiries and provide quotations</li>
           <li>Send order confirmations, invoices, and shipping updates</li>
           <li>Improve the content and functionality of our website</li>
+          <li>Understand which campaigns lead to inquiries when you allow ad measurement</li>
           <li>Comply with legal obligations</li>
         </ul>
         <p>We do not sell, rent, or trade your personal information to third parties for marketing purposes.</p>
 
-        <h2>4. Cookies and Analytics</h2>
+        <h2 id="measurement">4. Cookies and Measurement Choices</h2>
         <p>
-          Our website uses Vercel Analytics and Speed Insights to understand how visitors interact with
-          our site. These tools may collect anonymized usage data. You can disable cookies in your
-          browser settings at any time.
+          You can browse our catalog, contact us and request a quote with both optional settings off.
+          We use Vercel Analytics and Speed Insights separately for aggregate traffic and site performance reports.
+          The two optional settings below do not control those services.
+        </p>
+        <h3>Google Analytics</h3>
+        <p>
+          If you allow Google Analytics, we use analytics cookies that last up to 180 days.
+          We measure page views, clicks on contact options and successful inquiry submissions.
+          For a successful inquiry, the only form details we include in the event are the inquiry type and
+          product family. We do not intentionally send your name, contact details or message to Google Analytics.
+        </p>
+        <h3>Ad measurement</h3>
+        <p>
+          If you allow ad measurement, we keep eligible campaign parameters and ad click IDs in the current
+          tab’s session storage for up to 30 minutes. When you send a qualifying inquiry during that window,
+          we include those details and a random inquiry ID with the form submission that Formspree processes. This helps us see
+          which campaigns led to inquiries. We do not use this information for personalized ads.
+        </p>
+        <p>
+          If you allow ad measurement alone, we record the campaign source on our site without loading a Google
+          measurement script. If you allow both options, we may link Google Analytics with Google Ads to
+          measure campaign results. In that case Google may receive the approved campaign parameters and click ID from the landing page, plus the random ID for a successful inquiry.
+        </p>
+        <h3>How to change your choices</h3>
+        <p>
+          We keep your choices in this browser’s local storage for 180 days.
+          Select <strong>Privacy choices</strong> in the footer to change them at any time.
+          Turning an option off stops future measurement for that option and clears its associated identifiers
+          from this browser. Events recorded while you had measurement on may finish sending a few
+          seconds later. Changing your choices does not erase inquiries you already sent.
         </p>
 
         <h2>5. Data Retention</h2>
@@ -66,10 +95,11 @@ import Layout from '../layouts/Layout.astro';
         </p>
 
         <h2>7. Third-Party Services</h2>
-        <p>Our website may use the following third-party services:</p>
+        <p>We use service providers to operate the site, handle inquiries and measure visits.</p>
         <ul>
           <li><strong>Formspree</strong> – for processing contact form submissions</li>
-          <li><strong>Vercel</strong> – for website hosting and analytics</li>
+          <li><strong>Vercel</strong> – for website hosting, aggregate analytics and performance reports</li>
+          <li><strong>Google Analytics and Google Ads</strong> – for optional measurement as described in section 4</li>
           <li><strong>WhatsApp / Email</strong> – for direct business communication</li>
         </ul>
         <p>These services have their own privacy policies, which we encourage you to review.</p>
@@ -133,6 +163,8 @@ import Layout from '../layouts/Layout.astro';
       color: #111;
       margin: 40px 0 14px;
     }
+
+    .privacy-body h3 { margin: 24px 0 8px; font-size: 1.1rem; font-weight: 650; color: var(--ink); }
 
     .privacy-body p {
       font-size: 1rem;

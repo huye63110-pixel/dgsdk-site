@@ -302,7 +302,7 @@ const faqs = [
           style="border:0;"
           allowfullscreen=""
           loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"></iframe>
+          referrerpolicy="no-referrer"></iframe>
       </div>
     </div>
   </section>
@@ -576,6 +576,7 @@ const faqs = [
 
       form.addEventListener('submit', async function (e) {
         e.preventDefault();
+        if (submit.disabled) return;
         var honeypot = form.querySelector('input[name="website"]');
         if (honeypot && honeypot.value !== '') return;
 
@@ -589,12 +590,22 @@ const faqs = [
         submit.disabled = true;
         submit.textContent = 'Sending...';
         try {
+          var body = new FormData(form);
+          var lead;
+          try {
+            var selected = body.get('ct_type');
+            var type = ['quote', 'selection', 'support'].includes(selected) ? selected : 'other';
+            lead = window.dgAttribution?.prepare(body, 'contact', type, body.get('product') || '');
+          } catch {
+            body = new FormData(form);
+          }
           var res = await fetch(form.action, {
             method: 'POST',
-            body: new FormData(form),
+            body: body,
             headers: { Accept: 'application/json' }
           });
           if (res.ok) {
+            try { if (lead != null) window.dgAttribution?.success(lead); } catch { /* Formspree accepted the request. */ }
             form.reset();
             select('quote');
             show('ok', 'Thank you - your inquiry has been sent. We will come back to you by email.');
@@ -615,6 +626,7 @@ const faqs = [
           var activeLabel = form.querySelector('.ct-type.is-active');
           var activeType = activeLabel && activeLabel.getAttribute('data-type');
           submit.textContent = (activeType && BUTTON[activeType]) || original;
+          status?.scrollIntoView({ block: 'nearest' });
         }
       });
     })();

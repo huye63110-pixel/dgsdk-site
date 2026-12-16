@@ -1,0 +1,127 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+import { webcrypto } from 'node:crypto';
+
+const script = readFileSync(new URL('../public/js/measurement.js', import.meta.url), 'utf8');
+const url = 'https://www.dg-sdk.com/static-eliminator-manufacturer?gclid=Test_123&utm_source=google&utm_medium=cpc&utm_campaign=us_ionbars_30d&private=SECRET&utm_term=SECRET';
+
+function storage() {
+  const map = new Map();
+  return {
+    getItem: key => map.get(key) ?? null,
+    setItem: (key, value) => map.set(key, value),
+    removeItem: key => map.delete(key)
+  };
+}
+
+function page(href = url, localStorage = storage(), sessionStorage = storage()) {
+  const listeners = {};
+  const inputs = {};
+  const scripts = [];
+  const addEventListener = (name, fn) => { listeners[name] = fn; };
+  const document = {
+    addEventListener, cookie: '', referrer: 'https://source.example/?email=SECRET',
+    head: { appendChild: el => scripts.push(el.src) }, createElement: () => ({}),
+    querySelector: key => inputs[key] ??= {}
+  };
+  const window = { crypto: webcrypto, addEventListener };
+  runInNewContext(script, {
+    document, window, location: new URL(href), URL, URLSearchParams, crypto: webcrypto,
+    localStorage, sessionStorage, setTimeout: () => 1, clearTimeout: () => {}
+  });
+  const choose = (analytics, ads) => {
+    inputs['#dg-analytics'].checked = analytics;
+    inputs['#dg-ads'].checked = ads;
+    listeners.click({ target: { closest: () => ({ dataset: { consent: 'save' } }) } });
+  };
+  const click = href => listeners.click({
+    target: { closest: selector => selector === 'a[href]' ? Object.assign(new URL(href), { closest: () => null, dataset: {} }) : null }
+  });
+  const submit = (where='contact', type='quote') => {
+    const body = new FormData();
+    const token = window.dgAttribution.prepare(body, where, type, 'ST-G Ionizing Bar SECRET');
+    return { body, accepted: () => window.dgAttribution.success(token) };
+  };
+  const commands = () => window.dataLayer.filter(c => c[0] === 'event');
+  return { choose, scripts, submit, click, commands, localStorage, sessionStorage, window };
+}
+
+test('optional measurements default off, with independent controls', () => {
+  const p = page();
+  assert.deepEqual(p.scripts, []);
+  assert.equal(p.submit().body.has('gclid'), false);
+  p.choose(false, true);
+  const adOnly = p.submit();
+  assert.equal(adOnly.body.get('gclid'), 'Test_123');
+  adOnly.accepted();
+  assert.equal(p.commands().length, 0);
+  assert.deepEqual(p.scripts, []);
+  p.choose(true, false);
+  p.choose(true, false);
+  assert.equal(p.scripts.length, 1);
+  assert.equal(p.submit().body.has('gclid'), false);
+  assert.doesNotMatch(JSON.stringify(p.window.dataLayer), /Test_123|SECRET/);
+});
+
+test('clean cross-page campaign and accepted lead only once, even with duplicate callbacks', () => {
+  const first = page();
+  first.choose(true, true);
+  const p = page('https://www.dg-sdk.com/contact', first.localStorage, first.sessionStorage);
+  const a = p.submit('contact','selection');
+  assert.equal(a.body.get('gclid'), 'Test_123');
+  assert.equal(a.body.get('landing_path'), '/static-eliminator-manufacturer');
+  assert.equal(a.body.has('utm_term'), false);
+  assert.equal(p.commands().length, 0);
+  a.accepted();
+  a.accepted();
+  const [[,name,params]] = p.commands();
+  assert.equal(p.commands().length, 1);
+  assert.equal(name, 'generate_lead');
+  assert.equal(params.inquiry_type, 'selection');
+  assert.equal(params.product_family, 'ionizing_bar');
+  assert.equal(params.lead_id, a.body.get('lead_id'));
+  assert.doesNotMatch(JSON.stringify(params), /Test_123|SECRET/);
+});
+
+test('home, support, email and WhatsApp remain distinct from quote conversions', () => {
+  const p = page();
+  p.choose(true, true);
+  p.submit('home','other').accepted();
+  p.submit('contact','support').accepted();
+  p.submit('contact','other').accepted();
+  p.click('mailto:SECRET@example.com');
+  p.click('https://api.whatsapp.com/message/SECRET');
+  p.click('tel:5550000');
+  p.submit('product').accepted();
+  assert.deepEqual(Array.from(p.commands(), c => c[1]), [
+    'dg_home_inquiry', 'email_click', 'whatsapp_click', 'phone_click', 'generate_lead'
+  ]);
+  assert.doesNotMatch(JSON.stringify(p.commands()), /SECRET|5550000/);
+});
+
+test('withdrawal cancels in-flight conversions and removes attribution, even after opting back in', () => {
+  const p = page();
+  p.choose(true, true);
+  const pending = p.submit();
+  p.choose(false, false);
+  p.click('mailto:test@example.com');
+  assert.equal(p.sessionStorage.getItem('dgsdk.us.ionbars.v1'), null);
+  p.choose(true, false);
+  pending.accepted();
+  assert.equal(p.commands().length, 0);
+  assert.equal(p.scripts.length, 1);
+});
+
+test('an inaccessible browser store cannot block the inquiry flow', () => {
+  const fail = () => { throw Error('Storage unavailable'); };
+  const denied = { getItem: fail, setItem: fail, removeItem: fail };
+  const p = page(url, denied, denied);
+  p.choose(false, false);
+  p.submit().accepted();
+  assert.equal(p.scripts.length, 0);
+  p.choose(true, false);
+  p.submit().accepted();
+  assert.equal(p.commands().length, 1);
+});

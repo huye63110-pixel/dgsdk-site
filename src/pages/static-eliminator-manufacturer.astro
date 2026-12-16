@@ -76,6 +76,9 @@ const faqItems = [
         Shidike manufactures ionizing bars for moving webs and conveyors, air blowers for workstations
         and dry cleaning machines for boards and film. Send your line layout for a factory quotation.
       </p>
+      <a class="send-cta mf-quote" data-cta="ion-bar-quote" href="/contact?type=quote&amp;product=Ionizing%20Bar#ct-form">
+        Request an Ionizing Bar Quote <span aria-hidden="true">→</span>
+      </a>
     </div>
   </section>
 
@@ -166,6 +169,11 @@ const faqItems = [
   </section>
 
   <style>
+    .send-cta.mf-quote { margin: 20px 0 0; box-sizing: border-box; text-align: center; }
+    .mf-quote:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+    @media (max-width: 480px) {
+      .mf-quote { width: 100%; }
+    }
     .mf-body { padding: 40px 0 70px; }
     .mf-col { max-width: 800px; }
     .mf-body .breadcrumb { font-size: 13px; color: #7d8d97; margin-bottom: 22px; }

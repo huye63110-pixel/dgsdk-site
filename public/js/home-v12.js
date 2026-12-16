@@ -89,12 +89,20 @@
       say('Sending…', true);
 
       try {
+        let body = new FormData(form);
+        let lead;
+        try {
+          lead = window.dgAttribution?.prepare(body, 'home', 'other', '');
+        } catch {
+          body = new FormData(form);
+        }
         const res = await fetch(endpoint, {
           method: 'POST',
-          body: new FormData(form),
+          body,
           headers: { Accept: 'application/json' },
         });
         if (res.ok) {
+          try { if (lead != null) window.dgAttribution?.success(lead); } catch { /* Formspree accepted the request. */ }
           form.reset();
           say('Thank you — your message has been sent. We will reply shortly.', true);
         } else {
@@ -105,6 +113,7 @@
         say('Could not send your message. Please check your connection, or email dgsdk2013@gmail.com.', false);
       } finally {
         if (button) button.disabled = false;
+        status?.scrollIntoView({ block: 'nearest' });
       }
     });
   };
