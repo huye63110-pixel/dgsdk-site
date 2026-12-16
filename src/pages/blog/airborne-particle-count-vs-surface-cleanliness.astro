@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/airborne-particle-count-vs-surface-cleanliness';
-const title = 'Airborne Particle Counts vs Surface Cleanliness: What Each Result Describes';
+const title = 'Why Can Cleanroom Air Pass While Film Stays Dusty?';
 const seoTitle = 'Airborne Particle Counts vs Surface Cleanliness';
 const description = 'Compare a room air report with a film-surface inspection through a hypothetical review case. Identify the open question before discussing a cleaning trial.';
 const faqItems = [
@@ -47,7 +47,7 @@ const faqItems = [
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Air and Surface Particle Results</div>
         <div class="post-tags"><span class="blog-tag">Surface Cleaning</span><span class="blog-tag">Particle Assessment</span><span class="blog-tag">Cleanroom Reports</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">Suppose a film processor receives two reports. The room air report meets its stated requirement, but a film-surface inspection is marked unacceptable against the customer's particle criterion. Before asking which report is wrong, check what each one sampled.</p>
+        <p class="post-lead">The cleanroom meets its airborne particle limit, yet the laminator traps flecks under clear film. Both reports can be right. One measures particles in a volume of air. The other records what reached the film during peeling, handling and transfer.</p>
         <div class="post-info"><span>October 26, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
       </div>
     </header>
@@ -62,46 +62,56 @@ const faqItems = [
       <p><em>Original concept illustration. The dots are schematic, not measured counts.</em></p>
 
       <section id="different-samples">
-        <h2>Start with the sampled object</h2>
+        <h2>What does a cleanroom particle count cover?</h2>
         <p><a href="https://www.iso.org/standard/53394.html" target="_blank" rel="noopener noreferrer">ISO 14644-1:2015</a> concerns air classification using airborne particle concentration at specified size thresholds and sampling locations. Its subject is air, not a particular film face.</p>
         <p><a href="https://www.iso.org/standard/76889.html" target="_blank" rel="noopener noreferrer">ISO 14644-9:2022</a> addresses particle assessment on solid surfaces, including products. It does not prescribe surface-cleaning procedures or the cleanliness required by a specific process.</p>
         <p>The <a href="https://handbook.ashrae.org/Handbooks/A23/SI/a23_ch19/a23_ch19_si.aspx" target="_blank" rel="noopener noreferrer">ASHRAE Handbook's Clean Spaces chapter</a> distinguishes air concentration used for classification from deposition on a critical product surface. An air result is therefore relevant context, not a substitute for that product's evidence.</p>
       </section>
 
       <section id="report-comparison">
-        <h2>Compare the questions, not just the numbers</h2>
-        <p>This original comparison helps place each document in a review. It is not a conversion table between air and surface results.</p>
+        <h2>Why particles per cubic meter cannot predict specks per sheet</h2>
+        <p>Look for the unit next to the count. A report per cubic meter and one per square centimeter describe different samples.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Air and product-surface report comparison">
           <table>
             <thead><tr><th scope="col">Report</th><th scope="col">Sample represented</th><th scope="col">Useful review question</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Air particle report</th><td>Particles in sampled air; concentration per air volume.</td><td>Which location and operating condition does this document cover?</td></tr>
-              <tr><th scope="row">Product-surface report</th><td>Particles on the inspected surface; check the report’s area basis.</td><td>Which material face and process stage does this document cover?</td></tr>
+              <tr><th scope="row">Air particle report</th><td>Airborne particles per volume, such as particles per m³.</td><td>Which location and operating condition does this document cover?</td></tr>
+              <tr><th scope="row">Product-surface report</th><td>Particles on a defined face, such as a count per 100 cm².</td><td>Which material face and process stage does this document cover?</td></tr>
             </tbody>
           </table>
         </div>
-        <p>Keep the units and method with the original result. For the details inside a surface report, see <a href="/blog/surface-particle-inspection-report">count, area and size in particle inspection</a>; those details should not be replaced by a room-class label.</p>
+        <p>Two sheets crossing the same room can spend different times exposed and touch different guides. Neither the room volume nor a sheet dimension tells you how many particles settled or transferred onto a face. Compare <a href="/blog/surface-particle-inspection-report">counts at the same size threshold and area</a> on the sheets themselves.</p>
       </section>
 
       <section id="two-reports">
-        <h2>A hypothetical case: one requirement met, another unresolved</h2>
-        <p>Return to the opening example. The buyer has an acceptable room report and a rejected film inspection. These outcomes need not contradict one another: the reports concern different samples and requirements.</p>
-        <p>In this hypothetical review, retain both documents and ask the inspection owner to identify the film face, inspection stage and criterion behind the rejection. If the attached image belongs to a protective liner rather than the exposed film, resolve that mismatch before discussing a change to the cleaner.</p>
-        <p>Neither document, by itself, establishes how the particles reached that face. Do not turn the room result into a claim that the cleaner failed, or turn the film result into a declaration that the room classification is wrong.</p>
+        <h2>Is the exposed film picking up dust after the liner comes off?</h2>
+        <p>For the lamination problem above, start with the inspection photo. Ask which face it shows. A fiber on the discarded liner and a fiber on the bond face call for different investigations. Label the face and direction of travel on the sample sleeve.</p>
+        <figure class="process-photo">
+          <img src="/assets/img/applications/display-optical-film.webp" width="960" height="540" alt="A transparent sheet crossing a green conveyor beneath a cleaning station." loading="lazy" decoding="async" />
+          <figcaption>Trace the exposed face from the station exit to the laminator. Record which guides touch the sheet, how long it waits and whether it gets stacked.</figcaption>
+        </figure>
+        <h3>Use the delay before lamination as a clue</h3>
+        <p>Compare matched sheets from one lot following two normal production paths, one transferred immediately and one held in the usual buffer. Inspect equal areas just after the peel and again before bonding. Keep the same lighting and log the wait time for each sheet.</p>
+        <ul>
+          <li><strong>Both groups start dirty.</strong> Check incoming stock, liner debris and the peel station before changing room filtration.</li>
+          <li><strong>Only buffered sheets gain specks.</strong> Compare covered and exposed handling where the process permits. Include extra handoffs and tray contact in the review.</li>
+          <li><strong>A narrow streak follows one edge.</strong> Match that edge to the guides and roller contact map. Repeat with a second sheet to see if the streak returns.</li>
+        </ul>
       </section>
 
       <section id="cleaning-discussion">
-        <h2>Bring the product question to the cleaning discussion</h2>
-        <p>For an equipment enquiry, describe the decision you need to make: selecting a cleaner for a particular material, reviewing a trial result, or investigating an existing line. Attach the relevant report and mark any missing information as unknown.</p>
-        <p>If the question concerns a film that passed through several stops or transfers before inspection, include that history. Our <a href="/blog/film-cleanliness-before-lamination">film-cleanliness handover guide</a> addresses that separate task. It does not turn an uncertain history into a confirmed contamination source.</p>
-        <p>Ask for the evidence that would answer the open product question. A room certificate, an inspection image and a cleaner brochure should retain their own labels; assembling them in one folder does not make them a single performance test.</p>
+        <h2>How to check whether static contributes to fresh pickup</h2>
+        <p>When liner and film separate, the film can carry charge that attracts airborne dust. <a href="https://www.simco-ion.com/Portals/0/Documents/simco-ion-2019-catalog.pdf#page=22">Simco-Ion’s static basics</a> lists laminate peeling among common charging events. Log field readings under comparable geometry after the peel and before bonding, alongside the particle counts.</p>
+        <p>If charge and particle pickup rise together, ask the line team to evaluate <a href="/products/static-eliminator">ionization</a> after the separation point. Repeat the inspection through the same buffer.</p>
+        <p>Where loose particles already cover an approved contact face, test an <a href="/products/cleaning-machine/optical-film-cleaner#stfk-trial">STFK sheet cleaner</a> and inspect the finish as well. Leave exposed adhesive out of the roller trial.</p>
+        <p>Use the <a href="/blog/film-cleanliness-before-lamination">film handover guide</a> to record each wait and transfer. Verify the particle limit on the film before releasing it for bonding.</p>
       </section>
 
       <section id="faq"><h2>Frequently asked questions</h2><div class="faq-list">{faqItems.map(item => <details class="faq-item"><summary>{item.q}</summary><p>{item.a}</p></details>)}</div></section>
 
       <div class="post-cta">
         <h2>Discuss the surface-cleaning requirement</h2>
-        <p>Share the material, face to be cleaned, process stage and available inspection report. Our team can discuss the application and the information needed for a cleaning trial.</p>
+        <p>Send a photo of the affected face and the wait time before bonding. Include particle counts just after liner removal and at the laminator, if available.</p>
         <p><a class="send-cta" href="/products/cleaning-machine">Explore Cleaning Equipment &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Air%20and%20Surface%20Particle%20Review">Discuss your particle reports &rarr;</a></p>
       </div>
     </div>

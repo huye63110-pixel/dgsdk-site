@@ -32,7 +32,7 @@ const description = 'Read filter ratings, installed-system leakage evidence and 
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Filter Efficiency and Bypass</div>
         <div class="post-tags"><span class="blog-tag">Surface Cleaning</span><span class="blog-tag">Dust Collection</span><span class="blog-tag">Filter Bypass</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">A dry-cleaning proposal may mention a high-efficiency filter for its extraction system. Before comparing machines, identify what the claim covers: the filter element, the installed assembly, or the result on the material. Follow the particle path and match each report to the question it actually answers.</p>
+        <p class="post-lead">The replacement filter has the same efficiency rating, but downstream particle counts rise after the change. Check the seal as well as the filter. Air that passes through a gap can carry particles around the medium.</p>
         <div class="post-info"><span>November 22, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
       </div>
     </header>
@@ -46,23 +46,29 @@ const description = 'Read filter ratings, installed-system leakage evidence and 
       <p><em>Original concept diagram, not to scale. It shows possible internal flow paths, not a DGSDK machine drawing or measured filtration performance.</em></p>
 
       <section id="particle-paths">
-        <h2>Follow both paths at the filter</h2>
-        <p>Air crossing a seal gap bypasses the filter medium. Increasing media efficiency does not seal that gap. The illustration separates these paths without assigning an efficiency or leakage rate.</p>
+        <h2>How much can a small bypass change the result?</h2>
+        <p>Consider an idealized stream carrying 10,000 particles of one size. Assume uniform concentration, 1% of the airflow around the seal, 99% capture in the medium and no other particle losses. These are teaching numbers, independent of any filter class or machine rating.</p>
+        <figure class="process-photo">
+          <img src="/assets/img/blog/cleaning-refresh/bypass-math.svg" width="720" height="340" alt="Of 10,000 particles, 9,900 enter the medium and 99 pass through it. The other 100 bypass the seal. Total downstream count is 199." loading="lazy" decoding="async" />
+          <figcaption>Idealized calculation. The bypass contributes 100 particles to the downstream count, slightly more than the 99 that pass through the medium.</figcaption>
+        </figure>
+        <p>The medium captures 9,801 particles out of 9,900 that reach it. Across the entire assembly, capture is <strong>9,801 ÷ 10,000 = 98.01%</strong>. With all flow through the same medium, only 100 particles would have passed. A 1% bypass in this example nearly doubles the downstream count.</p>
+        <p>In a real test, an increase in upstream concentration can also raise the downstream count. Before suspecting a seal, compare upstream readings, particle size bands, sampling locations and airflow for the two tests.</p>
       </section>
       <section id="element-report">
-        <h2>Read the filter report as an element report</h2>
+        <h2>Does the filter certificate cover the housing?</h2>
         <p>If a proposal specifies HEPA or another classification, request the named standard, class, filter identification and relevant report. <a href="https://www.iso.org/standard/84367.html" target="_blank" rel="noopener noreferrer">ISO 29463-1:2024</a> describes performance-based classification, assessment, marking and documentation of test results. Its companion <a href="https://www.iso.org/standard/51838.html" target="_blank" rel="noopener noreferrer">ISO 29463-4:2011</a> covers leakage testing of filter elements.</p>
-        <p>Check the test conditions and the object that was tested. Evidence about an element is useful, but it does not automatically describe its eventual installation. A percentage copied into a quotation without the report cannot tell you which mounting arrangement, operating condition or particle test basis it represents.</p>
+        <p>A supplier may also quote filter area or the particle removal rate of the entire cleaner. For instance, the <a href="/products/cleaning-machine/non-contact-cleaning-machine">Shidike STMT750 and VJ-2.2HLS specifications</a> list an 8 m² cartridge area for the collector. That gives the area of media. A filter class or installed leakage rate needs its own report.</p>
       </section>
       <section id="installed-boundary">
-        <h2>Identify the installed test boundary</h2>
-        <p>The <a href="https://www.energy.gov/documents/doe-hdbk-1169-2022pdf" target="_blank" rel="noopener noreferrer">DOE 2022 air-cleaning handbook, sections 4.1.5.3 and 4.1.9.10</a>, distinguishes installed testing of seals, housings and bypass routes from component performance. Its subject is nuclear facilities; its acceptance limits are not general requirements for surface-cleaning equipment.</p>
-        <p>For a proposed installation, ask the responsible engineer which assembly and potential bypass paths the report includes. Retain its method, operating condition, criterion and date. Agree what verification is appropriate after a filter replacement or disturbance. The phrase “leak tested” needs that context.</p>
+        <h2>What to ask after a cartridge change</h2>
+        <p>The <a href="https://www.energy.gov/documents/doe-hdbk-1169-2022pdf" target="_blank" rel="noopener noreferrer">DOE air-cleaning handbook</a> describes testing installed seals, housings and bypass routes in sections 4.1.5.3 and 4.1.9.10. It covers nuclear facilities. For a PCB line, use the criteria agreed for that installation.</p>
+        <p>Locate the element ID, installation date and test points on the service record. Ask which seals and housing joints the installed test covered, who performed it and under what operating conditions. Where a gap is suspected, have the responsible specialist verify the installation using the approved method.</p>
       </section>
       <section id="surface-result">
         <h2>Keep collection and the cleaned surface separate</h2>
-        <p><a href="https://www.hse.gov.uk/pubns/guidance/g406.pdf" target="_blank" rel="noopener noreferrer">HSE's local-exhaust-ventilation guidance</a> identifies the hood, ducting, air-cleaning device and fan as distinct parts of a connected system. It asks for documentation of the actual layout and operating information. Its purpose is exposure control, not certification of a cleaned film or board.</p>
-        <p>For a surface-cleaning review, this leads to a separate question: what reaches the collection head, and what remains on the material? Filtration evidence alone does not answer either. Keep the installed collection conditions and material trial in separate records, with the material, contamination and surface acceptance method identified.</p>
+        <p><a href="https://www.hse.gov.uk/pubns/guidance/g406.pdf" target="_blank" rel="noopener noreferrer">HSE's local-exhaust-ventilation guidance</a> identifies the hood, ducting, air-cleaning device and fan as distinct parts of a connected system. It asks for documentation of the actual layout and operating information. It addresses exposure control. A separate inspection establishes what remains on a film or board.</p>
+        <p>If the only symptom is more dust on the PCB, start at the brush. A particle must leave the board and reach the extraction head before the filter can capture it. Check the incoming load, brush condition and pickup at the head.</p>
         <p>Use our <a href="/blog/dust-collector-airflow-operating-point">installed airflow and pressure article</a> for the flow question, and the <a href="/blog/surface-particle-inspection-report">surface-particle inspection report guide</a> for the material result. The <a href="/guides/what-is-web-cleaning">web-cleaning guide</a> covers the broader process choices.</p>
       </section>
       <section id="review-record">
@@ -78,11 +84,11 @@ const description = 'Read filter ratings, installed-system leakage evidence and 
             </tbody>
           </table>
         </div>
-        <p>This is a proposal-review aid, not a certification form. Leave unsupported fields open and request the missing evidence. A result for one component should remain attached to that component until the wider claim has its own support.</p>
+        <p>Record the last acceptable run and the first affected run. Match them to the cartridge change date. A change that began a week before the replacement deserves a wider investigation.</p>
       </section>
       <div class="post-cta">
         <h2>Define the cleaning result you need</h2>
-        <p>Share the material, contaminant, line layout and required surface result with Shidike. Include any specified extraction or filtration requirement so the proposed configuration and its supporting documents can be reviewed together.</p>
+        <p>Send the replacement cartridge ID, change date and particle readings on both sides of the filter. Include a board photo if the surface result changed too.</p>
         <p><a class="send-cta" href="/products/cleaning-machine">Explore Cleaning Machines &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Cleaning%20Filtration%20Review">Discuss your cleaning application &rarr;</a></p>
       </div>
     </div>

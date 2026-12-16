@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/ionizing-bar-retrofit-planning';
-const title = 'Planning an Ionizing Bar Retrofit: A Pre-Installation Checklist';
+const title = 'Where Should You Retrofit an Ionizing Bar?';
 const seoTitle = 'Ionizing Bar Retrofit: Pre-Installation Checklist';
 const description = 'Plan an ionizing bar retrofit with a line drawing, material width and movement, mounting and service access, connection details and a verification worksheet.';
 const faqItems = [
@@ -66,7 +66,7 @@ const reviewRows = [
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Ionizing Bar Retrofit Planning</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Ionizing Bars</span><span class="blog-tag">Application Planning</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">Before ordering an ionizing bar for an existing line, prepare a drawing that shows what the bar must treat and what surrounds it. A useful retrofit brief connects the material path, mounting space, connections and planned measurements, so each unresolved detail has someone responsible for checking it.</p>
+        <p class="post-lead">There is a free crossbeam above the unwind. The film starts clinging several rollers later, just after a liner comes off. Before ordering a bar for the free space, draw the peel point and the first place the new face is exposed. Those two marks can change the entire retrofit.</p>
         <div class="post-info"><span>October 5, 2026</span><span>Shidike Technical Team</span><span>7 min read</span></div>
       </div>
     </header>
@@ -81,10 +81,15 @@ const reviewRows = [
       <p><em>Original conceptual planning diagram. The dashed space is a review area, not a specified mounting position. Confirm active coverage against the material width and edge movement. No dimensions or validated installation are shown.</em></p>
 
       <section id="existing-line-drawing">
-        <h2>Start with the existing line and a defined problem</h2>
-        <p><strong>Use this proposed planning worksheet to prepare an engineering review.</strong> It does not prescribe installation distances or replace equipment instructions. Begin with the process step that needs attention: which material, which face and which observed problem? Name the person who will decide whether a later trial meets the process requirement.</p>
-        <p>The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-2-principles-of-esd-control/" target="_blank" rel="noopener noreferrer">ESD Association's principles of control</a> distinguish grounding conductive items from neutralizing charge on insulators, and recommend understanding materials and processes before choosing controls. On the drawing, identify the insulating web separately from conductive machine parts. Adding ionization does not replace a review of the applicable grounding arrangements.</p>
-        <p>Give the sketch a machine ID, revision and fixed reference points. Mark travel direction, roller contacts and separations, nearby structure and the downstream operation of concern. Label candidate positions on that same drawing. Our <a href="/guides/what-is-an-ionizing-bar">ionizing-bar guide</a> explains the basic equipment function; this brief addresses how to assess a proposed addition to an existing machine.</p>
+        <h2>Should the bar sit before or after the peel?</h2>
+        <p>Mark three positions on a side view of the machine. Label the last contact, the proposed bar and the first fault. If the liner still covers the problem face beneath the free crossbeam, ions there cannot directly reach that face. Check whether the reading changes as the liner separates.</p>
+        <figure class="process-photo">
+          <img src="/assets/img/static-eliminator/st-g-fix-film-cling.webp" width="960" height="640" alt="A transparent web peeling away from the outside of a roll and crossing an open span" loading="lazy" decoding="async" />
+          <figcaption>A side view shows where the two surfaces part. Add an arrow for travel, label the affected face and mark the nearest guard on your installation drawing.</figcaption>
+        </figure>
+        <p>Choose a candidate position where the face is accessible before the next critical operation. Include the normal guards and extraction in the sketch. If another contact follows, use the <a href="/blog/static-returns-after-ionization">three-point check</a> to see whether a later event changes the reading.</p>
+        <p>Give the sketch a machine ID, revision and direction of travel. The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-2-principles-of-esd-control/">ESD Association</a> distinguishes conductors from insulators. Mark the grounded frame separately from the insulating film. Preserve the machine’s grounding arrangements.</p>
+        <p>The <a href="/guides/what-is-an-ionizing-bar">ionizing-bar guide</a> covers how the equipment works. Use this checklist with the machine owner to identify missing dimensions and agree who will sign off the trial.</p>
       </section>
 
       <section id="material-and-coverage">
@@ -105,6 +110,12 @@ const reviewRows = [
         <p>These are separate drawing items. An overall bar length does not establish active coverage, and a suitable active span does not establish mechanical fit. Request the current drawing for the proposed model and length.</p>
       </section>
 
+      <section id="web-wander">
+        <h2>How much extra width does web wander require?</h2>
+        <p>A 1,200 mm web that moves 15 mm either way sweeps a <strong>1,230 mm</strong> envelope. Mark both extremes. Ask for active coverage at the proposed gap. A 1,230 mm housing alone tells you little about ion delivery at the edges.</p>
+        <p>On a slitter rewinder, label each slit lane that changes path. Where upper and lower lanes separate, check which faces one bar can reach. Repeat the drawing for the widest job and the narrowest offset job before settling on a mounting rail.</p>
+      </section>
+
       <section id="clearance-and-access">
         <h2>Review support, clearance and access together</h2>
         <p>For each candidate, record the proposed bar-to-material gap separately from space needed around the body, connector and bracket. Ask machine engineering to review the support and the range of material positions. Leave required clearances to the applicable equipment documentation and installation review; this worksheet provides no universal distance.</p>
@@ -113,9 +124,9 @@ const reviewRows = [
       </section>
 
       <section id="connections-and-interfaces">
-        <h2>Confirm connections before specifying integration</h2>
+        <h2>Can the existing controls read the alarm?</h2>
         <p>List what the line can provide and what the selected equipment requires: electrical supply, mating connector, cable route and any intended control or alarm connection. Ask for the relevant connector and interface documentation. A connector shape or a port shown in a photograph does not identify its pinout, signal type or communication protocol.</p>
-        <p>Give controls engineering a practical question to answer: is the proposal a standalone installation, or must the line receive a status signal or control a function? If integration is intended, record the requested behavior and obtain confirmation that the chosen configuration supports it. Keep unresolved functions out of the purchase specification until confirmed.</p>
+        <p>Can the bar run independently? Must the line receive a status signal or control a function? List each required signal. Ask the supplier to confirm it for the chosen version before adding it to the purchase specification.</p>
         <p>For a model under consideration, use its current documentation, such as the <a href="/products/static-eliminator/st-g-series">ST-G product information</a>, as the starting point for clarification. This planning brief contains no wiring instructions.</p>
       </section>
 
@@ -127,7 +138,7 @@ const reviewRows = [
       </section>
 
       <section id="handover-checklist">
-        <h2>Turn unknowns into an evidence request</h2>
+        <h2>What to send with a retrofit enquiry</h2>
         <p>Adapt this proposed worksheet to the project. Replace the example issue with the exact question, attach the drawing reference and assign a named reviewer. Add the answer and decision date when evidence arrives; a blank is not an approval.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Proposed retrofit issue evidence and owner worksheet">
           <table>

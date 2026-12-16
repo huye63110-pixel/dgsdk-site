@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" role="img" aria-labelledby="title">
+  <title id="title">Example slitting samples with debris at the new cut edge</title>
+  <defs>
+    <linearGradient id="film" x2=".3" y2="1">
+      <stop stop-color="#91c7d4"/><stop offset=".48" stop-color="#eff8fb"/><stop offset=".72" stop-color="#c5e5ed"/><stop offset="1" stop-color="#9fcadd"/>
+    </linearGradient>
+    <g id="lane">
+      <rect width="178" height="170" fill="url(#film)" stroke="#528999" stroke-width="2"/>
+      <path d="M0 17H178" stroke="#0f6f83" stroke-width="3"/>
+      <path d="M89 125V60m-14 14 14-14 14 14" stroke="#407c90" stroke-width="4" fill="none"/>
+    </g>
+    <path id="next" d="M0 0h27m-10-10 10 10-10 10" stroke="#3c6474" stroke-width="4" fill="none"/>
+  </defs>
+  <rect width="720" height="340" fill="#f0f6f8"/>
+  <g font-family="Arial, sans-serif" font-weight="700" font-size="26" fill="#0e3346" text-anchor="middle">
+    <text x="121" y="46">Parent film</text><text x="360" y="46">After slit</text><text x="599" y="46">At rewind</text>
+    <use href="#lane" x="32" y="77"/><use href="#lane" x="271" y="77"/><use href="#lane" x="510" y="77"/>
+    <path d="M52 77v170" stroke="#426578" stroke-width="3" stroke-dasharray="8 6"/>
+    <use href="#next" x="227" y="162"/><use href="#next" x="466" y="162"/>
+    <g fill="#b94313">
+      <circle cx="280" cy="99" r="6"/><circle cx="289" cy="132" r="5"/><circle cx="280" cy="166" r="7"/><circle cx="287" cy="206" r="5"/><circle cx="281" cy="228" r="5"/>
+      <circle cx="517" cy="99" r="5"/><circle cx="530" cy="142" r="6"/><circle cx="518" cy="167" r="6"/><circle cx="526" cy="213" r="6"/><circle cx="519" cy="231" r="5"/>
+    </g>
+    <path d="M52 248v20H80M280 248v20h41M519 248v20h41" stroke="#527282" fill="none" stroke-width="2"/>
+    <g font-size="23"><text x="121" y="304">Future edge</text><text x="360" y="304">First specks</text><text x="599" y="304">Same lane</text></g>
+  </g>
+</svg>

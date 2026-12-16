@@ -74,9 +74,7 @@ const faqItems = [
           <span class="blog-tag">Optical Film</span>
         </div>
         <h1>{title}</h1>
-        <p class="post-lead">
-          A coated sheet leaves the cleaner with fewer dust specks and a faint stripe down the middle. Can it go to assembly? Hold it until you have checked the stripe against the original sheet images and the optical acceptance criteria. This nine-step trial shows how to tell when that mark first appeared.
-        </p>
+        <p class="post-lead">A freshly cleaned sheet has fewer specks, yet the light box reveals a stripe. Hold it for inspection. Compare that strip before and after cleaning. Then check a second sheet that passed through the same trays and inspection station without entering the cleaner.</p>
         <div class="post-info">
           <span>May 14, 2026</span>
           <span>Updated December 14, 2026</span>
@@ -93,7 +91,7 @@ const faqItems = [
       </picture>
 
       <section id="preparation">
-        <h2>Before the first sheet enters the cleaner</h2>
+        <h2>Can this film run through a contact cleaner?</h2>
         <p>This trial covers dry removal of loose particles from cut optical film. Set aside sheets with suspected adhesive, oil or coating transfer for identification. The trial assumes trained operators working under the approved procedure for the installed machine.</p>
 
         <section id="env">
@@ -103,12 +101,16 @@ const faqItems = [
 
         <section id="device-check">
           <h3>Trace the contact path on both faces</h3>
-          <p>Use the equipment drawing to identify where the feed guides, rollers and supports touch the sheet. The <a href="/products/cleaning-machine/optical-film-cleaner">STFK optical film cleaner</a> uses adhesive cleaning rollers and integrated static elimination. Check whether the film supplier permits contact at each point, especially on a textured or coated face. If that is uncertain, pause the trial and review <a href="/guides/what-is-web-cleaning#methods">contact and non-contact options</a>.</p>
+        <figure class="process-photo">
+          <img src="/assets/img/applications/display-optical-film.webp" width="960" height="540" alt="A transparent sheet lies on the green conveyor of a Shidike cleaning line." loading="lazy" decoding="async" />
+          <figcaption>Use the belt side as one reference on the sheet map. Show which face will be visible on the light box and whether the transfer turns the sheet over.</figcaption>
+        </figure>
+          <p>Map where the guides, rollers and supports touch each face. The <a href="/products/cleaning-machine/optical-film-cleaner">STFK optical film cleaner</a> combines adhesive rollers with static elimination. Confirm the film supplier permits contact at every point. If unsure, pause and review <a href="/guides/what-is-web-cleaning#methods">contact and non-contact options</a>.</p>
         </section>
 
         <section id="materials">
           <h3>Check the outermost layer</h3>
-          <p>The <a href="https://multimedia.3m.com/mws/media/1839622O/3m-display-surface-product-app-guide-75050141342-pdf.pdf">3M display surface guide</a> describes protective liners on its products and how handling can attract dust through static charge. Compare the sheet in hand with the <a href="/blog/coated-optical-film-cleaning-trial-samples#handover-worksheet">sample handover worksheet</a>. If a liner covers the coating during cleaning, a count on that liner describes the liner alone.</p>
+          <p>The <a href="https://multimedia.3m.com/mws/media/1839622O/3m-display-surface-product-app-guide-75050141342-pdf.pdf">3M display surface guide</a> explains how handling can charge the film and attract dust. Check the exposed layer against the <a href="/blog/coated-optical-film-cleaning-trial-samples#handover-worksheet">sample handover worksheet</a>. If a liner covers the coating, the count describes the liner alone.</p>
         </section>
 
         <section id="params">
@@ -147,7 +149,8 @@ const faqItems = [
         <div class="step-block" id="step5">
           <div class="step-num">Step 5</div>
           <h3>Run one approved pass</h3>
-          <p>Have the operator process the trial sheet in the agreed orientation. Record stops, skew or any change in the transport path. Flag an interrupted pass separately. Follow the site procedure for any fault and keep an interrupted sheet out of the normal comparison.</p>
+          <p>Watch the leading edge from the operator position. A thin sheet can follow the roller. <a href="https://www.teknek.com/media/1k0h1wea/coating.pdf">Teknek’s display film study</a> explains how stiffness and adhesion affect release. If the edge lifts, follow the stop procedure. Once safe, record where the lift began.</p>
+          <p>Use the agreed orientation. Log any skew, interruption or change of path and keep interrupted sheets out of the normal comparison.</p>
         </div>
 
         <div class="step-block" id="step6">
@@ -159,7 +162,7 @@ const faqItems = [
         <div class="step-block" id="step7">
           <div class="step-num">Step 7</div>
           <h3>Compare any new mark with the control</h3>
-          <p>Find the corresponding location on the original image. Inspect the control after its matched handling sequence. A new stripe on both sheets gives you a reason to check the common tray or inspection fixture. A stripe on the processed sheet alone warrants a review of its entire route through the machine.</p>
+          <p>Check the original image at the same location. If a stripe appears on both sheets, inspect the shared tray or fixture. If it appears only on the processed sheet, trace all contacts along its path.</p>
         </div>
 
         <div class="step-block" id="step8">
@@ -191,17 +194,21 @@ const faqItems = [
             </tbody>
           </table>
         </div>
+        <figure class="process-photo">
+          <img src="/assets/img/blog/inspection-refresh/stripe.svg" width="660" height="342" alt="The three exit windows contain two, one and two particles. A new line runs through the middle window." loading="lazy" decoding="async" />
+          <figcaption>Illustration of the example above. The stripe crosses the centre window and continues beyond it. Keep its length and position in a separate surface record.</figcaption>
+        </figure>
         <div class="blog-quote">
-          <p><strong>Hold T1.</strong> All three windows meet the particle limit. The centre fails the appearance check. The handling control shows no new stripe. Keep the exit and baseline images together and leave the assembly inspection marked untested. This comparison alone cannot identify which component left the stripe.</p>
+          <p><strong>Hold T1.</strong> Every window meets the particle limit. The centre fails the appearance check. The control shows no stripe. Pair the exit and baseline images, leave assembly marked untested and trace the contact path before assigning a cause.</p>
         </div>
       </section>
 
       <section id="pitfalls">
-        <h2>Where to look when results disagree</h2>
+        <h2>Do marks follow the sheet, the machine or the light?</h2>
         <ul>
-          <li><strong>The stripe repeats in the same lane on different sheets.</strong> Compare its distance from the sheet edge with the position of each contact point along the route. Check whether the sheets entered at the same lateral position.</li>
-          <li><strong>Counts rise only at assembly.</strong> Compare the exit and assembly images for the same face. Review transfers, protective layer changes and open waiting time before changing cleaner settings.</li>
-          <li><strong>The scanner reports fewer objects after a lighting change.</strong> Repeat the comparison with matching settings. Check the <a href="/blog/surface-particle-inspection-report#object-definition">rules used to count touching or elongated objects</a>.</li>
+          <li><strong>The stripe repeats in the same lane on different sheets.</strong> Follow the <a href="/blog/cleaning-roller-adhesive-roll-particle-transfer#diagnostic-patterns">two-sheet position check</a>. An edge that drifts across the conveyor can make a fixed machine mark look as if it moved.</li>
+          <li><strong>Counts rise only at assembly.</strong> Compare the same face at both stations. If a liner comes off in between, check the exposed coating immediately after peeling. Measure static there and at assembly. Include the uncovered wait time.</li>
+          <li><strong>The scanner reports fewer objects after a lighting change.</strong> Repeat the comparison with matching settings. <a href="/blog/dark-field-illumination">Dark-field illumination</a> can reveal scattered light from both particles and scratches. Check the <a href="/blog/surface-particle-inspection-report#object-definition">rules used to count touching or elongated objects</a>.</li>
         </ul>
       </section>
 
@@ -219,7 +226,7 @@ const faqItems = [
 
       <div class="post-cta">
         <h2>Planning a trial with an optical film cleaner?</h2>
-        <p>Send the sheet dimensions, coating and liner details, permitted contact faces and an example of the defect your inspection needs to catch.</p>
+        <p>Send the sheet dimensions, coating and liner details. Mark the permitted contact faces and include a light-box image of the defect.</p>
         <p>
           <a class="send-cta" href="/products/cleaning-machine/optical-film-cleaner">View Optical Film Cleaner &rarr;</a>
           <a class="send-alt" href="/contact?type=selection&amp;product=STFK%20Optical%20Film%20Cleaning%20Machine#ct-form">Discuss a Film Trial &rarr;</a>

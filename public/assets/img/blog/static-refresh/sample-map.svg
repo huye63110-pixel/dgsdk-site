@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="760" height="400" viewBox="0 0 760 400" font-family="Arial,Helvetica,sans-serif" role="img" aria-labelledby="label">
+<title id="label">Link defect location to the same web lane and film face</title>
+<defs>
+<linearGradient id="metal" x1="0%" x2="80%" y1="0%" y2="100%"><stop stop-color="#a7bbc4"/><stop offset=".47" stop-color="#fcfeff"/><stop offset="1" stop-color="#9db8c6"/></linearGradient>
+<pattern id="paper" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#f5fafb"/><path d="M0 24V0H24" fill="none" stroke="#eaf2f5" stroke-width="1.5"/></pattern>
+</defs>
+<rect x="0" y="0" width="760" height="400" fill="url(#paper)" stroke="none" stroke-width="2" rx="5"/>
+<text x="38" y="47" font-weight="600" text-anchor="start" font-size="28" fill="#143344">Operator edge</text>
+<text x="723" y="47" font-weight="600" text-anchor="end" font-size="28" fill="#143344">Drive edge</text>
+<rect x="39" y="71" width="680" height="239" fill="#deeff2" stroke="#006f7b" stroke-width="2" rx="2"/>
+<rect x="99" y="73" width="84" height="235" fill="#ffe6c9" stroke="none" stroke-width="2" rx="0"/>
+<circle cx="136" cy="118" r="14" fill="#ffffff" stroke="#a14b13" stroke-width="3"/>
+<circle cx="136" cy="118" r="6" fill="#a14b13" stroke="none" stroke-width="3"/>
+<circle cx="380" cy="118" r="14" fill="#ffffff" stroke="#006f7b" stroke-width="3"/>
+<circle cx="380" cy="118" r="6" fill="#006f7b" stroke="none" stroke-width="3"/>
+<circle cx="620" cy="118" r="14" fill="#ffffff" stroke="#006f7b" stroke-width="3"/>
+<circle cx="620" cy="118" r="6" fill="#006f7b" stroke="none" stroke-width="3"/>
+<circle cx="143" cy="188" r="14" fill="#ffffff" stroke="#a14b13" stroke-width="3"/>
+<circle cx="143" cy="188" r="6" fill="#a14b13" stroke="none" stroke-width="3"/>
+<circle cx="380" cy="188" r="14" fill="#ffffff" stroke="#006f7b" stroke-width="3"/>
+<circle cx="380" cy="188" r="6" fill="#006f7b" stroke="none" stroke-width="3"/>
+<circle cx="620" cy="188" r="14" fill="#ffffff" stroke="#006f7b" stroke-width="3"/>
+<circle cx="620" cy="188" r="6" fill="#006f7b" stroke="none" stroke-width="3"/>
+<circle cx="150" cy="264" r="14" fill="#ffffff" stroke="#a14b13" stroke-width="3"/>
+<circle cx="150" cy="264" r="6" fill="#a14b13" stroke="none" stroke-width="3"/>
+<circle cx="380" cy="264" r="14" fill="#ffffff" stroke="#006f7b" stroke-width="3"/>
+<circle cx="380" cy="264" r="6" fill="#006f7b" stroke="none" stroke-width="3"/>
+<circle cx="620" cy="264" r="14" fill="#ffffff" stroke="#006f7b" stroke-width="3"/>
+<circle cx="620" cy="264" r="6" fill="#006f7b" stroke="none" stroke-width="3"/>
+<path d="M257 272V113L244 134M257 113L270 134" fill="none" stroke="#1965a5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M136 310V337M380 310V337M620 310V337" fill="none" stroke="#648390" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8"/>
+<text x="136" y="370" font-weight="600" text-anchor="middle" font-size="28" fill="#a14b13">Dust stripe</text>
+<text x="380" y="370" font-weight="600" text-anchor="middle" font-size="28" fill="#006f7b">Centre</text>
+<text x="620" y="370" font-weight="600" text-anchor="middle" font-size="28" fill="#006f7b">Other edge</text>
+</svg>

@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/ion-transport-recombination-static-eliminators';
-const title = 'How Ion Transport and Recombination Affect Static Eliminators';
+const title = 'How Ion Transport Affects Static Elimination';
 const seoTitle = 'Ion Recombination and Static Eliminator Testing';
 const description = 'See how ions can be lost between an emitter and a part. Use a blower decay table to choose test positions and request comparable ionizer measurements.';
 ---
@@ -32,7 +32,7 @@ const description = 'See how ions can be lost between an emitter and a part. Use
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Ion Transport and Recombination</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Ion Transport</span><span class="blog-tag">Recombination</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">If a quotation gives only the ion output at the emitter, ask for a test at each position where you handle parts. Request decay times for both polarities and a separate offset voltage reading. Some ions recombine in the air or reach other surfaces. The emitter figure alone cannot tell you how quickly a charged part will discharge.</p>
+        <p class="post-lead">One end of an inspection bench attracts dust even though the centre passes its static check. Before increasing fan speed, compare the time an <strong>ionizing air blower</strong> takes to discharge a test plate at both positions. Ions can recombine in air or collect on a fixture before they reach the part.</p>
         <div class="post-info"><span>November 23, 2026</span><span>Updated December 14, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
       </div>
     </header>
@@ -48,7 +48,7 @@ const description = 'See how ions can be lost between an emitter and a part. Use
 
       <section id="generation-and-arrival">
         <h2>How many ions reach the work area?</h2>
-        <p>To calculate a delivery fraction, you need both the number of ions generated and the number arriving in a defined area over the same interval. <a href="https://www.jstage.jst.go.jp/article/jasvet/33/1/33_49/_article/-char/en" target="_blank" rel="noopener noreferrer">Suzuki and Yosimizu</a> used this ratio to study how operating frequency affected ion transport in an AC ionizer.</p>
+        <p>Count ions reaching the target area and divide by the number generated over the same interval. <a href="https://www.jstage.jst.go.jp/article/jasvet/33/1/33_49/_article/-char/en" target="_blank" rel="noopener noreferrer">Suzuki and Yosimizu</a> used this delivery fraction to study how operating frequency affects ion transport in an AC ionizer.</p>
         <p>A quotation that lists only the emitter voltage or supply current leaves that ratio unknown. For an equipment decision, it is usually more useful to measure how quickly the ionizer reduces charge at each working position.</p>
       </section>
       <section id="air-ion-losses">
@@ -64,8 +64,12 @@ const description = 'See how ions can be lost between an emitter and a part. Use
         <h2>Why a centre reading can miss a slow position</h2>
         <p>In an <a href="https://ijpest.com/Contents/13/1/art03.html" target="_blank" rel="noopener noreferrer">AC ionizer simulation</a>, Okano and colleagues modelled ion production, transport, accumulation and recombination separately. A decay test measures the overall response at one location. A slow result alone cannot tell you which process caused it.</p>
         <h3>Reading a blower test table</h3>
-        <p>The <a href="/products/static-eliminator/st-1200">ST1200 blower specifications</a> report decay from 1 kV to 100 V in magnitude at 22 °C. At 900 mm, the negative test took <strong>3.3 s on the left, 2.5 s at the centre and 2.9 s on the right</strong>. The left position took 0.8 s longer than the centre.</p>
-        <p>Suppose a purchasing specification allows 3.0 s for negative decay at every position under those test conditions. The centre and right would meet that hypothetical limit. The left would miss it by 0.3 s. A centre reading alone would lead to a different buying decision. The table gives no basis for assigning the difference to recombination.</p>
+        <p>The <a href="/products/static-eliminator/st-1200">ST1200 blower specifications</a> cover decay from 1 kV to 100 V in magnitude at 22 °C. At 900 mm, negative decay took <strong>3.3 s on the left</strong>. The centre took 2.5 s and the right took 2.9 s.</p>
+        <figure class="process-photo">
+          <img src="/assets/img/blog/static-refresh/blower-decay.svg" alt="At 900 mm, ST1200 positive decay is 2.9, 2.0 and 2.5 seconds from left to right. Negative decay is 3.3, 2.5 and 2.9 seconds." width="760" height="400" loading="lazy" decoding="async" />
+          <figcaption>Shidike ST1200 data at 900 mm. Each pair represents the two starting polarities at one position. The longest time is 3.3 seconds on the left.</figcaption>
+        </figure>
+        <p>Suppose every position must reach the negative endpoint in 3.0 seconds. The centre and right pass. The left takes 0.8 seconds longer than the centre and misses the limit by 0.3 seconds. The readings alone cannot tell you why.</p>
       </section>
       <section id="working-position">
         <h2>Where should you test an ionizing bar or blower?</h2>
@@ -77,6 +81,9 @@ const description = 'See how ions can be lost between an emitter and a part. Use
       </section>
       <section id="location-record">
         <h2>Record the test location beside each result</h2>
+        <p>The <a href="https://www.ap-static.com/d/files/ap-m001-self-cleaning-desktop-ionzing-air-blower.pdf#page=3" target="_blank" rel="noopener noreferrer">AP-M001 test sheet</a> maps several measurement positions. It also shows traces taken at 300 mm with maximum airflow. Match distance, lateral position and fan setting before comparing those traces with results at your station.</p>
+        <p><a class="process-download" href="/assets/img/blog/static-refresh/blower-position-log.csv" download><strong>Download the blower position log (CSV)</strong></a></p>
+        <p>The log covers both edges, the centre and an obstructed position. Rename the rows to match your fixture.</p>
         <p>Copy one set of rows per position. Use a common point ID on the drawing and report. Keep readings on the actual material separate from the test plate’s offset voltage.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Ionizer review record for one test position">
           <table>
@@ -89,7 +96,14 @@ const description = 'See how ions can be lost between an emitter and a part. Use
             </tbody>
           </table>
         </div>
-        <p>If a critical position has no result, request a measurement there. Use the <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">ionizer comparison worksheet</a> to check whether shortlisted units were tested under comparable conditions.</p>
+        <h3>What if only the far corner fails?</h3>
+        <figure class="process-photo">
+          <img src="/assets/img/guides/esd-products-fan.webp" alt="An overhead blower spans a carrier filled with small workpieces." width="900" height="507" loading="lazy" decoding="async" />
+          <figcaption>Illustrative overhead station. Mark the nearest and farthest occupied pockets, including any position behind a raised carrier wall.</figcaption>
+        </figure>
+        <p>Mark the corner relative to the tray wall and outlet. Repeat the check with normal fixtures and extraction in place. Compare an unobstructed point at the same distance.</p>
+        <p>If only the corner is slow, check the air path first. If the plate passes but parts still attract dust, inspect the next <a href="/blog/low-charging-vs-dissipative-materials">tray contact and lift-off</a>.</p>
+        <p>Mark untested points on the layout and request the missing measurements. Use the <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">ionizer comparison worksheet</a> to match test conditions across models.</p>
       </section>
       <div class="post-cta">
         <h2>Choosing between a bar and a blower?</h2>

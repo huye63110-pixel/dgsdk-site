@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" role="img" aria-labelledby="title">
+  <title id="title">Example wetting and coating observations on two different pieces</title>
+  <defs>
+    <linearGradient id="metal" x2="1" y2=".5"><stop stop-color="#91a6b1"/><stop offset=".48" stop-color="#f9fdff"/><stop offset="1" stop-color="#9fb9ca"/></linearGradient>
+  </defs>
+  <rect width="720" height="340" fill="#f1f6f8"/>
+  <path d="M330 30V310" stroke="#b9cfd8" stroke-width="2"/>
+  <g stroke="#547486" stroke-width="2" fill="url(#metal)">
+    <rect x="53" y="101" width="223" height="130" rx="5"/>
+    <rect x="373" y="77" width="300" height="181" rx="5"/>
+  </g>
+  <circle cx="164" cy="166" r="33" fill="#a4d6e4" stroke="#0e7384" stroke-width="4"/>
+  <path d="M151 155q8-9 17-8" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="6"/>
+  <g fill="#a94513"><circle cx="638" cy="117" r="8"/><circle cx="648" cy="162" r="7"/><circle cx="633" cy="211" r="8"/></g>
+  <rect x="610" y="92" width="53" height="149" stroke="#9f4212" stroke-width="3" fill="none" stroke-dasharray="9 6"/>
+  <g font-family="Arial,sans-serif" font-weight="700" font-size="25" fill="#10384f" text-anchor="middle">
+    <text x="165" y="49">Lab coupon</text><text x="523" y="49">Coated panel</text>
+    <text x="165" y="302" fill="#016675">Drop at center</text><text x="523" y="302" fill="#9a4314">Spots near edge</text>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="282" viewBox="0 0 660 282" font-family="Arial,Helvetica,sans-serif">
+<title>Three images of the same panel locate a newly visible fiber after a tray transfer</title>
+<defs><linearGradient id="film" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c4e8f0"/><stop offset=".4" stop-color="#f2fbff"/><stop offset=".7" stop-color="#d1eaf4"/><stop offset="1" stop-color="#e4f6f9"/></linearGradient><pattern id="mark" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" stroke="#c05b21" stroke-width="2"/></pattern></defs>
+<rect width="660" height="282" fill="#f6fafc"/>
+<text x="116" y="38" font-size="23" text-anchor="middle" fill="#102f47" font-weight="600">Cleaner exit</text>
+<rect x="22" y="64" width="188" height="147" rx="5" fill="url(#film)" stroke="#8db0c1" stroke-width="2"/>
+<rect x="42" y="78" width="148" height="117" rx="2" fill="none" stroke="#56728b" stroke-width="2"/>
+<path d="M83 78V195M42 153H190" fill="none" stroke="#8db0c1" stroke-width="2" stroke-dasharray=""/>
+<circle cx="69" cy="114" r="6" fill="#036375" stroke="none" stroke-width="2"/>
+<text x="116" y="252" font-size="21" text-anchor="middle" fill="#12374f" font-weight="600">No visible fiber</text>
+<text x="330" y="38" font-size="23" text-anchor="middle" fill="#102f47" font-weight="600">After tray</text>
+<rect x="236" y="64" width="188" height="147" rx="5" fill="url(#film)" stroke="#8db0c1" stroke-width="2"/>
+<rect x="256" y="78" width="148" height="117" rx="2" fill="none" stroke="#56728b" stroke-width="2"/>
+<path d="M297 78V195M256 153H404" fill="none" stroke="#8db0c1" stroke-width="2" stroke-dasharray=""/>
+<circle cx="283" cy="114" r="6" fill="#036375" stroke="none" stroke-width="2"/>
+<path d="M371 110 q-16 -20 -24 3t-18 13" fill="none" stroke="#ac4513" stroke-width="5" stroke-dasharray=""/>
+<circle cx="350" cy="116" r="35" fill="none" stroke="#ac4513" stroke-width="2"/>
+<text x="330" y="252" font-size="21" text-anchor="middle" fill="#ac4513" font-weight="600">First sighting</text>
+<text x="544" y="38" font-size="23" text-anchor="middle" fill="#102f47" font-weight="600">Before AOI</text>
+<rect x="450" y="64" width="188" height="147" rx="5" fill="url(#film)" stroke="#8db0c1" stroke-width="2"/>
+<rect x="470" y="78" width="148" height="117" rx="2" fill="none" stroke="#56728b" stroke-width="2"/>
+<path d="M511 78V195M470 153H618" fill="none" stroke="#8db0c1" stroke-width="2" stroke-dasharray=""/>
+<circle cx="497" cy="114" r="6" fill="#036375" stroke="none" stroke-width="2"/>
+<path d="M585 110 q-16 -20 -24 3t-18 13" fill="none" stroke="#ac4513" stroke-width="5" stroke-dasharray=""/>
+<circle cx="564" cy="116" r="35" fill="none" stroke="#ac4513" stroke-width="2"/>
+<text x="544" y="252" font-size="21" text-anchor="middle" fill="#ac4513" font-weight="600">Same position</text>
+</svg>

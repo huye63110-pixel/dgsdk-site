@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/static-returns-after-ionization';
-const title = 'Static Returns After Ionization: Trace the Next Contact and Separation';
+const title = 'Why Does Static Return After an Ionizing Bar?';
 const seoTitle = 'Static Returns After Ionization: Film Troubleshooting';
 const description = 'Troubleshoot recurring static on film with a three-point process map. Separate downstream charging from measurement effects and record comparable observations.';
 const faqItems = [
@@ -63,7 +63,7 @@ const logFields = [
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Static After Ionization</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Film Handling</span><span class="blog-tag">Troubleshooting</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">Film may show a low reading after an ionizing bar and a higher reading farther along the line. Check both the intervening process and the measurement setup before deciding what changed.</p>
+        <p class="post-lead">The film runs flat under the ionizing bar, then clings to the next roller. A meter near the bar reads low. Before increasing output, check where the film last separated from a roller or liner and whether the two readings were taken over the same backing.</p>
         <div class="post-info"><span>October 3, 2026</span><span>Updated October 4, 2026</span><span>Shidike Technical Team</span><span>8 min read</span></div>
       </div>
     </header>
@@ -78,17 +78,23 @@ const logFields = [
       <p><em>Original process-map illustration. A, B and C are suggested observation roles, not prescribed mounting positions or measured results. Select suitable locations for the actual line.</em></p>
 
       <section id="why-charge-can-return">
-        <h2>Why film can acquire charge after an ionizer</h2>
-        <p><strong>Ionization does not prevent a later contact-and-separation event from generating charge.</strong> <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/">ESDA's introduction to electrostatic discharge</a> explains contact-and-separation charging and the influence of material and process conditions. Obvious rubbing is not a prerequisite: separating film from another surface can matter even when the line appears to run smoothly.</p>
-        <p>Apply that contact-and-separation principle to the actual material path. On a process sketch, mark where the film touches or separates from rollers, belts, a liner or another surface. Use those locations to plan observations beyond the ionizer. They are candidate investigation points; the sketch alone does not identify a fault or prescribe an equipment arrangement.</p>
-        <p>A complaint such as “static came back at stacking” therefore needs a location and a record. Note what was actually observed: a meter reading, sticking, a handling interruption or a particle result. Keep these observations separate instead of treating any one of them as proof of the others.</p>
+        <h2>Why does static return after the bar?</h2>
+        <p>As two surfaces separate, one can carry away part of the charge from the other. A freshly neutralized film can pick up charge again at the next peel. <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/">ESDA explains this contact-and-separation effect</a>. A smooth roller can be involved even when you see no rubbing.</p>
+        <figure class="process-photo">
+          <img src="/assets/home/film-jam.webp" width="960" height="540" alt="Clear film creasing over a roller on a web line" loading="lazy" decoding="async" />
+          <figcaption>Follow the film back from the first wrinkle. A crease is a useful location marker. Tension, alignment and static all deserve a separate check.</figcaption>
+        </figure>
+        <h3>A slitter rewinder runs well on one lane only</h3>
+        <p>Imagine two strips cut from the same parent web. One travels directly to rewind. The other passes over an extra idler and begins to cling. Mark the last common point, the extra roll and the first place the affected strip follows the roll too far.</p>
+        <p>Keep the material, speed and meter setup comparable. If the reading changes only after the extra idler, investigate that separation. If both strips show similar readings but only one wrinkles, ask the winder team to check lane tension, tracking and the roller surface. Record which fault actually delayed the job.</p>
+        <p><a href="https://www.simco-ion.com/applications/web-handling-converting">Simco-Ion’s converting examples</a> also describe deliberate electrostatic pinning. Identify any intentional pinning step with the machine owner before proposing neutralization. Otherwise the new bar could interfere with the web handling you meant to keep.</p>
       </section>
 
       <section id="measurement-effects">
-        <h2>Check whether the reading changed because the geometry changed</h2>
-        <p>The technical Q&amp;A on page 34 of <a href="https://www.esda.org/pubs/threshold/2026/jan-feb-2026/index.html">ESDA's January–February 2026 Threshold</a> distinguishes voltage measurements from field-strength measurements and notes that grounded metal can suppress a measured field. For this investigation, record nearby metalwork and the probe geometry before comparing two locations. Treat a change in that setup as a possible measurement difference, not immediate proof of new charge.</p>
-        <p>Limit each conclusion to what was checked. A low reading at one location is not a survey of every part of the film. If the concern involves another face, an internal layer or a different process location, agree an assessment that addresses that question instead of extending the first reading beyond its scope.</p>
-        <div class="blog-quote"><p><strong>First comparison question:</strong> “Were these observations made with a comparable instrument method and geometry?” If not, record the difference before attributing the change to the ionizer or the next roller.</p></div>
+        <h2>Was one reading taken over a metal roller?</h2>
+        <p>Grounded metal behind the film can suppress a field reading. See page 34 of <a href="https://www.esda.org/pubs/threshold/2026/jan-feb-2026/index.html">ESDA’s January–February 2026 Threshold</a>. Mark the backing, meter angle and gap at each point before comparing results.</p>
+        <p>A low reading over a roller and a higher one over a free span can reflect different surroundings. Look for two approved positions with comparable backing. Check each face separately.</p>
+        <div class="blog-quote"><p><strong>Before blaming the roller,</strong> ask whether both readings came from the same instrument mode and geometry. Keep any differences beside the readings.</p></div>
         <p>Use the procedure and measuring distance specified for the actual instrument and selected mode. Keep the displayed units with every result. The ESDA Q&amp;A concerns ESD-control measurements around sensitive items; its numerical limits are not acceptance limits for a film-cleaning process. Define the process criterion separately.</p>
       </section>
 
@@ -105,7 +111,7 @@ const logFields = [
             </tbody>
           </table>
         </div>
-        <p>B and C may be the same physical point on a short path. On a longer path, list every additional contact between them. Do not invent an extra station just to complete three columns. If positions are measured at different times, keep the run IDs and process state with the readings rather than presenting them as simultaneous measurements of one piece of film.</p>
+        <p>Use one station if B and C coincide. On a longer path, list the contacts between them. If readings come from different runs, retain the run IDs and conditions so the next shift knows which samples were paired.</p>
       </section>
 
       <section id="repeatable-comparison">
@@ -138,8 +144,15 @@ const logFields = [
         <p>Record the actual material construction. Conductive coatings, metal layers or static-dissipative treatments require a review of their own electrical behavior and contact paths. Do not classify every material sold as “film” as the same electrical case, or use an extra ionizer as a substitute for required grounding.</p>
       </section>
 
+      <section id="which-station">
+        <h2>Move the bar, add a bar or investigate the roller?</h2>
+        <p>If the existing unit controls the first fault, keep that result. Test a second location only if matched readings point to a new source and the defect recurs there. If nothing upstream needs neutralization, a trial at the later location may be enough. Confirm the change with the line owner.</p>
+        <p>For a wide open span, check <a href="/blog/st-g-ionizing-bar-guide">ST-G active coverage and power requirements</a> against the layout. For a fault that appears only when the line speeds up, compare the <a href="/blog/ionizing-bar-line-speed-travel-time">travel time at both speeds</a>. Record how often the strip clings at rewind after each approved change.</p>
+      </section>
+
       <section id="observation-log">
         <h2>A blank recurring-static observation log</h2>
+        <p><a class="process-download" href="/downloads/static-at-rewind.csv" download>Download the roll-to-roll static log (CSV)</a></p>
         <p>Use one sheet for each defined comparison. Keep the line sketch and instrument procedure with it. Fill unavailable items as “not recorded” and mark any points that cannot be compared directly.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Blank recurring static observation log">
           <table>

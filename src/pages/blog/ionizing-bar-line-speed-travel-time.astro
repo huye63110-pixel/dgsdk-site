@@ -34,7 +34,7 @@ const description = 'Calculate web travel time at two line speeds. Enter the pat
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Ionizing Bar Line Speed</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Ionizing Bars</span><span class="blog-tag">Line Speed</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">At 30 m/min, film travels 100 mm in 0.20 seconds. At 60 m/min it takes 0.10 seconds. To check your line, measure along the web path. The length of an ionizing bar across the web tells you a different dimension.</p>
+        <p class="post-lead">A coater runs cleanly at 30 m/min. At 60 m/min you see specks just before the coating head. For a 100 mm span the film now crosses in 0.10 seconds, down from 0.20. Use the calculator to find the travel time on your line, then check what changed at each speed.</p>
         <div class="post-info"><span>November 8, 2026</span><span>Updated December 14, 2026</span><span>Shidike Technical Team</span><span>4 min read</span></div>
       </div>
     </header>
@@ -48,15 +48,27 @@ const description = 'Calculate web travel time at two line speeds. Enter the pat
       </picture>
       <p><em>Original geometric diagram. A and B are reference positions, not measured boundaries of an ionization zone. No installation dimensions or performance results are shown.</em></p>
 
+      <section id="coating-run">
+        <h2>Which part of the coating line should you measure?</h2>
+        <p>On a roll-to-roll coating line, choose two fixed points on the same web path. For example, mark A where the film leaves the last guide roll and B at the coater infeed. Measure along the path the film follows, including any wrap around another roll. Use a line drawing or an approved stopped-line measurement.</p>
+        <figure class="process-photo">
+          <img src="/assets/home/roll-to-roll-line.webp" width="960" height="540" alt="A roll-to-roll machine with a web running between two reels through a central station" loading="lazy" decoding="async" />
+          <figcaption>The width runs across the machine. The length you enter in the calculator follows the moving web between two chosen points. Leave the reel diameter out of that measurement for a straight span.</figcaption>
+        </figure>
+        <h3>How to compare slow and fast runs</h3>
+        <p>Keep grade, face, air settings and meter position fixed. Log readings near A and B at each speed. Compare specks per square metre. At constant width, one minute at twice the speed gives you twice as much film to inspect.</p>
+        <p>If charge rises only after an intervening roll, check the <a href="/blog/static-returns-after-ionization">new separation point</a>. If readings stay comparable and only the particle count changes, inspect the web before and after the cleaner. A faster bar may leave the source of those specks untouched.</p>
+      </section>
+
       <section id="two-directions">
-        <h2>Keep transverse span separate from travel distance</h2>
+        <h2>Why bar length cannot tell you travel time</h2>
         <p>In this top-view example, the bar crosses the web. Its transverse span is labelled <em>W</em>. A point on the material moves from A to B along a different axis; that path length is <em>L</em>. Dividing <em>W</em> by line speed would time a distance the material point does not travel in this arrangement.</p>
         <p>For a layout review, mark A and B on the drawing and state why those positions were chosen. Treat them as geometric references unless application evidence establishes something more. A bar drawing alone does not define a sharply bounded treatment footprint on the material.</p>
         <p>Our <a href="/blog/ionizing-bar-retrofit-planning">ionizing-bar retrofit checklist</a> covers body dimensions, active span and mounting information. Here, the narrower question is how to calculate travel between two stated positions.</p>
       </section>
 
       <section id="travel-time-calculation">
-        <h2>Calculate time with consistent units</h2>
+        <h2>How do you convert m/min into seconds?</h2>
         <p>For a material point moving at constant positive speed <em>v</em> over path length <em>L</em>:</p>
         <p class="formula">Travel time: t = L / v</p>
         <p>Use metres and metres per second to obtain seconds. If speed is reported in metres per minute, divide that speed by 60 first.</p>
@@ -70,11 +82,12 @@ const description = 'Calculate web travel time at two line speeds. Enter the pat
             </tbody>
           </table>
         </div>
-        <p>The path stays unchanged, so doubling speed halves travel time. Increasing the bar's transverse span does not change either input in this calculation. For accelerating, stopping or reversing motion, a single nominal running speed does not describe the complete A–B transit; use the actual motion history or elapsed travel time.</p>
+        <p>For the same path, doubling speed halves travel time. A wider bar leaves the calculation unchanged. If the web accelerates, stops or reverses, use measured elapsed time or the motion record.</p>
       </section>
 
       <section id="time-and-performance">
-        <h2>Do not turn travel time into a line-speed rating</h2>
+        <h2>Can the decay time predict maximum line speed?</h2>
+        <p><a class="process-download" href="/downloads/coater-two-speeds.csv" download>Download a two-speed coating trial sheet (CSV)</a></p>
         <p>The calculation describes motion. It does not tell us the charge on the film at B, the ion balance of an ionizer, or how long adequate neutralization takes. Calling the A–B interval “dwell time” does not establish that useful ionization acts uniformly throughout it.</p>
         <p>The public scope of <a href="https://webstore.iec.ch/en/publication/68397" target="_blank" rel="noopener noreferrer">IEC 61340-4-7:2025</a> separates ionizer measurements under specified conditions from qualification for a user's application. It identifies offset voltage and decay time as distinct measurements. This scope supports checking the actual application; it does not supply a maximum line speed for our example.</p>
         <p>An independent <a href="https://www.jstage.jst.go.jp/article/indhealth/56/6/56_2018-0047/_article" target="_blank" rel="noopener noreferrer">charged-roll study by Wakatsuki and Sugimoto</a> investigated a passive ionizer with air assistance. The researchers measured charge-elimination current at different roll movement speeds and charge potentials. That apparatus-specific investigation illustrates why a moving-target question needs more evidence than geometry alone; it is not a performance report for a Shidike bar.</p>

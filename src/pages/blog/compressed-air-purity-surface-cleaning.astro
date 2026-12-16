@@ -32,7 +32,7 @@ const description = 'Does a compressor room report cover the cleaning machine? C
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Compressed Air Purity</div>
         <div class="post-tags"><span class="blog-tag">Surface Cleaning</span><span class="blog-tag">Compressed Air</span><span class="blog-tag">Application Planning</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">A compressor room report alone cannot establish compressed air purity at a cleaning machine. Match the sampling point on the report to the connection named in the specification. If they differ, request results for the required point before accepting the air supply.</p>
+        <p class="post-lead">A coater starts rejecting film for spots after a change to the air line. The compressor room report still passes. To check compressed air purity at the point of use, trace the branch that supplies the film nozzle.</p>
         <div class="post-info"><span>November 12, 2026</span><span>Updated December 14, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
       </div>
     </header>
@@ -47,13 +47,19 @@ const description = 'Does a compressor room report cover the cleaning machine? C
 
       <section id="sampling-location">
         <h2>Can a report from point A cover point B?</h2>
-        <p>Imagine that a film cleaning proposal calls for air quality at the machine inlet, marked B on the drawing. The supplier sends a report from the compressor room, marked A. The report lists all three requested purity classes. How do you check what reaches the machine?</p>
+        <p>On the drawing, A marks the compressor room and B marks the machine inlet. Add C where air reaches the film. A valve driving a cylinder and a nozzle blowing across a coating can share an inlet.</p>
         <p>The <a href="https://www.cagi.org/assets/documents/pdfs/publications/cagi-compressed-air-purity-guide.pdf?updated=1755803863" target="_blank" rel="noopener noreferrer">Compressed Air and Gas Institute (CAGI) purity guide</a> explains on page 16 how the distribution network can introduce contaminants. A difference in location alone gives no evidence that B has failed.</p>
         <ol>
           <li>Mark A and B on the same drawing. Identify any pipe runs, filters or other treatment between them.</li>
           <li>Confirm whether the requirement applies at the machine inlet or farther downstream where air enters the cleaning process. Give each point a distinct label.</li>
           <li>Keep the report for A as upstream evidence. Ask for the sampling location, test date, operating conditions and results for the specified point.</li>
         </ol>
+        <h3>Which branch faces the product?</h3>
+        <figure class="process-photo">
+          <img src="/assets/img/blog/cleaning-refresh/air-branches.svg" width="720" height="340" alt="At machine inlet B one branch runs to a cylinder and another passes through a hose to the film-facing nozzle C." loading="lazy" decoding="async" />
+          <figcaption>Illustrative layout downstream of B. Trace the branch to the film before asking for an additional test. An actuator sample would describe a different path.</figcaption>
+        </figure>
+        <p>If the specification names B, check the report for B. Has the hose between B and C changed? Compare the replacement date with the first affected roll. Ask the air specialist about testing at C under normal demand.</p>
       </section>
 
       <section id="three-contaminant-groups">
@@ -65,8 +71,9 @@ const description = 'Does a compressor room report cover the cleaning machine? C
 
       <section id="pressure-dew-point">
         <h2>Which pressure goes with the dew point?</h2>
-        <p>Pressure dew point is the temperature at which moisture starts to condense as air cools at a given pressure, as defined in the <a href="https://www.cagi.org/resource-library.aspx" target="_blank" rel="noopener noreferrer">CAGI glossary</a>.</p>
-        <p>Suppose the water entry gives a temperature, while a separate line on the quotation lists the machine supply pressure. Ask the test provider for the pressure to which the reported dew point refers. The machine rating alone cannot fill that gap. A value reported at atmospheric pressure needs a common pressure basis before comparison with a pressure dew point requirement.</p>
+        <p>The <a href="https://www.cagi.org/resource-library.aspx" target="_blank" rel="noopener noreferrer">CAGI glossary</a> defines pressure dew point for a specific air pressure. It is the temperature at which moisture starts to condense as the air cools.</p>
+        <p>Suppose the pressure dew point is +3 °C and a pipe cools to +1 °C at the same line pressure. That pipe can cool below the dew point. Ask the utilities team to check for condensation. The lab still needs to identify the coating spots.</p>
+        <p>If the report lists atmospheric dew point, request the equivalent at the relevant pressure from the test provider. A machine’s rated supply pressure cannot tell you which pressure the lab used.</p>
       </section>
 
       <section id="air-quality-brief">
@@ -87,13 +94,14 @@ const description = 'Does a compressor room report cover the cleaning machine? C
       </section>
 
       <section id="air-and-cleaning-results">
-        <h2>Evaluate the material result separately</h2>
-        <p>Even if the air at B meets all three requirements, the film still needs its own inspection. Compare <a href="/blog/surface-particle-inspection-report">particle counts on the film</a> before and after cleaning over the agreed area and size range. Check for new marks on the exposed face.</p>
+        <h2>Did the specks arrive with the air?</h2>
+        <p>Compare matched film retained before the air station, after it and at the coater inlet. Keep the same face, lighting and <a href="/blog/surface-particle-inspection-report">particle inspection area</a>. If marks first appear after the station, ask the lab to distinguish loose specks from deposits. A spot shaped like a droplet cannot establish whether it contains oil.</p>
+        <p>For loose particles on film that permits contact, consider a <a href="/products/cleaning-machine/contact-cleaning-machine#paper-and-film">roller pickup trial</a>. A persistent oily film calls for residue identification and a compatible process. Keep that investigation separate from dry particle pickup.</p>
         <p>If the supplier gives pressure alone as evidence of cleaning performance, use the <a href="/blog/air-jet-particle-removal-pressure">air-jet proposal checklist</a>. If you are still selecting a method, compare <a href="/guides/what-is-web-cleaning">contact cleaning and air extraction</a> first.</p>
       </section>
       <div class="post-cta">
         <h2>Check the utility requirements for your machine</h2>
-        <p>Send the proposed machine, material and connection drawing so we can review which utilities the configuration needs.</p>
+        <p>Mark the air connections on the machine drawing. Tell us which branch touches the product and where your specification requires a purity test.</p>
         <p><a class="send-cta" href="/products/cleaning-machine">Explore Cleaning Machines &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Surface%20Cleaning%20Air%20Quality%20Review">Discuss your cleaning application &rarr;</a></p>
       </div>
     </div>

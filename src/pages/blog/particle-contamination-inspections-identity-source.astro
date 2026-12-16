@@ -32,7 +32,7 @@ const description = 'Read particle contamination inspections without confusing a
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Particle Inspection Evidence</div>
         <div class="post-tags"><span class="blog-tag">Surface Cleaning</span><span class="blog-tag">Particle Inspection</span><span class="blog-tag">Source Investigation</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">When reviewing particle contamination inspections, separate three questions: what is visible, what material evidence was measured, and which process source is supported. A particle image or a composition match alone does not establish where contamination entered the line. Before blaming a machine or choosing a cleaning trial, identify which of those questions remains unanswered.</p>
+        <p class="post-lead">A curved fiber across a pad triggers an automated optical inspection (AOI) reject. The laboratory finds a polymer common to a wipe and a tray liner. Which one should you replace? Find the earliest image showing the fiber and trace what touched the board.</p>
         <div class="post-info"><span>December 14, 2026</span><span>Shidike Technical Team</span><span>4 min read</span></div>
       </div>
     </header>
@@ -43,17 +43,17 @@ const description = 'Read particle contamination inspections without confusing a
         <source srcset="/assets/img/blog/particle-inspection-evidence-v1.webp" type="image/webp" />
         <img src="/assets/img/blog/particle-inspection-evidence-v1.jpg" alt="Three separate particle inspection questions: visible appearance, elemental or molecular evidence, and comparison with possible process sources." width="1600" height="1000" loading="lazy" decoding="async" />
       </picture>
-      <p><em>Original concept diagram. The shapes illustrate evidence categories, not actual particles, spectra or inspection results.</em></p>
+      <p><em>A particle can have a clear image and a credible material match while its source remains unresolved.</em></p>
 
       <section id="particle-appearance">
-        <h2>What can particle appearance tell you?</h2>
-        <p>Describe the observation before assigning a material: for example, fiber-like, flake-like, angular or rounded. Keep the image scale and particle identifier with that description so the analyst and production team discuss the same object.</p>
-        <p>The optical-microscopy chapter in <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nbsspecialpublication533.pdf" target="_blank" rel="noopener noreferrer">NBS Special Publication 533, <em>Characterization of Particles</em></a> describes comparison with known samples and explains how particle size, orientation and optically similar materials can make identification ambiguous. Use that comparison principle without assuming a visual match is conclusive.</p>
+        <h2>Can the inspection image identify the fiber?</h2>
+        <p>Save the original image, scale and board ID. Label the object F17. Record the shape and location as “curved fiber across pad 12”. <a href="https://www.leica-microsystems.com/en/science-lab/industrial/cleanliness-analysis-for-particulate-contamination">Leica’s microscopy example</a> shows how to sort fibers and reflective particles into separate groups.</p>
+        <p>The microscopy chapter in <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nbsspecialpublication533.pdf" target="_blank" rel="noopener noreferrer">NBS Special Publication 533, <em>Characterization of Particles</em></a> describes comparison with known samples. A particle’s size and orientation can obscure identifying features. Two materials can also look alike under the microscope.</p>
         <p>If your question is how many particles were counted over which area, start with <a href="/blog/surface-particle-inspection-report">reading a surface particle inspection report</a>. That count is a separate result from the particle's material identity.</p>
       </section>
       <section id="analytical-evidence">
         <h2>What do EDS and FTIR add to the inspection?</h2>
-        <p>Choose the analytical question with the laboratory, rather than ordering a technique just because it appears in another report. This comparison separates the kinds of evidence; it does not prescribe a method for every particle.</p>
+        <p>Ask the analyst what would distinguish the candidates. For a suspected metal flake, the elements present may help. For two similar polymer fibers, ask whether the sample is large and clean enough to compare against the actual wipe and liner.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Particle inspection evidence comparison">
           <table>
             <thead><tr><th scope="col">Evidence</th><th scope="col">Useful question</th><th scope="col">Keep separate</th></tr></thead>
@@ -66,22 +66,29 @@ const description = 'Read particle contamination inspections without confusing a
         </div>
         <p>Energy-dispersive X-ray spectroscopy (EDS, also called EDX) adds elemental-composition evidence to electron-microscope work. <a href="https://www.nist.gov/publications/electron-excited-x-ray-microanalysis-energy-dispersive-spectrometry-50-analytical" target="_blank" rel="noopener noreferrer">NIST's review of EDS analysis</a> describes quantitative analysis and compositional mapping under appropriate conditions. Keep the image, analyzed region and elemental findings together; an elemental list is not a molecular identification.</p>
         <p>A <a href="https://www.nist.gov/publications/detection-low-intensity-peaks-energy-dispersive-x-ray-spectra-particles" target="_blank" rel="noopener noreferrer">NIST study of particle X-ray spectra</a> also describes the difficulty of interpreting low-intensity peaks. Ask which assignments are supported and which remain uncertain.</p>
-        <p>Fourier-transform infrared spectroscopy (FTIR) probes molecular vibrations. <a href="https://breakerspace.mit.edu/instruments/ftir.html" target="_blank" rel="noopener noreferrer">MIT's FTIR guide</a> explains reference-pattern comparison for materials such as polymers, fibers and residues. It cautions that similar materials and mixtures can complicate a database match. For attenuated total reflectance (ATR) measurements, the material touching the crystal matters; contact, coatings and background contamination can affect interpretation. Ask the laboratory whether the particle and sampling arrangement suit the proposed method, and what alternatives the spectrum leaves open.</p>
+        <p>Fourier-transform infrared spectroscopy (FTIR) probes molecular vibrations. <a href="https://breakerspace.mit.edu/instruments/ftir.html" target="_blank" rel="noopener noreferrer">MIT's FTIR guide</a> explains how analysts compare polymers, fibers and residues with reference patterns. Similar materials and mixtures can complicate a database match.</p>
+        <p>For attenuated total reflectance (ATR), ask what touched the crystal. A coating, poor contact or background contamination can alter the spectrum. Ask the lab which other materials could fit the result.</p>
       </section>
       <section id="source-investigation">
-        <h2>How do you investigate a possible process source?</h2>
-        <p>Treat a material match as evidence for a candidate, then ask what connects that candidate to the observed location and process stage. The following is a suggested review sequence, not a validated source-attribution test:</p>
+        <h2>When did the fiber first appear on the board?</h2>
+        <p>For the hypothetical board, align three images by the same pad and fiducial. Use matching lighting and resolution. If a handling step hides the pad, mark that image as inconclusive.</p>
+        <figure class="process-photo">
+          <img src="/assets/img/blog/inspection-refresh/route.svg" width="660" height="282" alt="A fiber first appears after tray transfer and is visible at the same pad just before AOI." loading="lazy" decoding="async" />
+          <figcaption>Illustrative panel sequence. The dot at left is a reference mark. The orange curve first appears in the middle image. The interval before that image includes more than the tray itself.</figcaption>
+        </figure>
+        <p>Compare matched panels using two approved tray liners. Hold the wipe procedure, route, exposure time and inspection settings constant. Count new fibers per panel across repeated runs. If both groups show similar counts, investigate shared handling and airborne exposure.</p>
+        <h3>What would make the source attribution stronger?</h3>
         <ol>
           <li><strong>Keep the observation traceable.</strong> Record the sample location, process stage, particle identifier and report reference.</li>
           <li><strong>Compare plausible candidates.</strong> Ask the analyst which relevant materials were compared and which features agree or disagree.</li>
           <li><strong>Check the process explanation.</strong> Record where the candidate material occurs and how it could reach the sampled surface. Keep other plausible routes open.</li>
-          <li><strong>Name the next discriminating check.</strong> Agree which additional comparison or observation would help separate the remaining explanations.</li>
+          <li><strong>Pick the next comparison.</strong> Choose a test that would give different answers for the two possible sources.</li>
         </ol>
-        <p>For a hypothetical example, a fiber-like particle may have a molecular pattern consistent with a polymer used in more than one item on the line. That supports a material hypothesis, but does not select one item as the source. Ask for spectra from the actual candidate materials and record which features agree or disagree before choosing a source to investigate.</p>
+        <p>Ask for comparisons with the actual candidate samples. A polymer match shared by both leaves the origin open. A feature present in only one sample gives the team a more specific lead to test against the route record.</p>
       </section>
       <section id="review-record">
         <h2>What should the review record contain?</h2>
-        <p>Use this original blank record in a discussion with the analyst and production team. Leave missing evidence visible. For collection-related uncertainty, see <a href="/blog/surface-particle-sampling-recovery-blanks">sampling recovery checks and blanks</a>.</p>
+        <p>Record F17 against the image, the lab result and the process step. For possible contamination during collection, review <a href="/blog/surface-particle-sampling-recovery-blanks">sampling recovery checks and blanks</a>.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Blank particle identity and source review record">
           <table>
             <thead><tr><th scope="col">Field</th><th scope="col">What to record</th><th scope="col">Your reference</th></tr></thead>
@@ -94,11 +101,11 @@ const description = 'Read particle contamination inspections without confusing a
             </tbody>
           </table>
         </div>
-        <p>The decision is whether you have enough evidence to investigate a particular source, need another analytical comparison, or can define a separate cleaning trial. Do not present an unresolved source hypothesis as a completed root-cause finding.</p>
+        <p>If loose fibers reach the panel before the last available cleaning station, run a <a href="/products/cleaning-machine/inspection-cleaner#aoi-trial">pre-AOI cleaning trial</a> on material cleared for roller contact. Check false rejects separately from confirmed defects. A cleaner upstream of the tray cannot catch anything added during that later transfer.</p>
       </section>
       <div class="post-cta">
-        <h2>Plan the next surface-cleaning discussion</h2>
-        <p>Share the particle report, substrate, process stage and intended inspection criterion with Shidike when discussing <a href="/products/cleaning-machine">dry surface-cleaning equipment</a>. For PCB work, first distinguish <a href="/blog/dry-pcb-cleaning-vs-flux-removal">dry particle removal from flux and residue cleaning</a>. Analytical identification and a cleaning trial answer different questions.</p>
+        <h2>Where would a cleaner catch the fiber?</h2>
+        <p>Mark the first sighting and the last clean image on the panel route. Send both images, the particle report and the substrate details to assess <a href="/products/cleaning-machine">dry surface-cleaning equipment</a>. For PCB work, first distinguish <a href="/blog/dry-pcb-cleaning-vs-flux-removal">dry particle removal from flux and residue cleaning</a>.</p>
         <p><a class="send-cta" href="/products/cleaning-machine">Explore Cleaning Machines &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Particle%20Inspection%20Cleaning%20Review">Discuss your cleaning application &rarr;</a></p>
       </div>
     </div>

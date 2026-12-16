@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="322" viewBox="0 0 660 322" font-family="Arial,Helvetica,sans-serif">
+<title>A covered sheet and the same layer stack after removal of a protective film</title>
+<defs><linearGradient id="film" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c4e8f0"/><stop offset=".4" stop-color="#f2fbff"/><stop offset=".7" stop-color="#d1eaf4"/><stop offset="1" stop-color="#e4f6f9"/></linearGradient><pattern id="mark" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" stroke="#c05b21" stroke-width="2"/></pattern></defs>
+<rect width="660" height="322" fill="#f6fafc"/>
+<text x="165" y="46" font-size="27" text-anchor="middle" fill="#102f47" font-weight="600">At dispatch</text>
+<text x="495" y="46" font-size="27" text-anchor="middle" fill="#102f47" font-weight="600">At the cleaner</text>
+<rect x="30" y="157" width="270" height="38" rx="0" fill="#096c73" stroke="none" stroke-width="2"/>
+<rect x="30" y="195" width="270" height="62" rx="0" fill="url(#film)" stroke="#8db0c1" stroke-width="2"/>
+<text x="165" y="184" font-size="23" text-anchor="middle" fill="#fff" font-weight="600">Coating</text>
+<text x="165" y="235" font-size="24" text-anchor="middle" fill="#102f47" font-weight="600">Base film</text>
+<path d="M165 64v38m-9 -10l9 10 9 -10" fill="none" stroke="#12374f" stroke-width="3" stroke-dasharray=""/>
+<rect x="360" y="157" width="270" height="38" rx="0" fill="#096c73" stroke="none" stroke-width="2"/>
+<rect x="360" y="195" width="270" height="62" rx="0" fill="url(#film)" stroke="#8db0c1" stroke-width="2"/>
+<text x="495" y="184" font-size="23" text-anchor="middle" fill="#fff" font-weight="600">Coating</text>
+<text x="495" y="235" font-size="24" text-anchor="middle" fill="#102f47" font-weight="600">Base film</text>
+<path d="M495 64v82m-9 -10l9 10 9 -10" fill="none" stroke="#12374f" stroke-width="3" stroke-dasharray=""/>
+<rect x="30" y="112" width="270" height="45" rx="0" fill="#f8dcac" stroke="#b26921" stroke-width="2"/>
+<text x="165" y="142" font-size="23" text-anchor="middle" fill="#763805" font-weight="600">Protective film</text>
+<text x="165" y="298" font-size="23" text-anchor="middle" fill="#ac4513" font-weight="600">Film exposed</text>
+<text x="495" y="298" font-size="23" text-anchor="middle" fill="#096c73" font-weight="600">Coating exposed</text>
+</svg>

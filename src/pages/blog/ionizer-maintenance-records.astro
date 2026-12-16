@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/ionizer-maintenance-records';
-const title = 'Ionizer Maintenance Record Template and Verification Checklist';
+const title = 'Ionizer Maintenance Record and Verification Checklist';
 const seoTitle = 'Ionizer Maintenance Record Template (CSV)';
 const description = 'Download a blank ionizer maintenance record in CSV format. Link one service visit to the correct test report and flag missing evidence for follow-up.';
 const faqItems = [
@@ -51,7 +51,7 @@ const faqItems = [
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Ionizer Maintenance Records</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Maintenance Records</span><span class="blog-tag">Verification</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">An ionizing bar was cleaned on Friday. The attached test report is from Tuesday. Which part of the record can you close? Record the cleaning and keep the earlier report as history. Leave the performance review open until the evidence for Friday’s visit is clear.</p>
+        <p class="post-lead">The sheet feeder starts lifting doubles again on Friday afternoon. The technician cleaned the bar that morning, but the only decay test in the folder is dated Tuesday. Keep Tuesday’s report as a baseline. Before closing the job, find out what happened to the feeder after the work.</p>
         <p class="record-tools">
           <a href="/downloads/ionizer-maintenance-record.csv" download="ionizer-maintenance-record.csv">Download the blank record (CSV)</a>
           <a href="#maintenance-record">Preview the fields</a>
@@ -69,15 +69,28 @@ const faqItems = [
       </picture>
       <p><em>Original proposed record structure. The diagram contains no measured results or prescribed service sequence.</em></p>
 
+      <section id="repeat-feed-fault">
+        <h2>Did the same fault come back after service?</h2>
+        <p>Ask the next shift to identify the first bad pick. Two sheets leaving the pile together is a different fault from a single sheet catching a guide. Log the paper grade, speed, pile height and feed count. A change of stock between shifts can make two otherwise similar visits hard to compare.</p>
+        <figure class="process-photo">
+          <img src="/assets/img/static-eliminator/st-g-details.webp" width="1448" height="1086" alt="ST-G component views showing the panel, connections, emitter and mounting bracket" loading="lazy" decoding="async" />
+          <figcaption>Use the asset number and location to identify the bar. Record the panel message exactly and mark any bracket or gap change in the service entry.</figcaption>
+        </figure>
+        <h3>What does the alarm actually cover?</h3>
+        <p>On a <a href="/products/static-eliminator/st-g-series">Shidike ST-G</a>, abnormal discharge triggers an alarm and high-voltage shutdown. <a href="https://meech.com/faq/dc-hyperion/">Meech describes separate cleaning and fault alerts</a> in its Hyperion range. Keep the exact model and message on the ticket. A generic entry such as “red light cleared” loses the distinction.</p>
+        <p>Follow the manufacturer’s instructions and site isolation procedure. After approved checks, repeat the original job under matched conditions.</p>
+        <p>Record the positive and negative decay results separately, then count double picks over the same number of feeds. If only the electrical result improves, refer the feed problem to the machine team.</p>
+      </section>
+
       <section id="work-and-verification">
-        <h2>A work entry is different from a measurement result</h2>
+        <h2>Which report belongs to Friday’s work?</h2>
         <p>The public scope of <a href="https://webstore.iec.ch/en/publication/68397" target="_blank" rel="noopener noreferrer">IEC 61340-4-7:2025</a> identifies ionizer offset voltage and decay time as measurements made under specified conditions. It also describes application-specific qualification and periodic performance verification. A note saying “cleaned” supplies neither measured result.</p>
         <p>The <a href="https://www.esda.org/store/standards/product/465/ansiesd-sp3-3-2026/" target="_blank" rel="noopener noreferrer">ANSI/ESD SP3.3-2026 listing</a> separately addresses periodic verification of air-ionizer performance. Its public description is not a cleaning instruction or a rule for testing after every service action.</p>
         <p>For this record review, distinguish what someone observed, what they did and which report supports the later decision. If a check was not performed, say so. If its report cannot be found, record that different gap.</p>
       </section>
 
       <section id="asset-and-event">
-        <h2>Connect the documents to the same asset and event</h2>
+        <h2>Match the asset tag, date and setup</h2>
         <p>Give the record an equipment identifier and installed location, not just the product family. Add the maintenance date, the person who did the work and the instruction reference used. Record actual replacements, adjustments or mounting changes without inferring them from a completed checkbox.</p>
         <p>A report from another unit, date or configuration needs that difference identified before someone uses it in the review. Keep earlier records as history; do not relabel them as checks of the present arrangement. For interpreting the measurements themselves, use our <a href="/blog/comparing-ionizer-datasheets">ionizer test-condition comparison</a>.</p>
       </section>
@@ -100,8 +113,8 @@ const faqItems = [
       </section>
 
       <section id="incomplete-record">
-        <h2>Example: work complete, attachment unresolved</h2>
-        <p>Consider this hypothetical handover: “Inspection and cleaning recorded; verification report not attached.” Preserve the service entry and ask the named person for the report or clarification. Do not rewrite the note as either “performance passed” or “test failed.” A missing attachment does not tell you which happened.</p>
+        <h2>When the test report is missing</h2>
+        <p>Suppose the service ticket says “bar cleaned” and the report field is blank. Ask the technician whether the check took place. A missing file leaves the result open.</p>
         <p>If the report is found, check that its asset and configuration match the event being reviewed. If no check was made, record that and refer the next action to the responsible person. Do not create an earlier reading to make a before-and-after pair look complete.</p>
       </section>
 

@@ -80,12 +80,7 @@ const faqItems = [
           <span class="blog-tag">Selection Guide</span>
         </div>
         <h1>{title}</h1>
-        <p class="post-lead">
-          A separator can run cleanly down the centre and still pick up dust along one edge.
-          To choose an <strong>ionizing bar for lithium battery production</strong>, trace that edge
-          from the unwind roll to the last guide before winding. Compare bars at the same positions
-          across the film, then check whether the problem persists where the layers meet.
-        </p>
+        <p class="post-lead">The separator clings to the last guide as the winder speeds up. The centre reading barely changes. Before choosing an ionizing bar for a battery line, check the affected edge at production speed. Does it wander past the last emitter?</p>
         <div class="post-info">
           <span>May 18, 2026</span>
           <span>Updated December 14, 2026</span>
@@ -102,34 +97,15 @@ const faqItems = [
       </picture>
 
       <section id="section1">
-        <h2>Where does the problem first appear?</h2>
-        <p>
-          An <a href="/guides/what-is-an-ionizing-bar">ionizing bar</a> supplies positive and negative ions
-          to help neutralize surface charge. To see where that could help, mark the first affected lane
-          and face on a drawing of the web path. Include the last point
-          where the material passed inspection. The two common investigations below call for different evidence.
-        </p>
+        <h2>Is the trouble at the slitter or the separator winder?</h2>
+        <p>Cutting can shed debris. Winding can draw fresh particles onto charged film. <a href="https://meech.com/faq/roclean/">Meech’s battery process overview</a> separates post-slitting cleaning from separator static control. An <a href="/guides/what-is-an-ionizing-bar">ionizing bar</a> can reduce charge. First find out which material shows the defect.</p>
         <h3>Particles along a slit electrode edge</h3>
-        <p>
-          Follow one strip of coated metal foil from the parent roll to its rewind position.
-          Compare the fresh cut edge with the centre of the strip under the same lighting and magnification.
-          If one lane repeatedly shows a raised lip or missing coating, keep those images with the cutting
-          record. An ionizing bar cannot repair that edge.
-          <a href="https://chemistry-europe.onlinelibrary.wiley.com/doi/full/10.1002/batt.202200224">Zanotto and colleagues</a>
-          discuss both edge quality and strip cleanliness in their review of electrode slitting.
-        </p>
-        <p>
-          If loose particles appear farther downstream, record the particle count over equal inspection
-          areas at the cut and at rewind. Track the electrical reading separately. A lower reading alongside
-          an unchanged count gives the team a reason to check how particles enter or leave that lane.
-        </p>
+        <p>Trace one strip of coated foil from the parent roll to rewind. Compare the freshly cut edge with the centre under the same lighting and magnification. File any repeated lip or missing coating with the cutting record.</p>
+        <p>An ionizing bar cannot repair the edge. <a href="https://chemistry-europe.onlinelibrary.wiley.com/doi/full/10.1002/batt.202200224">Zanotto and colleagues</a> discuss both edge quality and strip cleanliness in their review of electrode slitting.</p>
+        <p>Count loose particles over equal areas at the cut and at rewind. If the field falls while the count stays high, trace how debris reaches that lane and where the line collects it.</p>
         <h3>Separator film clinging to a guide before winding</h3>
-        <p>
-          Note which face leaves the unwind roll and which face touches each guide. Mark the last
-          separation before the separator meets the electrodes. If the film starts clinging after a
-          particular guide, include a measurement point downstream of it. A bar at the unwind roll
-          may leave several more roller contacts before the winding point.
-        </p>
+        <p>Charge can transfer as film contacts and separates from a roller. The film may then follow the roller. <a href="https://www.keyence.com/ss/products/static/static-casestudy/resin/roll.jsp">KEYENCE illustrates this problem on a resin film transfer</a>. If the edge drifts while the electrical reading stays steady, check tension and guiding records.</p>
+        <p>Mark the face touching each guide and the last separation before winding. If cling begins at a particular guide, measure just downstream. A bar near the unwind roll leaves several more chances for the film to charge again.</p>
         <p>
           On insulating film, the field in a free span and the surface voltage over a grounded roller
           answer different questions. Keep the instrument, distance and backing consistent for each comparison.
@@ -150,20 +126,25 @@ const faqItems = [
           including lateral movement, and the range of gaps between the bar and the moving material.
           Check that ions can reach the affected face with the guards and extraction in their operating positions.
         </p>
+        <h3>Does the outer lane stay under the bar?</h3>
+        <p>Consider a 600 mm separator centred under a 620 mm span between the outer emitters. That leaves 10 mm on each side. A 15 mm shift to the right puts the right edge 5 mm beyond the last emitter.</p>
+        <figure class="process-photo">
+          <img src="/assets/img/blog/inspection-refresh/span.svg" width="660" height="376" alt="A 600 mm separator centred under a 620 mm active span shifts 15 mm to the right, moving 5 mm past the final emitter." loading="lazy" decoding="async" />
+          <figcaption>Illustrative dimensions. The outer emitter positions help flag a lane for testing. The effective ion coverage also depends on the gap, airflow and surrounding equipment.</figcaption>
+        </figure>
+        <p>Give each supplier the same drawing. Ask them to mark emitter positions and provide discharge results at both extremes of lane travel. A longer housing may leave the emitter positions unchanged.</p>
+        <h3>Which measurements belong in the quotation?</h3>
         <ul>
           <li>
-            <strong>When plate offset limits the choice,</strong> compare the specified ion balance with
-            your approved plate criterion. For example, the
+            <strong>Check the plate offset limit.</strong> The
             <a href="/products/static-eliminator/st-g-series">ST-G</a> lists ±50 V and the
             <a href="/products/static-eliminator/st-f-series">ST-F</a> pictured above lists ±100 V.
-            If your purchase specification calls for ±5 V, neither published rating meets it.
+            For a ±5 V specification, both published ratings fall outside the limit. Ask for a model qualified at your required gap.
           </li>
           <li>
-            <strong>When a faster winding speed changes the result,</strong> request positive and negative
-            discharge times at the proposed gap and airflow. Use the
+            <strong>If speed matters,</strong> request discharge times for both polarities at the proposed gap and airflow. Use the
             <a href="/blog/ionizing-bar-line-speed-travel-time#web-travel-time">web travel time calculator</a>
-            to compare how long the film takes to reach the next guide. Only a line trial can show how
-            much the reading changes over that path.
+            to estimate time to the next guide. Measure the field there at production speed.
           </li>
         </ul>
         <p>
@@ -182,14 +163,11 @@ const faqItems = [
           Use approved sensor positions and keep the same left and right labels when the web changes direction.
         </p>
         <ol>
-          <li><strong>Record the run.</strong> Log roll ID, face, width, line speed, tension, room dew point,
-            extraction settings and the location of each bar relative to the last guide.</li>
+          <li><strong>Record the run.</strong> Log roll ID, face, width, speed, tension, dew point and extraction settings. Mark each bar relative to the last guide.</li>
           <li><strong>Check the ionizer.</strong> At the agreed test positions, record the charged plate
             monitor ID, offset voltage, voltage endpoints and discharge times for each polarity.
             Keep these results in the <a href="/blog/ionizer-maintenance-records">ionizer test record</a>.</li>
-          <li><strong>Compare the moving film.</strong> Check incoming conditions for each run. At the same
-            free span before winding, log signed electric field readings near both edges and at the centre.
-            Keep each sensor footprint on the film. Repeat each configuration at the same speeds.</li>
+          <li><strong>Compare the moving film.</strong> Match incoming conditions and speeds. Log signed fields near both edges and the centre in the same free span. If the sensor footprint extends beyond a wandering edge, readings can fall artificially, as <a href="https://www.keyence.com/products/static/electrostatic/">KEYENCE explains for its electrostatic sensors</a>. Repeat at each speed.</li>
           <li><strong>Check the symptom.</strong> For dust, compare the same particle size range over
             equal areas. For sticking, count events over equal lengths of film. Keep the individual
             results so a change at one edge stays visible.</li>
@@ -211,12 +189,8 @@ const faqItems = [
             </tbody>
           </table>
         </div>
-        <p>
-          The centre reads +1 kV/m in both runs. Moving the bar coincides with a drop of 5 kV/m on the
-          left and just 1 kV/m on the right. Check the right edge against the emitter drawing and sensor
-          footprint. Repeat the comparison to see whether the smaller change exceeds measurement variation.
-          Neither run includes a particle count, so neither establishes cleaner film.
-        </p>
+        <p>The centre stays at +1 kV/m. The left reading falls by 5 kV/m and the right by just 1 kV/m. Check the right edge against the emitter drawing and sensor footprint.</p>
+        <p>Repeat the test to see whether the smaller change exceeds measurement variation. You still need a particle count to judge cleanliness.</p>
       </section>
 
       <section id="section4">

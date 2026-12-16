@@ -3,9 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/st-g-ionizing-bar-guide';
-const title = 'The ST-G Ionizing Bar: How to Specify, Mount and Verify an Anti Static Bar';
-// Shorter than `title` so the <title> tag stays inside the 75-character
-// limit; `title` still carries the full headline into the Article markup.
+const title = 'How to Mount and Test an ST-G Ionizing Bar';
 const seoTitle = 'ST-G Ionizing Bar: How to Specify, Mount and Verify';
 const description = 'Specify an ST-G ionizing bar, check the mounting pitch and verify its performance. Learn how ±50 V ion balance differs from charge left on a board or film.';
 
@@ -84,13 +82,8 @@ const faqItems = [
           <span class="blog-tag">ST-G</span>
           <span class="blog-tag">Selection Guide</span>
         </div>
-        <h1>The ST-G Ionizing Bar: How to Specify, Mount and Verify an Anti Static Bar</h1>
-        <p class="post-lead">
-          The ST-G has a rated ion balance of <strong>±50 V</strong>. That figure tells you the offset of
-          the ionizer on a test plate. How much charge remains on a moving sheet depends on where you mount
-          the bar, how fast the sheet travels and what it touches next. Start with the point where static
-          interferes with your process and work back to a mounting position you can test.
-        </p>
+        <h1>How to Mount and Test an ST-G Ionizing Bar</h1>
+        <p class="post-lead">A sheet feeder lifts two sheets at once. The bar shows no alarm. Should you buy a longer ionizing bar? First check which faces cling as the top sheet lifts. An emitter above the stack can reach the top face while the two faces that stick together are still hidden.</p>
         <div class="post-info">
           <span>September 1, 2026</span><span>Updated December 14, 2026</span><span>Shidike Technical Team</span><span>9 min read</span>
         </div>
@@ -103,18 +96,15 @@ const faqItems = [
         <img src="/assets/img/static-eliminator/st-g.jpg" alt="Shidike ST-G intelligent ionizing bar" width="1180" height="885" decoding="async" />
       </picture>
 
-      <h2>Find where the material picks up charge</h2>
-      <p>
-        On a film line, look for the points where a liner peels away or a web leaves a roller. On a sheet line,
-        check where a panel lifts off a stack or separates from a belt. Compare readings on the same face
-        upstream and downstream of each suspected source. Changes in backing or nearby metalwork can also
-        change the reading, so record the geometry at each point.
-      </p>
-      <p>
-        Suppose a film leaves a cleaning station with a low reading but reaches the laminator with a high one.
-        Check the intervening rollers and peel points before adding another bar. If the rise follows a particular
-        separation, test a position just downstream where ions can reach the affected face before lamination.
-      </p>
+      <h2>Where can ions reach a sheet as it lifts?</h2>
+      <p>Watch a normal pick cycle from the approved viewing point. If the second sheet rises with the first, record when a gap opens. If the first sheet travels alone and then catches on a guide, look at the transfer instead. Count both faults separately over the same number of picks.</p>
+      <figure class="process-photo">
+          <img src="/assets/home/stack-misregister.webp" width="960" height="540" alt="A stack of sheets between the side guides of a feeder" loading="lazy" decoding="async" />
+          <figcaption>The top face is visible before pickup. The two mating faces become accessible only as the sheets part. Mark that opening on a side view of the feeder.</figcaption>
+        </figure>
+      <p>Sheets can exchange charge as they touch and separate. Opposite charges can pull a light sheet along with its neighbour. A change in curl, feeder vacuum or separator timing can also give you a double feed. Keep the stock and feed settings fixed during the first approved ionizer trial.</p>
+      <p>On a film line the equivalent event may be a liner peeling away after cleaning. Compare readings on the same face before and after the peel, with the meter distance and backing recorded.</p>
+      <p>If charge rises only after peeling, evaluate access to the newly exposed face at that point. See <a href="/blog/static-returns-after-ionization">how to trace a second source of static</a>.</p>
 
       <h2>What the ST-G ion balance tells you</h2>
       <p>
@@ -126,7 +116,8 @@ const faqItems = [
       <p>
         A charged plate monitor lets you check two separate characteristics. <strong>Ion balance</strong>
         is the offset voltage measured on the isolated plate in ionized air. <strong>Discharge time</strong>
-        measures how long a charged plate takes to move between two specified voltages. Compare bars at
+        measures how long a charged plate takes to move between two specified voltages.</p>
+      <p>Compare bars at
         the same distance, airflow and measurement positions, using the same voltage endpoints.
         <a href="https://www.esda.org/store/standards/product/264/ansiesd-stm3-1-2024/">ANSI/ESD STM3.1</a>
         describes the test methods for ionizer offset and discharge time.
@@ -166,25 +157,18 @@ const faqItems = [
         result across the full 30–1000 mm working range or to set a conveyor speed.
       </p>
       <p>
-        For example, a sheet travelling at 30 m/min covers 0.5 m in one second. If the bar sits 0.5 m
-        before a transfer, that second is the travel time to the transfer. The sheet may spend only part of
-        it within reach of the ions. Check the sheet at the transfer at the intended speed.
+        At 30 m/min, a sheet travels 0.5 m in one second. It may spend only part of that second within reach of the ions.
+        If the transfer is 0.5 m downstream, check the sheet there at production speed.
       </p>
 
-      <h2>The high voltage is generated inside the bar</h2>
-      <p>
-        The ST-G uses a <strong>24 V DC</strong> supply and has a rated power of 12 W. Its internal generator produces
-        the high voltage for the emitter pins, so the installation needs no separate high-voltage supply
-        box or external high-voltage cable.
-      </p>
-      <p>
-        The catalogue lists 6.5 kV output without specifying the waveform measurement convention.
-        See <a href="/guides/ionizing-bar-voltage-output">ionizing bar voltage output</a> for how to read
-        that figure. If the ST-G detects abnormal discharge, it raises an alarm and cuts the high voltage.
-        A clear alarm panel cannot tell you whether the workpiece meets your limit.
-      </p>
+      <h2>What is the voltage output of the ST-G ionizing bar?</h2>
+      <p>The ST-G takes <strong>24 V DC</strong> at 12 W. Its internal generator supplies a rated <strong>6.5 kV pulse</strong> to the emitters. That saves space for a separate high-voltage box and the route for its cable. The machine still needs a suitable low-voltage supply.</p>
+      <p>The catalogue leaves the waveform measurement convention open. See <a href="/guides/ionizing-bar-voltage-output">ionizing bar voltage output</a> before comparing kV figures. The ST-G raises an alarm and cuts high voltage if it detects abnormal discharge. A normal panel tells you nothing about how many sheets travelled through the feeder together.</p>
+      <h3>What would the controls save on your machine?</h3>
+      <p>Where would an external high-voltage box and cable fit? With the <a href="/products/static-eliminator/st-g-series">ST-G</a>, ask for the network interface details and the adjustment range for your build. The pulse rate is adjustable up to 100 Hz. Ask the controls engineer which signals the line can use.</p>
+      <p>Integrated power is available on other bars too. For a replacement project, <a href="/blog/comparing-ionizer-datasheets#model-comparison">compare the ST-G, IQ Easy LP and Hyperion options</a> with cables, controls and mounting included. Price the complete installation against the same feed test.</p>
 
-      <h2>Specifications</h2>
+      <h2>ST-G specifications for the line drawing</h2>
       <div class="table-wrap">
         <table>
           <tbody>
@@ -198,14 +182,14 @@ const faqItems = [
         </table>
       </div>
 
-      <h2>Working out the mounting pitch</h2>
+      <h2>Will the brackets fit your frame?</h2>
       <p>
         For the two-hole arrangement shown in the ST-G installation drawing, use the overall bar length
         <strong>L</strong> to estimate the centre-to-centre mounting pitch <strong>P</strong>.
       </p>
       <p class="formula">P = L &minus; 120 mm</p>
       <p>
-        A 1500 mm bar has a 1380 mm pitch in this arrangement. A 2400 mm bar has a 2280 mm pitch.
+        For a 1500 mm housing, the centres sit 1380 mm apart. For a 2400 mm housing, the pitch is 2280 mm.
         Check the bracket positions and service clearance against the drawing for the ordered configuration
         before drilling the frame.
       </p>
@@ -215,7 +199,8 @@ const faqItems = [
         sideways, and verify both edges at the installed gap.
       </p>
 
-      <h2>Verify the bar, the material and the cleaning result</h2>
+      <h2>Did the feeder stop picking up two sheets?</h2>
+      <p><strong>At the feeder,</strong> record double picks per 1,000 feed attempts before and after the approved change. Use the same stock, speed and starting stack height. If the field reading falls and the second sheet still lifts, check the separator and vacuum settings with the machine supplier.</p>
       <p>
         <strong>At the bar,</strong> record the offset and the positive and negative discharge times at
         the working distance. Include the test locations, voltage endpoints and airflow settings. Repeat
@@ -224,13 +209,15 @@ const faqItems = [
       <p>
         <strong>On the material,</strong> take readings from safe, fixed positions before the bar, just
         beyond it and at the next operation. Keep the instrument, sensing distance, angle and backing
-        consistent where possible. Record the units the instrument reports. Compare a field reading with
+        consistent where possible.</p>
+      <p>Record the units the instrument reports. Compare a field reading with
         a field limit and a surface voltage reading with a voltage limit for that setup.
       </p>
       <p>
         <strong>For loose dust on bare PCBs before solder paste printing,</strong> count particles in
         matching areas at the cleaner inlet, outlet and printer infeed. Use the same size bands, lighting and
-        magnification. A low voltage reading cannot tell you whether fibres remain on a pad. For this
+        magnification. A low voltage reading cannot tell you whether fibres remain on a pad.</p>
+      <p>For this
         application, the <a href="/products/cleaning-machine/smt-cleaner#board-trial">SMT600 board trial</a>
         also covers surface marks and transfer timing. Judge cleanliness at the printer against the agreed
         particle limit, separately from the electrical checks.
@@ -247,7 +234,7 @@ const faqItems = [
       </div>
 
       <div class="post-cta">
-        <h2>Send us the application</h2>
+        <h2>Get a mounting layout for your feeder or web</h2>
         <p>
           Give us the material, the charged width, the line speed, the mounting space and either a measured surface
           voltage or the defect you are seeing. We will come back with a series, a bar length, a mounting position

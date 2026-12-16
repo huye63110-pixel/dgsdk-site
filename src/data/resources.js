@@ -67,7 +67,7 @@ export const posts = [
   {
     slug: 'ion-transport-recombination-static-eliminators',
     category: 'Static Control',
-    title: 'How Ion Transport and Recombination Affect Static Eliminators',
+    title: 'How Ion Transport Affects Static Elimination',
     excerpt: 'See how ions can be lost between an emitter and a part. Use a blower decay table to choose test positions and request comparable ionizer measurements.',
     date: 'November 23, 2026',
     datePublished: '2026-11-23',
@@ -89,7 +89,7 @@ export const posts = [
   {
     slug: 'charge-relaxation-time-ionizer-decay',
     category: 'Static Control',
-    title: 'Charge Relaxation Time in Materials and How to Test Charge Decay',
+    title: 'How to Test Charge Decay and Read Relaxation Time',
     excerpt: 'Calculate charge relaxation time from permittivity and conductivity. Choose a lab test for film surface charge and compare it with an ionizer decay report.',
     date: 'November 17, 2026',
     datePublished: '2026-11-17',
@@ -144,7 +144,7 @@ export const posts = [
   {
     slug: 'particle-size-distribution-number-vs-volume',
     category: 'Surface Cleaning',
-    title: 'Particle Size Distribution in Cleaning Trials: Number vs Volume',
+    title: 'Particle Size Distribution by Number and Volume',
     excerpt: 'Review particle size reports for a cleaning trial with an original sphere example, a comparison table and questions to clarify the reporting basis.',
     date: 'November 7, 2026',
     datePublished: '2026-11-07',
@@ -188,7 +188,7 @@ export const posts = [
   {
     slug: 'air-jet-particle-removal-pressure',
     category: 'Surface Cleaning',
-    title: 'Air-Jet Particle Removal: Reviewing Supply Settings and Trial Evidence',
+    title: 'Why Does More Air Pressure Leave Dust on Film?',
     excerpt: 'Review an air-jet cleaning proposal with a three-part comparison and a hypothetical purchasing case. Identify the evidence needed for your material.',
     date: 'November 2, 2026',
     datePublished: '2026-11-02',
@@ -199,7 +199,7 @@ export const posts = [
   {
     slug: 'triboelectric-series-plastic-film',
     category: 'Static Control',
-    title: 'Triboelectric Series for Plastic Film: Read the Conditions Behind the Ranking',
+    title: 'Using the Triboelectric Series for Plastic Film',
     excerpt: 'Review a triboelectric chart for a proposed film and roller-cover pairing. Use comparison questions and a hypothetical case to prepare an application discussion.',
     date: 'October 27, 2026',
     datePublished: '2026-10-27',
@@ -210,7 +210,7 @@ export const posts = [
   {
     slug: 'airborne-particle-count-vs-surface-cleanliness',
     category: 'Surface Cleaning',
-    title: 'Airborne Particle Counts vs Surface Cleanliness: What Each Result Describes',
+    title: 'Why Can Cleanroom Air Pass While Film Stays Dusty?',
     excerpt: 'Compare a room air report with a film-surface inspection through a hypothetical review case. Identify the open question before discussing a cleaning trial.',
     date: 'October 26, 2026',
     datePublished: '2026-10-26',
@@ -221,7 +221,7 @@ export const posts = [
   {
     slug: 'ionizer-maintenance-records',
     category: 'Static Control',
-    title: 'Ionizer Maintenance Record Template and Verification Checklist',
+    title: 'Ionizer Maintenance Record and Verification Checklist',
     excerpt: 'Download a blank ionizer maintenance record in CSV format. Link one service visit to the correct test report and flag missing evidence for follow-up.',
     date: 'October 22, 2026',
     datePublished: '2026-10-22',
@@ -232,7 +232,7 @@ export const posts = [
   {
     slug: 'water-break-test-contact-angle-particle-cleanliness',
     category: 'Surface Cleaning',
-    title: 'Water-Break Test vs Contact Angle: What About Particle Cleanliness?',
+    title: 'Can a Water-Break Test Detect Dust on a Surface?',
     excerpt: 'Interpret wetting and particle-inspection records separately. Match each reported observation to the cleaning requirement it actually addresses.',
     date: 'October 20, 2026',
     datePublished: '2026-10-20',
@@ -243,7 +243,7 @@ export const posts = [
   {
     slug: 'relative-humidity-static-plastic-film',
     category: 'Static Control',
-    title: 'Relative Humidity and Static on Plastic Film: Read Temperature Too',
+    title: 'How Does Humidity Affect Static on Plastic Film?',
     excerpt: 'Read relative humidity with air temperature, film and process context. Distinguish equipment operating limits from test conditions and process acceptance.',
     date: 'October 18, 2026',
     datePublished: '2026-10-18',
@@ -254,7 +254,7 @@ export const posts = [
   {
     slug: 'surface-particle-inspection-report',
     category: 'Surface Cleaning',
-    title: 'Reading a Surface Particle Inspection Report: Count, Area and Size',
+    title: 'How to Read a Surface Particle Inspection Report',
     excerpt: 'Interpret particle counts, inspected area, size descriptors and reporting limits. See why different totals can have the same count per unit area.',
     date: 'October 9, 2026',
     datePublished: '2026-10-09',
@@ -276,7 +276,7 @@ export const posts = [
   {
     slug: 'film-cleanliness-before-lamination',
     category: 'Surface Cleaning',
-    title: 'Film Cleanliness Before Lamination: Record Stops and Transfers',
+    title: 'Why Does Dust Appear After a Laminator Restart?',
     excerpt: 'Link film sections, surface state and handling events after a stop or transfer, with a blank handover log for inspection and restart decisions before lamination.',
     date: 'October 6, 2026',
     datePublished: '2026-10-06',
@@ -287,7 +287,7 @@ export const posts = [
   {
     slug: 'ionizing-bar-retrofit-planning',
     category: 'Static Control',
-    title: 'Planning an Ionizing Bar Retrofit: A Pre-Installation Checklist',
+    title: 'Where Should You Retrofit an Ionizing Bar?',
     excerpt: 'Prepare the line drawing, material envelope, mounting access, connection questions and verification plan before adding an ionizing bar to an existing machine.',
     date: 'October 5, 2026',
     datePublished: '2026-10-05',
@@ -298,7 +298,7 @@ export const posts = [
   {
     slug: 'cleaning-roller-adhesive-roll-particle-transfer',
     category: 'Surface Cleaning',
-    title: 'Cleaning Rollers and Adhesive Collection Rolls: Trace the Particle Transfer',
+    title: 'Where Does Dust Go After the Cleaning Roller?',
     excerpt: 'Trace particles from the material to the cleaning roller and adhesive collector. Separate transfer checks from downstream contamination with a blank inspection log.',
     date: 'October 4, 2026',
     datePublished: '2026-10-04',
@@ -309,7 +309,7 @@ export const posts = [
   {
     slug: 'static-returns-after-ionization',
     category: 'Static Control',
-    title: 'Static Returns After Ionization: Trace the Next Contact and Separation',
+    title: 'Why Does Static Return After an Ionizing Bar?',
     excerpt: 'Map readings after ionization, after the next separation and before the affected operation. Includes a diagnostic comparison table and blank observation log.',
     date: 'October 3, 2026',
     datePublished: '2026-10-03',
@@ -331,7 +331,7 @@ export const posts = [
   {
     slug: 'comparing-ionizer-datasheets',
     category: 'Static Control',
-    title: 'Comparing Ionizer Datasheets: Which Test Conditions Must Match?',
+    title: 'How to Compare Ionizer Datasheets Before Buying',
     excerpt: 'Compare decay time and ion balance using endpoints, polarity, test geometry and operating conditions, with a blank supplier comparison worksheet.',
     date: 'October 1, 2026',
     datePublished: '2026-10-01',
@@ -342,7 +342,7 @@ export const posts = [
   {
     slug: 'dry-pcb-cleaning-vs-flux-removal',
     category: 'Surface Cleaning',
-    title: 'Dry PCB Cleaning and Flux Removal: Match the Process to the Contamination',
+    title: 'Can Dry PCB Cleaning Remove Flux Residue?',
     excerpt: 'A process-stage decision table for dry particles before paste printing, flux residues after assembly, and the separate checks each cleaning task needs.',
     date: 'September 30, 2026',
     datePublished: '2026-09-30',
@@ -353,8 +353,8 @@ export const posts = [
   {
     slug: 'st-g-ionizing-bar-guide',
     category: 'Static Control',
-    title: 'The ST-G Ionizing Bar: How to Specify, Mount and Verify an Anti Static Bar',
-    excerpt: 'What ±50 V ion balance actually means on your line, why the high voltage is generated inside the bar instead of in a separate box, how to work out the mounting pitch for any bar length, and how to check the bar is doing its job.',
+    title: 'How to Mount and Test an ST-G Ionizing Bar',
+    excerpt: 'Trace double feeds to the point where sheets separate. Check the ST-G mounting pitch, 24 V supply and ion balance, then count double picks during a trial.',
     date: 'September 1, 2026',
     tags: ['Static Eliminator', 'ST-G', 'Selection Guide'],
     image: '/assets/img/static-eliminator/st-g',

@@ -32,7 +32,7 @@ const description = 'Separate sampling recovery from blank background when revie
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Particle Sampling Recovery and Blanks</div>
         <div class="post-tags"><span class="blog-tag">Surface Cleaning</span><span class="blog-tag">Particle Sampling</span><span class="blog-tag">Measurement Quality</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">A particle count from a collected sample is one step removed from the original surface. Before using it to judge a dry-cleaning trial, ask two different questions: what did collection leave behind, and what did the measurement process introduce? Recovery checks and blanks address those separate questions.</p>
+        <p class="post-lead">The camera still shows specks on a textured film, yet the collected sample comes back almost empty. Before changing roller pressure, ask how well the lab recovered particles from this finish and which handling steps its blank covered. A low count can begin at the sampling bench.</p>
         <div class="post-info"><span>November 27, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
       </div>
     </header>
@@ -43,31 +43,37 @@ const description = 'Separate sampling recovery from blank background when revie
         <source srcset="/assets/img/blog/sampling-recovery-blank-v1.webp" type="image/webp" />
         <img src="/assets/img/blog/sampling-recovery-blank-v1.jpg" alt="Two sampling questions: particles left on the surface and background introduced along the measurement path." width="1600" height="1000" loading="lazy" decoding="async" />
       </picture>
-      <p><em>Original concept diagram. It explains measurement questions, not a sampling instruction, measured recovery fraction or DGSDK test result.</em></p>
+      <p><em>Two places to look when the count surprises you. Particles can remain on the film or enter the measurement during handling.</em></p>
 
       <section id="sampling-recovery">
-        <h2>Recovery: what reached the collected sample?</h2>
-        <p>In <a href="https://ntrs.nasa.gov/api/citations/19890003216/downloads/19890003216.pdf?attachment=true" target="_blank" rel="noopener noreferrer">Peterson and White's optical-surface study, hosted by NASA</a>, the tested removal-and-analysis route underrepresented particles compared with direct observations, particularly at smaller sizes. Collection and detection both affected the reported population.</p>
-        <p>This historical experiment used particular surfaces, instruments and liquid-flush sampling. It supports checking recovery; it does not prescribe that method for dry-cleaning trials or supply a correction factor for another material. Ask which surface and particle conditions the laboratory's recovery evidence actually covers.</p>
+        <h2>Could the sampling method have missed the particles?</h2>
+        <p>In <a href="https://ntrs.nasa.gov/api/citations/19890003216/downloads/19890003216.pdf?attachment=true" target="_blank" rel="noopener noreferrer">Peterson and White's optical-surface study, hosted by NASA</a>, researchers found fewer particles in collected samples than they saw directly. The difference was especially clear at smaller sizes. Both collection and detection affected the count.</p>
+        <p>That work used specific surfaces and a liquid flush. For a textured film, request recovery evidence from a comparable finish, particle size range and collection method. A recovery value from smooth glass cannot tell you how many particles were left in the texture of your sheet.</p>
       </section>
       <section id="blank-scope">
-        <h2>A procedural blank needs a defined scope</h2>
-        <p>The <a href="https://dev.goldbook.iupac.org/terms/view/08010/plain" target="_blank" rel="noopener noreferrer">IUPAC Gold Book entry for blank material</a> distinguishes a procedural blank carried through the complete measurement procedure from blanks covering particular stages. This is terminology, not a surface-testing recipe.</p>
-        <p>For a particle report, ask what was handled, exposed, transported and analyzed in its blank. An instrument-only check cannot stand in for every earlier step. A retained piece of untreated production material is also not automatically a blank: it may contain the very particles being investigated.</p>
+        <h2>Did the blank travel with the sample?</h2>
+        <p>The <a href="https://goldbook.iupac.org/terms/view/08010" target="_blank" rel="noopener noreferrer">IUPAC Gold Book entry for blank material</a> describes a procedural blank that follows the complete measurement procedure. Other blanks cover selected stages.</p>
+        <figure class="process-photo">
+          <img src="/assets/img/blog/inspection-refresh/blank.svg" width="660" height="328" alt="In this example the procedural blank covers handling, transit and analysis. An instrument blank covers analysis alone." loading="lazy" decoding="async" />
+          <figcaption>Example for an off-site laboratory. Ask the lab to mark the steps its actual blank experienced, including preparation, packing and opening.</figcaption>
+        </figure>
+        <p>An untreated sheet from the same roll may already carry production dust. Keep it as a material reference. Ask the lab which separate material it used to check background introduced during collection and analysis.</p>
       </section>
       <section id="surface-blank-example">
-        <h2>Name the control that was actually used</h2>
-        <p>A <a href="https://ntrs.nasa.gov/citations/19920014960" target="_blank" rel="noopener noreferrer">1991 NASA contractor report by Germani</a> compared particles from mirror-surface tape lifts with a control from the portion of a tape sample that had not contacted the mirror. Composition and size comparisons helped distinguish surface findings from sampling or handling background.</p>
-        <p>That was a specific non-contact tape control. It should not be relabeled as proof that every measurement stage was covered, or that all surface particles were recovered. A blank need not produce a zero count to be informative; the report must explain what its observation means.</p>
+        <h2>How should you read a blank with visible fibers?</h2>
+        <p>A <a href="https://ntrs.nasa.gov/citations/19920014960" target="_blank" rel="noopener noreferrer">1991 NASA contractor report by Germani</a> used tape lifts from a mirror. The control came from a section of tape that never touched the mirror. Comparing particle sizes and composition helped separate surface findings from handling background.</p>
+        <p>The control covered just one part of the collection route. For film, compare the sample with its blank and the original surface image. Does the same type of fiber appear in all three?</p>
+        <h3>A sample with four fibers and a blank with three</h3>
+        <p>One fiber on the sheet might seem like the obvious answer. First compare the exposed areas, handling time and fiber types. Ask how much blank counts vary between runs. Keep both raw counts until the lab can justify a correction.</p>
       </section>
       <section id="surface-applicability">
-        <h2>Check whether the method suits the surface</h2>
+        <h2>Can this coating tolerate the sampling method?</h2>
         <p>The public guidance for <a href="https://store.astm.org/e1216-21.html" target="_blank" rel="noopener noreferrer">ASTM E1216-21 tape-lift sampling</a> identifies adhesive-transfer and coating-damage concerns and notes reduced removal efficiency on rough surfaces. Its scope leaves part-acceptance criteria to the user.</p>
-        <p>A familiar method name therefore does not establish suitability for an unknown optical coating or flexible film. Agree the method and compatibility evidence with the responsible laboratory before sampling. This article does not recommend applying tape or solvent to a customer's material, or claim compliance with the full standard.</p>
+        <p>Resolve compatibility with the laboratory and material supplier before sampling. Use separate matched pieces if sampling changes the surface. Leave the original inspection window untouched for a second image.</p>
       </section>
       <section id="two-checks">
         <h2>Keep recovery and background evidence separate</h2>
-        <p>A low blank does not establish complete collection. Recovery evidence does not establish low background. Neither is the cleaning machine's removal efficiency. Use this short record to resolve those distinctions before interpreting the material trial.</p>
+        <p>For a <a href="/products/cleaning-machine/optical-film-cleaner#stfk-trial">Shidike STFK sheet trial</a>, pair inlet and exit images by face and window. If the direct count falls while the collected count rises, check collection and background first. Recovery measures sampling performance. Judge the rollers by the agreed check on the sheet.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Blank recovery and background review record">
           <table>
             <thead><tr><th scope="col">Evidence</th><th scope="col">Question for the laboratory</th><th scope="col">Your reference</th></tr></thead>
@@ -83,7 +89,7 @@ const description = 'Separate sampling recovery from blank background when revie
       </section>
       <div class="post-cta">
         <h2>Plan the trial and its measurement together</h2>
-        <p>Share the material, dry-particle contamination and intended surface criterion with Shidike. Include the proposed inspection method and available laboratory records so the cleaning trial has an agreed way to assess its result.</p>
+        <p>Send the film finish, target particles and acceptance limit. Attach the lab method, raw count and blank record. These details help us select a check that leaves the comparison area intact.</p>
         <p><a class="send-cta" href="/products/cleaning-machine">Explore Cleaning Machines &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Surface%20Particle%20Sampling%20Review">Discuss your cleaning application &rarr;</a></p>
       </div>
     </div>
