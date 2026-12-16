@@ -34,6 +34,21 @@ const base = "https://www.dg-sdk.com";
 const _rawPath = new URL(_rawCanonical).pathname;
 const canonical = _rawPath === '/' ? _rawCanonical : _rawCanonical.replace(/\/$/, '');
 const path = new URL(canonical).pathname;
+const route = path.replace(/\/$/, '');
+const catalogs = new Set([
+  '/products/static-eliminator',
+  '/products/static-eliminator/ionizing-air-blowers',
+  '/products/cleaning-machine',
+]);
+
+function designForPage() {
+  if (!route) return 'home';
+  if (catalogs.has(route)) return 'catalog';
+  if (route.startsWith('/products/')) return 'product';
+  if (/^\/(blog|guides|resources)(\/|$)/.test(route)) return 'editorial';
+  return 'company';
+}
+const design = designForPage();
 ---
 
 <!DOCTYPE html>
@@ -473,9 +488,11 @@ const path = new URL(canonical).pathname;
       ]
     }
     </script>
+    <link rel="stylesheet" href="/css/design-base.css" />
+    <link rel="stylesheet" href={`/css/design-${design}.css`} />
   </head>
 
-  <body id="page-top">
+  <body id="page-top" data-design={design}>
     <SiteHeader path={path} quoteHref={quoteHref} />
 
     <main id="main">
