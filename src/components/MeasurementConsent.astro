@@ -41,6 +41,7 @@
   :global(html:has(#dg-consent:not([hidden]))) { scroll-padding-bottom: calc(116px + env(safe-area-inset-bottom)); }
   :global(body:has(#main-nav.is-open)) #dg-consent,
   :global(body:has(main form:focus-within)) #dg-consent,
+  :global(body:has(main form button[type="submit"]:disabled)) #dg-consent,
   #dg-consent[hidden], #dg-settings:not([open]), :global(body:has(.quote-modal.active)) #dg-consent { display: none; }
   #dg-consent, #dg-settings {
     box-sizing: border-box;
