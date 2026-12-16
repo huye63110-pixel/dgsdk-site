@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="760" height="400" viewBox="0 0 760 400" font-family="Arial,Helvetica,sans-serif" role="img" aria-labelledby="label">
+<title id="label">Static probe geometry at a metal-backed web and a free span</title>
+<defs>
+<linearGradient id="metal" x1="0%" x2="80%" y1="0%" y2="100%"><stop stop-color="#a7bbc4"/><stop offset=".47" stop-color="#fcfeff"/><stop offset="1" stop-color="#9db8c6"/></linearGradient>
+<pattern id="paper" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#f5fafb"/><path d="M0 24V0H24" fill="none" stroke="#eaf2f5" stroke-width="1.5"/></pattern>
+</defs>
+<rect x="0" y="0" width="760" height="400" fill="url(#paper)" stroke="none" stroke-width="2" rx="5"/>
+<circle cx="155" cy="292" r="81" fill="url(#metal)" stroke="#143344" stroke-width="3"/>
+<circle cx="155" cy="292" r="59.94" fill="none" stroke="#8eacb5" stroke-width="3"/>
+<circle cx="155" cy="292" r="20.25" fill="#143344" stroke="none" stroke-width="3"/>
+<circle cx="155" cy="292" r="8.1" fill="#e0f1f3" stroke="none" stroke-width="3"/>
+<circle cx="681" cy="268" r="57" fill="url(#metal)" stroke="#143344" stroke-width="3"/>
+<circle cx="681" cy="268" r="42.18" fill="none" stroke="#8eacb5" stroke-width="3"/>
+<circle cx="681" cy="268" r="14.25" fill="#143344" stroke="none" stroke-width="3"/>
+<circle cx="681" cy="268" r="5.7" fill="#e0f1f3" stroke="none" stroke-width="3"/>
+<path d="M68 376V291A87 87 0 0 1 155 204H681A64 64 0 0 1 745 268V337" fill="none" stroke="#006f7b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+<text x="155" y="43" font-weight="600" text-anchor="middle" font-size="28" fill="#143344">A  ·  Backed</text>
+<rect x="119" y="67" width="72" height="66" fill="#143344" stroke="none" stroke-width="2" rx="5"/>
+<rect x="133" y="77" width="44" height="14" fill="#62ccc5" stroke="none" stroke-width="2" rx="5"/>
+<path d="M144 133H166L200 200H110Z" fill="#cceaf5" stroke="#1965a5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<circle cx="155" cy="204" r="14" fill="#ffffff" stroke="#a14b13" stroke-width="3"/>
+<circle cx="155" cy="204" r="6" fill="#a14b13" stroke="none" stroke-width="3"/>
+<text x="421" y="43" font-weight="600" text-anchor="middle" font-size="28" fill="#143344">B  ·  Free span</text>
+<rect x="385" y="67" width="72" height="66" fill="#143344" stroke="none" stroke-width="2" rx="5"/>
+<rect x="399" y="77" width="44" height="14" fill="#62ccc5" stroke="none" stroke-width="2" rx="5"/>
+<path d="M410 133H432L466 200H376Z" fill="#cceaf5" stroke="#1965a5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<circle cx="421" cy="204" r="14" fill="#ffffff" stroke="#a14b13" stroke-width="3"/>
+<circle cx="421" cy="204" r="6" fill="#a14b13" stroke="none" stroke-width="3"/>
+<path d="M491 132H513M502 132V200M491 200H513" fill="none" stroke="#a14b13" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="531" y="178" font-weight="600" text-anchor="start" font-size="27" fill="#a14b13">Probe gap</text>
+<text x="419" y="328" font-weight="600" text-anchor="middle" font-size="28" fill="#006f7b">Match A with A</text>
+<text x="419" y="366" font-weight="600" text-anchor="middle" font-size="28" fill="#006f7b">and B with B</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="342" viewBox="0 0 660 342" font-family="Arial,Helvetica,sans-serif">
+<title>An optical sheet with a new stripe even though all exit particle counts pass</title>
+<defs><linearGradient id="film" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c4e8f0"/><stop offset=".4" stop-color="#f2fbff"/><stop offset=".7" stop-color="#d1eaf4"/><stop offset="1" stop-color="#e4f6f9"/></linearGradient><pattern id="mark" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" stroke="#c05b21" stroke-width="2"/></pattern></defs>
+<rect width="660" height="342" fill="#f6fafc"/>
+<text x="330" y="42" font-size="27" text-anchor="middle" fill="#102f47" font-weight="600">Face A at the cleaner exit</text>
+<rect x="44" y="73" width="572" height="203" rx="5" fill="url(#film)" stroke="#8db0c1" stroke-width="2"/>
+<rect x="74" y="107" width="134" height="134" rx="0" fill="#ffffff" stroke="#096c73" stroke-width="2"/>
+<text x="141" y="316" font-size="24" text-anchor="middle" fill="#102f47" font-weight="600">Left · 2</text>
+<rect x="262" y="107" width="134" height="134" rx="0" fill="#ffffff" stroke="#096c73" stroke-width="2"/>
+<text x="329" y="316" font-size="24" text-anchor="middle" fill="#102f47" font-weight="600">Centre · 1</text>
+<rect x="450" y="107" width="134" height="134" rx="0" fill="#ffffff" stroke="#096c73" stroke-width="2"/>
+<text x="517" y="316" font-size="24" text-anchor="middle" fill="#102f47" font-weight="600">Right · 2</text>
+<circle cx="110" cy="162" r="8" fill="#036375" stroke="none" stroke-width="2"/>
+<circle cx="167" cy="195" r="8" fill="#036375" stroke="none" stroke-width="2"/>
+<circle cx="296" cy="188" r="8" fill="#036375" stroke="none" stroke-width="2"/>
+<circle cx="483" cy="137" r="8" fill="#036375" stroke="none" stroke-width="2"/>
+<circle cx="539" cy="190" r="8" fill="#036375" stroke="none" stroke-width="2"/>
+<path d="M348 75L348 275" fill="none" stroke="#ac4513" stroke-width="6" stroke-dasharray=""/>
+<path d="M351 91L385 63H425" fill="none" stroke="#ac4513" stroke-width="2" stroke-dasharray=""/>
+<text x="435" y="67" font-size="23" text-anchor="start" fill="#ac4513" font-weight="600">New stripe</text>
+</svg>

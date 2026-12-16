@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" role="img" aria-labelledby="title">
+  <title id="title">A single large sphere accounts for 50 percent of volume before pickup and 80 percent afterwards</title>
+  <rect width="720" height="340" fill="#f1f6f8"/>
+  <g fill="#0a7d86"><rect x="230" y="90" width="220" height="70"/><rect x="230" y="222" width="88" height="70"/></g>
+  <g fill="#153e58"><rect x="450" y="90" width="220" height="70"/><rect x="318" y="222" width="352" height="70"/></g>
+  <g font-family="Arial, sans-serif" font-weight="700" font-size="25" fill="#12384d" text-anchor="middle">
+    <text x="113" y="50">Count</text><text x="450" y="50">Share of volume</text>
+    <text x="113" y="114" fill="#006973">8 small</text><text x="113" y="147">1 large</text>
+    <text x="113" y="246" fill="#006973">2 small</text><text x="113" y="279">1 large</text>
+    <g fill="#fff" font-size="27">
+      <text x="340" y="135">50%</text><text x="560" y="135">50%</text>
+      <text x="274" y="267">20%</text><text x="494" y="267">80%</text>
+    </g>
+  </g>
+  <path d="M32 191h638" stroke="#b4ccd6" stroke-width="2"/>
+</svg>

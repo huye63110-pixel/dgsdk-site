@@ -3,13 +3,13 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/compressed-air-purity-surface-cleaning';
-const title = 'How to Check Compressed Air Purity at the Point of Use';
-const seoTitle = 'Compressed Air Purity at the Point of Use';
-const description = 'Does a compressor room report cover the cleaning machine? Check the sampling point, ISO 8573-1 classes and pressure dew point with a practical review sheet.';
+const title = 'How to Check Compressed Air Quality at a Film Coater';
+const seoTitle = 'Compressed Air Quality at the Coater Inlet';
+const description = 'Check compressed air quality on the branch feeding the film nozzle. Compare sampling points, ISO 8573-1 classes and dew point before tracing coating spots.';
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
-  image="/assets/img/blog/compressed-air-purity-v1.jpg">
+  image="/assets/img/blog/line-scenes/compressed-air-purity-surface-cleaning.jpg">
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
@@ -20,10 +20,10 @@ const description = 'Does a compressor room report cover the cleaning machine? C
   })} />
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
-    image: base + '/assets/img/blog/compressed-air-purity-v1.jpg',
+    image: base + '/assets/img/blog/line-scenes/compressed-air-purity-surface-cleaning.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-11-12', dateModified: '2026-12-14', mainEntityOfPage: url
+    datePublished: '2026-11-12', dateModified: '2026-12-17', mainEntityOfPage: url
   })} />
 
   <article class="post">
@@ -32,28 +32,41 @@ const description = 'Does a compressor room report cover the cleaning machine? C
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Compressed Air Purity</div>
         <div class="post-tags"><span class="blog-tag">Surface Cleaning</span><span class="blog-tag">Compressed Air</span><span class="blog-tag">Application Planning</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">A compressor room report alone cannot establish compressed air purity at a cleaning machine. Match the sampling point on the report to the connection named in the specification. If they differ, request results for the required point before accepting the air supply.</p>
-        <div class="post-info"><span>November 12, 2026</span><span>Updated December 14, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
+        <p class="post-lead">Spots appear on the first roll after a nozzle hose change. The compressor room report shows clean air upstream. It tells you little about what came through the new hose. Trace the branch that blows across the film and check when the first marks appear.</p>
+        <div class="post-info"><span>November 12, 2026</span><span>Updated December 17, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
       </div>
     </header>
     <div class="container post-col post-body">
-      <picture class="post-figure">
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/compressed-air-purity-v1-mobile.webp" type="image/webp" width="800" height="1400" />
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/compressed-air-purity-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
-        <source srcset="/assets/img/blog/compressed-air-purity-v1.webp" type="image/webp" />
-        <img src="/assets/img/blog/compressed-air-purity-v1.jpg" alt="Supply path from upstream sampling point A to point of use B, with particles, water and oil listed separately." width="1600" height="1000" loading="lazy" decoding="async" />
+      <picture class="post-figure post-scene">
+        <source srcset="/assets/img/blog/line-scenes/compressed-air-purity-surface-cleaning.webp" type="image/webp" />
+        <img src="/assets/img/blog/line-scenes/compressed-air-purity-surface-cleaning.jpg" width="1536" height="1024" alt="A blue air hose feeds a metal air knife above a clear film with faint circular marks." fetchpriority="high" decoding="async" />
       </picture>
-      <p><em>Illustrative supply path. The letters identify locations only. No measurements are shown.</em></p>
+      <p><em>AI illustration. Compare samples from before and after the nozzle under the same light, then ask the lab to identify the marks.</em></p>
+
 
       <section id="sampling-location">
-        <h2>Can a report from point A cover point B?</h2>
-        <p>Imagine that a film cleaning proposal calls for air quality at the machine inlet, marked B on the drawing. The supplier sends a report from the compressor room, marked A. The report lists all three requested purity classes. How do you check what reaches the machine?</p>
-        <p>The <a href="https://www.cagi.org/assets/documents/pdfs/publications/cagi-compressed-air-purity-guide.pdf?updated=1755803863" target="_blank" rel="noopener noreferrer">Compressed Air and Gas Institute (CAGI) purity guide</a> explains on page 16 how the distribution network can introduce contaminants. A difference in location alone gives no evidence that B has failed.</p>
+        <h2>Does the compressor room report cover the film nozzle?</h2>
+        <p>To check compressed air quality, identify three points on the drawing. A is the compressor room, B is the machine inlet and C is the nozzle branch that serves the film. The cylinder valves may share that inlet but use a separate branch.</p>
+        <picture class="post-figure">
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/compressed-air-purity-v1-mobile.webp" type="image/webp" width="800" height="1400" />
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/compressed-air-purity-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
+          <source srcset="/assets/img/blog/compressed-air-purity-v1.webp" type="image/webp" />
+          <img src="/assets/img/blog/compressed-air-purity-v1.jpg" alt="Supply path from upstream sampling point A to point of use B, with particles, water and oil listed separately." width="1600" height="1000" loading="lazy" decoding="async" />
+        </picture>
+        <p><em>This diagram ends at B, the machine connection. The branch diagram below follows the air from B to the film nozzle at C.</em></p>
+        <p>The <a href="https://www.cagi.org/assets/documents/pdfs/publications/cagi-compressed-air-purity-guide.pdf?updated=1755803863" target="_blank" rel="noopener noreferrer">Compressed Air and Gas Institute (CAGI) purity guide</a> explains on page 16 how the distribution network can introduce contaminants. Keep the upstream result as a reference while you check the downstream path.</p>
         <ol>
-          <li>Mark A and B on the same drawing. Identify any pipe runs, filters or other treatment between them.</li>
+          <li>Mark the pipe runs, filters and treatment stages between A and B.</li>
           <li>Confirm whether the requirement applies at the machine inlet or farther downstream where air enters the cleaning process. Give each point a distinct label.</li>
-          <li>Keep the report for A as upstream evidence. Ask for the sampling location, test date, operating conditions and results for the specified point.</li>
+          <li>Request the sampling location, test date, operating conditions and results for the point named in the specification.</li>
         </ol>
+        <h3>What changed between the machine inlet and the nozzle?</h3>
+        <figure class="process-photo">
+          <img src="/assets/img/blog/cleaning-refresh/air-branches.svg" width="720" height="340" alt="At machine inlet B one branch runs to a cylinder and another passes through a hose to the film-facing nozzle C." loading="lazy" decoding="async" />
+          <figcaption>Illustrative layout downstream of B. Trace the branch to the film before asking for an additional test. An actuator sample would describe a different path.</figcaption>
+        </figure>
+        <p>Compare the hose replacement time with the roll log. Identify the last clear roll and the first spotted one. Check whether the team also changed film lots, nozzles or coating batches during the stop.</p>
+        <p>If the specification names B, check the report for B. To investigate the new hose, ask the air specialist about a sample from the nozzle branch under normal demand. Mark its exact position relative to the hose.</p>
       </section>
 
       <section id="three-contaminant-groups">
@@ -64,14 +77,15 @@ const description = 'Does a compressor room report cover the cleaning machine? C
       </section>
 
       <section id="pressure-dew-point">
-        <h2>Which pressure goes with the dew point?</h2>
-        <p>Pressure dew point is the temperature at which moisture starts to condense as air cools at a given pressure, as defined in the <a href="https://www.cagi.org/resource-library.aspx" target="_blank" rel="noopener noreferrer">CAGI glossary</a>.</p>
-        <p>Suppose the water entry gives a temperature, while a separate line on the quotation lists the machine supply pressure. Ask the test provider for the pressure to which the reported dew point refers. The machine rating alone cannot fill that gap. A value reported at atmospheric pressure needs a common pressure basis before comparison with a pressure dew point requirement.</p>
+        <h2>How do you read a compressed air dew point?</h2>
+        <p>For any compressed air dew point reading, ask for the pressure at the measurement point. The <a href="https://www.cagi.org/resource-library.aspx" target="_blank" rel="noopener noreferrer">CAGI glossary</a> defines pressure dew point for a specific air pressure. It is the temperature at which moisture starts to condense as the air cools.</p>
+        <p>Suppose the pressure dew point is +3 °C and air in a branch cools to +1 °C at the same pressure. Condensation is possible in that branch. Ask the utilities team to review the temperature there during the first run after a stop.</p>
+        <p>If the report lists atmospheric dew point, request the equivalent at the relevant pressure from the test provider. A machine’s rated supply pressure cannot tell you which pressure the lab used.</p>
       </section>
 
       <section id="air-quality-brief">
-        <h2>Compressed air report review sheet</h2>
-        <p>Use one copy of this project worksheet per sampling point. For the example above, enter B as the required connection and leave its results open until you receive the corresponding report.</p>
+        <h2>Compressed air quality checklist for each sampling point</h2>
+        <p>Use one copy per sampling point. If you have a report for B and the investigation concerns C, leave the results for C open.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Blank compressed-air requirement and evidence worksheet">
           <table>
             <thead><tr><th scope="col">Item</th><th scope="col">Project requirement</th><th scope="col">Evidence supplied</th><th scope="col">Open question</th></tr></thead>
@@ -87,13 +101,15 @@ const description = 'Does a compressor room report cover the cleaning machine? C
       </section>
 
       <section id="air-and-cleaning-results">
-        <h2>Evaluate the material result separately</h2>
-        <p>Even if the air at B meets all three requirements, the film still needs its own inspection. Compare <a href="/blog/surface-particle-inspection-report">particle counts on the film</a> before and after cleaning over the agreed area and size range. Check for new marks on the exposed face.</p>
+        <h2>Did the specks arrive with the air?</h2>
+        <p>Compare matched film retained before the air station, after it and at the coater inlet. Keep the same face, lighting and <a href="/blog/surface-particle-inspection-report">particle inspection area</a>.</p>
+        <p>If marks first appear after the air station, ask the lab to distinguish loose specks from deposits. A round spot alone cannot identify oil. If marks appear only at the coater inlet, review the guides and transfer between the two points.</p>
+        <p>For loose particles on film that permits contact, consider a <a href="/products/cleaning-machine/contact-cleaning-machine#paper-and-film">roller pickup trial</a>. A persistent oily film calls for residue identification and a compatible process. Keep that investigation separate from dry particle pickup.</p>
         <p>If the supplier gives pressure alone as evidence of cleaning performance, use the <a href="/blog/air-jet-particle-removal-pressure">air-jet proposal checklist</a>. If you are still selecting a method, compare <a href="/guides/what-is-web-cleaning">contact cleaning and air extraction</a> first.</p>
       </section>
       <div class="post-cta">
         <h2>Check the utility requirements for your machine</h2>
-        <p>Send the proposed machine, material and connection drawing so we can review which utilities the configuration needs.</p>
+        <p>Mark the air connections on the machine drawing. Tell us which branch touches the product and where your specification requires a purity test.</p>
         <p><a class="send-cta" href="/products/cleaning-machine">Explore Cleaning Machines &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Surface%20Cleaning%20Air%20Quality%20Review">Discuss your cleaning application &rarr;</a></p>
       </div>
     </div>

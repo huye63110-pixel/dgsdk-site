@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" role="img" aria-labelledby="title">
+  <title id="title">Example fiber positions before cleaning, after cleaning and at printer infeed</title>
+  <defs>
+    <g id="pcb">
+      <rect width="202" height="166" rx="6" fill="#145c56"/>
+      <g fill="#ecf6f7"><circle cx="14" cy="14" r="6"/><circle cx="188" cy="152" r="6"/></g>
+      <path d="M37 60h49l26 26v45H66M37 93h34l25 25M43 107h24l27 26M129 89v41M146 89v41M163 89v41M146 51H70L54 35" fill="none" stroke="#6fb9a7" stroke-width="3"/>
+      <path d="M36 47v69M56 47v69M106 57v35m24-35v35m24-35v35m24-35v35" stroke="#f4c46a" stroke-width="9" stroke-dasharray="7 7" />
+      <path d="M110 130h60" stroke="#f4c46a" stroke-width="12" stroke-dasharray="9 7"/>
+      <rect x="94" y="10" width="80" height="34" fill="none" stroke="#abe2d8" stroke-width="2" stroke-dasharray="6 4"/>
+    </g>
+    <path id="fiber" d="M0 0c22 18 24-12 54 3" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>
+  </defs>
+  <rect width="720" height="340" fill="#edf5f6"/>
+  <use href="#pcb" x="25" y="82"/><use href="#pcb" x="259" y="82"/><use href="#pcb" x="493" y="82"/>
+  <use href="#fiber" x="131" y="108"/><use href="#fiber" transform="translate(89 198) rotate(-17)"/><use href="#fiber" x="599" y="105"/>
+  <path d="M584 74h92" stroke="#d0672c" stroke-width="8"/>
+  <g font-family="Arial,sans-serif" text-anchor="middle" font-size="25" font-weight="700" fill="#103d49">
+    <text x="126" y="43">Entry</text><text x="360" y="43">Cleaner exit</text><text x="594" y="43">Printer infeed</text>
+    <text x="126" y="299">2 fibers</text><text x="360" y="299">0 fibers</text><text x="594" y="299" fill="#9b3d10">1 at guide</text>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="376" viewBox="0 0 660 376" font-family="Arial,Helvetica,sans-serif">
+<title>A 620 mm active span and a 600 mm separator shifted 15 mm to the right</title>
+<defs><linearGradient id="film" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c4e8f0"/><stop offset=".4" stop-color="#f2fbff"/><stop offset=".7" stop-color="#d1eaf4"/><stop offset="1" stop-color="#e4f6f9"/></linearGradient><pattern id="mark" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" stroke="#c05b21" stroke-width="2"/></pattern></defs>
+<rect width="660" height="376" fill="#f6fafc"/>
+<text x="330" y="41" font-size="27" text-anchor="middle" fill="#102f47" font-weight="600">Active emitter span 620 mm</text>
+<path d="M82 62H578M82 52V75M578 52V75" fill="none" stroke="#12374f" stroke-width="2" stroke-dasharray=""/>
+<rect x="52" y="80" width="556" height="45" rx="9" fill="#274862" stroke="#12374f" stroke-width="2"/>
+<circle cx="82" cy="103" r="6" fill="#c1eaf5" stroke="none" stroke-width="2"/>
+<circle cx="113" cy="103" r="6" fill="#c1eaf5" stroke="none" stroke-width="2"/>
+<circle cx="144" cy="103" r="6" fill="#c1eaf5" stroke="none" stroke-width="2"/>
+<circle cx="175" cy="103" r="6" fill="#c1eaf5" stroke="none" stroke-width="2"/>
+<circle cx="206" cy="103" r="6" fill="#c1eaf5" stroke="none" stroke-width="2"/>
+<circle cx="237" cy="103" r="6" fill="#c1eaf5" stroke="none" stroke-width="2"/>
+<circle cx="268" cy="103" r="6" fill="#c1eaf5" stroke="none" stroke-width="2"/>
+<circle cx="299" cy="103" r="6" fill="#c1eaf5" stroke="none" stroke-width="2"/>
+<circle cx="330" cy="103" r="6" fill="#c1eaf5" stroke="none" stroke-width="2"/>
+<circle cx="361" cy="103" r="6" fill="#c1eaf5" stroke="none" stroke-width="2"/>
+<circle cx="392" cy="103" r="6" fill="#c1eaf5" stroke="none" stroke-width="2"/>
+<circle cx="423" cy="103" r="6" fill="#c1eaf5" stroke="none" stroke-width="2"/>
+<circle cx="454" cy="103" r="6" fill="#c1eaf5" stroke="none" stroke-width="2"/>
+<circle cx="485" cy="103" r="6" fill="#c1eaf5" stroke="none" stroke-width="2"/>
+<circle cx="516" cy="103" r="6" fill="#c1eaf5" stroke="none" stroke-width="2"/>
+<circle cx="547" cy="103" r="6" fill="#c1eaf5" stroke="none" stroke-width="2"/>
+<circle cx="578" cy="103" r="6" fill="#c1eaf5" stroke="none" stroke-width="2"/>
+<rect x="90" y="152" width="480" height="61" rx="2" fill="url(#film)" stroke="#096c73" stroke-width="2"/>
+<text x="330" y="191" font-size="24" text-anchor="middle" fill="#102f47" font-weight="600">Centred 600 mm film</text>
+<rect x="102" y="241" width="480" height="61" rx="2" fill="url(#film)" stroke="#096c73" stroke-width="2"/>
+<text x="342" y="281" font-size="24" text-anchor="middle" fill="#102f47" font-weight="600">15 mm shift to the right</text>
+<path d="M82 105V320M578 105V324" fill="none" stroke="#ac4513" stroke-width="2" stroke-dasharray="5,5"/>
+<rect x="579" y="241" width="4" height="61" rx="0" fill="#ac4513" stroke="none" stroke-width="2"/>
+<path d="M582 273L611 273V340H586" fill="none" stroke="#ac4513" stroke-width="3" stroke-dasharray=""/>
+<text x="576" y="349" font-size="24" text-anchor="end" fill="#ac4513" font-weight="600">5 mm past last emitter</text>
+</svg>

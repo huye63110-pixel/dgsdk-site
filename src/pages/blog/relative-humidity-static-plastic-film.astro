@@ -3,17 +3,21 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/relative-humidity-static-plastic-film';
-const title = 'Relative Humidity and Static on Plastic Film: Read Temperature Too';
+const title = 'How Does Humidity Affect Static on Plastic Film?';
 const seoTitle = 'Humidity and Static on Film: Read RH with Temperature';
 const description = 'Read relative humidity with air temperature when investigating static on plastic film. Separate ambient observations, equipment limits and process acceptance.';
 const faqItems = [
+  {
+    q: 'How can I check static protection in low humidity?',
+    a: 'During a dry shift, compare readings at the same release point, line speed and roll diameter as a good run. Check the film at the affected operation and count feed interruptions over equal lengths.'
+  },
   {
     q: 'What else should I record with RH?',
     a: 'Air temperature, measured at the same time and location.'
   },
   {
     q: 'Does higher humidity prove static control is adequate?',
-    a: 'No. Assess the electrical observations and applicable process criteria; humidity alone does not verify control performance.'
+    a: 'No. Compare the electrical readings and production outcomes with the requirements for your process.'
   },
   {
     q: 'Is an ionizer humidity range a process target?',
@@ -37,7 +41,7 @@ const faqItems = [
     image: base + '/assets/img/blog/humidity-static-context-v1.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-10-18', dateModified: '2026-10-18', mainEntityOfPage: url
+    datePublished: '2026-10-18', dateModified: '2026-12-17', mainEntityOfPage: url
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -51,71 +55,87 @@ const faqItems = [
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Humidity and Static on Film</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Film Processing</span><span class="blog-tag">Environmental Context</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">Suppose two shift notes show matching relative-humidity percentages but different static readings. Before deciding that humidity helped or failed, read the temperature, material and measurement context. An environmental record can help frame the investigation; it cannot supply the missing electrical result.</p>
-        <div class="post-info"><span>October 18, 2026</span><span>Shidike Technical Team</span><span>4 min read</span></div>
+        <p class="post-lead">Film clings at the unwind on the night shift. The room display still reads 50% relative humidity. A warmer, drier pocket may exist near the machine. Check humidity and static electricity together at the point where the layers separate.</p>
+        <div class="post-info"><span>October 18, 2026</span><span>Updated December 17, 2026</span><span>Shidike Technical Team</span><span>4 min read</span></div>
       </div>
     </header>
 
     <div class="container post-col post-body">
-      <picture class="post-figure">
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/humidity-static-context-v1-mobile.webp" type="image/webp" width="800" height="1400" />
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/humidity-static-context-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
-        <source srcset="/assets/img/blog/humidity-static-context-v1.webp" type="image/webp" />
-        <img src="/assets/img/blog/humidity-static-context-v1.jpg" alt="Conceptual record guide pairing air RH and temperature with separate material and process notes and electrical instrument, quantity, reading and setup. No measured values." width="1600" height="1000" loading="lazy" decoding="async" />
-      </picture>
-      <p><em>Original conceptual illustration. Three complementary records; no test results or humidity-to-charge conversion.</em></p>
-
       <section id="rh-temperature">
-        <h2>Read RH with the air temperature</h2>
+        <h2>How does humidity affect static electricity on plastic film?</h2>
+        <p>Separating layers can leave a static charge on each face. On some surfaces, moisture helps that charge leak away. How much depends on the exposed material.</p>
+        <p>In a <a href="https://ieeexplore.ieee.org/document/9677354/" target="_blank" rel="noopener noreferrer">study of polymer plates rubbed against aluminum</a>, researchers compared 20%, 40% and 80% RH at 25 °C. PVC held less charge at high humidity. Polypropylene retained charge more readily across those conditions. Test the release coating on your own web.</p>
         <p><a href="https://forecast.weather.gov/glossary.php?word=HUMIDITY" target="_blank" rel="noopener noreferrer">NOAA's National Weather Service</a> explains that RH depends on both atmospheric moisture and temperature. A matching percentage at different temperatures does not establish matching moisture content. Record RH and air temperature together, with a timestamp and sensor location.</p>
-        <p>The air sensor does not directly measure water in the film or its electrical state.</p>
+        <p>A useful first check is to compare local and room sensors at the same time. <a href="https://www.keyence.com/products/static/resources/static-control-resources/how-humidity-affects-static-electricity-and-what-you-can-do-about-it.jsp" target="_blank" rel="noopener noreferrer">KEYENCE’s humidity guide</a> discusses local drying near heated machinery. Pair the local reading with the film face, roll ID, speed and static reading after unwind.</p>
       </section>
 
       <section id="research-context">
-        <h2>Check which humidity variable a study uses</h2>
-        <p>In <a href="https://arxiv.org/pdf/2206.04345" target="_blank" rel="noopener noreferrer">Xu and Grosshans' 2022 author manuscript</a>, the charge-to-mass ratio of PMMA particles conveyed through a duct rose and then fell as <strong>absolute humidity</strong> increased. That result concerns particles under the apparatus's conditions; it is not a relative-humidity rule for moving film. Use it as a reminder to identify the plotted variable and experimental context, not as a prediction for your line.</p>
+        <h2>Where should you measure humidity on an unwind?</h2>
+        <figure class="process-photo">
+          <img src="/assets/img/blog/static-refresh/rh-at-unwind.svg" alt="An air sensor records relative humidity and temperature near the unwind. A separate sensor monitors the released film." width="760" height="400" loading="lazy" decoding="async" />
+          <figcaption>Record air conditions and the electrical reading at the same time. Keep the probe gap and distance from the release point consistent as the roll shrinks.</figcaption>
+        </figure>
+        <p>Use a fixed, documented point close to the exposed span, away from a direct air jet unless the jet itself is under investigation. Photograph the sensor locations on the line layout. A reading from the far wall can remain useful as a room reference.</p>
+        <h3>Check the units on a published humidity curve</h3>
+        <p><a href="https://arxiv.org/pdf/2206.04345" target="_blank" rel="noopener noreferrer">Xu and Grosshans' 2022 author manuscript</a> describes PMMA particles moving through a duct. Their charge-to-mass ratio rose and then fell as <strong>absolute humidity</strong> increased. The curve cannot predict a moving film’s response to relative humidity.</p>
       </section>
 
       <section id="paired-records">
         <h2>Matching RH does not make two observations equivalent</h2>
-        <p>The following pairs are hypothetical reading examples, not factory trial results or a prescribed experiment. Each exposes a different gap in a comparison.</p>
+        <picture class="post-figure">
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/humidity-static-context-v1-mobile.webp" type="image/webp" width="800" height="1400" />
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/humidity-static-context-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
+          <source srcset="/assets/img/blog/humidity-static-context-v1.webp" type="image/webp" />
+          <img src="/assets/img/blog/humidity-static-context-v1.jpg" alt="Conceptual record guide pairing air RH and temperature with separate material and process notes and electrical instrument, quantity, reading and setup. No measured values." width="1600" height="1000" loading="lazy" decoding="async" />
+        </picture>
+        <p><em>Pair the air readings with the roll and the instrument setup before comparing two shifts.</em></p>
+        <p><a class="process-download" href="/assets/img/blog/static-refresh/film-humidity-log.csv" download><strong>Download the two-shift comparison sheet (CSV)</strong></a></p>
+        <p>Enter machine and room observations in the same row. Record inspected length alongside the interruption count to compare shifts with different output.</p>
+        <p>Before comparing shift logs, look for these three common differences.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Illustrative comparisons of humidity, material context and electrical observations">
           <table>
             <thead><tr><th scope="col">Illustrative record pair</th><th scope="col">What it establishes</th><th scope="col">What it does not establish</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Same RH; different air temperatures.</th><td>Only the RH percentages match.</td><td>Equal atmospheric moisture or a common electrical state.</td></tr>
-              <tr><th scope="row">Same RH and temperature; different film faces or contact/separation states.</th><td>The recorded RH/temperature pair matches; the material/process context differs.</td><td>That humidity caused an observed difference.</td></tr>
-              <tr><th scope="row">Same recorded RH/temperature pair; different instrument modes or measurement geometry.</th><td>The electrical records were taken with different setups.</td><td>A like-for-like comparison of the electrical results.</td></tr>
+              <tr><th scope="row">Same RH at different air temperatures.</th><td>Only the RH percentages match.</td><td>Equal atmospheric moisture or a common electrical state.</td></tr>
+              <tr><th scope="row">Same RH and temperature with different film faces or stages of contact.</th><td>The recorded air conditions match. The contact conditions differ.</td><td>That humidity caused an observed difference.</td></tr>
+              <tr><th scope="row">Same RH and temperature with different meter modes or geometry.</th><td>The electrical records were taken with different setups.</td><td>A like-for-like comparison of the electrical results.</td></tr>
             </tbody>
           </table>
         </div>
-        <p>A later lower reading may be useful evidence to investigate, but these mixed comparisons do not identify a single cause. Preserve the observations and leave the cause unresolved.</p>
-        <p>When a shift note says “humidity normal,” ask which sensor reading and approved requirement it refers to. Leave unrecorded details marked unknown rather than filling them from another observation.</p>
+        <p><strong>If cling follows one roll,</strong> compare the exposed surface, liner and roll history with an accepted lot. If it follows one machine across several rolls, check its release point, local airflow and web path.</p>
+        <p><strong>If cling follows local drying,</strong> compare matched runs at the same speed, roll diameter and material grade. Record the number of feed interruptions per equal length of film. A change in humidity is worth pursuing when it improves the production result within the approved process window.</p>
       </section>
 
       <section id="three-humidity-requirements">
         <h2>Separate operating limits, test conditions and acceptance</h2>
-        <p>A humidity figure can serve different purposes. Keep its label and source document attached:</p>
+        <p>A humidity figure can serve three different purposes.</p>
         <ul>
           <li><strong>Equipment operating conditions</strong> describe the environment in which the manufacturer permits a device to operate.</li>
           <li><strong>Test conditions</strong> describe the environment used for a specified measurement.</li>
           <li><strong>Process acceptance criteria</strong> define what the responsible process owner requires for the application.</li>
         </ul>
-        <p>An operating range is not itself a film-charge limit. Read product specifications as equipment information; they do not establish a universal production RH target.</p>
+        <figure class="process-photo">
+          <img src="/assets/home/roll-to-roll-line.webp" alt="A web handling line with exposed film spans on either side of an enclosed process station." width="960" height="540" loading="lazy" decoding="async" />
+          <figcaption>Two locations on one line can experience different air conditions. Give each sensor a location ID and keep the corresponding web station on the same record.</figcaption>
+        </figure>
+        <p>For example, Shidike lists 0–45 °C and no condensation for the <a href="/products/static-eliminator/st-g-series">ST-G ionizing bar</a>. These conditions concern equipment operation. For a web that clings after unwind, judge a trial by the film reading and feed interruptions at normal production speed.</p>
       </section>
 
       <section id="humidity-control-guidance">
-        <h2>Keep a humidity requirement tied to its purpose</h2>
-        <p>The <a href="https://www.esda.org/assets/Documents/e280ccf3ff/Humidity-FAQ-final.pdf" target="_blank" rel="noopener noreferrer">EOS/ESD Association's Humidity FAQ</a> explains that the ANSI/ESD S20.20 framework it discusses does not rely on humidity control. If a program specifies humidity conditions, the FAQ calls for monitoring, objective evidence and a response when conditions leave the specified range. This is ESD-program guidance, not a plastic-film process specification.</p>
-        <p>Treat a site humidity limit as a documented requirement with a stated basis. A room reading alone does not justify changing or disabling existing static controls.</p>
+        <h2>Is 50% RH enough to control static?</h2>
+        <p>A 50% room reading alone cannot establish control at the unwind. The <a href="https://www.esda.org/assets/Documents/e280ccf3ff/Humidity-FAQ-final.pdf" target="_blank" rel="noopener noreferrer">EOS/ESD Association's Humidity FAQ</a> explains why the ANSI/ESD S20.20 framework it discusses can work without humidity control.</p>
+        <h3>How can you verify low humidity static protection?</h3>
+        <p>Pick a dry shift within the approved operating range. Keep all required controls active. Log the humidity level at the machine, the temperature and the roll diameter. Match those observations to a run with the same film and speed on a more humid shift.</p>
+        <p>Compare the field reading just after separation with the number of feed interruptions per 1,000 metres. If the reading falls and the film still sticks, ask the film supplier to check blocking between layers. A room humidity target alone cannot decide which roll to release.</p>
+        <p>If the site specifies humidity limits, record excursions and follow the approved response. Keep those limits separate from the static and feeding criteria for the job.</p>
         <p>For the electrical terms, see our guide to <a href="/blog/surface-resistance-vs-surface-voltage">film resistance and static voltage</a>. If readings change between line positions, the <a href="/blog/static-returns-after-ionization">static-return article</a> addresses that separate investigation.</p>
       </section>
 
       <section id="faq"><h2>Frequently asked questions</h2><div class="faq-list">{faqItems.map(item => <details class="faq-item"><summary>{item.q}</summary><p>{item.a}</p></details>)}</div></section>
 
       <div class="post-cta">
-        <h2>Discuss humidity in your film-line review</h2>
-        <p>Share the paired air readings, material and process context, and electrical records. Our team can discuss the application and the information needed for an equipment review.</p>
+        <h2>Compare two shifts on the same line</h2>
+        <p>Share the completed shift sheet and mark where layers start sticking. Include the acceptable humidity range for the coating and any limit on added airflow.</p>
         <p><a class="send-cta" href="/products/static-eliminator/st-g-series">Explore ST-G ionizing bars &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Film%20Humidity%20and%20Static%20Review">Discuss your film-line observations &rarr;</a></p>
       </div>
     </div>

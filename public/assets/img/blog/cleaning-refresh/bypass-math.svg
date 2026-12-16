@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" role="img" aria-labelledby="title">
+  <title id="title">Illustrative 1% airflow bypass and 99% medium capture</title>
+  <rect width="720" height="340" fill="#f1f6f8"/>
+  <g fill="none" stroke-linejoin="round" stroke-width="6">
+    <path d="M148 165H177V79H515L556 146m-22-8 22 8 3-22" stroke="#bc521c"/>
+    <path d="M148 165H177V253H515L556 185m-22 8 22-8 3 22" stroke="#087b85"/>
+    <path d="M144 165h36" stroke="#243f52"/>
+  </g>
+  <g font-family="Arial,sans-serif" font-size="24" text-anchor="middle" font-weight="700" fill="#13364a">
+    <text x="84" y="134">Inlet</text><text x="84" y="175" font-size="32">10,000</text>
+    <text x="629" y="134">Outlet</text><text x="629" y="175" font-size="34">199</text>
+    <text x="340" y="52" fill="#9a4217">100 bypass the seal</text>
+    <text x="340" y="119">All 100 pass</text>
+    <text x="340" y="199">9,801 captured</text><text x="340" y="230" fill="#016470">99 pass through</text>
+    <text x="340" y="298">9,900 enter the medium</text>
+  </g>
+</svg>

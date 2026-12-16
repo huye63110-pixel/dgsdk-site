@@ -471,3 +471,55 @@ body { margin: 0; }
   .site-header .mega-bar-inner { flex-direction: column; align-items: flex-start; gap: 14px; padding: 16px; }
   .site-header .mega-bar-links { flex-direction: column; gap: 14px; }
 }
+
+/* In-article equipment views and process diagrams. Preserve each image's full frame. */
+article.post .post-body figure.process-photo {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  width: min(100%, 680px);
+  margin: 26px auto;
+  gap: 10px;
+  break-inside: avoid;
+}
+article.post .post-body .process-photo img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 355px;
+  margin-inline: auto;
+  object-fit: contain;
+  border-radius: 6px;
+}
+article.post .post-body .process-photo img[src$=".svg"] {
+  width: 100%;
+  max-height: 408px;
+}
+article.post .post-body .process-photo figcaption {
+  border-inline-start: 3px solid #007bac;
+  padding-inline-start: 13px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #41576a;
+  overflow-wrap: anywhere;
+}
+article.post .post-body a.process-download[download] {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  box-sizing: border-box;
+  gap: 10px;
+  padding: 10px 14px;
+  min-height: 44px;
+  background: #edf7fb;
+  color: #00557e;
+  border: 1px solid #acd3e3;
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.45;
+  text-decoration: none;
+}
+article.post .post-body a.process-download[download]::before { content: "↓"; font-size: 19px; }
+article.post .post-body a.process-download[download]:is(:hover,:focus-visible) { background: #d9f1fa; text-decoration: underline; }

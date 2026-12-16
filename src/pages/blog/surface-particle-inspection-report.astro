@@ -3,9 +3,9 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/surface-particle-inspection-report';
-const title = 'Reading a Surface Particle Inspection Report: Count, Area and Size';
-const seoTitle = 'Surface Particle Inspection Reports: Count, Area & Size';
-const description = 'Read surface particle inspection reports with the right context: count, inspected area, size descriptors, image analysis settings and reporting limits.';
+const title = 'Feret Diameter vs. Equal-Area Diameter for a Fiber';
+const seoTitle = 'Feret Diameter vs. Equal-Area Diameter on Film';
+const description = 'Why can one fiber measure both 40 and 100 µm? See how maximum Feret diameter, projected area and inspection settings affect a film reject decision.';
 const faqItems = [
   {
     q: 'Can I compare particle totals from different inspected areas?',
@@ -13,7 +13,7 @@ const faqItems = [
   },
   {
     q: 'Does a reporting cutoff prove a detection limit?',
-    a: 'No. Ask what the limit means and what evidence supports it; do not assume detection performance.'
+    a: 'No. Ask which features the method can reliably detect on the finish you use.'
   },
   {
     q: 'Does none detected mean a film is free of particles?',
@@ -23,7 +23,7 @@ const faqItems = [
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
-  image="/assets/img/blog/surface-particle-report-v1.jpg">
+  image="/assets/img/blog/line-scenes/surface-particle-inspection-report.jpg">
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
@@ -34,10 +34,10 @@ const faqItems = [
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
-    image: base + '/assets/img/blog/surface-particle-report-v1.jpg',
+    image: base + '/assets/img/blog/line-scenes/surface-particle-inspection-report.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-10-09', dateModified: '2026-10-09', mainEntityOfPage: url
+    datePublished: '2026-10-09', dateModified: '2026-12-17', mainEntityOfPage: url
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -51,23 +51,23 @@ const faqItems = [
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Surface Particle Inspection Reports</div>
         <div class="post-tags"><span class="blog-tag">Surface Cleaning</span><span class="blog-tag">Particle Inspection</span><span class="blog-tag">Report Reading</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">A surface particle report may list a count, an inspected area and a size range. Before using it to discuss film cleaning, check what each field means. A larger total does not automatically mean a higher particle concentration, and a small reported size is not a cleaning-machine capability.</p>
-        <div class="post-info"><span>October 9, 2026</span><span>Shidike Technical Team</span><span>5 min read</span></div>
+        <p class="post-lead">A 50 µm limit can turn one fiber into a dispute between the inspection lab and the laminator operator. Suppose the lab reports 40 µm and the camera reports 100 µm. Both can describe the same outline if one system measures area and the other measures length.</p>
+        <div class="post-info"><span>October 9, 2026</span><span>Updated December 17, 2026</span><span>Shidike Technical Team</span><span>5 min read</span></div>
       </div>
     </header>
 
     <div class="container post-col post-body">
-      <picture class="post-figure">
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/surface-particle-report-v1-mobile.webp" type="image/webp" width="800" height="1400" />
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/surface-particle-report-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
-        <source srcset="/assets/img/blog/surface-particle-report-v1.webp" type="image/webp" />
-        <img src="/assets/img/blog/surface-particle-report-v1.jpg" alt="Arithmetic examples compare 20 counted objects over 2 square centimetres with 50 over 5 square centimetres. Both give 10 objects per square centimetre despite different totals. These are not DGSDK test results." width="1600" height="1000" loading="lazy" decoding="async" />
+      <picture class="post-figure post-scene">
+        <source srcset="/assets/img/blog/line-scenes/surface-particle-inspection-report.webp" type="image/webp" />
+        <img src="/assets/img/blog/line-scenes/surface-particle-inspection-report.jpg" width="1536" height="1024" alt="A long blue fiber lies beside two closely spaced dark grains on lightly textured film." fetchpriority="high" decoding="async" />
       </picture>
-      <p><em>Original arithmetic illustration, not DGSDK test results or a before-and-after cleaning comparison. Equal calculated density does not establish comparable inspection methods or size ranges.</em></p>
+      <p><em>AI illustration. Check whether the report measured the fiber by its longest span or by area, and whether the camera counted the two grains separately.</em></p>
+
 
       <section id="count-and-area">
-        <h2>Keep the inspected area beside the count</h2>
-        <p>For a count per unit area, divide the included count by the area actually inspected. Keep that denominator distinct from the nominal area of a sample sheet or an entire roll.</p>
+        <h2>Why check the inspected area before comparing counts?</h2>
+        <p>Two parts of the report matter when you compare rejects. The inspected area determines the count per square centimeter. The particle size measurement determines which objects meet the cutoff.</p>
+        <p>Start with the camera coverage. Divide the count by the area the camera inspected. Exclude any part of the sheet the camera skipped.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Illustrative arithmetic for particle count per inspected area">
           <table>
             <thead><tr><th scope="col">Arithmetic example</th><th scope="col">Counted objects</th><th scope="col">Inspected area</th><th scope="col">Count per area</th></tr></thead>
@@ -77,53 +77,70 @@ const faqItems = [
             </tbody>
           </table>
         </div>
-        <p>The examples have different totals but equal arithmetic density. They contain no evidence about a cleaner, removal efficiency or which material is more suitable. Comparing actual reports would also require compatible methods and size ranges.</p>
+        <picture class="post-figure">
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/surface-particle-report-v1-mobile.webp" type="image/webp" width="800" height="1400" />
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/surface-particle-report-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
+          <source srcset="/assets/img/blog/surface-particle-report-v1.webp" type="image/webp" />
+          <img src="/assets/img/blog/surface-particle-report-v1.jpg" alt="Arithmetic examples compare 20 counted objects over 2 square centimetres with 50 over 5 square centimetres. Both give 10 objects per square centimetre despite different totals. These are not DGSDK test results." width="1600" height="1000" loading="lazy" decoding="async" />
+        </picture>
+        <p><em>These are two sample reports for an arithmetic exercise. Check the area and size definition before using either result to decide whether a film is ready for lamination.</em></p>
+        <p>Both reports give 10 objects per square centimeter. The higher total reflects a larger area. Now check the locations. A trimmed edge and the centre of the sheet could yield the same density while posing different risks to the laminate.</p>
         <p>Ask which fields were inspected, whether fields overlap, and how excluded regions enter the area calculation. A useful report preserves the count and area alongside the normalized value. Otherwise, the denominator disappears when a single summary number is copied into an email.</p>
       </section>
 
       <section id="size-descriptor">
-        <h2>Read the size descriptor, not just the unit</h2>
-        <p>An area-equivalent diameter describes a circle having the measured object's area. <a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1200-22.pdf" target="_blank" rel="noopener noreferrer">NIST's particle-image analysis study</a> uses this calculation for nanoparticle micrographs on textiles; it does not make an irregular object circular.</p>
-        <p>The <a href="https://imagej.net/ij/docs/guide/146-30.html" target="_blank" rel="noopener noreferrer">ImageJ 1.46r guide</a> describes Feret diameter as a maximum caliper dimension. Its Analyze Particles Size filter uses area, not diameter. Spatial calibration connects image pixels with physical units.</p>
-        <p>Before comparing two size columns, request their definitions and units. Keep the original column labels in your review notes. An unlabeled size range should remain unresolved until the laboratory explains it.</p>
+        <h2>How can the same fiber measure 40 µm and 100 µm?</h2>
+        <p>Imagine a flat, elliptical fiber 100 µm long and 16 µm wide. Its maximum Feret diameter is the longest distance across its outline, here 100 µm. A circle just 40 µm across covers the same area.</p>
+        <p>An area-equivalent diameter describes a circle having the measured object's area. <a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1200-22.pdf" target="_blank" rel="noopener noreferrer">NIST's particle-image analysis study</a> uses this calculation for nanoparticle micrographs on textiles. The calculation preserves projected area while discarding shape.</p>
+        <p>The <a href="https://imagej.net/ij/docs/guide/146-30.html" target="_blank" rel="noopener noreferrer">ImageJ 1.46r guide</a> describes Feret diameter as a maximum caliper dimension. Its Analyze Particles Size filter uses area. Spatial calibration connects image pixels with physical units.</p>
+        <figure class="process-photo">
+          <img src="/assets/img/blog/inspection-refresh/fiber.svg" width="660" height="314" alt="An ellipse 100 micrometres long and 16 micrometres wide has the same area as a circle 40 micrometres across." loading="lazy" decoding="async" />
+          <figcaption>Idealized example. For an ellipse the equal-area diameter is the square root of length times width. Here √(100 × 16) = 40 µm.</figcaption>
+        </figure>
+        <p>At a 50 µm cutoff the fiber counts by maximum Feret diameter and falls below the limit by equal-area diameter. The square-root shortcut above works for an ellipse. For irregular particles, use the measured projected area.</p>
+        <h3>Which size filter did the software apply?</h3>
+        <p>Ask for the outline and the original results row for one disputed fiber. Check whether the software filtered objects by area before exporting the Feret column. If so, an excluded fiber will be missing from that column too.</p>
+        <p>Have both teams measure the same saved outline using the size definition in the customer specification. If the specification says only “50 µm,” agree on the dimension before rerunning the analysis.</p>
       </section>
 
       <section id="object-definition">
-        <h2>Ask how an object entered the result</h2>
-        <p>The NIST study shows that changing the image threshold can change calculated size, and adjoining particles can appear as one object. Its example also excludes objects cut by image edges. These are observations from that imaging workflow, not prescribed settings for industrial film.</p>
+        <h2>Did two touching specks count as one?</h2>
+        <p>The NIST study shows that changing the image threshold can change calculated size, and adjoining particles can appear as one object. Its example also excludes objects cut by image edges. Ask the lab which of those rules it used on your film.</p>
         <p>Where available, review the retained image and object outlines. Ask how merged objects, partial edge objects and manual exclusions were handled.</p>
       </section>
 
       <section id="reporting-limit">
-        <h2>A reporting cutoff is not a validated detection limit</h2>
-        <p>Ask what the report's lower limit means: an output filter, an imaging specification or separately demonstrated detection capability. These are different claims; request the evidence for the stated meaning.</p>
-        <p>Apply the same discipline to “none detected.” Record it with the inspected regions, method and reporting rules. Do not rewrite it as “no particles anywhere on the film.” Missing observations are not positive evidence about uninspected material.</p>
+        <h2>What does “none detected” mean here?</h2>
+        <p>Find out whether the lower limit comes from an output filter, a camera specification or a detection study. Ask for the smallest feature the method reliably finds on this finish. A glossy liner and the matte film beneath it may need different lighting to show the same object.</p>
+        <p>Keep “none detected” tied to the inspected windows, size range and settings. A strip the camera skipped still needs its own check if the rejects come from that edge.</p>
       </section>
 
       <section id="count-and-coverage">
         <h2>Count and area fraction answer different questions</h2>
-        <p>ImageJ documents count and area fraction as distinct outputs. For a thresholded image, area fraction is the percentage of the selected region's pixels meeting the threshold. It is not objects per square centimetre.</p>
-        <p>Keep those headings separate in a comparison sheet. A tally and a coverage percentage cannot substitute for each other; neither alone establishes cleaning efficiency or acceptance for lamination.</p>
+        <p>ImageJ documents count and area fraction as distinct outputs. For a thresholded image, area fraction is the percentage of the selected region's pixels meeting the threshold. It is not objects per square centimeter.</p>
+        <p>Keep those headings separate in a comparison sheet. A few long fibers can cover as much area as many small specks. Ask the customer which type of defect can spoil the laminate.</p>
       </section>
 
       <section id="review-notes">
-        <h2>Turn missing context into questions</h2>
+        <h2>What should you send with a trial request?</h2>
         <p>The public scope of <a href="https://www.iso.org/standard/76889.html" target="_blank" rel="noopener noreferrer">ISO 14644-9:2022</a> concerns surface particle cleanliness assessment in controlled environments. It does not supply process-specific suitability requirements or cleaning procedures. Citing its title is not evidence that a report complies with it.</p>
-        <p>For your next report review, keep these questions with the original document:</p>
+        <p>Use the original report to answer four questions.</p>
         <ul>
           <li>Which material lot, face and locations do the observations represent?</li>
           <li>Are the count, inspected area, units and size descriptor explicit?</li>
           <li>Are object selection, exclusions and the stated lower limit explained?</li>
           <li>Which comparisons remain unsupported, and who can clarify them?</li>
         </ul>
-        <p>These are proposed reading questions, not a test standard. For preparing material, see <a href="/blog/coated-optical-film-cleaning-trial-samples">coated-film cleaning trial samples</a>. For handling history, see <a href="/blog/film-cleanliness-before-lamination">recording stops and transfers before lamination</a>. Keep those records alongside the inspection report rather than inferring a cause from its totals.</p>
+        <h3>If the camera flags fewer panels</h3>
+        <p>For a <a href="/products/cleaning-machine/inspection-cleaner#aoi-trial">Shidike pre-AOI cleaner trial</a>, keep the same automated optical inspection recipe across comparable panel groups. Have a reviewer classify the flagged locations. A lower particle count, fewer false rejects and fewer confirmed product defects are three separate results. A change in camera settings can obscure which one improved.</p>
+        <p>For preparing material, see <a href="/blog/coated-optical-film-cleaning-trial-samples">coated-film cleaning trial samples</a>. For handling history, see <a href="/blog/film-cleanliness-before-lamination">recording stops and transfers before lamination</a>. Keep those records alongside the inspection report rather than inferring a cause from its totals.</p>
       </section>
 
       <section id="faq"><h2>Frequently asked questions</h2><div class="faq-list">{faqItems.map(item => <details class="faq-item"><summary>{item.q}</summary><p>{item.a}</p></details>)}</div></section>
 
       <div class="post-cta">
-        <h2>Discuss your surface-cleaning application</h2>
-        <p>Share the material, process stage and original inspection report, including its method and limitations. Our team can discuss the application and the information needed for an equipment review.</p>
+        <h2>Which particles should a cleaning trial count?</h2>
+        <p>Send the original report and a marked image of the inspection area. Include the film grade, defect size rule and process stage so we can plan a comparable exit check.</p>
         <p><a class="send-cta" href="/products/cleaning-machine">Explore Surface Cleaning Equipment &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Surface%20Particle%20Inspection%20Review">Discuss Your Inspection Report &rarr;</a></p>
       </div>
     </div>

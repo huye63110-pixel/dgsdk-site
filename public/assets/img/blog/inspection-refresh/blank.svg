@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="328" viewBox="0 0 660 328" font-family="Arial,Helvetica,sans-serif">
+<title>A blank that reaches the instrument alone misses two earlier stages</title>
+<defs><linearGradient id="film" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c4e8f0"/><stop offset=".4" stop-color="#f2fbff"/><stop offset=".7" stop-color="#d1eaf4"/><stop offset="1" stop-color="#e4f6f9"/></linearGradient><pattern id="mark" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" stroke="#c05b21" stroke-width="2"/></pattern></defs>
+<rect width="660" height="328" fill="#f6fafc"/>
+<text x="330" y="41" font-size="27" text-anchor="middle" fill="#102f47" font-weight="600">Which steps did the blank cover?</text>
+<text x="290" y="105" font-size="23" text-anchor="middle" fill="#102f47" font-weight="600">Handling</text>
+<text x="429" y="105" font-size="23" text-anchor="middle" fill="#102f47" font-weight="600">Transit</text>
+<text x="568" y="105" font-size="23" text-anchor="middle" fill="#102f47" font-weight="600">Analysis</text>
+<text x="22" y="151" font-size="24" text-anchor="start" fill="#102f47" font-weight="600">Instrument</text>
+<text x="22" y="179" font-size="24" text-anchor="start" fill="#102f47" font-weight="600">blank</text>
+<path d="M290 156H568" fill="none" stroke="#8db0c1" stroke-width="2" stroke-dasharray="5,6"/>
+<circle cx="290" cy="156" r="22" fill="#f6fafc" stroke="#8db0c1" stroke-width="2"/>
+<path d="M280 156h20" fill="none" stroke="#56728b" stroke-width="3" stroke-dasharray=""/>
+<circle cx="429" cy="156" r="22" fill="#f6fafc" stroke="#8db0c1" stroke-width="2"/>
+<path d="M419 156h20" fill="none" stroke="#56728b" stroke-width="3" stroke-dasharray=""/>
+<circle cx="568" cy="156" r="23" fill="#096c73" stroke="none" stroke-width="2"/>
+<path d="M557 157l8 8 15 -17" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray=""/>
+<text x="22" y="242" font-size="24" text-anchor="start" fill="#102f47" font-weight="600">Procedural</text>
+<text x="22" y="270" font-size="24" text-anchor="start" fill="#102f47" font-weight="600">blank</text>
+<path d="M290 247H568" fill="none" stroke="#8db0c1" stroke-width="2" stroke-dasharray="5,6"/>
+<circle cx="290" cy="247" r="23" fill="#096c73" stroke="none" stroke-width="2"/>
+<path d="M279 248l8 8 15 -17" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray=""/>
+<circle cx="429" cy="247" r="23" fill="#096c73" stroke="none" stroke-width="2"/>
+<path d="M418 248l8 8 15 -17" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray=""/>
+<circle cx="568" cy="247" r="23" fill="#096c73" stroke="none" stroke-width="2"/>
+<path d="M557 248l8 8 15 -17" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray=""/>
+<text x="330" y="310" font-size="21" text-anchor="middle" fill="#56728b" font-weight="400">Example for samples sent to a laboratory</text>
+</svg>

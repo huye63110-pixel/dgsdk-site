@@ -3,13 +3,13 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/particle-size-distribution-number-vs-volume';
-const title = 'Particle Size Distribution in Cleaning Trials: Number vs Volume';
-const seoTitle = 'Particle Size Distribution: Number vs Volume';
-const description = 'Review particle size reports for a cleaning trial with an original sphere example, a comparison table and questions to clarify the reporting basis.';
+const title = 'Particle Size Distribution by Count and Volume Explained';
+const seoTitle = 'Particle Size Distribution by Number and Volume';
+const description = 'Can a cleaner leave fewer particles but a larger share of coarse dust? Compare counts and volume fractions, then check which specks can fail a panel.';
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
-  image="/assets/img/blog/particle-size-number-volume-v1.jpg">
+  image="/assets/img/blog/line-scenes/particle-size-distribution-number-vs-volume.jpg">
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
@@ -20,10 +20,10 @@ const description = 'Review particle size reports for a cleaning trial with an o
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
-    image: base + '/assets/img/blog/particle-size-number-volume-v1.jpg',
+    image: base + '/assets/img/blog/line-scenes/particle-size-distribution-number-vs-volume.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-11-07', dateModified: '2026-11-07', mainEntityOfPage: url
+    datePublished: '2026-11-07', dateModified: '2026-12-17', mainEntityOfPage: url
   })} />
 
   <article class="post">
@@ -32,28 +32,36 @@ const description = 'Review particle size reports for a cleaning trial with an o
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Particle Size Distribution</div>
         <div class="post-tags"><span class="blog-tag">Surface Cleaning</span><span class="blog-tag">Particle Size</span><span class="blog-tag">Trial Reports</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">A cleaning-trial discussion includes two summaries of the same particle population: one says the small group is about 89%, the other says 50%. Before treating this as a disagreement, ask what each percentage measures. Our hypothetical example shows the question to resolve.</p>
-        <div class="post-info"><span>November 7, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
+        <p class="post-lead">The camera finds fewer specks after cleaning. Suppose the share of dust volume in the largest size band rose from 50% to 80%. Both results are possible even if the same single large speck remains. Check the raw count in the size range that fails a panel.</p>
+        <div class="post-info"><span>November 7, 2026</span><span>Updated December 17, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
       </div>
     </header>
 
     <div class="container post-col post-body">
-      <picture class="post-figure">
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/particle-size-number-volume-v1-mobile.webp" type="image/webp" width="800" height="1400" />
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/particle-size-number-volume-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
-        <source srcset="/assets/img/blog/particle-size-number-volume-v1.webp" type="image/webp" />
-        <img src="/assets/img/blog/particle-size-number-volume-v1.jpg" alt="Hypothetical spheres: eight with diameter d and one with diameter 2d, compared by number and volume." width="1600" height="1000" loading="lazy" decoding="async" />
+      <picture class="post-figure post-scene">
+        <source srcset="/assets/img/blog/line-scenes/particle-size-distribution-number-vs-volume.webp" type="image/webp" />
+        <img src="/assets/img/blog/line-scenes/particle-size-distribution-number-vs-volume.jpg" width="1536" height="1024" alt="An amber fragment surrounded by much smaller pale specks on a dark panel." fetchpriority="high" decoding="async" />
       </picture>
-      <p><em>Original arithmetic illustration of one unchanged population. These percentages are composition fractions, not cleaning-removal results.</em></p>
+      <p><em>AI illustration. A large fragment counts as one particle. Check the largest size band even when the total count falls.</em></p>
+
 
       <section id="distribution-basis">
-        <h2>Identify what the distribution weighs</h2>
-        <p>The public terminology in <a href="https://www.iso.org/obp/ui?_escaped_fragment_=iso%3Astd%3Aiso%3A19430%3Aed-2%3Av1%3Aen" target="_blank" rel="noopener noreferrer">ISO 19430:2024, clause 3.5</a> describes particle size distribution in terms of particle quantity across sizes. The quantity may be based on number, mass or volume. Here we compare number and volume only.</p>
-        <p>ISO 19430 concerns particle tracking analysis in liquid dispersions. We use its terminology; it is not a dry-film cleaning acceptance standard.</p>
+        <h2>How do you read a particle size distribution chart?</h2>
+        <p>Start with the vertical axis of the particle size analysis report. Does each bar show a count, a percentage of all particles or a percentage of total volume? A chart that adds up to 100% can describe a surface with nine specks or nine thousand.</p>
+        <picture class="post-figure">
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/particle-size-number-volume-v1-mobile.webp" type="image/webp" width="800" height="1400" />
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/particle-size-number-volume-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
+          <source srcset="/assets/img/blog/particle-size-number-volume-v1.webp" type="image/webp" />
+          <img src="/assets/img/blog/particle-size-number-volume-v1.jpg" alt="Hypothetical spheres: eight with diameter d and one with diameter 2d, compared by number and volume." width="1600" height="1000" loading="lazy" decoding="async" />
+        </picture>
+        <p><em>In this example, the same nine spheres appear in both charts. Each chart gives a different weight to the large sphere.</em></p>
+        <p>If the curve rises to 100% and the label says “cumulative undersize,” each point includes the smaller sizes. For example, 80% below one size and 95% below the next puts 15% between those limits. Keep the same basis for both points.</p>
+        <p>The definition in <a href="https://www.iso.org/obp/ui?_escaped_fragment_=iso%3Astd%3Aiso%3A19430%3Aed-2%3Av1%3Aen" target="_blank" rel="noopener noreferrer">ISO 19430:2024, clause 3.5</a> describes particle size distribution in terms of particle quantity across sizes. The quantity may be based on number, mass or volume. Here we compare number and volume only.</p>
+        <p>In a number distribution, each particle contributes equally. In a volume distribution, a particle contributes according to the space it occupies. ISO 19430 addresses liquid dispersions. For dry film, set acceptance criteria with the inspection team.</p>
       </section>
 
       <section id="sphere-example">
-        <h2>Work through one nine-particle population</h2>
+        <h2>Why eight small particles can represent either 89% or 50%</h2>
         <p>Imagine eight spheres with diameter <em>d</em> and one sphere with diameter 2<em>d</em>. Let <em>V</em> be the volume of one small sphere. A sphere's volume is π<em>d</em><sup>3</sup>/6, so the larger sphere has volume 8<em>V</em>. The eight small spheres together also occupy 8<em>V</em>.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Hypothetical particle population fractions by number and volume">
           <table>
@@ -64,25 +72,39 @@ const description = 'Review particle size reports for a cleaning trial with an o
             </tbody>
           </table>
         </div>
-        <p>Nothing has been added, removed or cleaned between the two calculations. Only the weighting changes. The model has no real size unit and does not represent dust sampled from a production line.</p>
+        <p>Eight out of nine particles are small, yet together those eight account for half the volume. Both percentages describe the same imaginary sample before any cleaning.</p>
+        <h3>What happens if the cleaner picks up six small particles?</h3>
+        <p>Two small spheres and the one large sphere remain. Total count falls from nine to three. The large particle still occupies 8<em>V</em> out of a new total of 10<em>V</em>. Its volume share rises from 50% to 80% without a single new large particle.</p>
+        <figure class="process-photo">
+          <img src="/assets/img/blog/cleaning-refresh/particle-shares.svg" width="720" height="340" alt="Two stacked bars show large particle volume share rising from 50% to 80%. The large particle count remains at one as small particle count falls from eight to two." loading="lazy" decoding="async" />
+          <figcaption>Worked example using spheres. Changes in the percentage depend on what remains in the other size bands. Keep the original counts with a normalized chart.</figcaption>
+        </figure>
       </section>
 
       <section id="measurement-method">
-        <h2>Keep the measurement method with the result</h2>
-        <p>In its laser-diffraction discussion, <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication960-1.pdf" target="_blank" rel="noopener noreferrer">NIST's Particle Size Characterization guide (pages 110–111)</a> describes volume-based output and number or surface-area representations derived from it. It also warns that departures from spherical shape can introduce error or bias. This is a method-specific discussion, not a statement that every particle instrument starts with volume.</p>
-        <p>Our exact sphere arithmetic is therefore not a conversion recipe for an irregular-dust report. Ask the laboratory which basis was measured or derived and which assumptions the reported conversion uses.</p>
+        <h2>Can a lab convert a volume curve into a particle count?</h2>
+        <p>In its laser-diffraction discussion, <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication960-1.pdf" target="_blank" rel="noopener noreferrer">NIST's Particle Size Characterization guide (pages 110–111)</a> describes volume-based output and number or surface-area representations derived from it. It also warns that departures from spherical shape can introduce error or bias. The answer depends on the instrument and the model used.</p>
+        <p>A long fiber may cover several pixels across a critical feature while occupying little volume. Ask how the instrument sizes fibers and how it handles particles below its detection limit. A sphere calculation cannot recover those details from a percentage.</p>
       </section>
 
       <section id="proposal-comparison">
-        <h2>Resolve the comparison before reviewing a cleaner</h2>
-        <p>Return to the invented summaries. Label the first “small group: approximately 89% by number” and the second “small group: 50% by volume.” Both now describe our model correctly. Neither is a before-and-after removal percentage.</p>
-        <p>For a real proposal, request the size interval, reporting basis and method beside each percentage. Have the trial team identify which result addresses the agreed cleaning requirement. Do not rank two cleaners from unlike population fractions or silently rename a volume fraction as a particle-count fraction.</p>
-        <p>For the separate questions of inspected surface area and image-size descriptors, see <a href="/blog/surface-particle-inspection-report">reading a surface particle inspection report</a>.</p>
+        <h2>Which particles can still fail a panel after cleaning?</h2>
+        <p>Start with the panel’s acceptance rule. Check whether a reported size band crosses the limit and whether any individual object reaches it.</p>
+        <h3>What if the defect limit falls inside one size band?</h3>
+        <p>Suppose a panel fails if any measured particle is 75 µm or larger. The inspection software groups everything from 50 µm up to 100 µm in one band. It reports three objects in that band and none in larger bands.</p>
+        <p>Those three objects might measure 51, 58 and 63 µm. They could also measure 51, 58 and 94 µm. Under the example rule, only the second panel fails. The chart looks the same in both cases.</p>
+        <p>Ask for the object list or have the lab split that band at 75 µm. Specify which band includes a reading of exactly 75 µm. Keep the instrument’s size definition and measurement precision with the result.</p>
+        <h3>Check the count above the reject limit</h3>
+        <p>Suppose a panel fails if it carries any particle at least 50 µm across. In the example, let the small spheres measure 30 µm and the large one 60 µm. The count at or above the limit stays at one. Both inspections would reject the panel.</p>
+        <p>Compare the same panel areas before and after cleaning. Record the size definition and threshold using the <a href="/blog/surface-particle-inspection-report">surface particle inspection guide</a>. If one size band straddles the limit, ask for the individual measurements.</p>
+        <h3>Separate false alarms from damaged panels</h3>
+        <p>For a <a href="/products/cleaning-machine/inspection-cleaner#aoi-trial">Shidike cleaner trial before automated optical inspection</a>, first check which flags come from loose dust. Keep the camera settings fixed and review the images for permanent scratches and new roller marks. Count each incorrectly rejected panel once, even when the camera finds several spots on it.</p>
+        <p>That gives two useful results for the line team. The particle count tells them which size ranges remain on the surface. The panel tally tells them how often loose debris disrupts the inspection decision.</p>
       </section>
 
       <div class="post-cta">
         <h2>Bring the particle report to your cleaning review</h2>
-        <p>Share the material, process stage and original report headings when discussing a dry-cleaning trial. Our team can review the application and the information needed for equipment selection. This example does not establish removal performance for a Shidike cleaner.</p>
+        <p>Include the chart axis labels, raw counts and inspection area. Point out the size band that triggers a reject so we can match the trial to that limit.</p>
         <p><a class="send-cta" href="/products/cleaning-machine">Explore Cleaning Machines &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Particle%20Size%20Report%20Review">Discuss your cleaning application &rarr;</a></p>
       </div>
     </div>

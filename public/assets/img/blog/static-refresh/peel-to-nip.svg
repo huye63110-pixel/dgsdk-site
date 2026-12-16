@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="760" height="400" viewBox="0 0 760 400" font-family="Arial,Helvetica,sans-serif" role="img" aria-labelledby="label">
+<title id="label">Peel to lamination at two film speeds</title>
+<defs>
+<linearGradient id="metal" x1="0%" x2="80%" y1="0%" y2="100%"><stop stop-color="#a7bbc4"/><stop offset=".47" stop-color="#fcfeff"/><stop offset="1" stop-color="#9db8c6"/></linearGradient>
+<pattern id="paper" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#f5fafb"/><path d="M0 24V0H24" fill="none" stroke="#eaf2f5" stroke-width="1.5"/></pattern>
+</defs>
+<rect x="0" y="0" width="760" height="400" fill="url(#paper)" stroke="none" stroke-width="2" rx="5"/>
+<text x="117" y="49" font-weight="600" text-anchor="middle" font-size="28" fill="#a14b13">Liner lifts</text>
+<text x="639" y="49" font-weight="600" text-anchor="middle" font-size="28" fill="#143344">Lamination</text>
+<circle cx="634" cy="143" r="41" fill="url(#metal)" stroke="#143344" stroke-width="3"/>
+<circle cx="634" cy="143" r="30.34" fill="none" stroke="#8eacb5" stroke-width="3"/>
+<circle cx="634" cy="143" r="10.25" fill="#143344" stroke="none" stroke-width="3"/>
+<circle cx="634" cy="143" r="4.1000000000000005" fill="#e0f1f3" stroke="none" stroke-width="3"/>
+<circle cx="634" cy="237" r="41" fill="url(#metal)" stroke="#143344" stroke-width="3"/>
+<circle cx="634" cy="237" r="30.34" fill="none" stroke="#8eacb5" stroke-width="3"/>
+<circle cx="634" cy="237" r="10.25" fill="#143344" stroke="none" stroke-width="3"/>
+<circle cx="634" cy="237" r="4.1000000000000005" fill="#e0f1f3" stroke="none" stroke-width="3"/>
+<path d="M35 190H726" fill="none" stroke="#006f7b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M35 180H129Q153 180 153 154V77" fill="none" stroke="#a14b13" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="153" cy="190" r="14" fill="#ffffff" stroke="#a14b13" stroke-width="3"/>
+<circle cx="153" cy="190" r="6" fill="#a14b13" stroke="none" stroke-width="3"/>
+<path d="M153 211V314M634 294V314" fill="none" stroke="#648390" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 8"/>
+<path d="M153 304H634M153 295V313M634 295V313" fill="none" stroke="#143344" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="393" y="286" font-weight="600" text-anchor="middle" font-size="28" fill="#143344">600 mm</text>
+<path d="M361 161H480L459 150M480 161L459 172" fill="none" stroke="#006f7b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="22" y="325" width="350" height="58" fill="#143344" stroke="none" stroke-width="2" rx="5"/>
+<text x="197" y="364" font-weight="600" text-anchor="middle" font-size="28" fill="#fff">60 m/min  →  0.60 s</text>
+<rect x="388" y="325" width="350" height="58" fill="#006f7b" stroke="none" stroke-width="2" rx="5"/>
+<text x="563" y="364" font-weight="600" text-anchor="middle" font-size="28" fill="#fff">120 m/min  →  0.30 s</text>
+</svg>

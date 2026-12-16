@@ -3,13 +3,13 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/air-jet-particle-removal-pressure';
-const title = 'Air-Jet Particle Removal: Reviewing Supply Settings and Trial Evidence';
-const seoTitle = 'Air-Jet Particle Removal: Pressure vs Results';
-const description = 'Review an air-jet cleaning proposal with a three-part comparison and a hypothetical purchasing case. Identify the evidence needed for your material.';
+const title = 'Why Does a Film Slitting Machine Leave Dust on One Edge?';
+const seoTitle = 'Why a Film Slitting Machine Leaves Edge Dust';
+const description = 'Trace dust on a film slitting machine from the parent web to rewind. Check adjacent cut edges and compare air jets before changing pressure.';
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
-  image="/assets/img/blog/air-jet-pressure-result-v1.jpg">
+  image="/assets/img/blog/line-scenes/air-jet-particle-removal-pressure.jpg">
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
@@ -20,10 +20,10 @@ const description = 'Review an air-jet cleaning proposal with a three-part compa
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
-    image: base + '/assets/img/blog/air-jet-pressure-result-v1.jpg',
+    image: base + '/assets/img/blog/line-scenes/air-jet-particle-removal-pressure.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-11-02', dateModified: '2026-11-02', mainEntityOfPage: url
+    datePublished: '2026-11-02', dateModified: '2026-12-17', mainEntityOfPage: url
   })} />
 
   <article class="post">
@@ -32,65 +32,82 @@ const description = 'Review an air-jet cleaning proposal with a three-part compa
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Air-Jet Particle Removal</div>
         <div class="post-tags"><span class="blog-tag">Surface Cleaning</span><span class="blog-tag">Air Jets</span><span class="blog-tag">Particle Removal</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">Suppose two cleaning proposals list different air-supply pressures. The larger number is easy to compare, but the buying question concerns particles left on your material. A useful evaluation connects the stated supply condition to the tested surface and the observed cleaning outcome.</p>
-        <div class="post-info"><span>November 2, 2026</span><span>Shidike Technical Team</span><span>4 min read</span></div>
+        <p class="post-lead">One edge of a slit roll carries a line of specks. The center and opposite edge look clean. Before raising the air pressure, compare the two edges that came from the same cut. Find out whether the specks appear at the slit or on the way to rewind.</p>
+        <div class="post-info"><span>November 2, 2026</span><span>Updated December 17, 2026</span><span>Shidike Technical Team</span><span>4 min read</span></div>
       </div>
     </header>
 
     <div class="container post-col post-body">
-      <picture class="post-figure">
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/air-jet-pressure-result-v1-mobile.webp" type="image/webp" width="800" height="1400" />
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/air-jet-pressure-result-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
-        <source srcset="/assets/img/blog/air-jet-pressure-result-v1.webp" type="image/webp" />
-        <img src="/assets/img/blog/air-jet-pressure-result-v1.jpg" alt="Concept illustration separating an air-supply setting, the particle and surface, and an observed cleaning result." width="1600" height="1000" loading="lazy" decoding="async" />
+      <picture class="post-figure post-scene">
+        <source srcset="/assets/img/blog/line-scenes/air-jet-particle-removal-pressure.webp" type="image/webp" />
+        <img src="/assets/img/blog/line-scenes/air-jet-particle-removal-pressure.jpg" width="1536" height="1024" alt="Fine pale strands along the slit edge of clear film under grazing light" fetchpriority="high" decoding="async" />
       </picture>
-      <p><em>Original concept illustration. No operating values, measured removal or recommended setup are shown.</em></p>
+      <p><em>AI illustration. Compare the same lane just after cutting and at rewind under identical lighting.</em></p>
+
 
       <section id="three-comparisons">
-        <h2>Separate the setting, the interaction and the result</h2>
-        <p>First establish what the quoted pressure describes: a supply setting or a measurement, and at which point. Keep that label with the value. When a discussion moves from the supply to the workpiece, the question has changed.</p>
-        <p>The following is an original way to compare proposals, not a test method or an equation for selecting pressure.</p>
+        <h2>Where does dust first appear on the film slitter?</h2>
+        <p>Find the affected roll on the lane diagram for the film slitting machine. Identify its neighbor across the cut. The right edge of one strip and the left edge of the next shared that cut.</p>
+        <p>Use approved samples from the parent web, just after slitting and at rewind. Match the roll position, exposed face and inspection area. Compare each edge with its own lane center.</p>
+        <figure class="process-photo">
+          <img src="/assets/img/blog/cleaning-refresh/slit-edge.svg" width="720" height="340" alt="Illustration with a clean future cut line, dots at the new slit edge, then dots at rewind. The center stays clear." loading="lazy" decoding="async" />
+          <figcaption>Example pattern. Specks first appear at the cut edge. A cleaner placed entirely upstream cannot collect debris created at that cut.</figcaption>
+        </figure>
+        <p><strong>Both fresh edges show specks.</strong> If the parent web was clear at that position, review debris at the cut with the slitting team. <a href="https://meech.com/selecting-the-right-web-cleaner/">Meech’s web cleaner selection guide</a> identifies slitting as a potential source.</p>
+        <p><strong>One strip picks up dust later.</strong> Trace where the two strips diverge. Check which face touches each guide and where the jet directs loose debris. Repeat the comparison on another roll.</p>
+        <h3>Would higher air pressure help?</h3>
+        <p>Ask where the supplier measured pressure and whether air was flowing at the time. A regulator setting tells you little about which edge the jet reaches or where the dust ends up.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Air supply, particle interaction and cleaning outcome comparison">
           <table>
             <thead><tr><th scope="col">Part of the comparison</th><th scope="col">Question it addresses</th><th scope="col">Evidence still needed</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Air-supply pressure</th><td>What setting or reading is being specified, and where?</td><td>The tested jet arrangement and its operating mode.</td></tr>
-              <tr><th scope="row">Particle and surface</th><td>Which particles and exposed surface were evaluated?</td><td>Whether that combination represents the proposed application.</td></tr>
-              <tr><th scope="row">Observed removal</th><td>What did the trial demonstrate on that sample?</td><td>The inspection basis and the requirement used to judge the result.</td></tr>
+              <tr><th scope="row">Air supply</th><td>Where did the team take the reading?</td><td>Label the regulator and nozzle on the air diagram. Record the jet mode.</td></tr>
+              <tr><th scope="row">Surface</th><td>Which film face did the team test?</td><td>Match the coating and particle sizes to the affected roll.</td></tr>
+              <tr><th scope="row">Removal</th><td>Did the edge count fall?</td><td>Compare both edges and the center before and after cleaning.</td></tr>
             </tbody>
           </table>
         </div>
       </section>
 
       <section id="particle-surface-interaction">
-        <h2>The particle and surface belong in the comparison</h2>
-        <p>In a <a href="https://www.jstage.jst.go.jp/article/kakoronbunshu1975/24/1/24_1_86/_article/-char/en" target="_blank" rel="noopener noreferrer">1998 study by Namiki, Otani and Emi</a>, removal of spherical particles from smooth surfaces was related to fluid drag relative to van der Waals adhesion. Extending the comparison to rough surfaces required additional roughness information.</p>
-        <p>That finding concerns the tested particles and surfaces. It does not identify the dominant adhesion mechanism on an unknown production film. For a proposal using a different exposed surface, the useful question is whether the supplied evidence addresses that difference.</p>
+        <h2>Why a smooth test plate can give a misleading answer</h2>
+        <p>A <a href="https://www.jstage.jst.go.jp/article/kakoronbunshu1975/24/1/24_1_86/_article/-char/en" target="_blank" rel="noopener noreferrer">1998 study by Namiki, Otani and Emi</a> compared fluid drag with van der Waals adhesion. This ratio helped explain the removal of spherical particles from smooth surfaces. Rough surfaces required an additional roughness measure.</p>
+        <picture class="post-figure">
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/air-jet-pressure-result-v1-mobile.webp" type="image/webp" width="800" height="1400" />
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/air-jet-pressure-result-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
+          <source srcset="/assets/img/blog/air-jet-pressure-result-v1.webp" type="image/webp" />
+          <img src="/assets/img/blog/air-jet-pressure-result-v1.jpg" alt="Concept illustration separating an air-supply setting, the particle and surface, and an observed cleaning result." width="1600" height="1000" loading="lazy" decoding="async" />
+        </picture>
+        <p><em>Original concept illustration. No operating values, measured removal or recommended setup are shown.</em></p>
+        <p>For a matte coating, ask for the same particle size range on the actual coating. The contact between a particle and a <a href="/blog/surface-roughness-particle-adhesion">textured finish</a> can differ from its contact with a polished plate.</p>
       </section>
 
       <section id="pulsed-jet-example">
-        <h2>One fixed flow descriptor did not fix the outcome</h2>
-        <p>A <a href="https://cris.technion.ac.il/en/publications/experimental-investigation-of-particle-removal-from-surfaces-by-p/" target="_blank" rel="noopener noreferrer">2002 experiment by Ziskind and colleagues</a> held jet velocity fixed while varying pulse frequency. Particle removal rose to a maximum and then declined. This was a particular pulsed-jet experiment; fixed velocity is not the same claim as fixed supply pressure.</p>
-        <p>The study supplies no universal pulse setting for a film line. It gives a concrete reason to identify continuous or pulsed operation when comparing otherwise abbreviated air descriptions.</p>
+        <h2>Does pulsing the jet change particle pickup?</h2>
+        <p>A <a href="https://cris.bgu.ac.il/en/publications/experimental-investigation-of-particle-removal-from-surfaces-by-p-2/" target="_blank" rel="noopener noreferrer">2002 experiment by Ziskind and colleagues</a> held jet velocity fixed while varying pulse frequency. Particle removal rose to a maximum and then declined. A pressure reading alone would leave the jet velocity unknown.</p>
+        <p>Ask for the jet mode, nozzle arrangement, speed of the web and extraction setup used for the quoted result. The study gives no universal pulse setting for production film.</p>
       </section>
 
       <section id="proposal-example">
-        <h2>A hypothetical purchasing comparison</h2>
-        <p>Consider two proposals for a coated-film cleaning task. Proposal A includes a particle-removal result from a smooth, rigid laboratory sample. Proposal B lists a higher supply-pressure setting and describes a pulsed head, but includes no result on the intended coating. These are invented proposal summaries, not supplier claims or DGSDK trial data.</p>
-        <p>A's report is evidence about its tested sample. Before extending it to the film, ask which relevant material and process differences the evaluation addresses. B's setting describes part of the proposed operation; it does not establish a better cleaning outcome.</p>
-        <p>Changing the wording of B to “higher-pressure cleaning” would not close that gap. Equally, A's attached report does not automatically make A the better choice for the coated film. The comparison remains open until there is evidence suitable for the intended task.</p>
-        <p>A useful next request is specific: ask each evaluation team to explain how its proposed demonstration will address the actual exposed surface and the particle problem. Keep an untested coating or an unverified performance claim visible in the decision. Do not assign a preferred pressure from these two summaries.</p>
+        <h2>How to compare two cleaning proposals on one roll</h2>
+        <p>Imagine that one supplier shows a removal test on a smooth plate. Another offers a higher supply pressure and a pulsed head. Neither has tested your coating. Send each supplier a strip from the same roll. Use adjacent strips with comparable starting counts and one inspection plan.</p>
+        <ol>
+          <li><strong>At the inlet</strong>, document the incoming load by lane and size band. Keep the two edges separate.</li>
+          <li><strong>At the exit</strong>, check all three lanes. A lower center count alongside a higher edge count warrants a search for redistribution. Ask how each head captures loosened debris.</li>
+          <li><strong>At rewind</strong>, compare the remaining specks against your limit. Flag any new scuff or wrinkle separately. A good exit count followed by poor rewind results puts the transfer path back in scope.</li>
+        </ol>
+        <p>For one example of a combined approach, <a href="https://meech.com/product/cyclean-non-contact-web-cleaning-system/">Meech describes CyClean</a> with static control, airflow and extraction. Ask how a proposed system balances these functions at your production speed. A pressure comparison alone leaves that question open.</p>
       </section>
 
       <section id="method-selection">
-        <h2>Compare methods around the cleaning requirement</h2>
-        <p>If the unresolved question is the cleaning method itself, begin with our <a href="/guides/what-is-web-cleaning">web-cleaning methods guide</a>. It distinguishes roller contact, brush cleaning and air/extraction approaches. A proposal should identify which process it actually uses before its settings are compared with another design.</p>
-        <p>For reading the trial's inspection evidence, see <a href="/blog/surface-particle-inspection-report">surface particle inspection reports</a>. Keep the material requirement and the evidence supporting the choice together. The laboratory papers discussed here do not establish film compatibility or performance for a Shidike machine.</p>
+        <h2>Can the coated face touch a roller?</h2>
+        <p>If the film supplier permits contact, include a <a href="/products/cleaning-machine/roll-chip-cleaner#film-trials">Shidike film roller trial</a> as a second route for loose particles. Compare edge pickup, finish and tracking using the same inspection plan. For a face that must stay untouched, focus on <a href="/guides/what-is-web-cleaning">air and extraction methods</a>.</p>
+        <p>Include the two edges and center as separate entries in the <a href="/blog/surface-particle-inspection-report">surface particle inspection report</a>. That makes an edge problem visible even when the whole-web average looks acceptable.</p>
       </section>
 
       <div class="post-cta">
         <h2>Discuss the cleaning method for your material</h2>
-        <p>Share the exposed surface, particle problem, current process and available trial evidence. Our team can discuss the application and whether equipment in our cleaning range fits the task.</p>
+        <p>Send an edge photo, the slit width and the location of the first specks. Mark the coated face and any surfaces that must stay clear of rollers.</p>
         <p><a class="send-cta" href="/products/cleaning-machine">Explore Cleaning Equipment &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Air-Jet%20Cleaning%20Review">Discuss your cleaning application &rarr;</a></p>
       </div>
     </div>

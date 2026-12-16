@@ -3,8 +3,9 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/photovoltaic-ionizing-bar-guide';
-const title = 'Testing an Ionizing Bar on PV Glass Before Layup';
-const description = 'Compare the same areas of solar glass at the washer exit and before encapsulant layup. Use paired images to spot new marks and test an ionizing bar.';
+const title = 'Tracing Glass Spots in Solar Panel Manufacturing';
+const seoTitle = title;
+const description = 'Five spots at the washer exit and five at layup can hide new dust. Match solar glass images by position and decide where to test an ionizing bar.';
 
 const faqItems = [
   {
@@ -27,9 +28,9 @@ const faqItems = [
 ---
 
 <Layout
-  title={title + ' | Shidike'}
+  title={seoTitle + ' | Shidike'}
   description={description}
-  image="/assets/img/static-eliminator/st-g-series.jpg"
+  image="/assets/img/blog/line-scenes/photovoltaic-ionizing-bar-guide.jpg"
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org',
@@ -45,7 +46,7 @@ const faqItems = [
     '@type': 'BlogPosting',
     headline: title,
     description: description,
-    image: base + '/assets/img/static-eliminator/st-g-series.jpg',
+    image: base + '/assets/img/blog/line-scenes/photovoltaic-ionizing-bar-guide.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: {
       '@type': 'Organization',
@@ -53,7 +54,7 @@ const faqItems = [
       legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.'
     },
     datePublished: '2026-05-17',
-    dateModified: '2026-12-14',
+    dateModified: '2026-12-17',
     mainEntityOfPage: url
   })} />
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
@@ -78,15 +79,9 @@ const faqItems = [
           <span class="blog-tag">Selection Guide</span>
         </div>
         <h1>{title}</h1>
-        <p class="post-lead">
-          A dark speck turns up under the first sheet of encapsulant. Was it on the glass when it left the
-          washer, or did it appear during transfer? Photograph the same areas of the same sheet at both ends
-          of the conveyor. If fresh spots repeatedly appear on exposed glass, you have a place to test
-          whether an ionizing bar helps.
-        </p>
+        <p class="post-lead">Suppose a sheet of solar glass shows five spots at the washer exit and five just before layup. Could it have picked up dust on the way? Yes. Match spots by location on the same sheet to see which ones appeared during transfer.</p>
         <div class="post-info">
-          <span>May 17, 2026</span>
-          <span>Updated December 14, 2026</span>
+          <span>May 17, 2026</span><span>Updated December 17, 2026</span>
           <span>Shidike Technical Team</span>
           <span>5 min read</span>
         </div>
@@ -94,20 +89,21 @@ const faqItems = [
     </header>
 
     <div class="container post-col post-body">
-      <picture class="post-figure">
-        <source srcset="/assets/img/static-eliminator/st-g-series.webp" type="image/webp" />
-        <img src="/assets/img/static-eliminator/st-g-series.jpg" alt="Shidike ST-G series ionizing bar" width="1180" height="885" decoding="async" />
+      <picture class="post-figure post-scene">
+        <source srcset="/assets/img/blog/line-scenes/photovoltaic-ionizing-bar-guide.webp" type="image/webp" />
+        <img src="/assets/img/blog/line-scenes/photovoltaic-ionizing-bar-guide.jpg" width="1536" height="1024" alt="Vacuum transfer cups hover over clear solar glass resting on white conveyor rollers." fetchpriority="high" decoding="async" />
       </picture>
+      <p><em>AI illustration. Use the same glass corner to locate inspection areas at the washer exit and after transfer.</em></p>
+
 
       <section id="section1">
-        <h2>Inspect the glass while the bonding face is still exposed</h2>
-        <p>
-          In the crystalline silicon module assembly sequence described by the
-          <a href="https://www.energy.gov/cmei/systems/solar-photovoltaic-manufacturing-basics">U.S. Department of Energy</a>,
-          a polymer sheet covers the front glass before the connected cells go down. That first sheet
-          changes what the camera sees. A speck found later could be on the glass, in the film or on
-          another layer. For this trial, take both images before the film touches the glass.
-        </p>
+        <h2>What can spot counts tell you about the glass washer?</h2>
+        <p>In solar panel manufacturing, a comparison between the washer exit and layup can reveal marks picked up during transfer. Both cameras see glass that has already passed through the washer.</p>
+        <p>To evaluate washing, add a view of the incoming solar glass before it gets wet. Compare each marked area with the same dry area at the exit. If a mark survives both stages, check for a scratch or residue before testing static control.</p>
+        <h3>Where can dust reach the bonding face?</h3>
+        <p>The <a href="https://www.energy.gov/cmei/systems/solar-photovoltaic-manufacturing-basics">U.S. Department of Energy</a> illustrates crystalline silicon module assembly. A polymer sheet covers the front glass before cell placement. Photograph the glass at both stations before that sheet touches it. Later images can show specks from several layers.</p>
+        <p>A transfer pad touching and releasing glass can leave a charged patch that attracts airborne particles. <a href="https://www.keyence.com/products/static/industries/glass-and-rubber.jsp">KEYENCE describes charging during glass handling</a>. Trace the pad positions and any periods spent waiting uncovered. Check a field measurement at the suspect location before blaming static.</p>
+        <h3>Pair two views of the same sheet</h3>
         <ol>
           <li>
             <strong>At the washer exit,</strong> capture the dry face that will touch the encapsulant.
@@ -133,11 +129,14 @@ const faqItems = [
       </section>
 
       <section id="section2">
-        <h2>Count the spots that appear during transfer</h2>
+        <h2>How can five spots at each station hide two new marks?</h2>
         <p>
-          Imagine a sheet with five spots at the washer exit and five at layup. The totals look unchanged.
-          When you align the photographs, only three positions match.
+          In this example, only three positions match across the two photographs. Each row of the table covers the same area at both stations.
         </p>
+        <figure class="process-photo">
+          <img src="/assets/img/blog/inspection-refresh/glass.svg" width="660" height="370" alt="Paired glass maps show three matching spots, two seen only at the washer exit and two newly visible before layup." loading="lazy" decoding="async" />
+          <figcaption>Example with equal totals. Align the dark corner marks first. The two orange rings identify positions worth reviewing in the original layup image.</figcaption>
+        </figure>
         <div class="table-wrap" tabindex="0" role="region" aria-label="PV glass spot comparison">
           <table aria-label="Illustrative spot counts from one glass sheet before and after transfer">
             <thead>
@@ -151,35 +150,22 @@ const faqItems = [
             </tbody>
           </table>
         </div>
-        <p>
-          Subtract the three matched spots from the five visible at layup. <strong>Two positions are newly
-          visible</strong>, one in the centre and one on the right. Two earlier spots also disappeared.
-          A particle could have moved, or a change in reflection could have made it easier to see.
-          This example shows why a simple subtraction of station totals can miss a change.
-        </p>
-        <p>
-          If the pattern repeats, inspect the transfer path over those areas. Compare a normal cycle
-          with a recorded queue delay. A repeatable stripe under a handling tool and scattered specks
-          appearing during a long wait call for different checks. See
-          <a href="/blog/particle-contamination-inspections-identity-source">how to investigate the source of visible particles</a>.
-        </p>
+        <p>Of the five spots at layup, three match earlier positions. <strong>Two positions are newly visible</strong>, one in the centre and one on the right. Two earlier spots disappeared. A particle may have shifted or a reflection may have changed.</p>
+        <h3>Follow the two new marks</h3>
+        <p>On the next sheets, note the unload time and the time the encapsulant touches the glass. Keep the pad layout beside the images. Do new marks recur under a particular pad, or do more appear during longer waits?</p>
+        <p>Compare normal cycles with queue delays. If a stripe follows the footprint of a handling tool, inspect that tool. For scattered specks after a long wait, check exposure during the delay. See <a href="/blog/particle-contamination-inspections-identity-source">how to investigate the source of visible particles</a>.</p>
       </section>
 
       <section id="section3">
-        <h2>Test one bar position against the current setup</h2>
-        <p>
-          The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/">EOS/ESD Association</a>
-          describes how a charged surface can attract and hold particles. Check for a repeatable field
-          near the affected area after a transfer pad releases or the glass separates from a conveyor.
-          If you find one, choose a trial position after that separation where ions can reach the exposed
-          face before the next inspection. See <a href="/guides/what-is-an-ionizing-bar">how an ionizing bar works</a>.
-        </p>
-        <p>
-          Run comparable groups of sheets under the approved current setup and the proposed arrangement.
-          Keep the same glass lot, washer settings, handling sequence, conveyor speed and airflow.
-          Log humidity and time spent waiting for layup. Repeat both conditions across the shift so
-          a change in the washer or in queue time is easier to spot.
-        </p>
+        <h2>Would an ionizing bar help before layup?</h2>
+        <p>The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/">EOS/ESD Association</a> explains how charged surfaces attract particles. Measure the field after the pad releases or glass separates from the conveyor. If the field recurs, test a position just after separation where ions can reach the exposed face. See <a href="/guides/what-is-an-ionizing-bar">how an ionizing bar works</a>.</p>
+        <picture class="post-figure">
+          <source srcset="/assets/img/static-eliminator/st-g-series.webp" type="image/webp" />
+          <img loading="lazy" src="/assets/img/static-eliminator/st-g-series.jpg" alt="Shidike ST-G series ionizing bar" width="1180" height="885" decoding="async" />
+        </picture>
+        <p>Compare similar groups of sheets under the current and proposed setups. Match the glass lot, washer settings, handling, conveyor speed and airflow. Log humidity and queue time. Repeat both conditions across the shift to catch drift in the washer or transfer.</p>
+        <h3>Check the retrofit space before ordering</h3>
+        <p>The <a href="/products/static-eliminator/st-g-series">Shidike ST-G</a> generates high voltage inside the bar from a 24 V DC supply. That saves routing an external high-voltage lead. For each candidate, mark power, clearance, service access and active span on the same conveyor drawing. Keep the particle check in the trial.</p>
         <h3>Keep three records for each run</h3>
         <ul>
           <li>
@@ -199,17 +185,11 @@ const faqItems = [
             visible at layup. Keep results from delayed sheets separate.
           </li>
         </ul>
-        <p>
-          If the glass readings fall but the spot counts stay high, look for debris on handling tools,
-          drying marks or airborne sources. If only the centre improves, check the reachable width at
-          both edges and whether a rail blocks the ion path. The
-          <a href="/blog/st-g-ionizing-bar-guide">ST-G selection guide</a> explains which dimensions to
-          request when comparing a bar with the width of a moving sheet.
-        </p>
+        <p>If the field falls but counts stay high, check tools, drying marks and airborne debris. If only the centre improves, check edge coverage and any rail blocking the ion path. Use the <a href="/blog/st-g-ionizing-bar-guide">ST-G selection guide</a> to request dimensions for your glass width.</p>
       </section>
 
       <section id="section4">
-        <h2>Questions from the photovoltaic line</h2>
+        <h2>Questions about solar glass inspection and module yield</h2>
         <div class="faq-list">
           {faqItems.map(item => (
             <details class="faq-item">

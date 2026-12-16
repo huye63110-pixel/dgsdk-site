@@ -3,13 +3,13 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/dust-collector-airflow-operating-point';
-const title = 'Dust Collector Airflow: Read the Installed Operating Point';
-const seoTitle = 'Dust Collector Airflow and Static Pressure';
-const description = 'Read dust-collector airflow with its pressure and operating conditions. Use a conceptual fan/system curve and a blank record for a cleaning-head review.';
+const title = 'How to Read a Fan Curve After Moving a Dust Collector';
+const seoTitle = 'Fan Curve and Dust Collector Static Pressure';
+const description = 'Use the fan curve to review a dust collector after a line move. Compare pressure, branch airflow and filter condition when more dust remains at the brush exit.';
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
-  image="/assets/img/blog/dust-collector-operating-point-card-v1.jpg">
+  image="/assets/img/blog/line-scenes/dust-collector-airflow-operating-point.jpg">
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
@@ -20,10 +20,10 @@ const description = 'Read dust-collector airflow with its pressure and operating
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
-    image: base + '/assets/img/blog/dust-collector-operating-point-card-v1.jpg',
+    image: base + '/assets/img/blog/line-scenes/dust-collector-airflow-operating-point.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-11-16', dateModified: '2026-11-16', mainEntityOfPage: url
+    datePublished: '2026-11-16', dateModified: '2026-12-17', mainEntityOfPage: url
   })} />
 
   <article class="post">
@@ -32,59 +32,78 @@ const description = 'Read dust-collector airflow with its pressure and operating
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Dust Collector Airflow</div>
         <div class="post-tags"><span class="blog-tag">Surface Cleaning</span><span class="blog-tag">Dust Collection</span><span class="blog-tag">Airflow and Pressure</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">A dust collector's airflow figure does not, by itself, establish the flow at an installed cleaning head. Before comparing proposals, identify the pressure, configuration and measurement location behind the number. Then keep the airflow evidence separate from the material-cleaning result.</p>
-        <div class="post-info"><span>November 16, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
+        <p class="post-lead">A circuit board line moves to another bay. The brush cleaner now leaves dust on one side, although the fan setting and catalog rating are unchanged. The new duct route can change how much air reaches each branch. Compare the commissioning readings at the brush head first.</p>
+        <div class="post-info"><span>November 16, 2026</span><span>Updated December 17, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
       </div>
     </header>
     <div class="container post-col post-body">
-      <picture class="post-figure">
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/dust-collector-operating-point-v1-mobile.webp" type="image/webp" width="800" height="1400" />
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/dust-collector-operating-point-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
-        <source srcset="/assets/img/blog/dust-collector-operating-point-v1.webp" type="image/webp" />
-        <img src="/assets/img/blog/dust-collector-operating-point-v1.jpg" alt="Conceptual fan and system curves: higher-resistance system B meets the unchanged fan curve at lower airflow than system A." width="1600" height="1000" loading="lazy" decoding="async" />
+      <picture class="post-figure post-scene">
+        <source srcset="/assets/img/blog/line-scenes/dust-collector-airflow-operating-point.webp" type="image/webp" />
+        <img src="/assets/img/blog/line-scenes/dust-collector-airflow-operating-point.jpg" width="1536" height="1024" alt="A metal duct bends above a circuit board cleaning line and connects to a blue dust collector." fetchpriority="high" decoding="async" />
       </picture>
-      <p><em>Original concept diagram with arbitrary curves, not equipment data. The comparison holds fan speed, air density and fan performance unchanged, using a consistent pressure basis and a stable operating region.</em></p>
+      <p><em>AI illustration. Mark any new bends on the relocation drawing and compare airflow at the same brush head.</em></p>
+
 
       <section id="flow-and-pressure">
-        <h2>Read airflow with its matching pressure</h2>
-        <p><a href="https://www.amca.org/educate/articles-and-technical-papers/amca-inmotion-articles/straightening-out-fan-curves.html" target="_blank" rel="noopener noreferrer">AMCA's guide to fan curves</a> pairs airflow with pressure at a duty point. It also distinguishes static-pressure and total-pressure curves. Keep the stated pressure basis when comparing data.</p>
-        <p>If a quotation gives only a maximum airflow, request its test conditions. Do not assume that an unlabeled value means free-air flow, collector-inlet flow or flow measured at the cleaning head.</p>
+        <h2>Which pressure reading belongs on the fan curve?</h2>
+        <p><a href="https://www.amca.org/educate/articles-and-technical-papers/amca-inmotion-articles/straightening-out-fan-curves.html" target="_blank" rel="noopener noreferrer">AMCA's guide to fan curves</a> pairs airflow with pressure at a duty point. It also distinguishes static-pressure and total-pressure curves. On a typical chart, airflow runs along the horizontal axis and pressure up the vertical axis.</p>
+        <p>If the report says “dust collector static pressure,” ask which test points the engineer used. A pressure drop across the filter describes one component. Ask for the matching fan pressure and airflow before plotting a point on the curve.</p>
+        <p>For example, the <a href="/products/cleaning-machine/non-contact-cleaning-machine">Shidike STMT750 brush and vacuum cleaner</a> lists a separate VJ-2.2HLS collector rated at <strong>2,200 m³/h</strong>. The listing gives no test location or matching pressure. Ask for both before using that figure in a calculation for the brush head.</p>
+        <figure class="process-photo">
+          <img src="/assets/img/cleaning-machine/vacuum-brush-cleaner.webp" width="1311" height="756" alt="STMT750 cleaner with panel conveyors on the left and a separate VJ-2.2HLS dust collector on the right." loading="lazy" decoding="async" />
+          <figcaption>The cleaner and collector are separate units. Ask for a drawing of the duct run between them, including bends, branches and test locations. Confirm which items the quotation includes.</figcaption>
+        </figure>
       </section>
 
       <section id="system-resistance">
-        <h2>Find the intersection, then check the assumptions</h2>
-        <p>The fan operates where its performance curve meets the system curve. In the illustration, B requires more pressure at the same flow than A. Its intersection with the unchanged fan curve is farther left: lower airflow.</p>
-        <p>The <a href="https://www.energy.gov/sites/prod/files/2014/05/f16/fan_sourcebook.pdf" target="_blank" rel="noopener noreferrer">DOE/AMCA fan-system sourcebook</a> explains that ducts, fittings, dampers and filters contribute resistance. An airflow review therefore needs the connected system, not only the fan label.</p>
-        <p>The handbook also describes increasing pressure drop as mesh filters collect particles. This is one reason to record filter condition; it is not a universal rule for every collector. Speed control can change the fan curve, and inlet or outlet arrangements can affect installed fan performance. The simple A-to-B comparison does not predict those changes.</p>
+        <h2>Why can a longer duct route reduce airflow?</h2>
+        <p>Find the intersection of the fan curve and the system curve. Read down to the airflow axis and across to the pressure axis. Together, those values describe the operating point.</p>
+        <picture class="post-figure">
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/dust-collector-operating-point-v1-mobile.webp" type="image/webp" width="800" height="1400" />
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/dust-collector-operating-point-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
+          <source srcset="/assets/img/blog/dust-collector-operating-point-v1.webp" type="image/webp" />
+          <img src="/assets/img/blog/dust-collector-operating-point-v1.jpg" alt="Conceptual fan and system curves: higher-resistance system B meets the unchanged fan curve at lower airflow than system A." width="1600" height="1000" loading="lazy" decoding="async" />
+        </picture>
+        <p><em>Original concept diagram with arbitrary curves, not equipment data. The comparison holds fan speed, air density and fan performance unchanged, using a consistent pressure basis and a stable operating region.</em></p>
+        <p>In the illustration, route B needs more pressure than route A at the same flow. At fixed fan speed, route B meets the curve farther left. The new intersection predicts less airflow.</p>
+        <p>The <a href="https://www.energy.gov/sites/prod/files/2014/05/f16/fan_sourcebook.pdf" target="_blank" rel="noopener noreferrer">DOE/AMCA fan-system sourcebook</a> explains that ducts, fittings, dampers and filters contribute resistance. Mark the parts that changed on the relocation drawing.</p>
+        <p>The handbook describes how mesh filters can develop a larger pressure drop as they collect particles. Record filter condition and fan control mode for each check. If a controller changes speed to maintain flow, the fan curve changes too. The simple A-to-B sketch holds speed constant.</p>
       </section>
 
       <section id="head-and-material">
-        <h2>Separate fan flow, head conditions and material results</h2>
-        <p>A total fan-flow figure should not be relabeled as a measurement at each branch or collection head. The sourcebook discusses how leaks and alternative flow paths can redistribute airflow. Identify the location to which each result belongs.</p>
-        <p>In the distinct context of local exhaust ventilation, the <a href="https://www.osha.gov/otm/section-3-health-hazards/chapter-3" target="_blank" rel="noopener noreferrer">OSHA technical manual, Appendix III:3-4</a>, separates low hood airflow from poor contaminant control despite satisfactory hood airflow. Air movement and effective collection are different questions.</p>
-        <p>For surface cleaning, ask separately what the material trial showed. Neither a fan curve nor an airflow measurement supplies a particle-removal percentage or a cleaned-surface acceptance result. The diagram above specifies no duct size, machine setting or performance guarantee.</p>
+        <h2>Can one branch lose suction while total airflow stays steady?</h2>
+        <p>Imagine two branches carrying 800 m³/h each. Assume equal air density and no leaks. The main duct carries 1,600 m³/h.</p>
+        <p>After relocation, one branch carries 1,100 m³/h and the other carries 500 m³/h. The main duct still reads 1,600 m³/h. The weaker branch has lost 300 m³/h.</p>
+        <p>Ask the commissioning engineer for before-and-after readings on each branch. Label the branches by the area of the head they serve. Compare the weaker branch with the dirty side of the board. Check for leaks or other paths that could divert airflow.</p>
+        <p>The <a href="https://www.osha.gov/otm/section-3-health-hazards/chapter-3" target="_blank" rel="noopener noreferrer">OSHA technical manual, Appendix III:3-4</a>, describes two ventilation faults. Hood airflow may be low, or the hood may miss contaminants even at the intended flow.</p>
+        <h3>What should you check next at the brush head?</h3>
+        <ul>
+          <li><strong>Head flow fell after the move.</strong> Compare the new route, filter condition and control settings against the earlier record with the ventilation specialist.</li>
+          <li><strong>Head flow stayed steady and particles increased.</strong> Compare the incoming dust load, brush contact pattern and board speed. Mark each dirty lane on an exit image.</li>
+          <li><strong>Clean at exit, dirty at inspection.</strong> Follow the board through transfer and handling. Check the <a href="/blog/airborne-particle-count-vs-surface-cleanliness">surface result</a> at both stops before changing the collector.</li>
+        </ul>
       </section>
 
       <section id="review-record">
-        <h2>Keep a short record for the installed configuration</h2>
-        <p><a href="https://www.hse.gov.uk/lev/commissioning.htm" target="_blank" rel="noopener noreferrer">HSE's LEV commissioning guidance</a> connects operating conditions, results at each hood and a schematic with test points. Its scope is exposure control, not a film-cleanliness standard. The blank record below adapts that documentation principle for an equipment discussion; it is not a commissioning certificate.</p>
+        <h2>Compare the collector before and after relocation</h2>
+        <p><a href="https://www.hse.gov.uk/lev/commissioning.htm" target="_blank" rel="noopener noreferrer">HSE's LEV commissioning guidance</a> connects operating conditions, results at each hood and a schematic with test points. Its scope is exposure control. The table uses that documentation approach for comparing cleaning setups. Keep the professional commissioning report separately.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Blank dust-collector airflow review record">
           <table>
-            <thead><tr><th scope="col">Record</th><th scope="col">Information to retain</th><th scope="col">Project entry</th></tr></thead>
+            <thead><tr><th scope="col">Record</th><th scope="col">Information to retain</th><th scope="col">Before move</th><th scope="col">After move</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Supplier data</th><td>Flow and pressure, units, pressure basis, curve revision</td><td>___</td></tr>
-              <tr><th scope="row">Configuration</th><td>Fan speed/control mode, duct and branch drawing, filter condition</td><td>___</td></tr>
-              <tr><th scope="row">Installed result</th><td>Named test point, method, date, operating conditions and result</td><td>___</td></tr>
-              <tr><th scope="row">Material trial</th><td>Separate surface inspection and agreed acceptance criterion</td><td>___</td></tr>
+              <tr><th scope="row">Supplier data</th><td>Flow and pressure, units, pressure basis, curve revision</td><td>___</td><td>___</td></tr>
+              <tr><th scope="row">Configuration</th><td>Fan speed/control mode, duct and branch drawing, filter condition</td><td>___</td><td>___</td></tr>
+              <tr><th scope="row">Installed result</th><td>Named test point, method, date, operating conditions and result</td><td>___</td><td>___</td></tr>
+              <tr><th scope="row">Material trial</th><td>Separate surface inspection and agreed acceptance criterion</td><td>___</td><td>___</td></tr>
             </tbody>
           </table>
         </div>
-        <p>Keep an unresolved entry open. A supplier rating, a design prediction and an installed measurement should remain identifiable in the comparison.</p>
+        <p>Label each entry as a supplier rating, a design estimate or an installed reading. Leave missing measurements blank.</p>
         <p>For the separate supply-side questions, see <a href="/blog/air-jet-particle-removal-pressure">air-jet pressure and particle-removal evidence</a> and <a href="/blog/compressed-air-purity-surface-cleaning">compressed-air purity</a>. Our <a href="/guides/what-is-web-cleaning">web-cleaning guide</a> introduces the broader process choices.</p>
       </section>
       <div class="post-cta">
-        <h2>Bring the collection arrangement into the discussion</h2>
-        <p>Share the material, contamination and proposed cleaning layout with Shidike. Include the collector documentation and connection drawing so the application review starts from the same configuration.</p>
+        <h2>Review a brush and vacuum cleaning layout</h2>
+        <p>Send the collector model, brush head drawing and duct routes before and after relocation. Mark where the team measured flow and where dust remained on the board.</p>
         <p><a class="send-cta" href="/products/cleaning-machine">Explore Cleaning Machines &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Dust%20Collector%20Airflow%20Review">Discuss your cleaning application &rarr;</a></p>
       </div>
     </div>

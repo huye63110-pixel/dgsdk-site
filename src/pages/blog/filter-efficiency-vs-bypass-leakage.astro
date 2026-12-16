@@ -3,13 +3,13 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/filter-efficiency-vs-bypass-leakage';
-const title = 'Filter Efficiency vs Bypass Leakage in a Cleaning System';
-const seoTitle = 'Filter Efficiency vs Bypass Leakage';
-const description = 'Read filter ratings, installed-system leakage evidence and material-cleaning results separately when evaluating extraction for a dry surface-cleaning line.';
+const title = 'Why Can Particle Counts Rise at the Same Filter Efficiency?';
+const seoTitle = 'Filter Efficiency and Filter Bypass After a Change';
+const description = 'Did particle counts rise after a cartridge change? Compare both sides of the filter and check which seals the installed leakage test covered.';
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
-  image="/assets/img/blog/filter-efficiency-bypass-card-v1.jpg">
+  image="/assets/img/blog/line-scenes/filter-efficiency-vs-bypass-leakage.jpg">
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
@@ -20,10 +20,10 @@ const description = 'Read filter ratings, installed-system leakage evidence and 
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
-    image: base + '/assets/img/blog/filter-efficiency-bypass-card-v1.jpg',
+    image: base + '/assets/img/blog/line-scenes/filter-efficiency-vs-bypass-leakage.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-11-22', dateModified: '2026-11-22', mainEntityOfPage: url
+    datePublished: '2026-11-22', dateModified: '2026-12-17', mainEntityOfPage: url
   })} />
 
   <article class="post">
@@ -32,41 +32,60 @@ const description = 'Read filter ratings, installed-system leakage evidence and 
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Filter Efficiency and Bypass</div>
         <div class="post-tags"><span class="blog-tag">Surface Cleaning</span><span class="blog-tag">Dust Collection</span><span class="blog-tag">Filter Bypass</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">A dry-cleaning proposal may mention a high-efficiency filter for its extraction system. Before comparing machines, identify what the claim covers: the filter element, the installed assembly, or the result on the material. Follow the particle path and match each report to the question it actually answers.</p>
-        <div class="post-info"><span>November 22, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
+        <p class="post-lead">The new cartridge carries the same filter efficiency rating as the old one. Why does the outlet counter now show more particles? Compare the inlet readings first. If the incoming load stayed steady, check whether air can pass around the cartridge seal.</p>
+        <div class="post-info"><span>November 22, 2026</span><span>Updated December 17, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
       </div>
     </header>
     <div class="container post-col post-body">
-      <picture class="post-figure">
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/filter-efficiency-bypass-v1-mobile.webp" type="image/webp" width="800" height="1400" />
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/filter-efficiency-bypass-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
-        <source srcset="/assets/img/blog/filter-efficiency-bypass-v1.webp" type="image/webp" />
-        <img src="/assets/img/blog/filter-efficiency-bypass-v1.jpg" alt="Conceptual filter assembly: a blue airflow path crosses the filter medium, while an orange bypass path goes around a seal gap from upstream to downstream." width="1600" height="1000" loading="lazy" decoding="async" />
+      <picture class="post-figure post-scene">
+        <source srcset="/assets/img/blog/line-scenes/filter-efficiency-vs-bypass-leakage.webp" type="image/webp" />
+        <img src="/assets/img/blog/line-scenes/filter-efficiency-vs-bypass-leakage.jpg" width="1536" height="1024" alt="A short section of black gasket lifts away from the metal rim of a pleated filter cartridge." fetchpriority="high" decoding="async" />
       </picture>
-      <p><em>Original concept diagram, not to scale. It shows possible internal flow paths, not a DGSDK machine drawing or measured filtration performance.</em></p>
+      <p><em>AI illustration. Match the installation date to the first rise in downstream counts and request an installed leakage check.</em></p>
+
 
       <section id="particle-paths">
-        <h2>Follow both paths at the filter</h2>
-        <p>Air crossing a seal gap bypasses the filter medium. Increasing media efficiency does not seal that gap. The illustration separates these paths without assigning an efficiency or leakage rate.</p>
+        <h2>How much can filter bypass change the outlet count?</h2>
+        <p>Filter efficiency describes how much of a specified particle load the filter captures under test conditions. Filter bypass lets some air reach the outlet without crossing the medium.</p>
+        <picture class="post-figure">
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/filter-efficiency-bypass-v1-mobile.webp" type="image/webp" width="800" height="1400" />
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/filter-efficiency-bypass-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
+          <source srcset="/assets/img/blog/filter-efficiency-bypass-v1.webp" type="image/webp" />
+          <img src="/assets/img/blog/filter-efficiency-bypass-v1.jpg" alt="Conceptual filter assembly: a blue airflow path crosses the filter medium, while an orange bypass path goes around a seal gap from upstream to downstream." width="1600" height="1000" loading="lazy" decoding="async" />
+        </picture>
+        <p><em>Original concept diagram, not to scale. It shows possible internal flow paths, not a DGSDK machine drawing or measured filtration performance.</em></p>
+        <p>Imagine 10,000 particles of one size, evenly mixed in the air. Suppose 1% of the airflow bypasses the seal and the medium captures 99% of the particles that reach it. For this example, assume no other losses.</p>
+        <figure class="process-photo">
+          <img src="/assets/img/blog/cleaning-refresh/bypass-math.svg" width="720" height="340" alt="Of 10,000 particles, 9,900 enter the medium and 99 pass through it. The other 100 bypass the seal. Total downstream count is 199." loading="lazy" decoding="async" />
+          <figcaption>Idealized calculation. The bypass contributes 100 particles to the downstream count, slightly more than the 99 that pass through the medium.</figcaption>
+        </figure>
+        <p>Of the 9,900 particles that reach the medium, it captures 9,801. The remaining 99 join 100 that passed around the seal. That gives <strong>199 particles downstream</strong>, compared with 100 if all the air had crossed the medium.</p>
+        <p>Overall capture in this example is 9,801 ÷ 10,000 = 98.01%. The small change in capture nearly doubles the outlet count.</p>
+        <p>A higher inlet concentration can also raise the outlet count. Compare the same particle sizes, sample volumes, airflow and test points before and after the change.</p>
       </section>
       <section id="element-report">
-        <h2>Read the filter report as an element report</h2>
+        <h2>Does the filter certificate cover the housing?</h2>
         <p>If a proposal specifies HEPA or another classification, request the named standard, class, filter identification and relevant report. <a href="https://www.iso.org/standard/84367.html" target="_blank" rel="noopener noreferrer">ISO 29463-1:2024</a> describes performance-based classification, assessment, marking and documentation of test results. Its companion <a href="https://www.iso.org/standard/51838.html" target="_blank" rel="noopener noreferrer">ISO 29463-4:2011</a> covers leakage testing of filter elements.</p>
-        <p>Check the test conditions and the object that was tested. Evidence about an element is useful, but it does not automatically describe its eventual installation. A percentage copied into a quotation without the report cannot tell you which mounting arrangement, operating condition or particle test basis it represents.</p>
+        <p>A supplier may also quote filter area or the particle removal rate of the entire cleaner. For instance, the <a href="/products/cleaning-machine/non-contact-cleaning-machine">Shidike STMT750 and VJ-2.2HLS specifications</a> list an 8 m² cartridge area for the collector. That gives the area of media. A filter class or installed leakage rate needs its own report.</p>
       </section>
       <section id="installed-boundary">
-        <h2>Identify the installed test boundary</h2>
-        <p>The <a href="https://www.energy.gov/documents/doe-hdbk-1169-2022pdf" target="_blank" rel="noopener noreferrer">DOE 2022 air-cleaning handbook, sections 4.1.5.3 and 4.1.9.10</a>, distinguishes installed testing of seals, housings and bypass routes from component performance. Its subject is nuclear facilities; its acceptance limits are not general requirements for surface-cleaning equipment.</p>
-        <p>For a proposed installation, ask the responsible engineer which assembly and potential bypass paths the report includes. Retain its method, operating condition, criterion and date. Agree what verification is appropriate after a filter replacement or disturbance. The phrase “leak tested” needs that context.</p>
+        <h2>How to check for a leak after a cartridge change</h2>
+        <p>The <a href="https://www.energy.gov/documents/doe-hdbk-1169-2022pdf" target="_blank" rel="noopener noreferrer">DOE air-cleaning handbook</a> describes testing installed seals, housings and bypass routes in sections 4.1.5.3 and 4.1.9.10. It covers nuclear facilities. For a PCB line, use the criteria agreed for that installation.</p>
+        <ol>
+          <li><strong>Match the cartridge to the event.</strong> Check the element ID, installation time and housing against the first high reading. Verify that the counter sampled the same side of the filter both times.</li>
+          <li><strong>Compare both sides.</strong> Use concentrations in the same units. If the inlet and outlet both doubled, the fraction passing through the assembly stayed the same.</li>
+          <li><strong>Check the scope of the test.</strong> Ask the specialist which cartridge seals and housing joints the installed leakage test covered. Request the locations and operating conditions for any repeat check.</li>
+        </ol>
+        <p>If the outlet fraction rose, a leak is one possibility. An outlet count alone cannot locate a gap. Have the responsible specialist verify the assembly under the approved procedure.</p>
       </section>
       <section id="surface-result">
-        <h2>Keep collection and the cleaned surface separate</h2>
-        <p><a href="https://www.hse.gov.uk/pubns/guidance/g406.pdf" target="_blank" rel="noopener noreferrer">HSE's local-exhaust-ventilation guidance</a> identifies the hood, ducting, air-cleaning device and fan as distinct parts of a connected system. It asks for documentation of the actual layout and operating information. Its purpose is exposure control, not certification of a cleaned film or board.</p>
-        <p>For a surface-cleaning review, this leads to a separate question: what reaches the collection head, and what remains on the material? Filtration evidence alone does not answer either. Keep the installed collection conditions and material trial in separate records, with the material, contamination and surface acceptance method identified.</p>
+        <h2>What if the board is dusty but the outlet count is steady?</h2>
+        <p><a href="https://www.hse.gov.uk/pubns/guidance/g406.pdf" target="_blank" rel="noopener noreferrer">HSE's local-exhaust-ventilation guidance</a> identifies the hood, ducting, air-cleaning device and fan as distinct parts of a connected system. It covers exposure control. Inspect the board itself to find out which particles stayed on the surface.</p>
+        <p>Start at the brush. A particle has to leave the board and reach the extraction head before the filter can capture it. Compare the same lane at the brush inlet and exit. Check the incoming load, brush condition and pickup at the head.</p>
         <p>Use our <a href="/blog/dust-collector-airflow-operating-point">installed airflow and pressure article</a> for the flow question, and the <a href="/blog/surface-particle-inspection-report">surface-particle inspection report guide</a> for the material result. The <a href="/guides/what-is-web-cleaning">web-cleaning guide</a> covers the broader process choices.</p>
       </section>
       <section id="review-record">
-        <h2>Keep four records together</h2>
+        <h2>Which records can explain the change?</h2>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Blank filter and cleaning evidence review record">
           <table>
             <thead><tr><th scope="col">Record</th><th scope="col">Question to resolve</th><th scope="col">Your reference</th></tr></thead>
@@ -78,11 +97,11 @@ const description = 'Read filter ratings, installed-system leakage evidence and 
             </tbody>
           </table>
         </div>
-        <p>This is a proposal-review aid, not a certification form. Leave unsupported fields open and request the missing evidence. A result for one component should remain attached to that component until the wider claim has its own support.</p>
+        <p>Record the last acceptable run and the first affected run. Match them to the cartridge change date. A change that began a week before the replacement deserves a wider investigation.</p>
       </section>
       <div class="post-cta">
-        <h2>Define the cleaning result you need</h2>
-        <p>Share the material, contaminant, line layout and required surface result with Shidike. Include any specified extraction or filtration requirement so the proposed configuration and its supporting documents can be reviewed together.</p>
+        <h2>Review a filter change on your cleaning line</h2>
+        <p>Send the replacement cartridge ID, change date and particle readings on both sides of the filter. Include a board photo if the surface result changed too.</p>
         <p><a class="send-cta" href="/products/cleaning-machine">Explore Cleaning Machines &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Cleaning%20Filtration%20Review">Discuss your cleaning application &rarr;</a></p>
       </div>
     </div>

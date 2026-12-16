@@ -3,9 +3,9 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/surface-resistance-vs-surface-voltage';
-const title = 'Surface Resistance vs Surface Voltage on Film';
-const seoTitle = title;
-const description = 'Read a film test report in ohms, ohms per square and volts. Work through a 100 V example and download a sheet to compare lab results with static on the line.';
+const title = 'Why Film Can Pass a Surface Resistance Test and Still Charge';
+const seoTitle = 'Surface Resistance and Static Meter Readings';
+const description = 'Why does film attract dust at liner release after passing a surface resistance test? Compare a 100 V lab test with a static meter reading after peel.';
 const faqItems = [
   {
     q: 'What is surface resistivity?',
@@ -21,7 +21,7 @@ const faqItems = [
   },
   {
     q: 'Does a small static reading prove that an ionizing bar passed its test?',
-    a: 'A spot reading is not an ionizer qualification report. Preserve the instrument, location and conditions, then use the applicable ionizer evaluation and application criteria to assess performance.'
+    a: 'A spot reading describes one area of the film. Assess the ionizer separately using its offset voltage and decay measurements under the specified test conditions.'
   }
 ];
 const comparisonRows = [
@@ -34,7 +34,7 @@ const comparisonRows = [
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
-  image="/assets/img/blog/surface-resistance-vs-voltage-v1.jpg">
+  image="/assets/img/blog/line-scenes/surface-resistance-vs-surface-voltage.jpg">
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
@@ -45,10 +45,10 @@ const comparisonRows = [
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
-    image: base + '/assets/img/blog/surface-resistance-vs-voltage-v1.jpg',
+    image: base + '/assets/img/blog/line-scenes/surface-resistance-vs-surface-voltage.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-10-08', dateModified: '2026-12-14', mainEntityOfPage: url
+    datePublished: '2026-10-08', dateModified: '2026-12-17', mainEntityOfPage: url
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -62,25 +62,27 @@ const comparisonRows = [
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Surface Resistance vs Surface Voltage</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Film Testing</span><span class="blog-tag">Measurement Basics</span></div>
         <h1>{title}</h1>
-        <p class="post-lead"><strong>Surface resistance</strong> describes how strongly a surface opposes current flowing between two electrodes. <strong>Surface voltage</strong> is the electric potential at the surface relative to a reference. A film can meet a resistance specification and still pick up charge when its liner peels away.</p>
-        <div class="post-info"><span>October 8, 2026</span><span>Updated December 14, 2026</span><span>Shidike Technical Team</span><span>5 min read</span></div>
+        <p class="post-lead">The film passes its surface resistance test, yet dust lands on the exposed face as the liner peels away. Suppose the certificate lists 100 V and a static meter at the laminator shows +600 V. The lab supplied the first voltage to measure resistance. The second describes the film after separation.</p>
+        <div class="post-info"><span>October 8, 2026</span><span>Updated December 17, 2026</span><span>Shidike Technical Team</span><span>5 min read</span></div>
       </div>
     </header>
 
     <div class="container post-col post-body">
-      <p>Reading a certificate? Start with the <a href="#test-voltage">100 V example</a> or <a href="#resistance-report">check the difference between Ω and Ω/□</a>. For a line investigation, use the <a href="#report-comparison">film measurement record</a>.</p>
-      <picture class="post-figure">
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/surface-resistance-vs-voltage-v1-mobile.webp" type="image/webp" width="800" height="1400" />
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/surface-resistance-vs-voltage-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
-        <source srcset="/assets/img/blog/surface-resistance-vs-voltage-v1.webp" type="image/webp" />
-        <img src="/assets/img/blog/surface-resistance-vs-voltage-v1.jpg" alt="Conceptual comparison of a contact-electrode resistance test and a noncontact static observation. The tester supplies a voltage and measures current. The probe observes the film from a specified distance." width="1600" height="1000" loading="lazy" decoding="async" />
+      <picture class="post-figure post-scene">
+        <source srcset="/assets/img/blog/line-scenes/surface-resistance-vs-surface-voltage.webp" type="image/webp" />
+        <img src="/assets/img/blog/line-scenes/surface-resistance-vs-surface-voltage.jpg" width="1536" height="1024" alt="Two cylindrical contact electrodes with red and black test leads rest on a clear film sample." fetchpriority="high" decoding="async" />
       </picture>
-      <p><em>The left and right setups illustrate different measurements. Follow the specified fixture and probe geometry for each instrument.</em></p>
+      <p><em>AI illustration. Record electrode spacing and applied voltage with the resistance result. Measure residual voltage separately after peeling the film.</em></p>
 
+      <p>Reading a certificate? Start with the <a href="#test-voltage">100 V example</a> or <a href="#resistance-report">check the difference between Ω and Ω/□</a>. For a line investigation, use the <a href="#report-comparison">film measurement record</a>.</p>
       <section id="test-voltage">
         <h2>What does 100 V mean on a surface resistance report?</h2>
         <p>Suppose a lab applies 100 V across a pair of surface electrodes and measures 5 nA at the specified reading time. Using the magnitude of the current, the resistance is <strong>R = V / I = 100 V / 0.000000005 A = 20 GΩ</strong>. The 100 V came from the tester.</p>
-        <p>Now suppose a noncontact instrument indicates +600 V just after the film separates from its liner. Comparing 600 with 100 would tell you nothing about compliance. Compare the 20 GΩ result with the material requirement under the same method. Check the +600 V reading against the process requirement at that station. These hypothetical readings illustrate how to read the two reports.</p>
+        <figure class="process-photo">
+          <img src="/assets/img/blog/static-refresh/film-report.svg" alt="Applied voltage of 100 V divided by 5 nA gives 20 GΩ. The separate line reading is +600 V." width="760" height="400" loading="lazy" decoding="async" />
+          <figcaption>Worked example with hypothetical numbers. Enter the 20 GΩ result on the material record and the +600 V observation in the production log.</figcaption>
+        </figure>
+        <p>Now suppose a noncontact instrument shows +600 V after liner release. Compare it with the limit for that same measurement point at the laminator. Compare 20 GΩ with the material specification under the same test method.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Different electrical quantities in film test records">
           <table>
             <thead><tr><th scope="col">Report item</th><th scope="col">Meaning</th></tr></thead>
@@ -96,21 +98,36 @@ const comparisonRows = [
 
       <section id="resistance-report">
         <h2>Surface resistance vs surface resistivity</h2>
+        <p>Start with the electrode sketch. A lab report might show two contacts on one face of a coating. The production team may have tested a roll edge against a metal core. Those tests include different current paths.</p>
+        <h3>Which surfaces did the electrodes touch?</h3>
+        <p>Check the film stack before comparing values. A protective liner left on one sample puts the electrodes against a different material. Mark the exposed face, direction of travel and liner status on the test record.</p>
+        <p>Ask the lab to describe its probe method and how it controlled electrode contact. If repeated readings vary when an electrode is reseated, the lab can investigate contact resistance, surface condition and sample flatness.</p>
+        <p>Keep the original readings and their positions. A new average across several points can hide a narrow edge band that matters at the peel station.</p>
+        <h3>When can two reports use different units?</h3>
         <p>Resistance in ohms (Ω) depends on the electrode arrangement. Surface resistivity accounts for the length and width of the current path. A lab may label it Ω/□ (ohms per square) or simply Ω. The unit alone can leave the quantity ambiguous.</p>
-        <p>For example, the <a href="https://download.tek.com/document/1KW-61175-1_Measuring_Electrical_Resistivity_of_Insulating_Materials_Application_Note_082025.pdf#page=3">Keithley circular electrode example</a> uses the effective perimeter and gap to convert a measured resistance to surface resistivity. If two suppliers both quote 20 GΩ, ask each for the result label, fixture and geometry factor before comparing their films. Applying the factor twice would change a result the lab already converted.</p>
+        <p>The <a href="https://download.tek.com/document/1KW-61175-1_Measuring_Electrical_Resistivity_of_Insulating_Materials_Application_Note_082025.pdf#page=3">Keithley circular electrode example</a> uses effective perimeter and gap to convert resistance to surface resistivity. If two suppliers quote 20 GΩ, ask for the result label, fixture and geometry factor. Check whether the lab already applied the factor.</p>
         <p>For insulating films, <a href="https://store.astm.org/d0257-14r21e01.html">ASTM D257</a> explains how conditioning, humidity, surface contamination, applied voltage and the time before reading can affect the result. For a moderately conductive material, ask the lab which other method fits the application.</p>
       </section>
 
       <section id="static-observation">
-        <h2>How to compare surface voltage readings after a peel</h2>
+        <h2>What does a static meter show after liner release?</h2>
+        <p>As the two faces separate, they can acquire charge. A surface resistance result alone tells you neither how much charge the peel produced nor how quickly it dissipates before lamination.</p>
+        <picture class="post-figure">
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/surface-resistance-vs-voltage-v1-mobile.webp" type="image/webp" width="800" height="1400" />
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/surface-resistance-vs-voltage-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
+          <source srcset="/assets/img/blog/surface-resistance-vs-voltage-v1.webp" type="image/webp" />
+          <img src="/assets/img/blog/surface-resistance-vs-voltage-v1.jpg" alt="Conceptual comparison of a contact-electrode resistance test and a noncontact static observation. The tester supplies a voltage and measures current. The probe observes the film from a specified distance." width="1600" height="1000" loading="lazy" decoding="async" />
+        </picture>
+        <p><em>The left and right setups illustrate different measurements. Follow the specified fixture and probe geometry for each instrument.</em></p>
         <p>Start by checking the display mode. A field meter can estimate potential using an assumed working distance. The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-4-training-and-auditing/">EOS/ESD Association’s instrument guide</a> explains the difference. Record the sign and unit exactly as displayed. Keep a field reading in V/m separate from an indicated potential in V.</p>
-        <p>Imagine the first reading was taken over a grounded roller and the second over a free span. The backing changed, so the readings alone cannot tell you whether the film gained charge. Repeat at a marked position with the same face, backing, probe distance and line speed. See <a href="/blog/static-voltage-capacitance">how geometry affects a voltage reading</a>.</p>
+        <p>A grounded roller and a free span give the film different backing. Repeat at a marked position with the same face, backing, probe gap and line speed. See <a href="/blog/static-voltage-capacitance">how geometry affects a voltage reading</a>.</p>
         <p>A <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=917109">NIST microprobe study</a> found that increasing probe separation enlarged the area sensed in its setup. Use the working distance specified for your own instrument and mark the exact strip of web you measured.</p>
       </section>
 
       <section id="report-comparison">
-        <h2>Film measurement record for the lab and the line</h2>
-        <p><a href="/downloads/film-resistance-and-voltage.csv" download><strong>Download the film measurement record (CSV)</strong></a>. Start a copy for each roll and face. Use the same sample ID in the lab record and the line log. Leave missing conditions marked as unknown.</p>
+        <h2>How to match a resistance certificate to the right roll</h2>
+        <p><a class="process-download" href="/downloads/film-resistance-and-voltage.csv" download><strong>Download the film measurement record (CSV)</strong></a></p>
+        <p>Start a copy for each roll and face. Use the same sample ID in the lab record and the line log. Mark missing conditions as unknown.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Resistance certificate and static observation comparison">
           <table>
             <thead><tr><th scope="col">Read this field</th><th scope="col">Material test record</th><th scope="col">Static observation record</th></tr></thead>
@@ -121,16 +138,27 @@ const comparisonRows = [
       </section>
 
       <section id="ionizer-evaluation">
-        <h2>Keep ionizer evaluation as a separate question</h2>
-        <p>The public scope of <a href="https://webstore.iec.ch/en/publication/68397" target="_blank" rel="noopener noreferrer">IEC 61340-4-7:2025</a> addresses ionizer offset voltage and charge-neutralization decay time under specified conditions, with application-specific qualification and verification. A material certificate or spot reading does not replace that evaluation.</p>
+        <h2>What if the film passes inspection but still attracts dust?</h2>
+        <p>Run a known good roll and the suspect roll on the same laminator. Match the direction of peel, line speed and liner orientation. Confirm that the face tested by the supplier is the one exposed at the nip.</p>
+        <h3>How long does the film travel after the peel?</h3>
+        <p>Measure the path from separation to the probe on the line drawing. For example, a 0.5 m path at 30 m/min gives a one-second delay. At 60 m/min, the same probe sees the film after half a second.</p>
+        <p>Log the distance and speed with each reading. A change in speed also changes the peel conditions. To check how a material loses charge over time, request a separate decay test.</p>
+        <p>If both rolls show a jump after one guide, investigate that station first. If the jump follows one roll, ask the supplier to compare the <a href="/blog/triboelectric-series-plastic-film">coating and liner surfaces</a> for those lots.</p>
+        <h3>How to interpret a bar’s ion balance</h3>
+        <p>If charge persists, compare the current setup with a <a href="/products/static-eliminator/st-g-series">Shidike ST-G bar</a> upstream of the nip. Its ±50 V ion balance applies under the rated conditions. Set a separate limit for film voltage and agree on a defect count per inspected area.</p>
+        <figure class="process-photo">
+          <img src="/assets/img/guides/ionizing-bar-st-g-closeup.webp" alt="A Shidike ionizing bar above film passing through a machine entrance." width="900" height="675" loading="lazy" decoding="async" />
+          <figcaption>Identify the film face that passes under the emitters and the next point where it touches a roller. Repeat the surface check after that contact.</figcaption>
+        </figure>
+        <p><a href="https://webstore.iec.ch/en/publication/68397" target="_blank" rel="noopener noreferrer">IEC 61340-4-7:2025</a> covers ionizer offset voltage and charge decay under specified conditions. Qualification and verification must reflect the application.</p>
         <p>Keep the ionizer's offset result separate from the film's observed voltage. When reviewing equipment reports, use the <a href="/blog/comparing-ionizer-datasheets">ionizer datasheet comparison guide</a> for the test conditions. For a film that stays charged between operations, check <a href="/blog/charge-relaxation-time-ionizer-decay#film-observation">what to request from a materials lab</a>.</p>
       </section>
 
       <section id="faq"><h2>Frequently asked questions</h2><div class="faq-list">{faqItems.map(item => <details class="faq-item"><summary>{item.q}</summary><p>{item.a}</p></details>)}</div></section>
 
       <div class="post-cta">
-        <h2>Discuss the static-control question on your film line</h2>
-        <p>Share the material and process details together with the actual measurement records and instrument information. Our team can discuss the application and the information needed for an equipment review.</p>
+        <h2>Review a film certificate and line reading</h2>
+        <p>Send the film grade and face, resistance report, indicated voltage, probe gap and a picture of the measuring position. Include the distance from the peel to the first defect.</p>
         <p><a class="send-cta" href="/products/static-eliminator">Explore Static Control Equipment &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Film%20Static%20Measurement%20Review#ct-form">Discuss Your Film Measurements &rarr;</a></p>
       </div>
     </div>

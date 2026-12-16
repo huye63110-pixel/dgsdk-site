@@ -1,0 +1,5 @@
+﻿Point ID,Run ID,Date and time,Model,Distance (mm),Lateral position (mm),Fixture or obstruction,Fan setting,Extraction setting,Temperature (C),RH (%),Plate monitor and method,Positive start (V),Positive end (V),Positive decay (s),Negative start (V),Negative end (V),Negative decay (s),Offset (V),Part or film face,Process step,Surface instrument and mode,Probe gap (mm),Signed reading,Units,Acceptance criteria,Outcome,Notes
+Left,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Centre,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Right,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Behind fixture,,,,,,,,,,,,,,,,,,,,,,,,,,,

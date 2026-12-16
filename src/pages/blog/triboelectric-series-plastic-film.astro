@@ -3,13 +3,13 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/triboelectric-series-plastic-film';
-const title = 'Triboelectric Series for Plastic Film: Read the Conditions Behind the Ranking';
-const seoTitle = 'Triboelectric Series for Plastic Film';
-const description = 'Review a triboelectric chart for a proposed film and roller-cover pairing. Use comparison questions and a hypothetical case to prepare an application discussion.';
+const title = 'Can the Triboelectric Series Predict Film Polarity?';
+const seoTitle = 'Triboelectric Series and Film Polarity';
+const description = 'Can the same film switch polarity after a roller change? Identify the two contact surfaces, check the meter setup and compare triboelectric charging.';
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
-  image="/assets/img/blog/triboelectric-material-pair-v1.jpg">
+  image="/assets/img/blog/line-scenes/triboelectric-series-plastic-film.jpg">
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
@@ -20,10 +20,10 @@ const description = 'Review a triboelectric chart for a proposed film and roller
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
-    image: base + '/assets/img/blog/triboelectric-material-pair-v1.jpg',
+    image: base + '/assets/img/blog/line-scenes/triboelectric-series-plastic-film.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-10-27', dateModified: '2026-10-27', mainEntityOfPage: url
+    datePublished: '2026-10-27', dateModified: '2026-12-17', mainEntityOfPage: url
   })} />
 
   <article class="post">
@@ -32,53 +32,67 @@ const description = 'Review a triboelectric chart for a proposed film and roller
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Triboelectric Series for Film</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Material Pairs</span><span class="blog-tag">Triboelectric Series</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">Suppose a buyer finds two material names close together on a triboelectric chart and proposes changing a roller cover. Before treating that change as a solution, establish what the chart compared and which surfaces would actually meet on the line.</p>
-        <div class="post-info"><span>October 27, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
+        <p class="post-lead">Suppose the web reads positive after a guide roller and negative after you replace the cover. Can the same roll of film switch polarity? Yes, changing the surface it touches can change the sign. First check that the probe still faces the same side of the film.</p>
+        <div class="post-info"><span>October 27, 2026</span><span>Updated December 17, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
       </div>
     </header>
 
     <div class="container post-col post-body">
-      <picture class="post-figure">
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/triboelectric-material-pair-v1-mobile.webp" type="image/webp" width="800" height="1400" />
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/triboelectric-material-pair-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
-        <source srcset="/assets/img/blog/triboelectric-material-pair-v1.webp" type="image/webp" />
-        <img src="/assets/img/blog/triboelectric-material-pair-v1.jpg" alt="Concept comparison of reference material names with two actual contact faces and prompts for surface, conditions and history." width="1600" height="1000" loading="lazy" decoding="async" />
+      <picture class="post-figure post-scene">
+        <source srcset="/assets/img/blog/line-scenes/triboelectric-series-plastic-film.webp" type="image/webp" />
+        <img src="/assets/img/blog/line-scenes/triboelectric-series-plastic-film.jpg" width="1536" height="1024" alt="Two tan rollers on a workbench beside a film sample, with a visible grey track on the nearer cover" fetchpriority="high" decoding="async" />
       </picture>
-      <p><em>Original concept illustration. Material names and faces are placeholders; no ranking or test result is shown.</em></p>
+      <p><em>AI illustration. Record visible deposits, cleaning history and cover grade before comparing the charge on the same film.</em></p>
+
 
       <section id="read-the-ranking">
-        <h2>Read the comparison behind the material names</h2>
-        <p>A triboelectric series orders materials by their relative charging tendency after contact and separation. The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/" target="_blank" rel="noopener noreferrer">EOS/ESD Association's introduction to ESD</a> treats these tables as general guidance: charging depends on conditions including contact area, separation speed and environment.</p>
-        <p>Keep the chart's source and explanation together. If it gives only material names and a positive-to-negative arrow, leave unreported conditions marked as unknown. A row in a reference chart is not an application voltage measurement.</p>
+        <h2>What does a triboelectric series tell you about a roller?</h2>
+        <p>A triboelectric series orders materials by their relative charging tendency after contact and separation. The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/" target="_blank" rel="noopener noreferrer">EOS/ESD Association's introduction to ESD</a> treats these tables as general guidance. Charging depends on contact area, separation speed and environment.</p>
+        <p>To estimate the sign of triboelectric charging, find the actual contact faces on the chart. On a chart with positive materials at the top, the higher of the two tends to become positive. If the old cover ranks above the film and the new one below it, the predicted sign reverses.</p>
+        <p><a href="https://meech.com/wp-content/uploads/2020/07/Static_Electricity_Causes_and_Cures.pdf#page=8" target="_blank" rel="noopener noreferrer">Meech’s guide to static electricity</a> uses a coated roller to illustrate separation. A chart alone cannot predict the voltage or guarantee the sign in service.</p>
       </section>
 
       <section id="study-boundary">
-        <h2>Keep a study attached to its specimens</h2>
+        <h2>Why a worn cover can complicate the comparison</h2>
         <p>A <a href="https://www.nature.com/articles/s41586-024-08530-6" target="_blank" rel="noopener noreferrer">2025 Nature study</a> examined nominally identical polydimethylsiloxane (PDMS) specimens. Their charging relationships evolved with repeated contact, and contact history influenced the ordering that emerged. This was a controlled material study, not a comparison of commercial production films.</p>
-        <p>It provides a reason to ask about sample history behind a ranking. It does not assign a polarity to your film or specify how many contacts would change its behaviour.</p>
+        <picture class="post-figure">
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/triboelectric-material-pair-v1-mobile.webp" type="image/webp" width="800" height="1400" />
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/triboelectric-material-pair-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
+          <source srcset="/assets/img/blog/triboelectric-material-pair-v1.webp" type="image/webp" />
+          <img src="/assets/img/blog/triboelectric-material-pair-v1.jpg" alt="Concept comparison of reference material names with two actual contact faces and prompts for surface, conditions and history." width="1600" height="1000" loading="lazy" decoding="async" />
+        </picture>
+        <p><em>A material name on a chart describes a candidate. Match each chart entry to the actual surface on the line.</em></p>
+        <p>A used cover can differ from a new one in deposits, contact history and formulation. Photograph both surfaces and record the last cleaning. If one is dirty, you may be testing the deposit along with the cover grade.</p>
       </section>
 
       <section id="actual-material-pair">
-        <h2>Apply the reference to one proposed pair</h2>
-        <p>Consider this hypothetical purchasing discussion: the film is described as polyester, but the intended contact face has a coating. The proposed roller has a replaceable cover whose grade has not been supplied. A chart naming polyester and a generic rubber has not yet identified this proposed pair.</p>
-        <p>Use these original comparison questions before writing the selection rationale:</p>
+        <h2>Which roller cover should you test on a coating line?</h2>
+        <p>Suppose a roll-to-roll coating process uses a PET web with a primer on one face. If the primer runs against the roller, a chart entry for bare polyester describes the wrong surface. Follow the threading path through every turn and note which face contacts the replacement cover.</p>
+        <figure class="process-photo">
+          <img src="/assets/img/blog/static-refresh/film-contact-faces.svg" alt="A film cross-section shows the exposed coating between the PET base and a replaceable roller cover." width="760" height="400" loading="lazy" decoding="async" />
+          <figcaption>The teal coating meets the tan cover. If the web turns over, a different material pair may contact the next roller.</figcaption>
+        </figure>
+        <h3>Did the sign change at the roller or upstream?</h3>
+        <p>Compare readings just before and after the suspect roller at approved observation points. Match the face, probe distance and backing across runs. Keep the sign of every reading. Averaging positive and negative values can hide swings across a roll.</p>
+        <p>If the sign has already changed upstream, trace the preceding peel or guide. If it changes only after the cover, repeat the comparison on the same lane. Check the spread of the readings against the meter’s uncertainty before calling a small change near zero a reversal.</p>
+        <h3>Three questions for a cover trial</h3>
         <ul>
-          <li><strong>Which two surfaces would meet?</strong> Identify the film's exposed coating and the roller-cover grade. Keep an unknown identity visible instead of substituting the base-film name.</li>
-          <li><strong>What did the reference compare?</strong> Ask whether its material descriptions and stated conditions address those surfaces. Keep differences explicit rather than relabelling the proposed pair as the published one.</li>
-          <li><strong>What decision needs evidence?</strong> State the proposed change and the application result it is intended to improve. Ask the trial team what comparison would support that decision.</li>
+          <li><strong>Which two surfaces would meet?</strong> Identify the film's exposed coating and the roller-cover grade. Ask the supplier which layer the roller actually touches.</li>
+          <li><strong>What did the reference compare?</strong> Ask whether its material descriptions and stated conditions address those surfaces. Mark any mismatches on the trial sheet.</li>
+          <li><strong>What counts as improvement?</strong> Agree on a limit for visible inclusions per coated area and a separate check for roller marks.</li>
         </ul>
-        <p>In this example, the cover remains a candidate for evaluation. The buyer can request its material information and discuss a trial without claiming that a chart has already established its performance. The example supplies no measured result or preferred cover material.</p>
+        <p>For approved trials, match line speed, tension, wrap angle, humidity and film lot. Record polarity and magnitude just after separation at a fixed probe position. Count inclusions over equal coated areas. Repeat the original setup if practical to check for drift.</p>
       </section>
 
       <section id="next-question">
-        <h2>Separate selection from a later investigation</h2>
-        <p>A material-selection question asks whether the proposed pair has suitable supporting evidence. An existing-line problem needs its own observations. For charge observed after an ionizer, our <a href="/blog/static-returns-after-ionization">recurring-static investigation article</a> covers the next contact or separation and measurement context.</p>
-        <p>If the discussion includes an electrical reading, use the original report and its measured quantity. Our <a href="/blog/surface-resistance-vs-surface-voltage">surface resistance and surface voltage guide</a> explains those distinctions. Keep that report alongside the material reference, with a clear statement of what remains unresolved.</p>
+        <h2>What if the reading falls but the defects remain?</h2>
+        <p>Look for shedding, coating residue or incoming particles. A lower reading without a cleaner surface gives little reason to buy another bar. If charge drops at the bar and returns after the new cover, trace the next separation with our <a href="/blog/static-returns-after-ionization">guide to recurring static</a>.</p>
+        <p>For an accessible span after that separation, a <a href="/products/static-eliminator/st-g-series">Shidike ST-G</a> can operate without compressed air. That permits a trial where added airflow might disturb a light web. Compare the same defect count and the same <a href="/blog/surface-resistance-vs-surface-voltage">surface voltage measurement</a> with each approved setup.</p>
       </section>
 
       <div class="post-cta">
         <h2>Discuss the material pair on your line</h2>
-        <p>Share the film face, contacting material, proposed change and available observations. Our team can review the static-control application and discuss what information is needed for equipment selection.</p>
+        <p>Send the coating and roller-cover grades, line speed, wrap angle and a photo of the affected strip. Include the result you need from a change of cover.</p>
         <p><a class="send-cta" href="/products/static-eliminator">Explore Static Control Equipment &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Film%20Material%20Pair%20Review">Discuss your material pair &rarr;</a></p>
       </div>
     </div>

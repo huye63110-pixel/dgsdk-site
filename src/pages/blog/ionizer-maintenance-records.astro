@@ -3,27 +3,27 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/ionizer-maintenance-records';
-const title = 'Ionizer Maintenance Record Template and Verification Checklist';
-const seoTitle = 'Ionizer Maintenance Record Template (CSV)';
-const description = 'Download a blank ionizer maintenance record in CSV format. Link one service visit to the correct test report and flag missing evidence for follow-up.';
+const title = 'How to Verify an ESD Ionizer After Feeder Maintenance';
+const seoTitle = 'ESD Ionizer Maintenance Record and Test Log (CSV)';
+const description = 'Double picks after service? Use this ESD ionizer maintenance log to match the charged plate monitor report to the feeder and check what changed.';
 const faqItems = [
   {
     q: 'Does a completed cleaning entry prove ionizer performance?',
-    a: 'No. It records an action. A performance conclusion needs the relevant result and decision basis.'
+    a: 'No. It records what the technician did. Look for the measured results, test conditions and acceptance criteria that apply to the serviced bar.'
   },
   {
     q: 'What if the verification report is missing?',
-    a: 'Mark the attachment as missing and assign someone to locate or clarify it. Do not invent a result.'
+    a: 'Ask whether anyone ran the test and where the instrument file went. Record whether the test is missing or just the report. Name the person following up.'
   },
   {
     q: 'Can this table replace the approved maintenance documents?',
-    a: 'No. It is a proposed way to link records. Use the applicable maintenance instructions and verification documents for the actual work.'
+    a: 'No. Use the CSV to link a service ticket to test reports and feed counts. Keep the maintenance and verification forms your site requires.'
   }
 ];
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
-  image="/assets/img/blog/ionizer-maintenance-records-v1.jpg">
+  image="/assets/img/blog/line-scenes/ionizer-maintenance-records.jpg">
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
@@ -34,10 +34,10 @@ const faqItems = [
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
-    image: base + '/assets/img/blog/ionizer-maintenance-records-v1.jpg',
+    image: base + '/assets/img/blog/line-scenes/ionizer-maintenance-records.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-10-22', dateModified: '2026-12-14', mainEntityOfPage: url
+    datePublished: '2026-10-22', dateModified: '2026-12-17', mainEntityOfPage: url
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -51,46 +51,69 @@ const faqItems = [
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Ionizer Maintenance Records</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Maintenance Records</span><span class="blog-tag">Verification</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">An ionizing bar was cleaned on Friday. The attached test report is from Tuesday. Which part of the record can you close? Record the cleaning and keep the earlier report as history. Leave the performance review open until the evidence for Friday’s visit is clear.</p>
+        <p class="post-lead">You clean the feeder bar on Friday morning. By the afternoon, the suction cups are lifting two sheets at a time. Tuesday’s test tells you how the bar performed before service. Look for a report taken after the work on that same feeder.</p>
         <p class="record-tools">
           <a href="/downloads/ionizer-maintenance-record.csv" download="ionizer-maintenance-record.csv">Download the blank record (CSV)</a>
           <a href="#maintenance-record">Preview the fields</a>
         </p>
-        <div class="post-info"><span>October 22, 2026</span><span>Updated December 14, 2026</span><span>Shidike Technical Team</span><span>4 min read</span></div>
+        <div class="post-info"><span>October 22, 2026</span><span>Updated December 17, 2026</span><span>Shidike Technical Team</span><span>4 min read</span></div>
       </div>
     </header>
 
     <div class="container post-col post-body">
-      <picture class="post-figure">
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/ionizer-maintenance-records-v1-mobile.webp" type="image/webp" width="800" height="1400" />
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/ionizer-maintenance-records-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
-        <source srcset="/assets/img/blog/ionizer-maintenance-records-v1.webp" type="image/webp" />
-        <img src="/assets/img/blog/ionizer-maintenance-records-v1.jpg" alt="Proposed record structure linking one asset and maintenance event to work and verification records, with a named decision owner. No measured results." width="1600" height="1000" loading="lazy" decoding="async" />
+      <picture class="post-figure post-scene">
+        <source srcset="/assets/img/blog/line-scenes/ionizer-maintenance-records.webp" type="image/webp" />
+        <img src="/assets/img/blog/line-scenes/ionizer-maintenance-records.jpg" width="1536" height="1024" alt="Two sheets lift together beneath the suction cups above a stack of blank paper." fetchpriority="high" decoding="async" />
       </picture>
-      <p><em>Original proposed record structure. The diagram contains no measured results or prescribed service sequence.</em></p>
+      <p><em>AI illustration. Compare double picks before and after service using the same paper and number of feeds.</em></p>
+
+
+      <section id="repeat-feed-fault">
+        <h2>Did the feeder pick two sheets or catch a guide?</h2>
+        <p>Look at the first bad pick after service. Did two sheets leave the pile together? Or did one sheet catch a guide on the way out? Mark the first point where the feed went wrong.</p>
+        <p>Compare the same paper grade at the same speed and pile height. If Friday’s second shift changed stock, check whether the fault followed the new stack.</p>
+        <figure class="process-photo">
+          <img src="/assets/img/static-eliminator/st-g-details.webp" width="1448" height="1086" alt="ST-G component views showing the panel, connections, emitter and mounting bracket" loading="lazy" decoding="async" />
+          <figcaption>Use the asset number and location to identify the bar. Record the panel message exactly and mark any bracket or gap change in the service entry.</figcaption>
+        </figure>
+        <h3>What does the alarm actually cover?</h3>
+        <p>On a <a href="/products/static-eliminator/st-g-series">Shidike ST-G</a>, abnormal discharge triggers an alarm and high-voltage shutdown. <a href="https://meech.com/faq/dc-hyperion/">Meech describes separate cleaning and fault alerts</a> in its Hyperion range. Keep the exact model and message on the ticket. A generic entry such as “red light cleared” loses the distinction.</p>
+        <p>Follow the manufacturer’s instructions and site isolation procedure. After approved checks, repeat the original job under matched conditions.</p>
+        <p>Compare double picks over an equal number of feeds. For example, two doubles in 200 feeds and five in 500 both work out to one in 100. The larger total alone gives no reason to blame the bar.</p>
+        <p>If decay improves and double picks persist, send the feed counts and pick images to the machine team.</p>
+      </section>
 
       <section id="work-and-verification">
-        <h2>A work entry is different from a measurement result</h2>
-        <p>The public scope of <a href="https://webstore.iec.ch/en/publication/68397" target="_blank" rel="noopener noreferrer">IEC 61340-4-7:2025</a> identifies ionizer offset voltage and decay time as measurements made under specified conditions. It also describes application-specific qualification and periodic performance verification. A note saying “cleaned” supplies neither measured result.</p>
+        <h2>Which charged plate monitor report belongs to Friday’s work?</h2>
+        <p>Match the ESD ionizer asset tag to the feeder location and service ticket. Check the measurement time on the charged plate monitor file. A Friday report printed after lunch can still contain readings taken before the cleaning.</p>
+        <picture class="post-figure">
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/ionizer-maintenance-records-v1-mobile.webp" type="image/webp" width="800" height="1400" />
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/ionizer-maintenance-records-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
+          <source srcset="/assets/img/blog/ionizer-maintenance-records-v1.webp" type="image/webp" />
+          <img src="/assets/img/blog/ionizer-maintenance-records-v1.jpg" alt="Proposed record structure linking one asset and maintenance event to work and verification records, with a named decision owner. No measured results." width="1600" height="1000" loading="lazy" decoding="async" />
+        </picture>
+        <p><em>Original proposed record structure. The diagram contains no measured results or prescribed service sequence.</em></p>
+        <p><a href="https://webstore.iec.ch/en/publication/68397" target="_blank" rel="noopener noreferrer">IEC 61340-4-7:2025</a> identifies ionizer offset voltage and decay time as measurements made under specified conditions. It also describes application-specific qualification and periodic performance verification.</p>
         <p>The <a href="https://www.esda.org/store/standards/product/465/ansiesd-sp3-3-2026/" target="_blank" rel="noopener noreferrer">ANSI/ESD SP3.3-2026 listing</a> separately addresses periodic verification of air-ionizer performance. Its public description is not a cleaning instruction or a rule for testing after every service action.</p>
-        <p>For this record review, distinguish what someone observed, what they did and which report supports the later decision. If a check was not performed, say so. If its report cannot be found, record that different gap.</p>
+        <p>For each test point, save the monitor ID, plate position, gap and voltage endpoints. Record positive and negative decay times separately, then add the offset voltage and the site limit.</p>
       </section>
 
       <section id="asset-and-event">
-        <h2>Connect the documents to the same asset and event</h2>
-        <p>Give the record an equipment identifier and installed location, not just the product family. Add the maintenance date, the person who did the work and the instruction reference used. Record actual replacements, adjustments or mounting changes without inferring them from a completed checkbox.</p>
-        <p>A report from another unit, date or configuration needs that difference identified before someone uses it in the review. Keep earlier records as history; do not relabel them as checks of the present arrangement. For interpreting the measurements themselves, use our <a href="/blog/comparing-ionizer-datasheets">ionizer test-condition comparison</a>.</p>
+        <h2>What if the bracket moved?</h2>
+        <p>Check the mounting sketch before comparing readings. If the bracket moved on Friday, label Tuesday’s gap and Friday’s gap separately. A change in decay time could reflect the new test distance.</p>
+        <p>Record the name of the technician, the instruction they followed and what they changed. Include replacement parts and any new settings.</p>
+        <p>Keep reports from other bars or earlier setups under their own asset IDs and dates. For interpreting the measurements themselves, use our <a href="/blog/comparing-ionizer-datasheets">ionizer test-condition comparison</a>.</p>
       </section>
 
       <section id="maintenance-record">
-        <h2>How to use the ionizer maintenance record</h2>
+        <h2>How to fill in the ESD ionizer maintenance log</h2>
         <p>Save one copy of the <a href="/downloads/ionizer-maintenance-record.csv" download>blank CSV template</a> for each service visit. Enter the asset and work order at the top. Fill in the “Your entry” column and duplicate the result and criterion rows for each measurement. Keep the original reports with the file.</p>
-        <p>The table below groups the entries by the questions a reviewer needs to answer. Adapt the template to your site procedures and keep your approved forms in use.</p>
+        <p>Use the table to check that each entry links back to the original ticket or test. Keep your approved maintenance forms in use.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Proposed ionizer maintenance event record">
           <table>
             <thead><tr><th scope="col">Entry</th><th scope="col">Record or attachment</th><th scope="col">Keep explicit</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Condition found</th><td>Observed condition, exact displayed status and any existing report reference.</td><td>What was observed; what was not checked.</td></tr>
+              <tr><th scope="row">Condition found</th><td>Observed condition, exact displayed status and any existing report reference.</td><td>What you observed and which checks remain open.</td></tr>
               <tr><th scope="row">Work performed</th><td>Actual action, instruction reference, person, date and any changed parts or settings.</td><td>Inspection, cleaning and replacement are different actions.</td></tr>
               <tr><th scope="row">Verification evidence</th><td>Report reference, measured quantity, method/setup, result and applicable criterion.</td><td>Attach the report, or mark the evidence unavailable.</td></tr>
               <tr><th scope="row">Review decision</th><td>Responsible person, decision basis and unresolved follow-up.</td><td>Who will resolve each missing item.</td></tr>
@@ -100,22 +123,22 @@ const faqItems = [
       </section>
 
       <section id="incomplete-record">
-        <h2>Example: work complete, attachment unresolved</h2>
-        <p>Consider this hypothetical handover: “Inspection and cleaning recorded; verification report not attached.” Preserve the service entry and ask the named person for the report or clarification. Do not rewrite the note as either “performance passed” or “test failed.” A missing attachment does not tell you which happened.</p>
-        <p>If the report is found, check that its asset and configuration match the event being reviewed. If no check was made, record that and refer the next action to the responsible person. Do not create an earlier reading to make a before-and-after pair look complete.</p>
+        <h2>When the test report is missing</h2>
+        <p>Suppose the service ticket says “bar cleaned” and the report field is blank. Ask the technician whether the check took place. A missing file leaves the result open.</p>
+        <p>If the technician ran the test, ask for the original file. If nobody ran it, enter “not tested” and refer the next action to the responsible person. Leave any missing baseline blank.</p>
       </section>
 
       <section id="review-decision">
-        <h2>Keep the decision and its basis together</h2>
-        <p>Within electronics ESD programs, <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-4-training-and-auditing/" target="_blank" rel="noopener noreferrer">EOS/ESD Association's verification guidance</a> connects assessment to defined requirements, recorded results and corrective action. That context does not establish a universal service interval or acceptance limit for every film line.</p>
-        <p>Use the maintenance instructions and verification requirements applicable to the installation. This proposed table gives no automatic permission to restart production. Where an operating problem continues after service, keep its investigation separate; our <a href="/blog/static-returns-after-ionization">recurring-static observation guide</a> addresses the material and process record.</p>
+        <h2>Who can close the service ticket?</h2>
+        <p>Within electronics ESD programs, <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-4-training-and-auditing/" target="_blank" rel="noopener noreferrer">EOS/ESD Association's verification guidance</a> connects assessment to defined requirements, recorded results and corrective action. Use the service interval and acceptance limits that apply at your station.</p>
+        <p>Record who accepted the result and under which procedure. Follow the site’s restart rules. If sheets still cling, keep the feeder investigation open. Our <a href="/blog/static-returns-after-ionization">recurring-static observation guide</a> addresses the material and process record.</p>
       </section>
 
       <section id="faq"><h2>Frequently asked questions</h2><div class="faq-list">{faqItems.map(item => <details class="faq-item"><summary>{item.q}</summary><p>{item.a}</p></details>)}</div></section>
 
       <div class="post-cta">
-        <h2>Discuss the ionizer application behind the record</h2>
-        <p>Share the model, installed location, work completed and available report references. Our team can discuss the application and identify which equipment information is needed for the review.</p>
+        <h2>Review the bar and feeder setup</h2>
+        <p>Send the bar model, bracket drawing and service date. Include the charged plate report and feed counts for the paper grade that still sticks.</p>
         <p><a class="send-cta" href="/products/static-eliminator">Explore Static Control Equipment &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Ionizer%20Maintenance%20Record%20Review">Discuss your maintenance record &rarr;</a></p>
       </div>
     </div>

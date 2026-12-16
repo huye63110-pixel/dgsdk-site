@@ -1,6 +1,6 @@
 <div class="transit" id="web-travel-time" role="region" aria-labelledby="transit-title">
   <div class="transit-heading">
-    <h2 id="transit-title">Web travel time calculator</h2>
+    <h2 id="transit-title">Web travel time and line speed calculator</h2>
     <button type="button" hidden>Reset example</button>
   </div>
   <p>Measure along the moving film from A to B. Keep that path fixed and compare two constant line speeds.</p>
@@ -14,6 +14,14 @@
     <div class="transit-line"><span>Speed 2</span><div aria-hidden="true"><i></i></div><strong>0.10 s</strong></div>
     <span class="transit-summary">Over 100 mm, doubling the speed from 30 to 60 m/min halves the travel time.</span>
   </div>
+  <div class="inverse-speed">
+    <h3>What speed gives a chosen travel time?</h3>
+    <p>Multiply the path in millimetres by 0.06 and divide by the target time in seconds. For 100 mm in 0.15 s, the line speed is 40 m/min.</p>
+    <div class="speed-target" hidden>
+      <label>Target time (s)<input type="number" value="0.15" min="0" step="any" inputmode="decimal" required /></label>
+      <output aria-live="polite"></output>
+    </div>
+  </div>
   <p class="transit-note">Example inputs only. Travel time describes motion between two points. Verify static control on the material at each speed.</p>
 </div>
 
@@ -22,6 +30,9 @@
   if (root) {
     const fields = root.querySelector<HTMLElement>('.transit-fields')!;
     const inputs = Array.from(fields.querySelectorAll('input'));
+    const target = root.querySelector<HTMLElement>('.speed-target')!;
+    const time = target.querySelector('input')!;
+    const speedResult = target.querySelector('output')!;
     const reset = root.querySelector('button')!;
     const lines = Array.from(root.querySelectorAll<HTMLElement>('.transit-line'));
     const summary = root.querySelector<HTMLElement>('.transit-summary')!;
@@ -36,6 +47,16 @@
         input.setAttribute('aria-invalid', String(!valid));
         return valid ? input.valueAsNumber : NaN;
       });
+      const secondsWanted = time.valueAsNumber;
+      const speed = (distance * 0.06) / secondsWanted;
+      time.setAttribute('aria-invalid', String(!time.validity.valid || !(secondsWanted > 0)));
+      if (Number.isFinite(speed) && speed > 0 && time.validity.valid) {
+        const value = speed < 0.001 || speed >= 1e5
+          ? speed.toExponential(2) : speed.toLocaleString('en-US', { maximumFractionDigits: 4 });
+        speedResult.textContent = 'Line speed for ' + distance + ' mm at this time is ' + value + ' m/min.';
+      } else {
+        speedResult.textContent = 'Enter a positive path length and a positive target time within range.';
+      }
       // Convert millimetres to metres and minutes to seconds.
       const times = [first, second].map(speed => (distance / speed) * 0.06);
       const ok = times.every(t => Number.isFinite(t) && t > 0);
@@ -55,11 +76,12 @@
         : 'At speed 2, the film takes ' + seconds(delta) + (second > first ? ' less' : ' longer') + ' to reach B.';
     }
     fields.addEventListener('input', updateTimes);
+    time.addEventListener('input', updateTimes);
     reset.addEventListener('click', () => {
-      inputs.forEach(input => { input.value = input.defaultValue; });
+      [time, ...inputs].forEach(input => { input.value = input.defaultValue; });
       updateTimes();
     });
-    fields.hidden = reset.hidden = false;
+    fields.hidden = target.hidden = reset.hidden = false;
     updateTimes();
   }
 </script>
@@ -83,6 +105,11 @@
   .transit-line + .transit-line i { background: #85d6ea; width: 50%; }
   .transit-line strong { font-size: 16px; color: #fff; min-width: 8em; text-align: right; }
   .transit-summary { display: block; color: #e3f1fa; line-height: 1.5; }
+  .inverse-speed { margin-block: 20px; }
+  .inverse-speed h3 { font-size: 1.1rem; margin: 0 0 6px; }
+  .speed-target { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 12px; }
+  .speed-target label { flex: 1 0 8em; }
+  .speed-target output { flex: 2 1 14em; line-height: 1.45; font-weight: 600; overflow-wrap: anywhere; }
   .transit .transit-note { font-size: 13px; color: #43576a; }
   @media (max-width: 560px) {
     .transit-fields { grid-template-columns: minmax(0,1fr); gap: 10px; }

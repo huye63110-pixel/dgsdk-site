@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="370" viewBox="0 0 660 370" font-family="Arial,Helvetica,sans-serif">
+<title>Two images of the same photovoltaic glass with five spots in each and three positions shared</title>
+<defs><linearGradient id="film" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c4e8f0"/><stop offset=".4" stop-color="#f2fbff"/><stop offset=".7" stop-color="#d1eaf4"/><stop offset="1" stop-color="#e4f6f9"/></linearGradient><pattern id="mark" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" stroke="#c05b21" stroke-width="2"/></pattern></defs>
+<rect width="660" height="370" fill="#f6fafc"/>
+<text x="330" y="38" font-size="26" text-anchor="middle" fill="#102f47" font-weight="600">Same glass corners aligned</text>
+<text x="169" y="86" font-size="26" text-anchor="middle" fill="#102f47" font-weight="600">Washer exit</text>
+<rect x="20" y="107" width="298" height="167" rx="3" fill="url(#film)" stroke="#8db0c1" stroke-width="2"/>
+<path d="M120 107V274M220 107V274" fill="none" stroke="#56728b" stroke-width="1.8" stroke-dasharray="6,5"/>
+<path d="M54 107H20V141" fill="none" stroke="#12374f" stroke-width="5" stroke-dasharray=""/>
+<circle cx="67" cy="181" r="10" fill="#036375" stroke="none" stroke-width="2"/>
+<circle cx="198" cy="247" r="10" fill="#036375" stroke="none" stroke-width="2"/>
+<circle cx="254" cy="146" r="10" fill="#036375" stroke="none" stroke-width="2"/>
+<path d="M93 235l18 -18m-18 0l18 18M134 182l18 -18m-18 0l18 18" fill="none" stroke="#56728b" stroke-width="4" stroke-dasharray=""/>
+<text x="491" y="86" font-size="26" text-anchor="middle" fill="#102f47" font-weight="600">Before layup</text>
+<rect x="342" y="107" width="298" height="167" rx="3" fill="url(#film)" stroke="#8db0c1" stroke-width="2"/>
+<path d="M442 107V274M542 107V274" fill="none" stroke="#56728b" stroke-width="1.8" stroke-dasharray="6,5"/>
+<path d="M376 107H342V141" fill="none" stroke="#12374f" stroke-width="5" stroke-dasharray=""/>
+<circle cx="389" cy="181" r="10" fill="#036375" stroke="none" stroke-width="2"/>
+<circle cx="520" cy="247" r="10" fill="#036375" stroke="none" stroke-width="2"/>
+<circle cx="576" cy="146" r="10" fill="#036375" stroke="none" stroke-width="2"/>
+<circle cx="490" cy="141" r="12" fill="none" stroke="#ac4513" stroke-width="4"/>
+<circle cx="605" cy="217" r="12" fill="none" stroke="#ac4513" stroke-width="4"/>
+<circle cx="37" cy="317" r="10" fill="#036375" stroke="none" stroke-width="2"/>
+<text x="59" y="325" font-size="23" text-anchor="start" fill="#102f47" font-weight="600">3 matched</text>
+<path d="M220 326l18 -18m-18 0l18 18" fill="none" stroke="#56728b" stroke-width="4" stroke-dasharray=""/>
+<text x="251" y="325" font-size="23" text-anchor="start" fill="#102f47" font-weight="600">2 exit only</text>
+<circle cx="411" cy="317" r="11" fill="none" stroke="#ac4513" stroke-width="4"/>
+<text x="434" y="325" font-size="23" text-anchor="start" fill="#ac4513" font-weight="600">2 newly visible</text>
+</svg>

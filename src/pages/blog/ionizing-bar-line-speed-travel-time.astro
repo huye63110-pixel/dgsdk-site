@@ -5,13 +5,13 @@ import WebTravelTime from '../../components/WebTravelTime.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/ionizing-bar-line-speed-travel-time';
-const title = 'Ionizing Bar Line Speed: Separate Web Width from Travel Time';
-const seoTitle = 'Ionizing Bar Line Speed: Web Width vs Travel Time';
-const description = 'Calculate web travel time at two line speeds. Enter the path length on your film line, compare the results and plan what to check during an ionizing bar trial.';
+const title = 'Line Speed Calculator for Web Travel Time on a Coating Line';
+const seoTitle = 'Line Speed Calculator for Web Travel Time';
+const description = 'Calculate film travel time from line speed and path length, or find speed from elapsed time. Compare two coating runs before you select an ionizing bar.';
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
-  image="/assets/img/blog/web-travel-time-v1.jpg">
+  image="/assets/img/blog/line-scenes/ionizing-bar-line-speed-travel-time.jpg">
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
@@ -22,10 +22,10 @@ const description = 'Calculate web travel time at two line speeds. Enter the pat
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
-    image: base + '/assets/img/blog/web-travel-time-v1.jpg',
+    image: base + '/assets/img/blog/line-scenes/ionizing-bar-line-speed-travel-time.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-11-08', dateModified: '2026-12-14', mainEntityOfPage: url
+    datePublished: '2026-11-08', dateModified: '2026-12-17', mainEntityOfPage: url
   })} />
 
   <article class="post">
@@ -34,11 +34,17 @@ const description = 'Calculate web travel time at two line speeds. Enter the pat
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Ionizing Bar Line Speed</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Ionizing Bars</span><span class="blog-tag">Line Speed</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">At 30 m/min, film travels 100 mm in 0.20 seconds. At 60 m/min it takes 0.10 seconds. To check your line, measure along the web path. The length of an ionizing bar across the web tells you a different dimension.</p>
-        <div class="post-info"><span>November 8, 2026</span><span>Updated December 14, 2026</span><span>Shidike Technical Team</span><span>4 min read</span></div>
+        <p class="post-lead">How much time does the film have between the last guide and the coating head? Over a 100 mm path, a speed increase from 30 to 60 m/min cuts transit time from 0.20 to 0.10 seconds. Use the calculator to check your span before comparing ionizing bars.</p>
+        <div class="post-info"><span>November 8, 2026</span><span>Updated December 17, 2026</span><span>Shidike Technical Team</span><span>4 min read</span></div>
       </div>
     </header>
     <div class="container post-col post-body">
+      <picture class="post-figure post-scene">
+        <source srcset="/assets/img/blog/line-scenes/ionizing-bar-line-speed-travel-time.webp" type="image/webp" />
+        <img src="/assets/img/blog/line-scenes/ionizing-bar-line-speed-travel-time.jpg" width="1536" height="1024" alt="Clear film extending from a polished guide roller to a coating head under a strip of inspection light" fetchpriority="high" decoding="async" />
+      </picture>
+      <p><em>AI illustration. Measure the path along the web from the last guide to the coating head to calculate travel time.</em></p>
+
       <WebTravelTime />
       <picture class="post-figure">
         <source media="(max-width: 600px)" srcset="/assets/img/blog/web-travel-time-v1-mobile.webp" type="image/webp" width="800" height="1400" />
@@ -48,18 +54,33 @@ const description = 'Calculate web travel time at two line speeds. Enter the pat
       </picture>
       <p><em>Original geometric diagram. A and B are reference positions, not measured boundaries of an ionization zone. No installation dimensions or performance results are shown.</em></p>
 
+      <section id="coating-run">
+        <h2>Which distance goes into the line speed calculator?</h2>
+        <p>In a roll to roll coating process, mark two fixed points on the web path. Put A where the film leaves the last guide and B at the coating head infeed.</p>
+        <p>Measure along the path the film follows. Include any wrap around an intervening roller. Use the line drawing or an approved measurement with the line stopped.</p>
+        <figure class="process-photo">
+          <img src="/assets/home/roll-to-roll-line.webp" width="960" height="540" alt="A roll-to-roll machine with a web running between two reels through a central station" loading="lazy" decoding="async" />
+          <figcaption>The width runs across the machine. The length you enter in the calculator follows the moving web between two chosen points. Leave the reel diameter out of that measurement for a straight span.</figcaption>
+        </figure>
+        <h3>Do more specks per minute mean dirtier film?</h3>
+        <p>At a constant width, twice the speed gives you twice the area per minute. For example, film 1 m wide covers 30 m² in a minute at 30 m/min. At 60 m/min it covers 60 m².</p>
+        <p>Suppose the camera sees 15 specks in the slow minute and 30 in the fast one. Both rates equal 0.5 specks per square meter. Keep the detection settings and inspected width the same for both runs.</p>
+        <p>Use the same grade, face, air settings and meter position. Record readings near A and B at each speed.</p>
+        <p>If charge rises only after an intervening roll, check the <a href="/blog/static-returns-after-ionization">new separation point</a>. If readings stay comparable and only the particle count changes, inspect the web before and after the cleaner. Compare equal areas on the same face.</p>
+      </section>
+
       <section id="two-directions">
-        <h2>Keep transverse span separate from travel distance</h2>
-        <p>In this top-view example, the bar crosses the web. Its transverse span is labelled <em>W</em>. A point on the material moves from A to B along a different axis; that path length is <em>L</em>. Dividing <em>W</em> by line speed would time a distance the material point does not travel in this arrangement.</p>
-        <p>For a layout review, mark A and B on the drawing and state why those positions were chosen. Treat them as geometric references unless application evidence establishes something more. A bar drawing alone does not define a sharply bounded treatment footprint on the material.</p>
-        <p>Our <a href="/blog/ionizing-bar-retrofit-planning">ionizing-bar retrofit checklist</a> covers body dimensions, active span and mounting information. Here, the narrower question is how to calculate travel between two stated positions.</p>
+        <h2>Why bar length cannot tell you travel time</h2>
+        <p>On the drawing, the bar spans the width <em>W</em> across the web. A point on the film travels along the length <em>L</em> from A to B. Enter that length in the line speed calculator.</p>
+        <p>Label both points on the layout. The distance between them tells you how far the film travels. The bar drawing alone cannot show where effective ionization begins and ends.</p>
+        <p>Our <a href="/blog/ionizing-bar-retrofit-planning">ionizing-bar retrofit checklist</a> covers body dimensions, active span and mounting information.</p>
       </section>
 
       <section id="travel-time-calculation">
-        <h2>Calculate time with consistent units</h2>
-        <p>For a material point moving at constant positive speed <em>v</em> over path length <em>L</em>:</p>
-        <p class="formula">Travel time: t = L / v</p>
-        <p>Use metres and metres per second to obtain seconds. If speed is reported in metres per minute, divide that speed by 60 first.</p>
+        <h2>How do you calculate transit time from m/min?</h2>
+        <p>For a steady speed <em>v</em> in m/s and path length <em>L</em> in meters, divide the length by the speed.</p>
+        <p class="formula">t = L / v</p>
+        <p>For a speed in meters per minute, divide by 60 to get meters per second.</p>
         <p>For example, a 100 mm path is 0.10 m. At 30 m/min the speed is 0.50 m/s, so the film covers that distance in 0.20 s. These are illustrative values.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Hypothetical constant-speed travel-time calculations">
           <table>
@@ -70,21 +91,25 @@ const description = 'Calculate web travel time at two line speeds. Enter the pat
             </tbody>
           </table>
         </div>
-        <p>The path stays unchanged, so doubling speed halves travel time. Increasing the bar's transverse span does not change either input in this calculation. For accelerating, stopping or reversing motion, a single nominal running speed does not describe the complete A–B transit; use the actual motion history or elapsed travel time.</p>
+        <h3>How do you calculate line speed from elapsed time?</h3>
+        <p>Use the same path length in meters. Divide by the measured transit time in seconds and multiply by 60 to get m/min.</p>
+        <p>For a 0.10 m span crossed in 0.20 s, the speed is 60 × 0.10 ÷ 0.20 = 30 m/min. Use the transit time of the same point on the web between A and B.</p>
+        <p>If the line accelerates, the calculation gives an average over that span. Check the motion record for stops or reversals.</p>
       </section>
 
       <section id="time-and-performance">
-        <h2>Do not turn travel time into a line-speed rating</h2>
-        <p>The calculation describes motion. It does not tell us the charge on the film at B, the ion balance of an ionizer, or how long adequate neutralization takes. Calling the A–B interval “dwell time” does not establish that useful ionization acts uniformly throughout it.</p>
-        <p>The public scope of <a href="https://webstore.iec.ch/en/publication/68397" target="_blank" rel="noopener noreferrer">IEC 61340-4-7:2025</a> separates ionizer measurements under specified conditions from qualification for a user's application. It identifies offset voltage and decay time as distinct measurements. This scope supports checking the actual application; it does not supply a maximum line speed for our example.</p>
-        <p>An independent <a href="https://www.jstage.jst.go.jp/article/indhealth/56/6/56_2018-0047/_article" target="_blank" rel="noopener noreferrer">charged-roll study by Wakatsuki and Sugimoto</a> investigated a passive ionizer with air assistance. The researchers measured charge-elimination current at different roll movement speeds and charge potentials. That apparatus-specific investigation illustrates why a moving-target question needs more evidence than geometry alone; it is not a performance report for a Shidike bar.</p>
-        <p>Do not substitute a catalogue decay time for the calculated travel time and declare a passing speed. For reviewing the conditions behind those laboratory figures, see <a href="/blog/comparing-ionizer-datasheets">comparing ionizer datasheets</a>.</p>
+        <h2>Can an ionizer decay time predict maximum line speed?</h2>
+        <p><a class="process-download" href="/downloads/coater-two-speeds.csv" download>Download a two-speed coating trial sheet (CSV)</a></p>
+        <p>A film point spends 0.10 s on the faster example path. How much charge remains at B? The travel time alone cannot tell you. Check the film there at production speed.</p>
+        <p><a href="https://webstore.iec.ch/en/publication/68397" target="_blank" rel="noopener noreferrer">IEC 61340-4-7:2025</a> separates ionizer measurements under specified conditions from qualification for a user's application. It treats offset voltage and decay time as separate measurements. Neither sets a maximum speed for the coater.</p>
+        <p>An independent <a href="https://www.jstage.jst.go.jp/article/indhealth/56/6/56_2018-0047/_article" target="_blank" rel="noopener noreferrer">charged-roll study by Wakatsuki and Sugimoto</a> investigated a passive ionizer with air assistance. The researchers measured charge-elimination current at different roll movement speeds and charge potentials. Their results describe that test setup. Ask for a trial on your material before drawing conclusions about another bar.</p>
+        <p>Keep the measured web transit time separate from the plate decay time. For the conditions behind those laboratory figures, see <a href="/blog/comparing-ionizer-datasheets">comparing ionizer datasheets</a>.</p>
       </section>
 
       <section id="application-review">
-        <h2>Use the calculation to clarify an equipment request</h2>
+        <h2>What should the supplier know before a coating trial?</h2>
         <p>Mark A and B on the web path. Record the distance, each steady speed and its travel time. On a separate line, give the charged width across the web, the mounting gap and any sideways film movement.</p>
-        <p>For a trial, compare the same film at the two speeds with the measurement positions and instrument geometry fixed. Check the centre and both edges where the next process begins. Record charge readings alongside any picking, sticking or particle defects you observe.</p>
+        <p>For a trial, compare the same film at the two speeds with the measurement positions and instrument geometry fixed. Check the center and both edges where the next process begins. Record charge readings alongside any picking, sticking or particle defects you observe.</p>
       </section>
       <div class="post-cta">
         <h2>Discuss your web path and intended speeds</h2>
