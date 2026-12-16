@@ -3,13 +3,13 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/surface-roughness-particle-adhesion';
-const title = 'How Surface Roughness Affects Particle Adhesion on Film';
-const seoTitle = 'Surface Roughness and Particle Adhesion on Film';
-const description = 'Will textured film be easier to clean? Compare smooth and textured samples using matched particle counts, separate finish checks and a worked example.';
+const title = 'Does Surface Roughness Make Film Harder to Clean?';
+const seoTitle = title;
+const description = 'A matte film shows more specks. Check surface roughness, electrostatic adhesion and camera settings before changing the cleaning roller pressure.';
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
-  image="/assets/img/blog/particle-roughness-contacts-v1.jpg">
+  image="/assets/img/blog/line-scenes/surface-roughness-particle-adhesion.jpg">
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
@@ -20,7 +20,7 @@ const description = 'Will textured film be easier to clean? Compare smooth and t
   })} />
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
-    image: base + '/assets/img/blog/particle-roughness-contacts-v1.jpg',
+    image: base + '/assets/img/blog/line-scenes/surface-roughness-particle-adhesion.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
     datePublished: '2026-11-04', dateModified: '2026-12-14', mainEntityOfPage: url
@@ -32,23 +32,23 @@ const description = 'Will textured film be easier to clean? Compare smooth and t
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Surface Roughness and Particle Adhesion</div>
         <div class="post-tags"><span class="blog-tag">Surface Cleaning</span><span class="blog-tag">Particle Adhesion</span><span class="blog-tag">Surface Texture</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">Switching from glossy to matte film can make a laminator’s incoming inspection look worse overnight. The texture may change how particles adhere, or the camera may be counting the finish itself. Start with a retained strip of each grade, then compare dust pickup and roller marks on matched samples.</p>
+        <p class="post-lead">You switch the laminator from glossy to matte film and the camera flags more specks. Is the new surface harder to clean? It depends on how the dust fits the texture. First inspect a flagged spot under magnification. The camera may be picking up the matte finish itself.</p>
         <div class="post-info"><span>November 4, 2026</span><span>Updated December 14, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
       </div>
     </header>
 
     <div class="container post-col post-body">
-      <picture class="post-figure">
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/particle-roughness-contacts-v1-mobile.webp" type="image/webp" width="800" height="1400" />
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/particle-roughness-contacts-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
-        <source srcset="/assets/img/blog/particle-roughness-contacts-v1.webp" type="image/webp" />
-        <img src="/assets/img/blog/particle-roughness-contacts-v1.jpg" alt="Cross sections show a particle resting on one surface peak and a particle touching several peaks." width="1600" height="1000" loading="lazy" decoding="async" />
+      <picture class="post-figure post-scene">
+        <source srcset="/assets/img/blog/line-scenes/surface-roughness-particle-adhesion.webp" type="image/webp" />
+        <img src="/assets/img/blog/line-scenes/surface-roughness-particle-adhesion.jpg" width="1536" height="1024" alt="A narrow light reflection crosses a glossy black strip beside a finely textured matte strip with scattered specks." fetchpriority="high" decoding="async" />
       </picture>
-      <p><em>The sketch shows two possible contact patterns. The number of contact points alone cannot predict the force needed to remove a particle.</em></p>
+      <p><em>AI illustration. Compare each finish with a clean sample of the same material under identical lighting and magnification.</em></p>
+
 
       <section id="material-review-example">
-        <h2>How to compare smooth and textured film samples</h2>
-        <p>Keep an unprocessed strip of each grade. Under production lighting, locate a flagged spot relative to the sample edge. Check it under magnification. If the camera flags the finish itself, validate the inspection method on both grades before comparing counts.</p>
+        <h2>Is the camera seeing loose dust or the film texture?</h2>
+        <p>Use the machine direction and distance from the edge to find the same spot on a retained sample. Compare it with the surrounding pattern and a reference strip of the same grade. If the inspection flags the texture itself, check the camera setup on both grades before comparing counts.</p>
+        <h3>Compare the two finishes without damaging either one</h3>
         <p>Agree on two limits before the run. Which particle sizes and counts would reject a laminate? Which changes to the gloss, haze or surface pattern would reject it even if no loose dust remained?</p>
         <ol>
           <li><strong>Identify the exposed face.</strong> Record the coating, liner and lot for each sample. If the coating also changes, the trial compares two finished materials. You cannot attribute the difference to roughness alone. Use the <a href="/blog/coated-optical-film-cleaning-trial-samples">coated film sample checklist</a> to label the faces.</li>
@@ -73,15 +73,25 @@ const description = 'Will textured film be easier to clean? Compare smooth and t
       <section id="local-contacts">
         <h2>Why particle size matters alongside surface roughness</h2>
         <p>A tiny surface peak is called an asperity. A particle may rest on one peak or span several. Ask for the shape and spacing of the peaks as well as the roughness value. Compare that spacing with the sizes of particles that cause lamination defects.</p>
+        <picture class="post-figure">
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/particle-roughness-contacts-v1-mobile.webp" type="image/webp" width="800" height="1400" />
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/particle-roughness-contacts-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
+          <source srcset="/assets/img/blog/particle-roughness-contacts-v1.webp" type="image/webp" />
+          <img src="/assets/img/blog/particle-roughness-contacts-v1.jpg" alt="Cross sections show a particle resting on one surface peak and a particle touching several peaks." width="1600" height="1000" loading="lazy" decoding="async" />
+        </picture>
+        <p><em>The sketch shows two possible contact patterns. The number of contact points alone cannot predict the force needed to remove a particle.</em></p>
         <p>A <a href="https://www.teknek.com/media/1k0h1wea/coating.pdf#page=3">technical article on film contact cleaning hosted by Teknek</a> discusses how particle size and roughness interact. The roller also touches the film. Check the surface for gloss changes under the lighting used for customer approval.</p>
       </section>
 
       <section id="two-research-findings">
-        <h2>What two adhesion studies can tell you</h2>
+        <h2>Can the same texture weaken or strengthen adhesion?</h2>
         <p>Both studies used atomic force microscopy to measure the force needed to pull contacting surfaces apart. The specimens and comparisons differed.</p>
         <p><a href="https://pubs.acs.org/doi/10.1021/la0259196" target="_blank" rel="noopener noreferrer">Jones and colleagues (2002)</a> studied glass and silicon surfaces. On hydrophilic surfaces, the glass microspheres showed less pull-off force than idealized contact models predicted. The authors attributed the gap to roughness and contact at asperities.</p>
         <p><a href="https://digitalcommons.mtu.edu/michigantech-p/12726/" target="_blank" rel="noopener noreferrer">Tormoen and colleagues (2005)</a> studied glass microspheres on a deliberately patterned surface. When the particles and surface features were similar in size, several points of contact could increase adhesion.</p>
         <p>These laboratory results suggest a practical trial question. Do the differences between finishes cluster in a particular size band? Report separate counts in that band. The studies give no roughness limit for production film.</p>
+        <h3>Could electrostatic adhesion explain dust after cleaning?</h3>
+        <p>The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/">EOS/ESD Association</a> explains how charged surfaces can attract and hold particles. Check the cleaner exit and the laminator inlet separately. Did a speck survive the cleaning pass, or did it first appear after the next guide?</p>
+        <p>If the exit looks clean, compare the same lane before and after that guide. Match the probe gap and backing for any field readings. Check the guide for debris as well. A high reading alone cannot tell you why dust arrived.</p>
       </section>
 
       <section id="cleaning-method-discussion">

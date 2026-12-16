@@ -3,13 +3,13 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/electrostatic-induction-near-charged-film';
-const title = 'How Charged Film Affects a Metal Roller Without Contact';
-const seoTitle = 'Electrostatic Induction Between Film and a Metal Roller';
-const description = 'See why charged film can redistribute electrons in a nearby roller. Check the web path and grounding before deciding whether the metal gained charge.';
+const title = 'How Electrostatic Induction Affects a Nearby Film Guide';
+const seoTitle = 'Electrostatic Induction Near a Film Guide';
+const description = 'Why does a field meter respond across an air gap? Trace electrostatic induction from a charged web to a guide, then check for brief contact during a splice.';
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
-  image="/assets/img/blog/film-isolated-metal-induction-v1.jpg">
+  image="/assets/img/blog/line-scenes/electrostatic-induction-near-charged-film.jpg">
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
@@ -20,7 +20,7 @@ const description = 'See why charged film can redistribute electrons in a nearby
   })} />
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
-    image: base + '/assets/img/blog/film-isolated-metal-induction-v1.jpg',
+    image: base + '/assets/img/blog/line-scenes/electrostatic-induction-near-charged-film.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
     datePublished: '2026-11-03', dateModified: '2026-12-14', mainEntityOfPage: url
@@ -32,24 +32,30 @@ const description = 'See why charged film can redistribute electrons in a nearby
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Electrostatic Induction Near Film</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Electrostatic Induction</span><span class="blog-tag">Film Handling</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">On a slitter rewinder, the strongest meter reading can appear beside a guide that never touches the film. <strong>Electrostatic induction</strong> lets a charged web redistribute electrons inside nearby metal across an air gap. Trace the last point of contact before ordering a replacement guide.</p>
+        <p class="post-lead">The web passes close to a metal guide without touching it. The field meter beside the guide jumps when the film moves closer. The web’s electric field crosses the gap and redistributes electrons inside the metal. The reading alone cannot tell you whether the roller gained any charge.</p>
         <div class="post-info"><span>November 3, 2026</span><span>Updated December 14, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
       </div>
     </header>
 
     <div class="container post-col post-body">
-      <picture class="post-figure">
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/film-isolated-metal-induction-v1-mobile.webp" type="image/webp" width="800" height="1400" />
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/film-isolated-metal-induction-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
-        <source srcset="/assets/img/blog/film-isolated-metal-induction-v1.webp" type="image/webp" />
-        <img src="/assets/img/blog/film-isolated-metal-induction-v1.jpg" alt="Positive film attracts electrons to the near side of isolated metal. The far side has an electron deficit and the metal remains neutral overall." width="1600" height="1000" loading="lazy" decoding="async" />
+      <picture class="post-figure post-scene">
+        <source srcset="/assets/img/blog/line-scenes/electrostatic-induction-near-charged-film.webp" type="image/webp" />
+        <img src="/assets/img/blog/line-scenes/electrostatic-induction-near-charged-film.jpg" width="1536" height="1024" alt="A narrow strip of daylight between a pale blue web and the top of a steel roller" fetchpriority="high" decoding="async" />
       </picture>
-      <p><em>The block stands for the whole isolated roller. The signs show where electrons collect and where they leave a deficit. They give no measured charge values.</em></p>
+      <p><em>AI illustration. Check whether the gap closes during a splice before attributing a change in the reading to induction.</em></p>
+
 
       <section id="read-the-example">
-        <h2>Why do opposite signs appear on the same roller?</h2>
-        <p>Positive film attracts mobile electrons to the near side of the metal. The far side loses electrons and becomes locally positive. Negative film reverses the pattern. The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/" target="_blank" rel="noopener noreferrer">EOS/ESD Association illustrates this polarization</a> in Figure 4.</p>
-        <p>Those signs describe local surface charge. At electrostatic equilibrium, the metal forms <a href="https://openstax.org/books/university-physics-volume-2/pages/7-5-equipotential-surfaces-and-conductors" target="_blank" rel="noopener noreferrer">one equipotential surface</a>. A difference in surface charge between the two sides can therefore coexist with zero voltage between them. The roller can still have a potential relative to ground.</p>
+        <h2>How does electrostatic induction affect a metal roller?</h2>
+        <p>Picture a neutral, isolated roller. Positively charged film attracts electrons toward the near side. That leaves an electron deficit on the far side. Negatively charged film reverses this pattern. The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/" target="_blank" rel="noopener noreferrer">EOS/ESD Association illustrates this polarization</a> in Figure 4.</p>
+        <picture class="post-figure">
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/film-isolated-metal-induction-v1-mobile.webp" type="image/webp" width="800" height="1400" />
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/film-isolated-metal-induction-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
+          <source srcset="/assets/img/blog/film-isolated-metal-induction-v1.webp" type="image/webp" />
+          <img src="/assets/img/blog/film-isolated-metal-induction-v1.jpg" alt="Positive film attracts electrons to the near side of isolated metal. The far side has an electron deficit and the metal remains neutral overall." width="1600" height="1000" loading="lazy" decoding="async" />
+        </picture>
+        <p><em>The block stands for the whole isolated roller. The signs show where electrons collect and where they leave a deficit. They give no measured charge values.</em></p>
+        <p>This induced charge changes the local field even when the roller’s total charge stays at zero. At electrostatic equilibrium, the metal forms <a href="https://openstax.org/books/university-physics-volume-2/pages/7-5-equipotential-surfaces-and-conductors" target="_blank" rel="noopener noreferrer">one equipotential surface</a>. Both sides have the same potential even though their surface charges differ. The roller can still have a potential relative to ground.</p>
       </section>
 
       <section id="change-the-boundary">
@@ -68,25 +74,26 @@ const description = 'See why charged film can redistribute electrons in a nearby
       </section>
 
       <section id="film-guide-discussion">
-        <h2>Trace the web path before replacing a roller</h2>
+        <h2>Where did the web last touch a roller?</h2>
         <figure class="process-photo">
           <img src="/assets/img/blog/static-refresh/contact-and-gap.svg" alt="A web leaves roller A, crosses an air gap above guide B and continues downstream." width="760" height="400" loading="lazy" decoding="async" />
           <figcaption>Sketch the normal running path and the path during a splice. Even brief contact at B changes which explanations fit.</figcaption>
         </figure>
-        <p>Roller A releases the web. An air gap separates it from guide B. The meter near B can respond to both film and metal. In his <a href="https://www.pffc-online.com/eblast/ebooks/pdfs/PFFC-Best-Practices-eBook-0622-3.pdf#page=6" target="_blank" rel="noopener noreferrer">PFFC guide to static measurements</a>, Kelly Robinson describes checking the span between idlers. Mark that point on your drawing.</p>
+        <p>Roller A releases the web. The web passes guide B with a gap. The meter near B can respond to both film and metal. In his <a href="https://www.pffc-online.com/eblast/ebooks/pdfs/PFFC-Best-Practices-eBook-0622-3.pdf#page=6" target="_blank" rel="noopener noreferrer">PFFC guide to static measurements</a>, Kelly Robinson describes checking the span between idlers. Mark that point on your drawing.</p>
         <ol>
           <li>Mark the last point of contact at A and the smallest running gap at B. Note whether the film can touch B during a splice or a change in tension.</li>
           <li>Identify the exposed film face and any roller coating. Check the equipment documentation and the latest verified grounding record for B. If the records are incomplete, mark the connection as unverified.</li>
           <li>Mark the meter position, direction and distance on the same drawing. Record whether the reading was taken during steady running or at a splice.</li>
         </ol>
-        <p><strong>If a splice is the only time the film catches B,</strong> compare the splice record with the web path and tension trend. Look for a brief loss of clearance. Ionization cannot restore mechanical clearance.</p>
+        <p><strong>If the reading jumps at a splice,</strong> match the time of the jump to the recorded web path and tension trend. Did the gap shrink or close completely? Actual contact adds another possible source of charge. A smaller gap alone can change what the meter sees.</p>
       </section>
 
       <section id="related-questions">
-        <h2>Where should you check the film next?</h2>
-        <p>Compare running video or approved inspection records with the thread-up drawing. Separate splice events from steady production. Each tells you about a different web path.</p>
-        <h3>When the gap stays open</h3>
-        <p>If dust appears downstream, compare the same free span over several runs. If charge persists after A, find a place where ions can reach the exposed web.</p>
+        <h2>How do you check the film away from the guide?</h2>
+        <p>Compare repeat readings at the same approved position in the free span after A. Keep the meter orientation and distance to the film fixed. Match the film face, speed and splice timing in the two records.</p>
+        <p>Look for changes over time at each position. Subtracting the free-span reading from the reading at B cannot isolate the roller’s charge. The metal around the two measurement points differs.</p>
+        <h3>What if the film stays clear of guide B?</h3>
+        <p>If the free-span reading stays steady while the gap at B varies, review clearance first. If the web repeatedly carries charge after A and attracts dust, identify where ions could reach the exposed face.</p>
         <p>With little panel space, consider the <a href="/products/static-eliminator/st-g-series">Shidike ST-G</a>. It generates high voltage inside the bar. Check the mounting gap and readings at both edges before choosing a length.</p>
         <figure class="process-photo">
           <img src="/assets/home/film-jam.webp" alt="Loose transparent film bunches up between several rollers." width="960" height="540" loading="lazy" decoding="async" />

@@ -4,13 +4,13 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/charge-relaxation-time-ionizer-decay';
-const title = 'How to Test Charge Decay and Read Relaxation Time';
-const seoTitle = 'Charge Relaxation Time Formula and Film Decay Tests';
-const description = 'Calculate charge relaxation time from permittivity and conductivity. Choose a lab test for film surface charge and compare it with an ionizer decay report.';
+const title = 'Can Charge Relaxation Time Predict Ionizer Performance?';
+const seoTitle = 'Charge Relaxation Time vs Ionizer Decay Time';
+const description = 'Calculate charge relaxation time, compare film and ionizer decay tests, and check whether the first lab reading comes too late for your laminator.';
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
-  image="/assets/img/blog/charge-relaxation-volume-surface-card-v1.jpg">
+  image="/assets/img/blog/line-scenes/charge-relaxation-time-ionizer-decay.jpg">
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
@@ -21,7 +21,7 @@ const description = 'Calculate charge relaxation time from permittivity and cond
   })} />
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
-    image: base + '/assets/img/blog/charge-relaxation-volume-surface-card-v1.jpg',
+    image: base + '/assets/img/blog/line-scenes/charge-relaxation-time-ionizer-decay.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
     datePublished: '2026-11-17', dateModified: '2026-12-14', mainEntityOfPage: url
@@ -33,20 +33,27 @@ const description = 'Calculate charge relaxation time from permittivity and cond
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Charge Relaxation Time</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Charge Relaxation</span><span class="blog-tag">Ionizer Measurements</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">A web can reach the laminator before a lab records its first reading. How much surface potential remains at that instant? <strong>Charge relaxation time</strong> describes redistribution inside an ideal material. To assess dust pickup, ask for a decay curve on the exposed film.</p>
+        <p class="post-lead">Suppose film reaches the laminator 0.30 seconds after peeling. The blower supplier quotes a discharge time for a metal plate. Will the film still attract dust at the nip? The plate test alone cannot answer that. Ask for a charge decay trace on the exposed film at the time it reaches the nip.</p>
         <div class="post-info"><span>November 17, 2026</span><span>Updated December 14, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
       </div>
     </header>
     <div class="container post-col post-body">
-      <p>Have material data? <a href="#relaxation-calculator">Calculate the relaxation time and fraction remaining</a> for a uniform material.</p>
+      <picture class="post-figure post-scene">
+        <source srcset="/assets/img/blog/line-scenes/charge-relaxation-time-ionizer-decay.webp" type="image/webp" />
+        <img src="/assets/img/blog/line-scenes/charge-relaxation-time-ionizer-decay.jpg" width="1536" height="1024" alt="A noncontact probe suspended above a clear plastic film sample held flat by two clamps" fetchpriority="high" decoding="async" />
+      </picture>
+      <p><em>AI illustration. Record the probe gap and the delay between peeling the film and taking the first reading.</em></p>
+
+      <p>Have bulk conductivity and permittivity values? <a href="#relaxation-calculator">Calculate the relaxation time and fraction remaining</a> for a uniform material.</p>
       <section id="test-choice">
-        <h2>Which charge decay test should you request?</h2>
-        <p>Take a 600 mm path from liner release to the nip. Film covers it in 0.60 seconds at 60 m/min and 0.30 seconds at 120 m/min. A first reading at half a second misses the faster run.</p>
+        <h2>Which charge decay test matches the line?</h2>
+        <p>For example, take a 600 mm path from liner release to the nip. Film covers it in 0.60 seconds at 60 m/min and 0.30 seconds at 120 m/min. A first reading at half a second misses the faster run.</p>
         <figure class="process-photo">
           <img src="/assets/img/blog/static-refresh/peel-to-nip.svg" alt="A liner peels away 600 mm before a lamination nip. Transit time halves from 0.60 to 0.30 seconds when speed doubles." width="760" height="400" loading="lazy" decoding="async" />
           <figcaption>Illustrative line dimensions. Follow the actual web path around any guides. A bar may reach only part of this span.</figcaption>
         </figure>
-        <p>What carries the charge? A film, a conductor touching it and a test plate facing an ionizer each answer a different question.</p>
+        <p>Check the time axis before comparing two reports. A trace starting at 0.50 seconds leaves the value at 0.30 seconds unknown. A faster test on the blower’s plate cannot fill that gap.</p>
+        <p>Next, identify what held the charge in each test. Two reports can both mention a metal plate and still describe different experiments.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Choosing a charge decay test">
           <table>
             <thead><tr><th scope="col">Question</th><th scope="col">Test to discuss</th><th scope="col">Result to request</th></tr></thead>
@@ -62,13 +69,13 @@ const description = 'Calculate charge relaxation time from permittivity and cond
 
       <section id="bulk-model">
         <h2>How to calculate charge relaxation time</h2>
-        <p>Consider a uniform ohmic material. After one relaxation time, τ, local free charge density falls to about 37% of its initial value.</p>
+        <p>Charge relaxation time describes how quickly free charge redistributes inside a uniform ohmic material. After one relaxation time, τ, local free charge density falls to about 37% of its starting value.</p>
         <p>For the <a href="https://web.mit.edu/6.013_book/www/chapter7/7.7.html" target="_blank" rel="noopener noreferrer">uniform conductor model in MIT’s textbook</a>, use absolute permittivity ε in F/m and bulk conductivity σ in S/m. Both must be uniform and constant, with linear polarization and ohmic conduction.</p>
         <p class="formula">τ = ε / σ &nbsp; · &nbsp; ρ<sub>v</sub>(t) / ρ<sub>v</sub>(0) = e<sup>−t/τ</sup></p>
         <p>The ratio compares the free charge density at one point inside the material with its initial, nonzero value. A <a href="/blog/surface-resistance-vs-surface-voltage">surface resistance reading</a> in ohms cannot supply σ.</p>
-        <h3>Worked example with hypothetical material properties</h3>
+        <h3>How long does it take to reach 10%?</h3>
         <p>Suppose ε is 3 × 10<sup>−11</sup> F/m and σ is 1 × 10<sup>−11</sup> S/m. Dividing gives <strong>τ = 3 seconds</strong>. After 3 seconds the fraction remaining is e<sup>−1</sup>, about 36.8%. After 6 seconds it is e<sup>−2</sup>, about 13.5%.</p>
-        <p>How long would the same model take to reach 10%? Solving e<sup>−t/τ</sup> = 0.1 gives t = τ ln(10), about <strong>6.9 seconds</strong>. Even for this ideal material, the reported time depends on the endpoint.</p>
+        <p>Solving e<sup>−t/τ</sup> = 0.1 gives t = τ ln(10), about <strong>6.9 seconds</strong>. Even for this ideal material, the reported time depends on the endpoint.</p>
         <BulkRelaxation />
       </section>
 
@@ -92,9 +99,10 @@ const description = 'Calculate charge relaxation time from permittivity and cond
       </section>
 
       <section id="ionizer-result">
-        <h2>How to compare an ionizer report with the film test</h2>
-        <p>On a test plate, a drop from 1,000 V to 100 V leaves 10% of the initial voltage. The earlier calculation tracks charge density inside a material. Dividing plate decay time by ln(10) cannot establish the film’s bulk relaxation time.</p>
-        <p>Shidike lists a one-second rating for its <a href="/products/static-eliminator/st-g-series">ST-G bar</a>. The figure omits starting voltage, test gap and method. Ask for those details before judging whether the bar suits the faster line.</p>
+        <h2>How should you read an ionizing blower report?</h2>
+        <p>For a blower, request the fan setting, plate position and decay times for each polarity. Ask for offset voltage at that same position. A plate in the center of the airflow may see different conditions from the film edge.</p>
+        <p>On a test plate, a drop from 1,000 V to 100 V leaves 10% of the starting voltage. The earlier formula tracks charge density inside a material. Dividing plate decay time by ln(10) cannot establish the film’s bulk relaxation time.</p>
+        <p>The same question applies to bars. Shidike lists a one-second rating for its <a href="/products/static-eliminator/st-g-series">ST-G bar</a>. The figure omits starting voltage, test gap and method. Ask for those details before judging whether the bar suits the faster line.</p>
         <figure class="process-photo">
           <img src="/assets/img/guides/ionizing-bar-film.webp" alt="Clear film laid across the entrance of a machine with an ionizing bar across its width." width="900" height="675" loading="lazy" decoding="async" />
           <figcaption>Example of a bar at a machine entrance. Mark the short section of exposed film available for treatment and the next place the web touches a roller.</figcaption>

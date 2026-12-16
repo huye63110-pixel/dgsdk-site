@@ -3,13 +3,13 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/surface-particle-sampling-recovery-blanks';
-const title = 'Surface Particle Sampling: Recovery Checks and Blanks';
-const seoTitle = 'Surface Particle Sampling: Recovery and Blanks';
-const description = 'Separate sampling recovery from blank background when reviewing surface particle counts, and define which evidence a dry-cleaning trial needs.';
+const title = 'Surface Sampling When the Blank Contains Fibers';
+const seoTitle = title;
+const description = 'Four fibers on a film sample and three on a blank sample. Learn when to question background counts, check recovery and repeat surface sampling.';
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
-  image="/assets/img/blog/sampling-recovery-blank-card-v1.jpg">
+  image="/assets/img/blog/line-scenes/surface-particle-sampling-recovery-blanks.jpg">
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
@@ -20,7 +20,7 @@ const description = 'Separate sampling recovery from blank background when revie
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
-    image: base + '/assets/img/blog/sampling-recovery-blank-card-v1.jpg',
+    image: base + '/assets/img/blog/line-scenes/surface-particle-sampling-recovery-blanks.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
     datePublished: '2026-11-27', dateModified: '2026-11-27', mainEntityOfPage: url
@@ -32,27 +32,34 @@ const description = 'Separate sampling recovery from blank background when revie
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Particle Sampling Recovery and Blanks</div>
         <div class="post-tags"><span class="blog-tag">Surface Cleaning</span><span class="blog-tag">Particle Sampling</span><span class="blog-tag">Measurement Quality</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">The camera still shows specks on a textured film, yet the collected sample comes back almost empty. Before changing roller pressure, ask how well the lab recovered particles from this finish and which handling steps its blank covered. A low count can begin at the sampling bench.</p>
+        <p class="post-lead">Suppose the lab finds four fibers on a tape lift from a film sheet and three on a blank sample. Can you report one fiber on the film? That subtraction needs evidence. Check how the blank was handled, which fibers appeared and how much the background count normally varies.</p>
         <div class="post-info"><span>November 27, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
       </div>
     </header>
     <div class="container post-col post-body">
-      <picture class="post-figure">
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/sampling-recovery-blank-v1-mobile.webp" type="image/webp" width="800" height="1400" />
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/sampling-recovery-blank-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
-        <source srcset="/assets/img/blog/sampling-recovery-blank-v1.webp" type="image/webp" />
-        <img src="/assets/img/blog/sampling-recovery-blank-v1.jpg" alt="Two sampling questions: particles left on the surface and background introduced along the measurement path." width="1600" height="1000" loading="lazy" decoding="async" />
+      <picture class="post-figure post-scene">
+        <source srcset="/assets/img/blog/line-scenes/surface-particle-sampling-recovery-blanks.webp" type="image/webp" />
+        <img src="/assets/img/blog/line-scenes/surface-particle-sampling-recovery-blanks.jpg" width="1536" height="1024" alt="Two tape specimens on separate glass slides beside textured film and tweezers at an inspection bench." fetchpriority="high" decoding="async" />
       </picture>
-      <p><em>Two places to look when the count surprises you. Particles can remain on the film or enter the measurement during handling.</em></p>
+      <p><em>AI illustration. Keep the sample and blank separately identified. Record which handling steps they shared before comparing fiber counts.</em></p>
+
 
       <section id="sampling-recovery">
-        <h2>Could the sampling method have missed the particles?</h2>
+        <h2>What can surface sampling miss on textured film?</h2>
+        <p>A tape lift raises two questions. How many fibers did the tape pick up from the film? How many arrived on the tape during preparation, shipping or analysis? A recovery check addresses pickup. A blank sample helps trace background contamination.</p>
         <p>In <a href="https://ntrs.nasa.gov/api/citations/19890003216/downloads/19890003216.pdf?attachment=true" target="_blank" rel="noopener noreferrer">Peterson and White's optical-surface study, hosted by NASA</a>, researchers found fewer particles in collected samples than they saw directly. The difference was especially clear at smaller sizes. Both collection and detection affected the count.</p>
         <p>That work used specific surfaces and a liquid flush. For a textured film, request recovery evidence from a comparable finish, particle size range and collection method. A recovery value from smooth glass cannot tell you how many particles were left in the texture of your sheet.</p>
       </section>
       <section id="blank-scope">
         <h2>Did the blank travel with the sample?</h2>
         <p>The <a href="https://goldbook.iupac.org/terms/view/08010" target="_blank" rel="noopener noreferrer">IUPAC Gold Book entry for blank material</a> describes a procedural blank that follows the complete measurement procedure. Other blanks cover selected stages.</p>
+        <picture class="post-figure">
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/sampling-recovery-blank-v1-mobile.webp" type="image/webp" width="800" height="1400" />
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/sampling-recovery-blank-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
+          <source srcset="/assets/img/blog/sampling-recovery-blank-v1.webp" type="image/webp" />
+          <img src="/assets/img/blog/sampling-recovery-blank-v1.jpg" alt="Two sampling questions: particles left on the surface and background introduced along the measurement path." width="1600" height="1000" loading="lazy" decoding="async" />
+        </picture>
+        <p><em>Two places to look when the count surprises you. Particles can remain on the film or enter the measurement during handling.</em></p>
         <figure class="process-photo">
           <img src="/assets/img/blog/inspection-refresh/blank.svg" width="660" height="328" alt="In this example the procedural blank covers handling, transit and analysis. An instrument blank covers analysis alone." loading="lazy" decoding="async" />
           <figcaption>Example for an off-site laboratory. Ask the lab to mark the steps its actual blank experienced, including preparation, packing and opening.</figcaption>
@@ -63,8 +70,14 @@ const description = 'Separate sampling recovery from blank background when revie
         <h2>How should you read a blank with visible fibers?</h2>
         <p>A <a href="https://ntrs.nasa.gov/citations/19920014960" target="_blank" rel="noopener noreferrer">1991 NASA contractor report by Germani</a> used tape lifts from a mirror. The control came from a section of tape that never touched the mirror. Comparing particle sizes and composition helped separate surface findings from handling background.</p>
         <p>The control covered just one part of the collection route. For film, compare the sample with its blank and the original surface image. Does the same type of fiber appear in all three?</p>
-        <h3>A sample with four fibers and a blank with three</h3>
-        <p>One fiber on the sheet might seem like the obvious answer. First compare the exposed areas, handling time and fiber types. Ask how much blank counts vary between runs. Keep both raw counts until the lab can justify a correction.</p>
+        <h3>How would you investigate the four fibers?</h3>
+        <p><strong>Keep both raw counts.</strong> A difference of one fiber tells you little until you know the variation between blanks. Check that the lab inspected equal tape areas and used the same size cutoff.</p>
+        <ol>
+          <li>Compare the color, width and shape of the fibers in the saved images. A visual match suggests a lead for investigation. It cannot identify the source.</li>
+          <li>Find out where each tape strip was opened, how long it stayed exposed and whether it shared the same packaging.</li>
+          <li>Ask for repeat blank results from the same collection method. If the background often varies by several fibers, ask the lab how it distinguishes a sample signal from that variation.</li>
+        </ol>
+        <p>If the lab has no suitable blank history, plan repeat samples and matching blanks before judging the cleaner. Ask for the lab’s rule for applying any correction.</p>
       </section>
       <section id="surface-applicability">
         <h2>Can this coating tolerate the sampling method?</h2>
@@ -72,7 +85,7 @@ const description = 'Separate sampling recovery from blank background when revie
         <p>Resolve compatibility with the laboratory and material supplier before sampling. Use separate matched pieces if sampling changes the surface. Leave the original inspection window untouched for a second image.</p>
       </section>
       <section id="two-checks">
-        <h2>Keep recovery and background evidence separate</h2>
+        <h2>Which result should you use to judge the cleaning rollers?</h2>
         <p>For a <a href="/products/cleaning-machine/optical-film-cleaner#stfk-trial">Shidike STFK sheet trial</a>, pair inlet and exit images by face and window. If the direct count falls while the collected count rises, check collection and background first. Recovery measures sampling performance. Judge the rollers by the agreed check on the sheet.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Blank recovery and background review record">
           <table>
@@ -84,7 +97,7 @@ const description = 'Separate sampling recovery from blank background when revie
             </tbody>
           </table>
         </div>
-        <p>Keep any correction identifiable and ask the laboratory to justify its use. Do not silently subtract a blank or import a recovery factor from another method.</p>
+        <p>Keep the original observations beside any corrected result. A recovery factor from a different collection method needs separate validation.</p>
         <p>For the underlying count, see <a href="/blog/surface-particle-inspection-report">surface-particle inspection reporting</a>. For material identity and trial comparisons, use <a href="/blog/coated-optical-film-cleaning-trial-samples">the coated-film sample guide</a>. The <a href="/guides/what-is-web-cleaning">web-cleaning guide</a> covers process selection.</p>
       </section>
       <div class="post-cta">

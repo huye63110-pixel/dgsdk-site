@@ -3,13 +3,13 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/static-voltage-capacitance';
-const title = 'Does Higher Static Voltage Mean More Charge on Film?';
-const seoTitle = 'Static Voltage and Capacitance at Fixed Charge';
-const description = 'Compare two film readings by checking the probe position and web path. See how voltage can double at fixed charge in a worked capacitance example.';
+const title = 'Capacitance and Voltage as Film Leaves a Roller';
+const seoTitle = title;
+const description = 'Did static charge double when the voltage doubled? See how capacitance affects voltage, then compare probe readings over a roller and a free span.';
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
-  image="/assets/img/blog/capacitance-static-voltage-v1.jpg">
+  image="/assets/img/blog/line-scenes/static-voltage-capacitance.jpg">
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
@@ -20,7 +20,7 @@ const description = 'Compare two film readings by checking the probe position an
   })} />
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
-    image: base + '/assets/img/blog/capacitance-static-voltage-v1.jpg',
+    image: base + '/assets/img/blog/line-scenes/static-voltage-capacitance.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
     datePublished: '2026-11-15', dateModified: '2026-12-14', mainEntityOfPage: url
@@ -32,13 +32,19 @@ const description = 'Compare two film readings by checking the probe position an
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Static Voltage and Capacitance</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Capacitance</span><span class="blog-tag">Charge and Voltage</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">No. Voltage can rise as a web leaves a metal roller because the surroundings change. Separation can also transfer charge. Mark the point over the roller and the unsupported span separately. Compare each point across runs.</p>
+        <p class="post-lead">A meter reads twice as high just after the web leaves a steel roller. Did the film pick up twice the static charge? The readings alone cannot tell you. The film loses its metal backing at the same place where contact ends. Either change can affect the reading.</p>
         <div class="post-info"><span>November 15, 2026</span><span>Updated December 14, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
       </div>
     </header>
     <div class="container post-col post-body">
+      <picture class="post-figure post-scene">
+        <source srcset="/assets/img/blog/line-scenes/static-voltage-capacitance.webp" type="image/webp" />
+        <img src="/assets/img/blog/line-scenes/static-voltage-capacitance.jpg" width="1536" height="1024" alt="A probe above an unsupported span of amber film just beyond a steel roller" fetchpriority="high" decoding="async" />
+      </picture>
+      <p><em>AI illustration. Record readings over the roller and over the free span separately, even at the same probe gap.</em></p>
+
       <section id="charge-and-voltage">
-        <h2>What does the static meter measure?</h2>
+        <h2>Is the meter showing volts or volts per meter?</h2>
         <figure class="process-photo">
           <img src="/assets/img/blog/static-refresh/matched-probes.svg" alt="Two probes face the same side of film. Station A has metal backing and station B faces a free span." width="760" height="400" loading="lazy" decoding="async" />
           <figcaption>Even at the same probe gap, A and B have different surroundings. The shaded regions illustrate sensor positions. Consult the meter documentation for its actual sensing area.</figcaption>
@@ -49,7 +55,8 @@ const description = 'Compare two film readings by checking the probe position an
       </section>
 
       <section id="fixed-charge-example">
-        <h2>How can voltage double at fixed charge?</h2>
+        <h2>How do capacitance and voltage change at fixed charge?</h2>
+        <p>Imagine two isolated metal plates with equal and opposite static charge. Move them farther apart and the capacitance falls. For the same amount of charge, the voltage between the plates rises. An ideal capacitor lets us calculate the change exactly.</p>
         <picture class="post-figure">
           <source media="(max-width: 600px)" srcset="/assets/img/blog/capacitance-static-voltage-v1-mobile.webp" type="image/webp" width="800" height="1400" />
           <source media="(max-width: 600px)" srcset="/assets/img/blog/capacitance-static-voltage-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
@@ -57,7 +64,7 @@ const description = 'Compare two film readings by checking the probe position an
           <img src="/assets/img/blog/capacitance-static-voltage-v1.jpg" alt="In an ideal capacitor with 2 nC per plate, doubling the gap halves capacitance from 20 to 10 pF and doubles voltage from 100 to 200 V." width="1600" height="1000" loading="lazy" decoding="async" />
         </picture>
         <p><em>The numbers are hypothetical. Both states assume a disconnected source and no leakage. A moving film and roller have a different geometry.</em></p>
-        <p>For an ideal capacitor, <a href="https://openstax.org/books/university-physics-volume-2/pages/8-1-capacitors-and-capacitance" target="_blank" rel="noopener noreferrer">capacitance relates charge to voltage</a>. The two plates carry equal and opposite charges. Use the magnitude on either plate for <strong>Q</strong>, the capacitance in farads for <strong>C</strong> and the potential difference across the plates for <strong>V</strong>.</p>
+        <p>For an ideal capacitor, <a href="https://openstax.org/books/university-physics-volume-2/pages/8-1-capacitors-and-capacitance" target="_blank" rel="noopener noreferrer">capacitance relates charge to voltage</a>. The two plates carry equal and opposite charges. Here <strong>Q</strong> is the charge magnitude on either plate. <strong>C</strong> is capacitance in farads and <strong>V</strong> is the voltage across the plates.</p>
         <p class="formula">Q = C × V &nbsp; → &nbsp; V = Q / C</p>
         <p>In the diagram, one plate carries +2 nC and the other carries −2 nC. The magnitude used in the calculation is 2 nC in both cases.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Hypothetical fixed-charge capacitance comparison">
@@ -81,14 +88,17 @@ const description = 'Compare two film readings by checking the probe position an
 
       <section id="application-boundary">
         <h2>How to compare static readings on a film line</h2>
-        <p>At A, metal backs the film. At B, the web crosses a free span after separation. The support and process position both change. Charge can vary across the film, so a spot reading and assumed capacitance cannot establish the <a href="/blog/faraday-cup-net-charge-surface-patterns">net charge on the whole film</a>.</p>
+        <p>At station A, metal backs the film. At B, the web crosses a free span. Both the support and the process position change.</p>
+        <p>Charge can vary across the film. One spot reading and an assumed capacitance cannot establish the <a href="/blog/faraday-cup-net-charge-surface-patterns">net charge on the whole film</a>.</p>
         <ol>
           <li><strong>Record each station separately.</strong> Mark the face, distance from the web edge, nearest metalwork and point of separation on the line drawing.</li>
           <li><strong>Keep the measurement conditions with the reading.</strong> Include the instrument model, mode, units, reference, probe gap and angle. Note any web movement that changes the gap.</li>
           <li><strong>Compare like positions across runs.</strong> Compare A with A and B with B using the same material and line speed. If both records are repeatable but B is consistently higher, report a difference between stations. The cause still needs investigation.</li>
         </ol>
-        <h3>When voltage rises on a slitter rewinder</h3>
-        <p>Does the reading at B rise only at higher speed? Check whether flutter changes the probe gap. If the gap stays stable, log three stations separately. Record the incoming web, the released span and the winding roll.</p>
+        <h3>Did the reading jump after a roll change?</h3>
+        <p>A full roll and an empty core can put the web at different distances from a fixed probe. Compare readings near the start of two rolls, then near the end of both. If the jump repeats at a particular diameter, check the actual gap at that stage.</p>
+        <h3>Does the reading rise only at higher speed?</h3>
+        <p>Check whether web flutter changes the probe gap at B. If the gap stays stable, log three stations separately. Record the incoming web, the released span and the winding roll.</p>
         <p>In <a href="https://www.pffc-online.com/eblast/issues/2024/pffc0224.pdf#page=18" target="_blank" rel="noopener noreferrer">PFFC’s winding analysis</a>, Kelly Robinson shows how an incoming span can read low while substantial static builds on the roll.</p>
         <figure class="process-photo">
           <img src="/assets/img/static-eliminator/st-g-fix-film-cling.webp" alt="Transparent film between a wound roll and the first set of guides." width="960" height="640" loading="lazy" decoding="async" />

@@ -3,9 +3,9 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/static-returns-after-ionization';
-const title = 'Why Does Static Return After an Ionizing Bar?';
-const seoTitle = 'Static Returns After Ionization: Film Troubleshooting';
-const description = 'Troubleshoot recurring static on film with a three-point process map. Separate downstream charging from measurement effects and record comparable observations.';
+const title = 'Why Does Film Cling in Only One Lane of a Slitter Rewinder?';
+const seoTitle = 'Slitter Rewinder Static and Film Cling in One Lane';
+const description = 'One strip sticks after an extra idler. Compare both web paths, meter readings and winding tension to find where static returns after ionization.';
 const faqItems = [
   {
     q: 'Does static returning mean the ionizing bar has failed?',
@@ -35,7 +35,7 @@ const logFields = [
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
-  image="/assets/img/blog/static-returns-observation-map-v1.jpg">
+  image="/assets/img/blog/line-scenes/static-returns-after-ionization.jpg">
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
@@ -46,7 +46,7 @@ const logFields = [
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
-    image: base + '/assets/img/blog/static-returns-observation-map-v1.jpg',
+    image: base + '/assets/img/blog/line-scenes/static-returns-after-ionization.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
     datePublished: '2026-10-03', dateModified: '2026-10-04', mainEntityOfPage: url
@@ -63,51 +63,58 @@ const logFields = [
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Static After Ionization</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Film Handling</span><span class="blog-tag">Troubleshooting</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">The film runs flat under the ionizing bar, then clings to the next roller. A meter near the bar reads low. Before increasing output, check where the film last separated from a roller or liner and whether the two readings were taken over the same backing.</p>
+        <p class="post-lead">Two strips leave the same ionizing bar. One winds cleanly. The other passes over an extra guide roller and then sticks at rewind. That last contact can charge the film again. Compare the strips on either side of the guide before changing the bar setting.</p>
         <div class="post-info"><span>October 3, 2026</span><span>Updated October 4, 2026</span><span>Shidike Technical Team</span><span>8 min read</span></div>
       </div>
     </header>
 
     <div class="container post-col post-body">
-      <picture class="post-figure">
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/static-returns-observation-map-v1-mobile.webp" type="image/webp" width="800" height="1200" />
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/static-returns-observation-map-v1-mobile.jpg" type="image/jpeg" width="800" height="1200" />
-        <source srcset="/assets/img/blog/static-returns-observation-map-v1.webp" type="image/webp" />
-        <img src="/assets/img/blog/static-returns-observation-map-v1.jpg" alt="Observation sequence: A after ionization, then contact and separation, B after separation, and C before the affected process" width="1600" height="1000" loading="lazy" decoding="async" />
+      <picture class="post-figure post-scene">
+        <source srcset="/assets/img/blog/line-scenes/static-returns-after-ionization.webp" type="image/webp" />
+        <img src="/assets/img/blog/line-scenes/static-returns-after-ionization.jpg" width="1536" height="1024" alt="Two clear film lanes taking different paths to rewind, with ripples near the lower guide roller" fetchpriority="high" decoding="async" />
       </picture>
-      <p><em>Original process-map illustration. A, B and C are suggested observation roles, not prescribed mounting positions or measured results. Select suitable locations for the actual line.</em></p>
+      <p><em>AI illustration. If only one lane clings, compare readings before and after the extra guide and check lane tension.</em></p>
+
 
       <section id="why-charge-can-return">
-        <h2>Why does static return after the bar?</h2>
+        <h2>How can a guide roller charge film after ionization?</h2>
         <p>As two surfaces separate, one can carry away part of the charge from the other. A freshly neutralized film can pick up charge again at the next peel. <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/">ESDA explains this contact-and-separation effect</a>. A smooth roller can be involved even when you see no rubbing.</p>
         <figure class="process-photo">
           <img src="/assets/home/film-jam.webp" width="960" height="540" alt="Clear film creasing over a roller on a web line" loading="lazy" decoding="async" />
           <figcaption>Follow the film back from the first wrinkle. A crease is a useful location marker. Tension, alignment and static all deserve a separate check.</figcaption>
         </figure>
-        <h3>A slitter rewinder runs well on one lane only</h3>
-        <p>Imagine two strips cut from the same parent web. One travels directly to rewind. The other passes over an extra idler and begins to cling. Mark the last common point, the extra roll and the first place the affected strip follows the roll too far.</p>
-        <p>Keep the material, speed and meter setup comparable. If the reading changes only after the extra idler, investigate that separation. If both strips show similar readings but only one wrinkles, ask the winder team to check lane tension, tracking and the roller surface. Record which fault actually delayed the job.</p>
+        <h3>Trace both lanes of the slitter rewinder</h3>
+        <p>Start at the last roller both lanes share. On the threading drawing, label the operator side and drive side, then trace each strip to its rewind shaft. Mark which face touches the extra idler and where the strip should leave it.</p>
+        <p>Use the same material, speed and meter setup. A difference already present at the last common roller points upstream. If the readings diverge only after the extra idler, check that separation first.</p>
+        <p>During film winding, log the roll diameter when the first strip clings. Compare both lanes at similar diameters. If their readings agree but one strip wrinkles, check lane tension, tracking and the condition of the roller cover.</p>
         <p><a href="https://www.simco-ion.com/applications/web-handling-converting">Simco-Ion’s converting examples</a> also describe deliberate electrostatic pinning. Identify any intentional pinning step with the machine owner before proposing neutralization. Otherwise the new bar could interfere with the web handling you meant to keep.</p>
       </section>
 
       <section id="measurement-effects">
         <h2>Was one reading taken over a metal roller?</h2>
         <p>Grounded metal behind the film can suppress a field reading. See page 34 of <a href="https://www.esda.org/pubs/threshold/2026/jan-feb-2026/index.html">ESDA’s January–February 2026 Threshold</a>. Mark the backing, meter angle and gap at each point before comparing results.</p>
+        <picture class="post-figure">
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/static-returns-observation-map-v1-mobile.webp" type="image/webp" width="800" height="1200" />
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/static-returns-observation-map-v1-mobile.jpg" type="image/jpeg" width="800" height="1200" />
+          <source srcset="/assets/img/blog/static-returns-observation-map-v1.webp" type="image/webp" />
+          <img src="/assets/img/blog/static-returns-observation-map-v1.jpg" alt="Observation sequence: A after ionization, then contact and separation, B after separation, and C before the affected process" width="1600" height="1000" loading="lazy" decoding="async" />
+        </picture>
+        <p><em>Mark A after the bar, B after the suspect contact and C just before rewind. Choose approved observation points on your own machine.</em></p>
         <p>A low reading over a roller and a higher one over a free span can reflect different surroundings. Look for two approved positions with comparable backing. Check each face separately.</p>
         <div class="blog-quote"><p><strong>Before blaming the roller,</strong> ask whether both readings came from the same instrument mode and geometry. Keep any differences beside the readings.</p></div>
-        <p>Use the procedure and measuring distance specified for the actual instrument and selected mode. Keep the displayed units with every result. The ESDA Q&amp;A concerns ESD-control measurements around sensitive items; its numerical limits are not acceptance limits for a film-cleaning process. Define the process criterion separately.</p>
+        <p>Use the procedure and measuring distance specified for the actual instrument and selected mode. Keep the displayed units with every result. ESDA discusses measurements near sensitive items. Set a separate limit for the film process with the line owner.</p>
       </section>
 
       <section id="three-point-map">
-        <h2>Map three observation roles around the suspected step</h2>
-        <p>The following is a proposed investigation record, not a universal installation drawing. Assign actual point IDs on the line sketch. Use approved sensors or approved access positions, keep machine safeguards in place and do not reach into moving material. If a suitable point is unavailable, mark that gap for engineering review.</p>
+        <h2>Where should you check static on each strip?</h2>
+        <p>Put the sensor positions on your line sketch. Use only approved sensors or observation points. Keep guards in place and stay clear of moving film. If a position is inaccessible, mark it for engineering review.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Three observation roles for recurring static">
           <table>
-            <thead><tr><th scope="col">Role</th><th scope="col">Location to identify</th><th scope="col">Question it helps investigate</th></tr></thead>
+            <thead><tr><th scope="col">Point</th><th scope="col">Where to look</th><th scope="col">What to check</th></tr></thead>
             <tbody>
-              <tr><th scope="row">A: after ionization</th><td>After the existing ionization stage and before the next relevant contact.</td><td>What result is actually observed at this stage under the documented conditions?</td></tr>
-              <tr><th scope="row">B: after separation</th><td>After the material leaves the next investigated roller, belt or liner-removal step.</td><td>Does a repeatable change appear across this part of the process?</td></tr>
-              <tr><th scope="row">C: before the affected operation</th><td>Before the stacking, laminating or other operation where the problem is reported.</td><td>Does the earlier observation represent the condition at the point that matters?</td></tr>
+              <tr><th scope="row">A: after ionization</th><td>Between the bar and the next roller.</td><td>Do the two lanes already give different readings?</td></tr>
+              <tr><th scope="row">B: after separation</th><td>Just after the strip leaves the extra idler.</td><td>Does the reading change at the same point on repeated runs?</td></tr>
+              <tr><th scope="row">C: before rewind</th><td>At the last approved position before rewind.</td><td>Does the reading change when the sticking starts?</td></tr>
             </tbody>
           </table>
         </div>
@@ -115,23 +122,23 @@ const logFields = [
       </section>
 
       <section id="repeatable-comparison">
-        <h2>Make a comparison that can be repeated</h2>
-        <div class="step-block"><div class="step-num">Step 1</div><h3>Define the starting configuration</h3><p>Record material grade, batch, exposed surface and liner state. Identify the ionizer model, settings, maintenance condition and displayed alarms. Check its installation and operation against its current documentation. Treat a status light as equipment information, not a measurement on the film.</p></div>
-        <div class="step-block"><div class="step-num">Step 2</div><h3>Keep the observation method attached to each result</h3><p>Use the agreed instrument procedure and record the point, spacing, orientation and surrounding structures. Log line speed and operating state, including start-up or steady running. Keep positive and negative indications and observed variation instead of reporting only the lowest reading.</p></div>
-        <div class="step-block"><div class="step-num">Step 3</div><h3>Repeat a controlled change, then return to the affected operation</h3><p>Have the process owner approve the next comparison and define the acceptance criterion. Change one relevant factor at a time where practical, record exceptions and repeat the observation sequence. Keep required protective controls active. A better result at A alone does not establish the required outcome at C.</p></div>
+        <h2>How to repeat the test at production speed</h2>
+        <div class="step-block"><div class="step-num">Step 1</div><h3>Log the film and bar settings</h3><p>Record material grade, batch, exposed surface and liner state. Identify the ionizer model, settings, maintenance condition and displayed alarms. Check its installation and operation against its current documentation. A status light tells you what the bar reports. You still need to measure the film.</p></div>
+        <div class="step-block"><div class="step-num">Step 2</div><h3>Match the meter gap and angle</h3><p>Use the agreed instrument procedure and record the point, spacing, orientation and surrounding structures. Log line speed and operating state, including start-up or steady running. Record the sign and range of readings for each lane.</p></div>
+        <div class="step-block"><div class="step-num">Step 3</div><h3>Count sticking events at rewind</h3><p>Agree on a trial length and a definition of sticking with the process owner. Count how often each strip follows a roller past its normal release point. Repeat for the same length after one approved change. Keep all protective controls active.</p></div>
         <p>For an equipment test, keep the charged-plate result separate from the material survey. Our <a href="/blog/comparing-ionizer-datasheets">ionizer datasheet comparison guide</a> explains the test conditions behind decay time and ion balance. Neither rating supplies a universal residual-voltage limit for the film on this line.</p>
       </section>
 
       <section id="interpret-the-pattern">
         <h2>Use the pattern to choose the next check</h2>
-        <p>These examples are diagnostic prompts, not findings from a DGSDK trial. “Meets the criterion” means the application criterion and method agreed for that observation point.</p>
+        <p>Use the limit agreed for each station. These example patterns can help you choose where to investigate.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Recurring static observation patterns">
           <table>
             <thead><tr><th scope="col">Observed pattern</th><th scope="col">Useful next check</th><th scope="col">Avoid this conclusion</th></tr></thead>
             <tbody>
               <tr><th scope="row">A already misses its criterion</th><td>Review measurement validity, current ionizer condition, settings and application configuration before blaming a later step.</td><td>The next roller explains the entire problem.</td></tr>
-              <tr><th scope="row">A meets its criterion; B repeatedly does not</th><td>Investigate the intervening operation while documenting geometry and other changing conditions.</td><td>One pair of readings proves the roller caused new charge.</td></tr>
-              <tr><th scope="row">B is acceptable; the problem appears nearer C</th><td>Extend the map through the remaining contacts and repeat the agreed check where the symptom occurs.</td><td>An earlier passing point represents the whole remaining line.</td></tr>
+              <tr><th scope="row">A passes but B repeatedly exceeds its limit</th><td>Investigate the intervening operation while documenting geometry and other changing conditions.</td><td>One pair of readings proves the roller caused new charge.</td></tr>
+              <tr><th scope="row">The problem starts between B and C</th><td>Extend the map through the remaining contacts and repeat the agreed check where the symptom occurs.</td><td>An earlier passing point represents the whole remaining line.</td></tr>
               <tr><th scope="row">The symptom persists despite acceptable readings</th><td>Review the observation method and investigate other process causes with an independent symptom or cleanliness check.</td><td>The readings prove the symptom is static-related, or rule out every electrostatic effect.</td></tr>
             </tbody>
           </table>
@@ -139,9 +146,9 @@ const logFields = [
       </section>
 
       <section id="grounding-and-film">
-        <h2>Keep grounding and insulating-film neutralization separate</h2>
+        <h2>Why can film stay charged over a grounded roller?</h2>
         <p><a href="https://www.esda.org/esd-overview/esd-fundamentals/part-2-principles-of-esd-control/">ESDA's principles of ESD control</a> distinguish grounding conductive objects from neutralizing common insulating materials. An ordinary insulating plastic lacks a sufficiently conductive path for grounding alone to remove its charge in a useful time. A grounded roller or frame is therefore not proof that the film itself has been neutralized.</p>
-        <p>Record the actual material construction. Conductive coatings, metal layers or static-dissipative treatments require a review of their own electrical behavior and contact paths. Do not classify every material sold as “film” as the same electrical case, or use an extra ionizer as a substitute for required grounding.</p>
+        <p>Record the actual material construction. Conductive coatings, metal layers or static-dissipative treatments require a review of their own electrical behavior and contact paths. Keep required grounding in place throughout any ionizer trial.</p>
       </section>
 
       <section id="which-station">
@@ -151,7 +158,7 @@ const logFields = [
       </section>
 
       <section id="observation-log">
-        <h2>A blank recurring-static observation log</h2>
+        <h2>Download the slitter rewinder test log</h2>
         <p><a class="process-download" href="/downloads/static-at-rewind.csv" download>Download the roll-to-roll static log (CSV)</a></p>
         <p>Use one sheet for each defined comparison. Keep the line sketch and instrument procedure with it. Fill unavailable items as “not recorded” and mark any points that cannot be compared directly.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Blank recurring static observation log">
@@ -160,7 +167,7 @@ const logFields = [
             <tbody>{logFields.map(field => <tr><th scope="row">{field}</th><td>______</td><td>______</td><td>______</td></tr>)}</tbody>
           </table>
         </div>
-        <p>End the record with three separate entries: what was observed, what explanation is being tested and what check comes next. This makes the handover useful even when the first survey has not yet identified a cause.</p>
+        <p>For the next shift, state where the strip stuck, what might explain it and which check to repeat. Include the lane ID and the roll diameter at the first fault.</p>
       </section>
 
       <section id="faq"><h2>Frequently asked questions</h2><div class="faq-list">{faqItems.map(item => <details class="faq-item"><summary>{item.q}</summary><p>{item.a}</p></details>)}</div></section>

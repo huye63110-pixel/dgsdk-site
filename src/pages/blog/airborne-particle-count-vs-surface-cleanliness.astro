@@ -3,23 +3,23 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/airborne-particle-count-vs-surface-cleanliness';
-const title = 'Why Can Cleanroom Air Pass While Film Stays Dusty?';
-const seoTitle = 'Airborne Particle Counts vs Surface Cleanliness';
-const description = 'Compare a room air report with a film-surface inspection through a hypothetical review case. Identify the open question before discussing a cleaning trial.';
+const title = 'Why Can Film Fail a Cleanroom Surface Cleanliness Test?';
+const seoTitle = 'Film Surface Cleanliness in a Cleanroom';
+const description = 'Check film surface cleanliness after liner removal and before bonding. Trace trapped specks through storage and handling even when cleanroom air passes.';
 const faqItems = [
   {
-    q: 'Does a room class demonstrate cleaning-machine efficiency?',
-    a: 'Not from the class label alone. Ask for the trial results supporting the specific removal claim.'
+    q: 'Can a cleanroom air test show how well a film cleaner works?',
+    a: 'No. Compare the film at the cleaner inlet and exit. Use the same face, area, particle size range and inspection method.'
   },
   {
-    q: 'Should I send both reports for an equipment discussion?',
-    a: 'Yes, if available. Identify which belongs to the room and which to your material, and state the unresolved cleaning requirement.'
+    q: 'What if a fleck first appears after lamination?',
+    a: 'Check the mating sheet and the bond line. Compare photos of both incoming faces at the same position before attributing the defect to the room.'
   }
 ];
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
-  image="/assets/img/blog/air-surface-particle-samples-v1.jpg">
+  image="/assets/img/blog/line-scenes/airborne-particle-count-vs-surface-cleanliness.jpg">
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
@@ -30,7 +30,7 @@ const faqItems = [
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
-    image: base + '/assets/img/blog/air-surface-particle-samples-v1.jpg',
+    image: base + '/assets/img/blog/line-scenes/airborne-particle-count-vs-surface-cleanliness.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
     datePublished: '2026-10-26', dateModified: '2026-10-26', mainEntityOfPage: url
@@ -47,30 +47,36 @@ const faqItems = [
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Air and Surface Particle Results</div>
         <div class="post-tags"><span class="blog-tag">Surface Cleaning</span><span class="blog-tag">Particle Assessment</span><span class="blog-tag">Cleanroom Reports</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">The cleanroom meets its airborne particle limit, yet the laminator traps flecks under clear film. Both reports can be right. One measures particles in a volume of air. The other records what reached the film during peeling, handling and transfer.</p>
+        <p class="post-lead">The cleanroom passes its air test, yet the laminator keeps trapping flecks under clear film. The particle counter samples a volume of air. It cannot tell you what touched the bonding face. Start with two photographs of that face, one after peeling and one just before bonding.</p>
         <div class="post-info"><span>October 26, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
       </div>
     </header>
 
     <div class="container post-col post-body">
-      <picture class="post-figure">
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/air-surface-particle-samples-v1-mobile.webp" type="image/webp" width="800" height="1400" />
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/air-surface-particle-samples-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
-        <source srcset="/assets/img/blog/air-surface-particle-samples-v1.webp" type="image/webp" />
-        <img src="/assets/img/blog/air-surface-particle-samples-v1.jpg" alt="Concept comparison of particles in an air volume and on a surface area." width="1600" height="1000" loading="lazy" decoding="async" />
+      <picture class="post-figure post-scene">
+        <source srcset="/assets/img/blog/line-scenes/airborne-particle-count-vs-surface-cleanliness.webp" type="image/webp" />
+        <img src="/assets/img/blog/line-scenes/airborne-particle-count-vs-surface-cleanliness.jpg" width="1536" height="1024" alt="A curled separator exposes a clear sheet with dark specks and a fine fiber in a transfer tray." fetchpriority="high" decoding="async" />
       </picture>
-      <p><em>Original concept illustration. The dots are schematic, not measured counts.</em></p>
+      <p><em>AI illustration. Inspect the same area of film at unpacking and after the wait before lamination. An air sample alone cannot locate the source of a speck.</em></p>
+
 
       <section id="different-samples">
-        <h2>What does a cleanroom particle count cover?</h2>
-        <p><a href="https://www.iso.org/standard/53394.html" target="_blank" rel="noopener noreferrer">ISO 14644-1:2015</a> concerns air classification using airborne particle concentration at specified size thresholds and sampling locations. Its subject is air, not a particular film face.</p>
-        <p><a href="https://www.iso.org/standard/76889.html" target="_blank" rel="noopener noreferrer">ISO 14644-9:2022</a> addresses particle assessment on solid surfaces, including products. It does not prescribe surface-cleaning procedures or the cleanliness required by a specific process.</p>
-        <p>The <a href="https://handbook.ashrae.org/Handbooks/A23/SI/a23_ch19/a23_ch19_si.aspx" target="_blank" rel="noopener noreferrer">ASHRAE Handbook's Clean Spaces chapter</a> distinguishes air concentration used for classification from deposition on a critical product surface. An air result is therefore relevant context, not a substitute for that product's evidence.</p>
+        <h2>What does the cleanroom air report cover?</h2>
+        <p><a href="https://www.iso.org/standard/53394.html" target="_blank" rel="noopener noreferrer">ISO 14644-1:2015</a> classifies air by airborne particle concentration. Check the size thresholds, sampling locations and operating state on your report.</p>
+        <p><a href="https://www.iso.org/standard/76889.html" target="_blank" rel="noopener noreferrer">ISO 14644-9:2022</a> covers surface cleanliness by particle concentration on solid surfaces, including products. Your process team still sets the limit for the film.</p>
+        <p>The <a href="https://handbook.ashrae.org/Handbooks/A23/SI/a23_ch19/a23_ch19_si.aspx" target="_blank" rel="noopener noreferrer">ASHRAE Handbook's Clean Spaces chapter</a> explains why deposition on a product merits a separate check. In a cleanroom contamination investigation, include the tray, liner and guides in the review.</p>
       </section>
 
       <section id="report-comparison">
         <h2>Why particles per cubic meter cannot predict specks per sheet</h2>
         <p>Look for the unit next to the count. A report per cubic meter and one per square centimeter describe different samples.</p>
+        <picture class="post-figure">
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/air-surface-particle-samples-v1-mobile.webp" type="image/webp" width="800" height="1400" />
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/air-surface-particle-samples-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
+          <source srcset="/assets/img/blog/air-surface-particle-samples-v1.webp" type="image/webp" />
+          <img src="/assets/img/blog/air-surface-particle-samples-v1.jpg" alt="Concept comparison of particles in an air volume and on a surface area." width="1600" height="1000" loading="lazy" decoding="async" />
+        </picture>
+        <p><em>Original concept illustration. The dots are schematic, not measured counts.</em></p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Air and product-surface report comparison">
           <table>
             <thead><tr><th scope="col">Report</th><th scope="col">Sample represented</th><th scope="col">Useful review question</th></tr></thead>
@@ -84,14 +90,15 @@ const faqItems = [
       </section>
 
       <section id="two-reports">
-        <h2>Is the exposed film picking up dust after the liner comes off?</h2>
-        <p>For the lamination problem above, start with the inspection photo. Ask which face it shows. A fiber on the discarded liner and a fiber on the bond face call for different investigations. Label the face and direction of travel on the sample sleeve.</p>
+        <h2>Was the fiber already on the film at the peel station?</h2>
+        <p>Find the fleck on the inspection photo and measure its distance from a known edge. Mark that edge, the bonding face and the direction of travel on the sample sleeve. Look for the same spot in the earlier images.</p>
+        <p>A fiber on the discarded liner can be a useful clue. Count it separately from particles on the film that goes into the laminate.</p>
         <figure class="process-photo">
           <img src="/assets/img/applications/display-optical-film.webp" width="960" height="540" alt="A transparent sheet crossing a green conveyor beneath a cleaning station." loading="lazy" decoding="async" />
           <figcaption>Trace the exposed face from the station exit to the laminator. Record which guides touch the sheet, how long it waits and whether it gets stacked.</figcaption>
         </figure>
-        <h3>Use the delay before lamination as a clue</h3>
-        <p>Compare matched sheets from one lot following two normal production paths, one transferred immediately and one held in the usual buffer. Inspect equal areas just after the peel and again before bonding. Keep the same lighting and log the wait time for each sheet.</p>
+        <h3>Compare immediate transfer with a wait in the buffer</h3>
+        <p>Choose matched sheets from one lot. Compare sheets that went straight to the laminator with sheets that spent time in the usual buffer. Inspect equal areas under the same light at both stages. Record wait times and any extra contact with trays or guides.</p>
         <ul>
           <li><strong>Both groups start dirty.</strong> Check incoming stock, liner debris and the peel station before changing room filtration.</li>
           <li><strong>Only buffered sheets gain specks.</strong> Compare covered and exposed handling where the process permits. Include extra handoffs and tray contact in the review.</li>

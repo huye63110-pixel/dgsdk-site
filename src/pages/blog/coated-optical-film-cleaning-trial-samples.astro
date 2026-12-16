@@ -3,21 +3,21 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/coated-optical-film-cleaning-trial-samples';
-const title = 'Preparing Coated Optical Film Samples for a Cleaning Trial';
-const seoTitle = 'Optical Film Cleaning Trials: Sample Preparation';
-const description = 'Prepare coated optical film samples for a cleaning trial: identify faces and liners, retain comparison samples, document handling and agree separate acceptance checks.';
+const title = 'Which Liners Stay on Optical Film for a Cleaning Trial?';
+const seoTitle = 'Optical Film Cleaning Trials With Liners';
+const description = 'Match optical film samples to the layers exposed at the cleaner. Use a handling sample to trace marks that appear after peeling or cleaning.';
 const faqItems = [
   {
     q: 'Should I remove the protective film before sending a cleaning sample?',
-    a: 'Confirm the intended production stage and trial plan first. Record which protective layers are present on each face and who is authorized to remove them. A trial on a protective layer evaluates that exposed layer, not automatically the optical surface beneath it. Follow the material supplier instructions for any agreed removal.'
+    a: 'Ask the trial team to confirm which layers cover each face at the cleaner. Agree who will remove each layer and when. Follow the material supplier’s handling instructions.'
   },
   {
     q: 'Can a result on one optical film prove another grade is compatible?',
-    a: 'No. Keep the result attached to the tested grade, coating, exposed face, protective-layer state and process configuration. Review relevant material or process differences before applying the result to another film. The shared name optical film is not a compatibility specification.'
+    a: 'No. Check the grade, coating, exposed face and liner state. Two films sold under the same general name may have different contact restrictions.'
   },
   {
     q: 'How many samples and what size should I send?',
-    a: 'Agree the format, dimensions and quantity with the trial team after defining the transport setup, inspection methods, comparisons and repeat measurements. Include any retained-reference or return requirements in that plan. There is no single sample count or size suitable for every coating and cleaning machine.'
+    a: 'Ask the team to allow for setup, handling comparisons, repeat passes on fresh samples and any destructive checks. Agree which sheets to return. Include full sheets for tracking trials.'
   }
 ];
 const handoverFields = [
@@ -34,7 +34,7 @@ const handoverFields = [
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
-  image="/assets/img/blog/optical-film-trial-samples-v1.jpg">
+  image="/assets/img/blog/line-scenes/coated-optical-film-cleaning-trial-samples.jpg">
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
@@ -45,7 +45,7 @@ const handoverFields = [
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
-    image: base + '/assets/img/blog/optical-film-trial-samples-v1.jpg',
+    image: base + '/assets/img/blog/line-scenes/coated-optical-film-cleaning-trial-samples.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
     datePublished: '2026-10-02', dateModified: '2026-10-04', mainEntityOfPage: url
@@ -62,29 +62,35 @@ const handoverFields = [
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Optical Film Trial Samples</div>
         <div class="post-tags"><span class="blog-tag">Optical Film</span><span class="blog-tag">Surface Cleaning</span><span class="blog-tag">Sample Trials</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">The samples arrive with a protective film on top. On the production line that film comes off just before the cleaner. Which surface should the trial cover? Match the exposed layer to the actual cleaning station, and keep one sample with its arrival condition intact.</p>
+        <p class="post-lead">Keep every layer that reaches the cleaner on your production line. Suppose the top cover comes off just before cleaning, but the backing stays through lamination. Have the trial team repeat that peel with the backing in place. Save one sheet exactly as it arrived.</p>
         <div class="post-info"><span>October 2, 2026</span><span>Updated October 4, 2026</span><span>Shidike Technical Team</span><span>8 min read</span></div>
       </div>
     </header>
 
     <div class="container post-col post-body">
-      <picture class="post-figure">
-        <source srcset="/assets/img/blog/optical-film-trial-samples-v1.webp" type="image/webp" />
-        <img src="/assets/img/blog/optical-film-trial-samples-v1.jpg" alt="Conceptual optical film sample groups: retained reference, handling comparison and cleaning trial" width="1536" height="1024" loading="lazy" decoding="async" />
+      <picture class="post-figure post-scene">
+        <source srcset="/assets/img/blog/line-scenes/coated-optical-film-cleaning-trial-samples.webp" type="image/webp" />
+        <img src="/assets/img/blog/line-scenes/coated-optical-film-cleaning-trial-samples.jpg" width="1536" height="1024" alt="Two optical film samples, one with a protective liner intact and the other with its liner partly peeled" fetchpriority="high" decoding="async" />
       </picture>
-      <p><em>A retained reference preserves the arrival condition. A handling comparison helps isolate changes made while peeling, transferring or inspecting the sheet.</em></p>
+      <p><em>AI illustration. Keep one sample as received and confirm which face meets the cleaner on the line.</em></p>
+
 
       <section id="identify-the-film">
-        <h2>What will the roller touch on Face A?</h2>
-        <p>On a line sketch, put a mark at the cleaner and another at each peel station. Follow the same face from the pack to the next process. The label “PET optical film” tells the trial team little about the surface that reaches the roller.</p>
+        <h2>Which optical film surface reaches the cleaner?</h2>
+        <p>Start with the cleaner on the line drawing. Follow the optical film from the pack to that point. Mark every peel station and each layer that still covers the sheet.</p>
         <p>The <a href="https://multimedia.3m.com/mws/media/1839622O/3m-display-surface-product-app-guide-75050141342-pdf.pdf">3M Display Surface Products Application Guide</a> illustrates film, hard coats, easy-clean layers, adhesives and removable liners. It also covers fingerprints and dust attracted by static. Confirm the construction and contact restrictions for your own grade.</p>
-        <p>On that sketch, label Face A and Face B. Add the feed direction and circle the face to clean. Mark functional coatings, exposed adhesive and temporary protection separately. Resolve unidentified layers before approving contact.</p>
+        <p>On the line drawing, label Face A and Face B. Add the feed direction and circle the face to clean. Mark functional coatings, exposed adhesive and temporary protection separately. Resolve unidentified layers before approving contact.</p>
         <figure class="process-photo">
           <img src="/assets/img/blog/inspection-refresh/layers.svg" width="660" height="322" alt="The top layer at dispatch is protective film. After its planned removal the functional coating is exposed." loading="lazy" decoding="async" />
           <figcaption>Example face map for a line that removes protection upstream. If the cleaner comes before that peel, the trial should represent the covered sheet.</figcaption>
         </figure>
-        <h3>The sample arrived in a different state</h3>
-        <p>A report marked “Face A, liner on” applies to that covered sheet. If production cleans the bare coating, request separate samples prepared by the authorized team. Log the delay after peeling. A peel can change charge and dust pickup, as <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/">the EOS/ESD Association explains for separating surfaces</a>.</p>
+        <h3>What if the trial team receives a fully protected sheet?</h3>
+        <ul>
+          <li><strong>Cleaner before the peel.</strong> Leave the cover in place. The roller will touch the cover, so the result applies to its outer face.</li>
+          <li><strong>Cleaner after the peel.</strong> Reproduce the approved peel sequence. Confirm the exposed coating permits contact before testing a roller.</li>
+          <li><strong>Adhesive exposed.</strong> Hold the contact trial until the material supplier and trial team agree on a suitable method.</li>
+        </ul>
+        <p>Record how long the exposed face waits before cleaning. A peel can change charge and dust pickup, as <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/">the EOS/ESD Association explains for separating surfaces</a>.</p>
       </section>
 
       <section id="protective-layers">
@@ -95,8 +101,13 @@ const handoverFields = [
       </section>
 
       <section id="sample-allocation">
-        <h2>Separate reference samples from samples authorized for cleaning</h2>
-        <p>For a trial where liner removal could introduce marks, give the receiving team three sample IDs. The roles below describe the comparisons. Agree the number of sheets in each group separately.</p>
+        <h2>Which sheets should the trial team keep aside?</h2>
+        <p>Give each sample a distinct ID. Set aside a sheet for the handling comparison before anyone starts cleaning. Agree how many sheets each group needs for repeat checks.</p>
+        <picture class="post-figure">
+          <source srcset="/assets/img/blog/optical-film-trial-samples-v1.webp" type="image/webp" />
+          <img src="/assets/img/blog/optical-film-trial-samples-v1.jpg" alt="Conceptual optical film sample groups: retained reference, handling comparison and cleaning trial" width="1536" height="1024" loading="lazy" decoding="async" />
+        </picture>
+        <p><em>A retained reference preserves the arrival condition. A handling comparison helps isolate changes made while peeling, transferring or inspecting the sheet.</em></p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Optical film trial sample roles">
           <table>
             <thead><tr><th scope="col">Sample role</th><th scope="col">Purpose</th><th scope="col">Record clearly</th></tr></thead>
@@ -107,30 +118,31 @@ const handoverFields = [
             </tbody>
           </table>
         </div>
-        <h3>How to read a mark shared by two samples</h3>
-        <p>Suppose a faint line appears on both peeled sheets while the retained reference looks clear. Check their shared preparation steps first. If the line appears only on the cleaned sheet, trace its guide and roller contacts. Save the original images for comparison.</p>
+        <h3>Did a line appear after peeling or after cleaning?</h3>
+        <p>Suppose both peeled sheets show a faint line. Check the handling sample just after peeling, then after transfer. A photograph through the original cover may hide a mark underneath it.</p>
+        <p>If the line appears only on the cleaned sheet, trace its guide and roller contacts. Compare another pair from the same lot before assigning a cause.</p>
         <p>Leave the retained reference as received. If an inspection changes it, update its sample history and assign a fresh reference where needed.</p>
       </section>
 
       <section id="starting-condition">
         <h2>Record contamination and existing defects before the trial</h2>
-        <p>List loose particles, fibres, suspected residue and any shedding from the substrate. Give dry particles and adherent residue separate tests. Inspect the coating for marks even when the particle count improves.</p>
+        <p>List loose particles, fibers, suspected residue and any shedding from the substrate. Give dry particles and adherent residue separate tests. Inspect the coating for marks even when the particle count improves.</p>
         <p>Use identifiable inspection areas and record existing scratches, marks, fingerprints, wrinkles and edge damage. Keep lighting, viewing orientation and image scale comparable when making a before-and-after assessment. A photograph of one clean-looking location should not stand in for the agreed inspection area.</p>
         <p>Write “line on Face A, 12 mm from the left edge.” Compare the same location after each transfer. Only attribute it to roller damage if the evidence supports that cause.</p>
       </section>
 
       <section id="evaluation-plan">
-        <h2>Agree separate particle, surface and optical checks</h2>
+        <h2>How will you check optical quality after cleaning?</h2>
         <div class="step-block"><div class="step-num">Check 1</div><h3>Particle removal</h3><p>Define the inspection method, locations and relevant particle categories or size bands for the application. Record results within that method's detection limits. Keep the contamination description attached to any removal result.</p></div>
         <div class="step-block"><div class="step-num">Check 2</div><h3>Surface and optical function</h3><p>Choose a test that reflects the film’s optical function. <a href="https://store.astm.org/standards/d1003">ASTM D1003</a> covers haze and luminous transmittance for essentially transparent plastics. It points to a separate method for highly diffusing materials. For a diffuser, judge haze against the grade specification.</p></div>
         <div class="step-block"><div class="step-num">Check 3</div><h3>Static, when relevant</h3><p>Measure the film with the same instrument, location and geometry. Keep the result separate from ionizer balance and particle counts. Each needs its own acceptance check.</p></div>
-        <p>Our <a href="/guides/what-is-web-cleaning#validation">cleaning-trial validation guide</a> covers the broader result record. This sample handover provides the material identity and preparation history needed to interpret that record.</p>
+        <p>Our <a href="/guides/what-is-web-cleaning#validation">cleaning-trial validation guide</a> shows how to record the results. Attach each reading to the sample ID and the layer you inspected.</p>
       </section>
 
       <section id="handover-worksheet">
         <h2>Optical film sample handover worksheet</h2>
         <p>For cut sheets, send the full width, tolerance and edge position. Compare them with the <a href="/products/cleaning-machine/optical-film-cleaner#stfk-width">STFK cleaning widths</a> and mark any zones where contact is forbidden. A small coupon can reveal a mark. Use full sheets to check tracking.</p>
-        <p>For continuous material, <a href="https://meech.com/selecting-the-right-web-cleaner/">Meech highlights web width, speed and tension</a>. Carry all three into a <a href="/guides/what-is-web-cleaning#validation">trial on the moving web</a>.</p>
+        <p>When comparing web cleaning systems for continuous material, keep the liner sequence fixed. <a href="https://meech.com/selecting-the-right-web-cleaner/">Meech highlights web width, speed and tension</a>. Carry all three into a <a href="/guides/what-is-web-cleaning#validation">trial on the moving web</a>.</p>
         <p>Attach the face map and starting photographs. Mark missing details “awaiting confirmation” and resolve any contact restrictions before running the <a href="/blog/optical-film-cleaner-tutorial">nine-step sheet trial</a>.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Optical film sample handover worksheet">
           <table>

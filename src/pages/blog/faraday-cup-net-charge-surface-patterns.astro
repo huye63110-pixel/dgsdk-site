@@ -3,13 +3,13 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/faraday-cup-net-charge-surface-patterns';
-const title = 'Faraday Cup Measurements: Net Charge and Surface Patterns';
-const seoTitle = 'Faraday Cup Net Charge and Surface Patterns';
-const description = 'Explore Faraday cup measurements through two research sources and an original arithmetic example for reviewing a material report before equipment selection.';
+const title = 'Why a Faraday Cup Can Read Zero on Dusty Film';
+const seoTitle = 'Faraday Cup Readings and Dust on Film Edges';
+const description = 'A Faraday cup reports net charge across a sample. Check a recurring dust stripe with local field readings and particle counts before choosing an ionizing bar.';
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
-  image="/assets/img/blog/net-charge-surface-patterns-v1.jpg">
+  image="/assets/img/blog/line-scenes/faraday-cup-net-charge-surface-patterns.jpg">
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
@@ -20,7 +20,7 @@ const description = 'Explore Faraday cup measurements through two research sourc
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
-    image: base + '/assets/img/blog/net-charge-surface-patterns-v1.jpg',
+    image: base + '/assets/img/blog/line-scenes/faraday-cup-net-charge-surface-patterns.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
     datePublished: '2026-11-05', dateModified: '2026-11-05', mainEntityOfPage: url
@@ -32,26 +32,33 @@ const description = 'Explore Faraday cup measurements through two research sourc
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Faraday Cup Net Charge</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Charge Measurement</span><span class="blog-tag">Insulating Materials</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">A narrow stripe of dust keeps appearing near one edge of a coated web. The lab says two samples carry the same net charge. Can you rule out a local static problem? <strong>No.</strong> A single Faraday cup reading sums positive and negative contributions across the sample. It loses their locations.</p>
+        <p class="post-lead">A narrow dust stripe keeps returning along one edge of the film, yet the lab reports net charge close to zero. Opposite charges can cancel in a Faraday cup reading while the edges still carry charge. To investigate that stripe, match a local electrical reading to a photograph of the same area.</p>
         <div class="post-info"><span>November 5, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
       </div>
     </header>
 
     <div class="container post-col post-body">
+      <picture class="post-figure post-scene">
+        <source srcset="/assets/img/blog/line-scenes/faraday-cup-net-charge-surface-patterns.webp" type="image/webp" />
+        <img src="/assets/img/blog/line-scenes/faraday-cup-net-charge-surface-patterns.jpg" width="1536" height="1024" alt="A narrow trail of dust follows one edge of a clear film sample beside a stainless steel Faraday cup." fetchpriority="high" decoding="async" />
+      </picture>
+      <p><em>AI illustration. Compare the dusty edge with the center and opposite edge. A net charge reading cannot locate the stripe.</em></p>
+
       <section id="net-charge-quantity">
         <h2>What does a Faraday cup measure?</h2>
-        <p>O’Hara and colleagues describe two arrangements in their <a href="https://arxiv.org/html/2411.09505v1" target="_blank" rel="noopener noreferrer">author manuscript on charged granular materials</a>. A basic Faraday cup measures the net charge of collected material. A Faraday pail can sense charge by induction without touching the particles.</p>
-        <p>The team used additional measurements and modelling to interpret a changing powder signal. For a single result, check the units first. Is it a total in coulombs or a value per unit mass or area? Compare sample dimensions and handling history too.</p>
+        <p>A Faraday cup measures the net charge of collected material. O’Hara and colleagues describe two arrangements in their <a href="https://arxiv.org/html/2411.09505v1" target="_blank" rel="noopener noreferrer">author manuscript on charged granular materials</a>. In one arrangement, a Faraday pail senses charge by induction without touching the particles.</p>
+        <p>Read the units beside the number. Coulombs (C) describe a total. A result in C/m² divides that total by area. Even an average per square meter cannot locate a narrow band of charge.</p>
+        <p>Check whether the sample included the affected edge. A piece cut from the center of the roll leaves the entire suspect lane out of the measurement.</p>
       </section>
 
       <section id="opposite-sign-regions">
-        <h2>A net polarity can coexist with opposite-sign regions</h2>
+        <h2>Can a single film carry both signs of charge?</h2>
         <p><a href="https://www.research.ed.ac.uk/en/publications/the-mosaic-of-surface-charge-in-contact-electrification/" target="_blank" rel="noopener noreferrer">Baytekin and colleagues’ 2011 study</a> found positive and negative patches on the same dielectric surface after contact. The sample as a whole could carry either sign. To locate patches on a production film, you need measurements across that film.</p>
-        <p>The practical distinction is between a signed total and a spatial distribution. A positive net result alone does not demonstrate that every region has positive charge.</p>
+        <p>Consider a small positive reading from a full-width strip. The lab could have measured weak positive charge across the strip or a stronger positive region alongside a negative one.</p>
       </section>
 
       <section id="charge-sum-example">
-        <h2>How two patterns give the same reading</h2>
+        <h2>How can two different patterns give the same reading?</h2>
         <picture class="post-figure">
           <source media="(max-width: 600px)" srcset="/assets/img/blog/net-charge-surface-patterns-v1-mobile.webp" type="image/webp" width="800" height="1400" />
           <source media="(max-width: 600px)" srcset="/assets/img/blog/net-charge-surface-patterns-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
@@ -68,16 +75,17 @@ const description = 'Explore Faraday cup measurements through two research sourc
       </section>
 
       <section id="material-review">
-        <h2>How to investigate a dust stripe before coating</h2>
+        <h2>How to map a dust stripe before coating</h2>
         <p>Mark the operator edge and the face to be coated. Write the web direction and roll ID on each sample bag. If the web turns over, trace that edge through each turn so the lab can find the same strip.</p>
-        <p>Measure the stripe, the centre and the opposite edge at several points along the roll. Keep probe gap, backing and time since unwind consistent. A <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=917109" target="_blank" rel="noopener noreferrer">NIST probe study</a> shows why sensing area matters. A wide footprint can blend the stripe with cleaner material beside it.</p>
+        <p>Compare the stripe, the center and the opposite edge at several points along the roll. Keep probe gap, backing and time since unwind consistent. A <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=917109" target="_blank" rel="noopener noreferrer">NIST probe study</a> shows why sensing area matters. A probe that sees a wider area than the stripe can miss a local peak.</p>
         <figure class="process-photo">
           <img src="/assets/img/blog/static-refresh/sample-map.svg" alt="Plan view of the web with three rows of sampling positions along the dust stripe, centre lane and opposite edge." width="760" height="400" loading="lazy" decoding="async" />
           <figcaption>Suggested sampling map. Each circle marks a location to check. Keep particle counts and electrical readings in separate columns.</figcaption>
         </figure>
-        <h3>What would change the equipment choice?</h3>
-        <p>If the stripe first appears at a trim station, compare readings across the web. If they look similar, check whether the cut sheds debris into that lane.</p>
-        <p>Does a local electrical peak recur in the stripe after peeling? Compare readings and defect counts in that lane during a bar trial. On a wide line, verify that the <a href="/products/static-eliminator/st-e-series">ST-E ionizing bar</a> reaches the outermost web position.</p>
+        <h3>Does the electrical peak follow the dust?</h3>
+        <p>For each position, pair a particle count over a fixed area with the local reading and its sign. Ask the lab how wide a strip the probe can resolve at the chosen gap. If the stripe is narrower, flag that limitation before interpreting a flat profile.</p>
+        <p><strong>Specks first appear after trimming.</strong> If the probe can resolve the stripe and readings look similar across the web, check for debris at the cut.</p>
+        <p><strong>A peak returns after peeling.</strong> Compare readings and defect counts in that lane during a bar trial. If the peak falls but dust remains, trace the next guide contact. On a wide line, verify that the <a href="/products/static-eliminator/st-e-series">ST-E ionizing bar</a> reaches the outermost web position.</p>
         <p>Is the report in volts or V/m? Use our <a href="/blog/surface-resistance-vs-surface-voltage">guide to interpreting film electrical measurements</a>. Keep this local reading separate from the net charge reported in coulombs.</p>
       </section>
 

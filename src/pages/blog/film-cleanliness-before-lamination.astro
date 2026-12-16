@@ -3,25 +3,25 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/film-cleanliness-before-lamination';
-const title = 'Why Does Dust Appear After a Laminator Restart?';
-const seoTitle = 'Film Cleanliness Before Lamination: Stops & Transfers';
-const description = 'Track film sections, surface state and handling events after cleaning. Use a blank handover log to support inspection and restart decisions before lamination.';
+const title = 'Where Did Fibers Enter the Lamination Process After Restart?';
+const seoTitle = 'Lamination Process Checks After a Roll Restart';
+const description = 'Find the film that sat exposed during a roll laminator stop. Trace edge fibers to the peel, guides or transfer, then log the affected section for review.';
 const faqItems = [
   {
     q: 'Does an earlier cleanliness check cover the whole roll after a stop?',
-    a: 'It covers the material and conditions identified in that inspection record. A shared roll or batch number does not show that a later observation concerns the same section. Use the established traceability method and record any limits when linking observations across an interruption.'
+    a: 'It covers the section you inspected under the conditions you recorded. Use the line position log to check whether the later image shows the same stretch of film.'
   },
   {
     q: 'How long can cleaned film wait before lamination?',
-    a: 'There is no universal waiting time established here. Record the actual event sequence, protection state and relevant observations. The process owner should use the approved material and process criteria to decide whether another inspection or other action is needed.'
+    a: 'Use the waiting limit for your material and process, if one applies. Record how long the film sat exposed, which face was open and what touched it. Ask the process owner when to repeat the inspection.'
   },
   {
     q: 'Does a missing transfer record mean the film must be cleaned again?',
-    a: 'A missing record creates an evidence gap; it does not identify the surface condition or prescribe a remedy. Keep the affected material identifiable and refer the gap to the process or quality owner. Any inspection, release or reprocessing decision should follow the approved procedure.'
+    a: 'A gap in the log tells you nothing about the actual surface. Keep the section identifiable. Have the quality team review the available evidence before it authorizes inspection, release or further cleaning.'
   }
 ];
 const handoverFields = [
-  'Run, roll or lot ID; traceable section reference',
+  'Run, roll or lot ID and section reference',
   'Event ID, event order and known start/end times',
   'Stop, rethread, transfer or temporary-storage details',
   'Target face, layer state and protection state',
@@ -35,7 +35,7 @@ const handoverFields = [
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
-  image="/assets/img/blog/film-cleanliness-handover-v1.jpg">
+  image="/assets/img/blog/lamination-fiber-inspection.jpg">
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
@@ -46,7 +46,7 @@ const handoverFields = [
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
-    image: base + '/assets/img/blog/film-cleanliness-handover-v1.jpg',
+    image: base + '/assets/img/blog/lamination-fiber-inspection.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
     datePublished: '2026-10-06', dateModified: '2026-10-06', mainEntityOfPage: url
@@ -63,49 +63,53 @@ const handoverFields = [
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Film Cleanliness Before Lamination</div>
         <div class="post-tags"><span class="blog-tag">Surface Cleaning</span><span class="blog-tag">Film Lamination</span><span class="blog-tag">Process Records</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">A clear laminate looks good before lunch. After restart, the first few metres show fibres trapped along one edge. Which part of the line should you check first? Locate the film that stood exposed during the stop, then compare the same edge on the next section that ran straight through.</p>
+        <p class="post-lead">When a roll laminator restarts, the first few meters can trap fibers along one edge. Start with the film that sat exposed between the last cleaning point and the nip. Compare that edge with the next stretch that ran straight through.</p>
         <div class="post-info"><span>October 6, 2026</span><span>Shidike Technical Team</span><span>6 min read</span></div>
       </div>
     </header>
 
     <div class="container post-col post-body">
-      <picture class="post-figure">
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/film-cleanliness-handover-v1-mobile.webp" type="image/webp" width="800" height="1400" />
-        <source media="(max-width: 600px)" srcset="/assets/img/blog/film-cleanliness-handover-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
-        <source srcset="/assets/img/blog/film-cleanliness-handover-v1.webp" type="image/webp" />
-        <img src="/assets/img/blog/film-cleanliness-handover-v1.jpg" alt="Conceptual cleanliness record map with observations before a pause, an event log for a stop or transfer including any liner change, and a new observation before lamination. Match lot, face, segment and inspection method." width="1600" height="1000" loading="lazy" decoding="async" />
+      <picture class="post-figure post-scene">
+        <source srcset="/assets/img/blog/lamination-fiber-inspection.webp" type="image/webp" />
+        <img src="/assets/img/blog/lamination-fiber-inspection.jpg" width="1536" height="1024" alt="A pale fibre and two specks under clear film in grazing light" fetchpriority="high" decoding="async" />
       </picture>
-      <p><em>Original conceptual record map. Keep the lot, exposed face and identifiable material segment with each observation, and document changes in inspection conditions. Dotted links indicate record sequence; they do not demonstrate continuous tracking or when contamination occurred. Not a tested line or cleanliness result.</em></p>
+      <p><em>AI illustration. Keep the light angle and background the same for both samples. The image alone cannot identify the fibre source.</em></p>
+
 
       <section id="interruption-record">
-        <h2>Where was the dusty strip during the stop?</h2>
-        <p>On a roll-to-roll laminator, mark the last cleaning point, any release liner peel and the nip. Use the line log to locate the material that sat between them. Include any reverse jog or web left in an accumulator. Downtime alone cannot identify the affected length.</p>
-        <figure class="process-photo">
-          <img src="/assets/img/blog/lamination-fiber-inspection.webp" width="1536" height="1024" alt="A short pale fibre and two specks visible on transparent film under grazing light" loading="lazy" decoding="async" />
-          <figcaption>Illustrative rendering of a fibre under clear film. Use the same light angle and background on both samples. The image cannot identify the fibre source.</figcaption>
-        </figure>
+        <h2>Where was the affected film during the stop?</h2>
+        <p>Sketch the lamination process from the last cleaner to the roll laminator nip. Mark where the liner comes off, where the film first sits exposed and where you inspect the laminate.</p>
+        <p>Suppose 2 m of exposed film lie before the nip and the inspection camera sits 3 m downstream. With forward travel and no slip, the first 3 m past the camera had already passed the nip before the stop.</p>
+        <p>Check the next 2 m for trapped fibers, then compare an equal length that ran through without stopping. Recalculate those positions if the crew reversed the web, rethreaded it or changed the length in an accumulator.</p>
         <h3>Which pattern follows the restart?</h3>
         <ul>
-          <li><strong>Only the exposed length has specks.</strong> Compare it with the protected length and review the handling at the stop. A local disturbance above the open span deserves a check.</li>
+          <li><strong>Only the exposed length has fibers.</strong> Compare it with the protected length and review the handling at the stop. Check any work the crew did above the open span.</li>
           <li><strong>The stripe continues on the same edge.</strong> Trace that lane through the cleaner, slit edge and guides. Check lateral web movement against the cleaner’s usable width.</li>
           <li><strong>The same mark repeats at regular intervals.</strong> Compare its pitch with the roll circumferences on the drawing. Confirm the contacting face before assigning a source.</li>
         </ul>
-        <p>If the incoming surface is clean, check the liner peel. Separation can charge the newly exposed face and attract loose fibres. Compare <a href="/blog/static-returns-after-ionization">field readings around the peel</a> with the fibre count just before the nip. A visible particle inside an adhesive layer needs a separate review with the coating supplier.</p>
+        <p>If the incoming surface is clean, check the liner peel. Separation can charge the newly exposed face and attract loose fibers. Compare <a href="/blog/static-returns-after-ionization">field readings around the peel</a> with the fiber count just before the nip. A visible particle inside an adhesive layer needs a separate review with the coating supplier.</p>
 
-      <p>The public scope of <a href="https://www.iso.org/standard/88599.html" target="_blank" rel="noopener noreferrer">ISO 14644-5:2025</a> includes transfers, personnel practices and monitoring within cleanroom operations. That supports treating handling as part of continuing contamination control. The log here is our proposed adaptation for a film process, not an ISO-required form.</p>
+        <p><a href="https://www.iso.org/standard/88599.html" target="_blank" rel="noopener noreferrer">ISO 14644-5:2025</a> includes transfers, personnel practices and monitoring within cleanroom operations. We adapted the log below for film handling. ISO does not prescribe this form.</p>
       </section>
 
       <section id="section-traceability">
-        <h2>How to match two samples to one roll</h2>
-        <p>A roll or batch ID identifies a useful group, but does not establish that two observations describe the same material section. On a continuous line, the film at the inspection point after restart may have been elsewhere when the earlier observation was made.</p>
-        <p>Use the line's established traceability method to connect the section with its records: a reliable production-position reference, an identified section or another documented mapping. Record the basis for that connection. Note splices, reverse movement or rethreading that could make the mapping uncertain; a timestamp alone is not a material-position identifier.</p>
-        <p>Keep the inspected face and region identifiable as well. If sampling removes or disturbs the inspected area, describe how the subsequent observation relates to it. Do not present two different sections as the same surface before and after an event.</p>
-        <p>When pairing cannot be established, retain both observations and state the comparison limit. A difference may justify further investigation, but it does not establish that the stop or transfer caused the difference. For checks within a roller cleaner, use the separate <a href="/blog/cleaning-roller-adhesive-roll-particle-transfer">particle-transfer inspection guide</a>.</p>
+        <h2>Can you match the same edge before and after the stop?</h2>
+        <p>A roll ID alone puts both samples in the same batch. Add the distance from a known splice and the edge each sample came from.</p>
+        <picture class="post-figure">
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/film-cleanliness-handover-v1-mobile.webp" type="image/webp" width="800" height="1400" />
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/film-cleanliness-handover-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
+          <source srcset="/assets/img/blog/film-cleanliness-handover-v1.webp" type="image/webp" />
+          <img src="/assets/img/blog/film-cleanliness-handover-v1.jpg" alt="Conceptual cleanliness record map with observations before a pause, an event log for a stop or transfer including any liner change, and a new observation before lamination. Match lot, face, segment and inspection method." width="1600" height="1000" loading="lazy" decoding="async" />
+        </picture>
+        <p><em>Example handover map. The dotted lines connect entries in the log. To follow a section of film through a stop, record its position, face and roll ID.</em></p>
+        <p>Keep the camera position and the encoder reference with the image. If a splice passed through during the stop, check whether the counter reset.</p>
+        <p>Record the face and the distance in from the edge. If the first sample went to the lab, label the next piece as an adjacent sample.</p>
+        <p>If you cannot match sections, flag that gap. Keep both images without drawing a conclusion about the stop. For checks within a roller cleaner, use the separate <a href="/blog/cleaning-roller-adhesive-roll-particle-transfer">particle-transfer inspection guide</a>.</p>
       </section>
 
       <section id="event-state">
-        <h2>Record the surface state at the event</h2>
-        <p>Identify the face intended for lamination and its state before and after the interruption. Record whether it remained exposed, contacted a support, was rewound or had an approved protective layer present. Where a liner is used, distinguish the liner's outer face from the material uncovered when it is removed.</p>
+        <h2>Which surface did the liner protect?</h2>
+        <p>Identify the face that will meet the adhesive. Was it exposed, back on the roll, resting on a support or still under a liner? An inspection of the liner’s outer face says little about the film underneath.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Event details to retain before lamination">
           <table>
             <thead><tr><th scope="col">Event detail</th><th scope="col">Useful record</th></tr></thead>
@@ -117,7 +121,7 @@ const handoverFields = [
             </tbody>
           </table>
         </div>
-        <p>NASA-hosted <a href="https://epact2.gsfc.nasa.gov/tycho/STEREOContamControl.htm" target="_blank" rel="noopener noreferrer">spacecraft contamination guidance</a> considers protection materials and contamination during cover removal. Its spacecraft requirements do not specify film-line practice. The useful review question is whether the approved protection and removal steps are recorded, rather than assuming that a cover proves cleanliness.</p>
+        <p>NASA-hosted <a href="https://epact2.gsfc.nasa.gov/tycho/STEREOContamControl.htm" target="_blank" rel="noopener noreferrer">spacecraft contamination guidance</a> considers protection materials and contamination during cover removal. For a film line, record the protection method and exactly when the operator removed the cover. Use your own process requirements.</p>
         <p>Write “no change observed” only within the recorded observation's scope. An empty field means information was not recorded. For material identity and reference samples before an initial trial, see the <a href="/blog/coated-optical-film-cleaning-trial-samples">coated-film sample guide</a>.</p>
       </section>
 
@@ -128,31 +132,31 @@ const handoverFields = [
       </section>
 
       <section id="review-and-disposition">
-        <h2>Separate another inspection from a release decision</h2>
-        <p>Give the reviewer the event record, available observations and any traceability gaps. The process or quality owner should decide whether further inspection, continued holding or another approved action is appropriate under the existing criteria. A stop does not automatically establish contamination; a completed log does not automatically establish readiness.</p>
+        <h2>Which section needs another inspection?</h2>
+        <p>Give the quality team the start and end positions of the suspect section. Include both edge images, the stop record and any gap in tracking. Use your existing criteria to decide which material to hold or inspect again.</p>
         <p>For a repeat inspection, record the method, face, area, lighting and result reference. Flag any change in viewing conditions.</p>
         <p><a href="https://www.iso.org/standard/76889.html" target="_blank" rel="noopener noreferrer">ISO 14644-9:2022</a> addresses surface particles. The lamination team still needs to set its own acceptance criterion.</p>
-        <p>Record the actual decision, its procedure or criterion reference, the responsible person and the material covered. Keep particle observations distinct from other process checks: they do not by themselves establish adhesive compatibility or final bond quality. Our <a href="/guides/what-is-web-cleaning">web-cleaning guide</a> covers the broader equipment and process choices.</p>
+        <p>Record who made the decision, what material it covers and which criterion applies. Check adhesive compatibility and bond quality separately. Our <a href="/guides/what-is-web-cleaning">web-cleaning guide</a> covers the broader equipment and process choices.</p>
       </section>
 
       <section id="handover-log">
         <h2>Lamination restart log for the next shift</h2>
         <p><a class="process-download" href="/downloads/lamination-restart.csv" download>Download a lamination restart log (CSV)</a></p>
-        <p>Use one record per event or a linked event sequence. Attach existing inspection and production records instead of copying results without their context. Adapt the fields to the actual traceability system and approved process.</p>
+        <p>Use a separate entry for each stop or linked sequence of events. Attach the original images and production records.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Blank film cleanliness event and handover log">
           <table>
             <thead><tr><th scope="col">Information</th><th scope="col">Record or reference</th></tr></thead>
             <tbody>{handoverFields.map(field => <tr><th scope="row">{field}</th><td>______</td></tr>)}</tbody>
           </table>
         </div>
-        <p>Finish the handover with the open question, who will resolve it and the current material disposition. If no decision has been made, say so. The receiving operator should be able to distinguish an observation, a pending review and an authorized process decision.</p>
+        <p>Before handover, note which material the team released, which remains on hold and who will review any open questions.</p>
       </section>
 
       <section id="faq"><h2>Frequently asked questions</h2><div class="faq-list">{faqItems.map(item => <details class="faq-item"><summary>{item.q}</summary><p>{item.a}</p></details>)}</div></section>
 
       <div class="post-cta">
-        <h2>Discuss cleaning in your film process</h2>
-        <p>Share the material and coating details, the cleaning-to-lamination sequence and the interruption or transfer under review. Include available section references and inspection records so our team can discuss the application and information needed for a trial.</p>
+        <h2>Where would a film cleaner help?</h2>
+        <p>Send the coating and liner details, a sketch from the cleaner to the nip and the first affected edge image. Include the position where the fibers disappear.</p>
         <p><a class="send-cta" href="/products/cleaning-machine/optical-film-cleaner">Explore Optical Film Cleaning &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Film%20Cleanliness%20Before%20Lamination">Discuss Your Film Application &rarr;</a></p>
       </div>
     </div>
