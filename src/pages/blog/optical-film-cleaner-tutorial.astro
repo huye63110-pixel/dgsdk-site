@@ -75,7 +75,7 @@ const faqItems = [
           <span class="blog-tag">Optical Film</span>
         </div>
         <h1>{title}</h1>
-        <p class="post-lead">You count fewer specks after cleaning, but the light box reveals a stripe. Hold the sheet and check the same strip in the incoming image. Then compare a sheet that went through the same trays and inspection station without entering the cleaner.</p>
+        <p class="post-lead">Suppose the particle count falls from 27 to five after cleaning. A new stripe still crosses the display area. To trace it, match the same lane on the parent roll, the cut optical film and a sheet that bypassed the cleaner. The example below shows how to decide whether the sheet passes.</p>
         <div class="post-info">
           <span>May 14, 2026</span>
           <span>Updated December 14, 2026</span>
@@ -95,15 +95,15 @@ const faqItems = [
 
       <section id="preparation">
         <h2>Was the stripe there before the film was cut?</h2>
-        <p>Web cleaning treats a continuous roll. The nine steps below test loose particle removal from cut optical film. If your line does both, find the last image of the uncut web and the first image of the sheet.</p>
-        <p>Use the cutting layout to match the two. For example, suppose the sheet starts 300 mm from the reference edge of the parent roll. A stripe 20 mm in from that same side maps to 320 mm on the web, provided the orientation stayed the same.</p>
-        <p>If the stripe already appears on the roll, compare that lane before and after web cleaning. If the first image comes from the sheet cleaner exit, leave the origin open until you can check an incoming sheet.</p>
+        <p>Compare the last image after web cleaning with the first cut sheet. The cutting layout connects a defect on a roll to a position on an individual sheet.</p>
+        <p>A cut starts 300 mm from the reference edge. A stripe 20 mm from that cut maps to 320 mm across the web. For a reversed sheet, locate the original edge first.</p>
+        <p>Review the same lane before and after the web cleaner. If the first image is from the sheet cleaner exit, include an incoming sheet and a handling control in the next trial.</p>
         <h3>Can this sheet run through a contact cleaner?</h3>
         <p>Set aside sheets with suspected adhesive, oil or coating transfer for identification. Use trained operators and the approved procedure for the installed machine.</p>
 
         <section id="env">
           <h3>Set up a repeatable inspection</h3>
-          <p>Choose a fixed inspection station and record the illumination, viewing angle, background and camera settings. If the customer inspects the sheet on a light box, include that view. Keep the same edge toward the observer each time. A stripe visible only at one angle can disappear when a sheet is turned.</p>
+          <p>Fix the lighting, viewing angle, background and camera settings. Repeat the customer’s light box view with the same edge facing you. Rotating the film can hide a directional scratch.</p>
         </section>
 
         <section id="device-check">
@@ -142,19 +142,19 @@ const faqItems = [
         <div class="step-block" id="step2">
           <div class="step-num">Step 2</div>
           <h3>Map the areas you will inspect again</h3>
-          <p>On a diagram, mark the leading edge, the face being inspected and the direction of travel. Locate left, center and right inspection windows by their distance from two edges. Use a separate map for the reverse face. Keep labels and marks off the optical surface.</p>
+          <p>Map each face separately. Mark the leading edge and feed direction. Locate three inspection windows from two reference edges. Keep labels off the optical surface.</p>
         </div>
 
         <div class="step-block" id="step3">
           <div class="step-num">Step 3</div>
           <h3>Record particles and existing marks</h3>
-          <p>Photograph each sheet and collect the baseline counts with an approved method that leaves the inspected areas intact. Save the raw images. Record existing lines or scuffs separately so a long streak cannot disappear into a single total of detected objects.</p>
+          <p>Save the raw images and baseline counts without disturbing the inspection windows. Log lines and scuffs separately. A camera may count a long scratch as one object.</p>
         </div>
 
         <div class="step-block" id="step4">
           <div class="step-num">Step 4</div>
           <h3>Record the machine setup</h3>
-          <p>Log the machine ID, roller type and condition, approved contact setting, speed, sheet orientation and ionizer status. If static is a release criterion, also record the instrument, measurement geometry and reading on the sheet before cleaning.</p>
+          <p>Log machine ID, roller type and condition, contact setting, speed, orientation and ionizer status. For static checks, record the instrument, measurement geometry and incoming reading.</p>
         </div>
 
         <div class="step-block" id="step5">
@@ -193,6 +193,7 @@ const faqItems = [
 
       <section id="verification">
         <h2>What if the particle count passes but the stripe remains?</h2>
+        <p>For high-quality optical film, the customer may set separate limits for particle counts and visible marks in the active display area. Apply both limits to the same sheet.</p>
         <p>In this hypothetical trial, each window measures 10 cm by 10 cm. The inspection counts particles from 50 µm up to but excluding 100 µm in area-equivalent diameter. The example inspection plan permits at most three per window and no new visible stripe in the active area.</p>
         <div class="table-wrap" role="region" aria-label="Illustrative particle counts and observations for sheet T1, face A" tabindex="0">
           <table>

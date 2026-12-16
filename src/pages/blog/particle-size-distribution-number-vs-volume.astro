@@ -89,6 +89,11 @@ const description = 'Can a cleaner leave fewer particles but a larger share of c
 
       <section id="proposal-comparison">
         <h2>Which particles can still fail a panel after cleaning?</h2>
+        <p>Start with the panel’s acceptance rule. Check whether a reported size band crosses the limit and whether any individual object reaches it.</p>
+        <h3>What if the defect limit falls inside one size band?</h3>
+        <p>Suppose a panel fails if any measured particle is 75 µm or larger. The inspection software groups everything from 50 µm up to 100 µm in one band. It reports three objects in that band and none in larger bands.</p>
+        <p>Those three objects might measure 51, 58 and 63 µm. They could also measure 51, 58 and 94 µm. Under the example rule, only the second panel fails. The chart looks the same in both cases.</p>
+        <p>Ask for the object list or have the lab split that band at 75 µm. Specify which band includes a reading of exactly 75 µm. Keep the instrument’s size definition and measurement precision with the result.</p>
         <h3>Check the count above the reject limit</h3>
         <p>Suppose a panel fails if it carries any particle at least 50 µm across. In the example, let the small spheres measure 30 µm and the large one 60 µm. The count at or above the limit stays at one. Both inspections would reject the panel.</p>
         <p>Compare the same panel areas before and after cleaning. Record the size definition and threshold using the <a href="/blog/surface-particle-inspection-report">surface particle inspection guide</a>. If one size band straddles the limit, ask for the individual measurements.</p>

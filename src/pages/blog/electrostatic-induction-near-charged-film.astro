@@ -47,7 +47,7 @@ const description = 'Why does a field meter respond across an air gap? Trace ele
 
       <section id="read-the-example">
         <h2>How does electrostatic induction affect a metal roller?</h2>
-        <p>Picture a neutral, isolated roller. Positively charged film attracts electrons toward the near side. That leaves an electron deficit on the far side. Negatively charged film reverses this pattern. The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/" target="_blank" rel="noopener noreferrer">EOS/ESD Association illustrates this polarization</a> in Figure 4.</p>
+        <p>Picture a neutral, isolated roller. Positively charged film attracts electrons toward the near side. That leaves an electron deficit on the far side. Negatively charged film repels electrons toward the far side, leaving the metal nearest the film with a positive surface charge. The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/" target="_blank" rel="noopener noreferrer">EOS/ESD Association illustrates this polarization</a> in Figure 4.</p>
         <picture class="post-figure">
           <source media="(max-width: 600px)" srcset="/assets/img/blog/film-isolated-metal-induction-v1-mobile.webp" type="image/webp" width="800" height="1400" />
           <source media="(max-width: 600px)" srcset="/assets/img/blog/film-isolated-metal-induction-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
@@ -60,6 +60,7 @@ const description = 'Why does a field meter respond across an air gap? Trace ele
 
       <section id="change-the-boundary">
         <h2>What changes if the roller is grounded?</h2>
+        <p>Consider a stainless steel guide beside an electrically charged film. As the gap narrows, electrons in the metal redistribute. Whether charge can also cross the boundary of the guide depends on its electrical connection.</p>
         <p>Grounding lets charge enter or leave the roller, so its net charge can change. The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/" target="_blank" rel="noopener noreferrer">association's guidance on insulators</a> explains why grounding the roller alone cannot drain charge trapped on an insulating web.</p>
         <div class="table-wrap" role="region" aria-label="Roller conditions and possible charge transfer" tabindex="0">
           <table>
@@ -71,6 +72,20 @@ const description = 'Why does a field meter respond across an air gap? Trace ele
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section id="induction-after-separation">
+        <h2>Does the guide stay charged after the film moves away?</h2>
+        <p>Think of the familiar demonstration in which a charged rod is brought near a metal sphere. On a converting line, the film plays the part of the rod. A roller can be much wider than the moving strip, so the geometry varies across the machine.</p>
+        <p>In the isolated roller example, the two sides carry opposite induced charges. Once the external field disappears, the electrons spread out again. The roller began neutral and exchanged no charge, so its net charge remains zero.</p>
+        <p>In a <a href="https://assets.openstax.org/oscms-prodcms/media/documents/TEACHER_-_AP_Physics_Lab_Manual_Full.pdf#page=146">laboratory example of charging by induction</a>, a conductor exchanges charge with ground while a charged object is nearby. The connection ends while the external field is still present. That sequence leaves the conductor with a net charge after the object moves away.</p>
+        <p>A line with continuous bonding has a different boundary condition. Leave the machine’s bonding intact. Check its documented electrical connections with the plant team before interpreting a static electricity reading.</p>
+        <h3>Why might a reading change on just one side?</h3>
+        <p>Imagine the film drifting toward the drive side. One probe now faces more of the charged web. Its counterpart may face mostly bare roller. The metal can remain at a single potential even as the electric field varies along its surface.</p>
+        <p>Compare the readings with the edge sensor trace. Record the overlap between the film and the instrument’s sensing area at each position. If a probe sees the web edge cross its field of view, label that interval separately in the trend.</p>
+        <h3>What would you expect during a splice?</h3>
+        <p>Suppose the web moves closer to the guide for two seconds. The meter beside the guide shows a peak, but the reading in the upstream free span stays steady. Compare the timing of that peak with the recorded gap on the next splice.</p>
+        <p>A peak that follows the gap makes geometry worth investigating. A change that travels downstream with the same patch of film points to a different question. Did the patch contact a roller, peel from a liner or carry charge into the station?</p>
       </section>
 
       <section id="film-guide-discussion">
