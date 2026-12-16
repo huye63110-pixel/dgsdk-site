@@ -562,3 +562,72 @@ body[data-design="editorial"] .category-info-block > .container { padding-inline
   body[data-design="editorial"] .category-info-block { padding-top: 28px !important; }
   body[data-design="editorial"] .category-info-block.esd-guide > .container { padding-top: 0; }
 }
+
+/* Use the article column for the neighbouring posts, including single-ended lists. */
+body[data-design="editorial"] article.post:has(+ .post-nav) { padding-bottom: 24px; }
+.post-nav {
+  margin: 0 auto;
+  width: min(780px, 100% - 2 * var(--ed-gap));
+  padding-bottom: clamp(40px, 5vw, 64px);
+  font-family: Geist, Arial, sans-serif;
+}
+.post-nav a { text-decoration: none; color: var(--ed-ink); }
+.post-nav a:focus-visible { outline: 3px solid var(--ed-blue); outline-offset: 4px; }
+.post-nav-index {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 12px;
+}
+.post-nav-index::before, .post-nav-index::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--ed-line);
+}
+.post-nav-index a, .post-nav-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #006893;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.post-nav-index a { min-height: 44px; padding-inline: 6px; font-size: 14px; }
+.post-nav-index a:hover, .post-nav-links a:hover .post-nav-title {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.post-nav-links { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.post-nav-links a {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border: 1px solid var(--ed-line);
+  border-radius: 10px;
+  background: white;
+  padding: 16px;
+}
+.post-nav-links a:only-child { grid-column: 1 / -1; }
+.post-nav-links a:is(:hover,:focus-visible) { border-color: #64acc7; background: #f3fafc; }
+.post-nav-links picture { flex: 0 0 76px; }
+.post-nav-links img {
+  width: 76px;
+  height: 76px;
+  border-radius: 6px;
+  display: block;
+  object-fit: cover;
+}
+.post-nav-copy { display: grid; gap: 6px; min-width: 0; }
+.post-nav-label { font-size: 13px; }
+.post-nav-title { font-size: 16px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.post-nav-links a[rel="next"], .post-nav-links a[rel="next"] .post-nav-label { flex-direction: row-reverse; }
+.post-nav-links a[rel="next"] { text-align: right; }
+.post-nav-links a[rel="next"] svg { transform: rotate(180deg); }
+@media (max-width: 760px) {
+  .post-nav-links { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .post-nav-links a { gap: 12px; padding: 13px; }
+  .post-nav-links picture { flex-basis: 64px; }
+  .post-nav-links img { width: 64px; height: 64px; }
+  .post-nav-title { font-size: 15px; }
+}

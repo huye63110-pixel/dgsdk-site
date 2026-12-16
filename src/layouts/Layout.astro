@@ -1,6 +1,8 @@
 ---
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
+import MeasurementConsent from '../components/MeasurementConsent.astro';
+import BlogPostNav from '../components/BlogPostNav.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 const {
@@ -497,6 +499,7 @@ const design = designForPage();
 
     <main id="main">
       <slot />
+      {route.startsWith('/blog/') && <BlogPostNav slug={route.slice('/blog/'.length)} />}
     </main>
 
     <!-- BACK TO TOP (social moved into the footer and the contact page) -->
@@ -509,6 +512,8 @@ const design = designForPage();
     </div>
 
     <SiteFooter />
+    <MeasurementConsent />
+    <script is:inline defer src="/js/measurement.js"></script>
 
     <script defer src="/js/scripts.js"></script>
 

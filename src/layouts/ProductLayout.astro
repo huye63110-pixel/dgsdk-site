@@ -368,12 +368,21 @@ const breadcrumbItems = [
           error.hidden = true;
           btn.disabled = true;
           try {
+            let body = new FormData(quoteForm);
+            let lead;
+            try {
+              const type = body.get('entry') === 'Ask an Engineer' ? 'selection' : 'quote';
+              lead = window.dgAttribution?.prepare(body, 'product', type, body.get('product') || '');
+            } catch {
+              body = new FormData(quoteForm);
+            }
             const res = await fetch(quoteForm.action, {
               method: 'POST',
-              body: new FormData(quoteForm),
+              body,
               headers: { 'Accept': 'application/json' }
             });
             if (res.ok) {
+              try { if (lead != null) window.dgAttribution?.success(lead); } catch { /* Formspree accepted the request. */ }
               alert('Message sent! We will contact you shortly.');
               closeQuote();
               quoteForm.reset();

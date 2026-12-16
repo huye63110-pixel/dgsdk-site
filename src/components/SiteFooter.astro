@@ -70,7 +70,21 @@ const productLinks = [
 
     <div class="hf-bottom">
       <p>© 2026 Dongguan Shidike Intelligent Equipment Co., Ltd. All rights reserved.</p>
-      <a href="/privacy">Privacy Policy</a>
+      <div class="hf-privacy">
+        <a href="/privacy">Privacy Policy</a>
+        <button type="button" data-consent="settings" aria-haspopup="dialog" aria-controls="dg-settings">Privacy choices</button>
+      </div>
     </div>
   </div>
 </footer>
+
+<style>
+  .hf-privacy { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; flex-shrink: 0; max-width: 100%; }
+  .hf-privacy a, .hf-privacy button { display: inline-flex; align-items: center; min-height: 44px; }
+  .hf-privacy button { padding: 0; color: inherit; background: none; border: 0; font: inherit; cursor: pointer; }
+  .hf-privacy button:hover { color: var(--v12-blue); text-decoration: underline; }
+  :global(body:has(#dg-consent:not([hidden]))) #site-footer { padding-bottom: calc(116px + env(safe-area-inset-bottom)); }
+  @media (max-width: 800px) {
+    :global(body:has(#dg-consent:not([hidden]))) #site-footer { padding-bottom: calc(180px + env(safe-area-inset-bottom)); }
+  }
+</style>
