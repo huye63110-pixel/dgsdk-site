@@ -21,6 +21,9 @@ const { path = '/', quoteHref = '/contact' } = Astro.props;
 // behaved differently there than everywhere else - and did nothing at all if you
 // were already looking at that section. It links to /about from every page now.
 const isHome = path === '/';
+const current = (target: string) => path === target ? 'page' : undefined;
+const productSection = path.startsWith('/products/') || path === '/static-eliminator-manufacturer';
+const resourceSection = /^\/(blog|guides|resources)(\/|$)/.test(path);
 
 // Flattened once so the preview panel and the model lists agree on the key.
 const previews = productCategories.flatMap((cat) =>
@@ -53,7 +56,7 @@ const menuGuides = guides.slice(0, 3);
 
       <div class="nav-item" data-menu="products">
         <div class="nav-item-head">
-          <a href="/products/static-eliminator" class="nav-link">Products</a>
+          <a href="/products/static-eliminator" class="nav-link" aria-current={current('/products/static-eliminator')} data-current-section={productSection || undefined}>Products</a>
           <button class="nav-expand" type="button" aria-controls="mega-products" aria-expanded="false" aria-label="Open the Products menu">
             <span aria-hidden="true">⌄</span>
           </button>
@@ -125,11 +128,11 @@ const menuGuides = guides.slice(0, 3);
         </div>
       </div>
 
-      <a href="/applications" class="nav-link">Applications</a>
+      <a href="/applications" class="nav-link" aria-current={current('/applications')}>Applications</a>
 
       <div class="nav-item" data-menu="resources">
         <div class="nav-item-head">
-          <a href="/resources" class="nav-link">Resources</a>
+          <a href="/resources" class="nav-link" aria-current={current('/resources')} data-current-section={resourceSection || undefined}>Resources</a>
           <button class="nav-expand" type="button" aria-controls="mega-resources" aria-expanded="false" aria-label="Open the Resources menu">
             <span aria-hidden="true">⌄</span>
           </button>
@@ -188,8 +191,8 @@ const menuGuides = guides.slice(0, 3);
         </div>
       </div>
 
-      <a href="/about" class="nav-link">About Us</a>
-      <a href="/contact" class="nav-link">Contact</a>
+      <a href="/about" class="nav-link" aria-current={current('/about')}>About Us</a>
+      <a href="/contact" class="nav-link" aria-current={current('/contact')}>Contact</a>
 
       <div class="nav-search search-dropdown" id="searchDropdown">
         <button class="nav-icon-btn" type="button" id="searchToggle" aria-label="Search products" aria-expanded="false">
