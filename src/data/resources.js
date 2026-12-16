@@ -10,6 +10,17 @@
 // reword it here too.
 export const posts = [
   {
+    slug: 'dark-field-illumination',
+    category: 'Surface Cleaning',
+    title: 'Dark Field Illumination for Checking Dust After Cleaning',
+    excerpt: 'Why can clean film show more bright spots? Compare four photos of the same area to separate a change in lighting from a change in surface condition.',
+    date: 'December 16, 2026',
+    datePublished: '2026-12-16',
+    tags: ['Optical Film', 'Surface Inspection', 'Dry Cleaning'],
+    image: '/assets/img/blog/dark-field-inspection',
+    readTime: '5 min read',
+  },
+  {
     slug: 'what-is-corona-treatment',
     category: 'Static Control',
     title: 'What Is Corona Treatment, and Why Does Dust Still Stick?',

@@ -1,0 +1,182 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const base = 'https://www.dg-sdk.com';
+const url = base + '/blog/dark-field-illumination';
+const title = 'Dark Field Illumination for Checking Dust After Cleaning';
+const seoTitle = 'Dark Field Illumination for Optical Film Inspection';
+const description = 'Why does clean film sometimes show more bright spots? Compare four photos of the same patch under fixed lighting before judging a film cleaning trial.';
+---
+
+<Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
+  image="/assets/img/blog/dark-field-inspection.jpg">
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: base },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: base + '/blog' },
+      { '@type': 'ListItem', position: 3, name: title, item: url }
+    ]
+  })} />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
+    image: base + '/assets/img/blog/dark-field-inspection.jpg',
+    author: { '@type': 'Organization', name: 'Shidike', url: base },
+    publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
+    datePublished: '2026-12-16', dateModified: '2026-12-16', mainEntityOfPage: url
+  })} />
+
+  <article class="post">
+    <header class="post-head">
+      <div class="container post-col">
+        <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Dark Field Illumination</div>
+        <div class="post-tags"><span class="blog-tag">Optical Film</span><span class="blog-tag">Surface Inspection</span><span class="blog-tag">Dry Cleaning</span></div>
+        <h1>{title}</h1>
+        <p class="post-lead">Dark field illumination reveals dust on glossy film by directing the main reflection away from the camera lens. A fiber scatters light into the lens and appears bright against a dark background. Before you attribute extra spots to cleaning, compare the same patch under identical lighting.</p>
+        <div class="post-info"><span>December 16, 2026</span><span>Shidike Technical Team</span><span>5 min read</span></div>
+      </div>
+    </header>
+    <div class="container post-col post-body">
+      <picture class="post-figure">
+        <source media="(max-width: 600px)" srcset="/assets/img/blog/dark-field-inspection-mobile.webp" type="image/webp" width="800" height="450" />
+        <source media="(max-width: 600px)" srcset="/assets/img/blog/dark-field-inspection-mobile.jpg" type="image/jpeg" width="800" height="450" />
+        <source srcset="/assets/img/blog/dark-field-inspection.webp" type="image/webp" />
+        <img src="/assets/img/blog/dark-field-inspection.jpg" alt="A side light picks out a short curved fiber on a glossy sample beneath an inspection lens." width="1440" height="810" fetchpriority="high" decoding="async" />
+      </picture>
+      <p><em>Look just left of the lens. The curved fiber catches the light while most of the flat surface stays dark. AI-generated illustration.</em></p>
+      <section class="py-0" id="reflected-light">
+        <h2>How does dark field illumination work?</h2>
+        <p>Consider a machine vision camera facing a glossy sheet at right angles. With bright field illumination, the smooth surface reflects light directly into the lens. Where a fiber redirects some of that bright field light away from the camera, the fiber appears darker than its surroundings.</p>
+        <p>Move the lamp to one side until the reflection from the smooth surface misses the lens. With this illumination technique, known as reflected dark field lighting, the camera picks up scattered light from edges and particles. The <a href="https://advancedillumination.com/lighting-education/bright-field-dark-field-lighting/" target="_blank" rel="noopener noreferrer">examples from Advanced Illumination</a> show how the angle affects contrast.</p>
+        <p>To decide whether bright field or dark field works better for a textured film, compare an accepted sheet with one containing a known defect. Inspect both sheets under each light. Choose the setup that distinguishes the defect from the texture without flagging the grain on the accepted sheet.</p>
+      </section>
+      <section class="py-0" id="four-views">
+        <h2>Why can a cleaner sheet show more spots?</h2>
+        <p>Suppose a trial report shows two marks before cleaning and three afterward. The operator used bright field for the first photograph and dark field for the second. To interpret that increase, you need two more views of the same area.</p>
+        <picture class="post-figure">
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/inspection-same-area-mobile.webp" type="image/webp" width="800" height="1140" />
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/inspection-same-area-mobile.jpg" type="image/jpeg" width="800" height="1140" />
+          <source srcset="/assets/img/blog/inspection-same-area.webp" type="image/webp" />
+          <img src="/assets/img/blog/inspection-same-area.jpg" alt="Four views of one area show two marks falling to one in bright field and four falling to three in dark field." width="1440" height="960" loading="lazy" decoding="async" />
+        </picture>
+        <p><em>Illustrative views of one patch. Each row uses the same lighting before and after the pass. The shapes and counts are hypothetical.</em></p>
+        <p>Read each row from left to right. The bright field count drops from two marks to one, while the dark field count drops from four to three. Both dots in the bottom right image were visible before the pass. The same curved mark disappears in both rows.</p>
+        <p>The original report compared opposite corners of the diagram. That comparison mixes the effect of cleaning with the difference in contrast. Even with matched pairs, the count of visible marks falls by 50% in bright field and 25% in dark field.</p>
+        <p>Neither percentage establishes how much dust the cleaner removed. The curve could have moved beyond the inspection area. Check the next patch in the feed direction and the strips on either side. Compare any similar curve with the original image of that location.</p>
+        <p>A bright line that stays in place could be a scratch, an edge or an attached fiber. <a href="https://evidentscientific.com/en/microscope-resource/knowledge-hub/techniques/darkfieldreflect" target="_blank" rel="noopener noreferrer">Evident’s reflected-light examples</a> show why several kinds of features can look bright.</p>
+      </section>
+      <section class="py-0" id="paired-images">
+        <h2>How do you take comparable before-and-after images?</h2>
+        <h3>Find the same patch twice</h3>
+        <p>Mark the feed direction on the holder and photograph the whole sheet in position. Record which face is up, which liner is in place and what supports the film.</p>
+        <p>Draw a box around the inspection area on a copy of the photograph. Label one corner with its coordinates, for example 30 mm from the left edge and 15 mm from the leading edge. Reference those same edges when you reposition the sheet.</p>
+        <p>Clear film can reveal dust on the support. Before cleaning, shift the film slightly and take a test shot. If a speck stays fixed in the frame as the sheet moves, inspect the support. Return the sheet to its original position and verify the coordinates.</p>
+        <p>Put a second sheet through the same handling sequence, including the wait and the return to the holder, but skip the cleaning pass. New marks on that sheet warrant a check of the transfer and inspection stations.</p>
+        <h3>Save one camera setup for each lighting mode</h3>
+        <p>Set exposure and gain separately for each light, disable automatic adjustments and save both configurations. After cleaning, use the corresponding settings for each photograph. Keep focus, magnification, lamp positions and sheet orientation fixed.</p>
+        <p>Record the field of view in millimeters and the working distance from the lens to the sheet. If you move the camera, check the image scale again before counting.</p>
+        <p>Suppose the first image covers 10 × 10 mm and the second covers 20 × 10 mm. The second covers twice the area. At a constant image width of 1,000 pixels, the horizontal scale changes from 10 to 20 µm per pixel.</p>
+        <p>A horizontal gap of 60 µm would span six pixels in the first image and three in the second. Cropping restores the field boundaries, but the gap still spans only three pixels. Match the original scale before applying the same pixel threshold.</p>
+        <p>For automatic inspection, save the <a href="/blog/surface-particle-inspection-report#object-definition">rule for counting a mark</a> with each camera setup. In a <a href="https://www.mdpi.com/2313-0105/9/2/111" target="_blank" rel="noopener noreferrer">study of coated battery electrodes</a>, filtering reduced false detections, but an oversized filter also hid small defects. Test the filter on the smallest feature you need to detect and retain the raw images.</p>
+      </section>
+      <section class="py-0" id="decision">
+        <h2>Which images can you use to judge a trial?</h2>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Decision guide for surface inspection images">
+          <table>
+            <thead><tr><th scope="col">Available evidence</th><th scope="col">Next step</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Only opposite corners of the diagram</th><td>Repeat the trial on a fresh sample. You cannot recreate the missing before image after cleaning.</td></tr>
+              <tr><th scope="row">A new line in the matched pair</th><td>Check the handling-only sheet and inspect the line at higher magnification before another pass.</td></tr>
+              <tr><th scope="row">Fewer visible marks on repeated sheets</th><td>Review the full inspection area, including the edges. Apply the agreed limits for particles and surface damage separately.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Use the lighting mode your customer specifies for acceptance and keep the second view for troubleshooting. Adding the two counts can double-count a feature that appears under both lights.</p>
+        <p>In the inspection record, identify the patch, lighting mode and change in count. For the dark field pair above, record four marks before cleaning and three afterward. Flag the missing curve for a check of adjacent areas before classifying it as a removed fiber.</p>
+      </section>
+      <div class="post-cta">
+        <h2>What should you send with an optical film sample?</h2>
+        <p>Include the four images, a map of their location and the settings for each pair. Use the <a href="/blog/coated-optical-film-cleaning-trial-samples#handover-worksheet">sample worksheet</a> to identify the coating and which faces may touch a roller.</p>
+        <picture class="post-figure">
+          <source srcset="/assets/img/cleaning-machine/optical.webp" type="image/webp" width="443" height="352" />
+          <img src="/assets/img/cleaning-machine/optical.jpg" alt="Shidike STFK optical film cleaner with a green conveyor extending on both sides of the cleaning head." width="443" height="352" loading="lazy" decoding="async" />
+        </picture>
+        <p><em>For an STFK contact cleaning trial, confirm that the film supplier permits roller contact on the test face. Capture the inspection images separately.</em></p>
+        <p><a class="send-cta" href="/products/cleaning-machine/optical-film-cleaner#stfk-trial">Review the STFK trial checklist &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Optical%20Film%20Cleaning%20Trial#ct-form">Discuss a film sample &rarr;</a></p>
+      </div>
+    </div>
+  </article>
+  <style>
+    .post-col { max-width: 780px; }
+    .post-head { background: #f7f8fa; padding: 48px 0 34px; border-bottom: 1px solid var(--hairline); }
+    .post-head .breadcrumb { font-size: 13px; color: #7d8d97; margin-bottom: 18px; }
+    .post-head .breadcrumb a { color: var(--brand-deep); text-decoration: none; }
+    .post-head .breadcrumb span { margin: 0 8px; }
+    .post-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .blog-tag {
+      font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      background: #eef4f8; color: #4a6373; padding: 4px 9px; border-radius: 999px;
+    }
+    .post-head h1 {
+      font-size: clamp(1.7rem, 3.4vw, 2.5rem); line-height: 1.2; font-weight: 800;
+      letter-spacing: -.02em; color: var(--navy); margin: 0 0 14px;
+    }
+    .post-lead { font-size: 1.05rem; line-height: 1.75; color: #46545f; margin: 0 0 18px; }
+    .post-info { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: #8a99a4; }
+
+    .post-body { padding: 34px 0 70px; }
+    .post-figure { display: block; margin: 0 0 30px; }
+    .post-figure img {
+      display: block; width: 100%; height: auto; border: 1px solid var(--hairline); border-radius: 8px;
+    }
+    .post-body h2 {
+      font-size: 1.42rem; font-weight: 700; letter-spacing: -.01em; color: var(--navy);
+      margin: 34px 0 12px;
+    }
+    .post-body p { font-size: 16px; line-height: 1.78; color: #3d4a54; margin: 0 0 15px; }
+    .post-body a { color: var(--brand-deep); }
+    .post-body h3 {
+      font-size: 1.12rem; font-weight: 700; color: var(--navy); margin: 26px 0 10px;
+    }
+    .post-body ul, .post-body ol { margin: 0 0 15px; padding-left: 22px; }
+    .post-body li { font-size: 16px; line-height: 1.78; color: #3d4a54; margin: 0 0 7px; }
+    .post-body blockquote, .post-body .blog-quote {
+      margin: 0 0 18px; padding: 13px 16px; background: #f2f6f9;
+      border-left: 3px solid var(--brand-deep); border-radius: 0 8px 8px 0;
+    }
+    .post-body .blog-quote p:last-child { margin-bottom: 0; }
+    .post-body .step-block { margin: 0 0 22px; }
+    .post-body .step-num {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em;
+      text-transform: uppercase; background: var(--navy); color: #fff;
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .formula {
+      font-size: 1.2rem !important; font-weight: 700; text-align: center; color: var(--navy) !important;
+      background: #f2f6f9; border: 1px solid var(--hairline); border-radius: 8px; padding: 14px;
+    }
+
+    .table-wrap { overflow-x: auto; margin: 0 0 20px; }
+    .post-body table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    .post-body th, .post-body td {
+      text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top;
+    }
+    .post-body thead th { background: #f2f6f9; font-weight: 700; color: var(--navy); }
+    .post-body tbody th { width: 22%; font-weight: 700; color: var(--navy); background: #fafbfc; }
+
+    .faq-list { display: flex; flex-direction: column; margin: 6px 0 0; border-top: 1px solid var(--hairline); }
+    .faq-item { padding: 15px 4px; border-bottom: 1px solid var(--hairline); }
+    .faq-item summary { cursor: pointer; font-weight: 700; color: var(--navy); font-size: 15.5px; }
+    .faq-item p { margin: 10px 0 0; }
+
+    .post-cta {
+      margin-top: 40px; padding: 26px 26px 22px; background: #f7f8fa;
+      border: 1px solid var(--hairline); border-radius: 10px;
+    }
+    .post-cta h2 { margin-top: 0; font-size: 1.25rem; }
+    .send-cta, .send-alt { display: inline-block; font-weight: 700; margin-right: 22px; }
+    @media (max-width: 767px) {
+      .post-body { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</Layout>
