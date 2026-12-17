@@ -24,7 +24,7 @@ type Cleaner = {
 const groups: { id: string; label: string; heading: string; intro: string; machines: Cleaner[] }[] = [
   {
     id: 'sheet', label: 'PCB & sheet', heading: 'PCB and sheet cleaners',
-    intro: 'Choose PCB cleaning equipment by the operation that follows it. Dry equipment removes loose particles from bare surfaces.',
+    intro: 'Start with the next operation. A bare board entering a paste printer needs a timed handoff. A rigid panel entering lamination needs a clean, unmarked bonding face.',
     machines: boards
   },
   {
@@ -33,7 +33,7 @@ const groups: { id: string; label: string; heading: string; intro: string; machi
     machines: sheetProducts.filter(item => item.fpcRange)
   },
   {
-    id: 'web', label: 'Film & roll', heading: 'Film and roll cleaners',
+    id: 'web', label: 'Film & roll', heading: 'Web and sheet cleaners for film',
     intro: 'For cut sheets, check support and surface marking on the thinnest sample. For a continuous roll, send the web path, width, tension and line speed.',
     machines: webProducts
   }
@@ -60,7 +60,7 @@ const methods = [
   }
 ];
 const title = 'Dry PCB Cleaning Equipment, FPC & Film Cleaners';
-const description = 'Compare dry PCB cleaning equipment for bare boards before solder paste printing, plus FPC and film cleaners. Choose by process stage, contact method and width.';
+const description = 'Choose dry PCB cleaning equipment for bare boards before printing or lamination. Compare FPC and film cleaners by contact method, material thickness and speed.';
 const faqItems = [
   {
     question: 'Can a dry PCB cleaner remove flux after soldering?',
@@ -111,7 +111,7 @@ const faqItems = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: base },
-      { '@type': 'ListItem', position: 2, name: 'Dry Surface Cleaning Machines', item: canonical }
+      { '@type': 'ListItem', position: 2, name: title, item: canonical }
     ]
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
@@ -147,10 +147,10 @@ const faqItems = [
   >
     <div class="container products-hero-inner">
       <span class="products-hero-kicker" data-aos="fade-down" data-aos-duration="600">Dry surface cleaning</span>
-      <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">Dry Surface Cleaning Machines for PCB, FPC and Film</h1>
+      <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">Dry PCB Cleaning Equipment, FPC and Film Cleaners</h1>
       <p data-aos="fade-up" data-aos-duration="700" data-aos-delay="200">
-        Remove loose dust and fibres from bare boards before solder paste printing or from film before lamination.
-        Choose a machine by the surface you can touch and the way the material travels.
+        Remove loose dust and fibres before solder paste printing, coating or lamination.
+        Choose a cleaner by the faces that can take contact and how the material moves through your line.
       </p>
     </div>
   </section>
@@ -198,15 +198,15 @@ const faqItems = [
 
         {id === 'sheet' && (
           <details class="cleaning-notes">
-            <summary>Which machine fits my PCB process?</summary>
+            <summary>Which cleaner fits printing, lamination or routing?</summary>
             <dl class="process-routes">
               <div>
                 <dt>Before paste printing</dt>
-                <dd><a href="/products/cleaning-machine/smt-cleaner">SMT600 inline cleaner</a> · Check bare board clearance, rails and transfer timing between the loader and printer.</dd>
+                <dd><a href="/products/cleaning-machine/smt-cleaner">SMT600 inline PCB cleaner</a> · Check bare board clearance, rails and transfer timing between the loader and printer.</dd>
               </div>
               <div>
                 <dt>Before lamination</dt>
-                <dd><a href="/products/cleaning-machine/pcb-cleaner">Rigid PCB surface cleaner</a> · Inspect both faces for roller marks and particle pickup. For boards carried on edge, see the <a href="/products/cleaning-machine/pcb-vertical-cleaner">vertical cleaner</a>.</dd>
+                <dd><a href="/products/cleaning-machine/pcb-cleaner">STKF Series rigid panel cleaner</a> · Inspect both faces for roller marks and particle pickup. For boards carried on edge, see the <a href="/products/cleaning-machine/pcb-vertical-cleaner">vertical cleaner</a>.</dd>
               </div>
               <div>
                 <dt>After drilling or routing</dt>

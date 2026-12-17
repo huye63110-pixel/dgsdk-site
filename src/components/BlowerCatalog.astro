@@ -13,7 +13,11 @@ const guide = dedicated ? '' : category + '/ionizing-air-blowers';
   <div class="nav-top">
     <div class="headline">
       <h2 id="blower-heading">Ionizing air blowers for benches and enclosures</h2>
-      <p>Start with the work area. Check airflow at the farthest point with fixtures in place.</p>
+      {dedicated ? (
+        <p>Start with the work area. Check airflow at the farthest point with fixtures in place.</p>
+      ) : (
+        <p>For static control at a bench, follow the airflow to the part. Choose a side outlet for an open work area or check overhead access if a tray blocks the path.</p>
+      )}
     </div>
     <button class="compare" type="button" aria-controls="fan-specs" aria-expanded="false">
       <span class="open-label"><CatalogIcon name="compare" /> Compare {models.length} blowers</span>
@@ -46,7 +50,7 @@ const guide = dedicated ? '' : category + '/ionizing-air-blowers';
             <source srcset={`/assets/img/static-eliminator/${model.slug}.webp`} type="image/webp" />
             <img src={`/assets/img/static-eliminator/${model.slug}.jpg`} alt={`Shidike ${model.type}`}
               width={model.imageWidth} height={model.imageHeight} loading="lazy" decoding="async"
-              class:list={{ 'wide-photo': model.type.toLowerCase().includes('horizontal') }} />
+              class:list={{ 'wide-photo': ['st-104a', 'st-1200'].includes(model.slug) }} />
           </picture>
           <span class="zoom"><CatalogIcon name="zoom" /></span>
         </button>
@@ -61,7 +65,7 @@ const guide = dedicated ? '' : category + '/ionizing-air-blowers';
   </div>
 
   <CatalogTools title="Blower selection and setup" items={[
-    { icon: 'fan', label: 'Installation guide', href: guide + '#installation' },
+    { icon: 'fan', label: dedicated ? 'Installation guide' : 'ESD ionizer fan guide', href: dedicated ? '#installation' : guide },
     { icon: 'check', label: 'Bench check', href: guide + '#bench-check' },
     { icon: 'drawing', label: 'Comparison worksheet', href: '/blog/comparing-ionizer-datasheets#comparison-worksheet' },
   ]} />
