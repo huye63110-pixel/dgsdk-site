@@ -2,11 +2,7 @@
   "routes": [
     {
       "src": "^/(?:(?:zh|es|ja|ko|ar|vi)/)?products/precision-machined(?:-|%20| )parts(?:/.*)?$",
-      "dest": "/410/index.html",
-      "status": 410,
-      "headers": {
-        "X-Robots-Tag": "noindex"
-      }
+      "status": 404
     }
   ],
   "redirects": [
