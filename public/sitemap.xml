@@ -19,8 +19,8 @@
   <!-- ===== GUIDES (EN) ===== -->
   <url><loc>https://www.dg-sdk.com/resources</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.dg-sdk.com/guides</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.dg-sdk.com/products/static-eliminator/ionizing-air-blowers</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.dg-sdk.com/guides/what-is-web-cleaning</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.dg-sdk.com/products/static-eliminator/ionizing-air-blowers</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dg-sdk.com/guides/what-is-web-cleaning</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.dg-sdk.com/guides/what-is-esd</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.dg-sdk.com/guides/how-to-prevent-static</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.dg-sdk.com/guides/esd-control-products</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -109,7 +109,7 @@
   </url>
 
   <!-- ===== STATIC ELIMINATOR PRODUCTS (EN) ===== -->
-  <url><loc>https://www.dg-sdk.com/products/static-eliminator</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://www.dg-sdk.com/products/static-eliminator</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
 
   <url>
     <loc>https://www.dg-sdk.com/products/static-eliminator/st-g-series</loc>
@@ -148,11 +148,11 @@
 
   <url>
     <loc>https://www.dg-sdk.com/products/static-eliminator/st-101a</loc>
-    <lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+    <lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-101a.jpg</image:loc>
-      <image:title>ST101A Desktop Static Eliminator Blower | ESD Ionizing Fan | DGSDK</image:title>
-      <image:caption>ST101A table-top ionizing air blower for static elimination on workbenches and precision assembly areas</image:caption>
+      <image:title>ST101A Benchtop Ionizer | Shidike</image:title>
+      <image:caption>ST101A desktop ionizing air blower for a single assembly or inspection bench</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-101a2.jpg</image:loc>
@@ -168,31 +168,31 @@
 
   <url>
     <loc>https://www.dg-sdk.com/products/static-eliminator/st-104a</loc>
-    <lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+    <lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-104a.jpg</image:loc>
-      <image:title>ST104A Horizontal Static Eliminator Blower | ESD Control | DGSDK</image:title>
-      <image:caption>ST104A horizontal ion blower for static elimination in cleanroom and precision electronics assembly</image:caption>
+      <image:title>ST104A Horizontal Ionizing Air Blower | Shidike</image:title>
+      <image:caption>ST104A horizontal blower for static control across a shared workbench</image:caption>
     </image:image>
   </url>
 
   <url>
     <loc>https://www.dg-sdk.com/products/static-eliminator/st-1200</loc>
-    <lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+    <lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-1200.jpg</image:loc>
-      <image:title>ST1200 Industrial Static Eliminator Fan | Wide-Area ESD Control | DGSDK</image:title>
-      <image:caption>ST1200 wide-area horizontal ionizing fan for large-scale static elimination in industrial manufacturing environments</image:caption>
+      <image:title>ST1200 Overhead Ionizing Air Blower | Shidike</image:title>
+      <image:caption>ST1200 wide-area ionizing blower for suspended or bench installation</image:caption>
     </image:image>
   </url>
 
   <url>
     <loc>https://www.dg-sdk.com/products/static-eliminator/st-s200</loc>
-    <lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+    <lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-s200.jpg</image:loc>
-      <image:title>ST-S200 Mini Static Eliminator Fan | Compact Ionizing Blower | DGSDK</image:title>
-      <image:caption>ST-S200 compact mini ionizing blower for desktop and small-area static elimination in precision assembly</image:caption>
+      <image:title>ST-S200 Compact Ionizing Blower | Shidike</image:title>
+      <image:caption>ST-S200 compact 24 V DC ionizer fan for a machine enclosure or a small work area</image:caption>
     </image:image>
   </url>
 
@@ -256,7 +256,7 @@
 
   <url>
     <loc>https://www.dg-sdk.com/products/cleaning-machine/pcb-cleaner</loc>
-    <lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+    <lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/cleaning-machine/pcb-cleaner.jpg</image:loc>
       <image:title>PCB Surface Cleaning Machine | STKF Series | DGSDK</image:title>
@@ -276,17 +276,17 @@
 
   <url>
     <loc>https://www.dg-sdk.com/products/cleaning-machine/roll-chip-cleaner</loc>
-    <lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+    <lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/cleaning-machine/roll-chip-cleaner.jpg</image:loc>
-      <image:title>Roll Chip Universal Cleaning Machine | DGSDK</image:title>
-      <image:caption>Universal roll chip cleaning machine for removing dust and particles from electronic components and substrates</image:caption>
+      <image:title>Web Cleaner for Optical and Protective Film | Shidike</image:title>
+      <image:caption>Adhesive roller cleaner with integrated static control for film rolls and cut sheets</image:caption>
     </image:image>
   </url>
 
   <url>
     <loc>https://www.dg-sdk.com/products/cleaning-machine/smt-cleaner</loc>
-    <lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+    <lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/cleaning-machine/smt-cleaner.jpg</image:loc>
       <image:title>SMT Inline Cleaning Machine SMT600 Series | DGSDK</image:title>

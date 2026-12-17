@@ -1,0 +1,83 @@
+---
+const checks = [
+  {
+    id: 'A', label: 'Before the cleaner',
+    note: 'Check the face that will be bonded. Record the roll, the speed and the particle count in a fixed area. If dust is concentrated along one slit edge, compare the same edge upstream of the slitter.',
+  },
+  {
+    id: 'B', label: 'At the cleaner exit',
+    note: 'Compare the same face and area with A. If particles remain, inspect the cleaning roller and the transfer to the adhesive roll. If only one lane fails, mark its position across the roll before changing any settings.',
+  },
+  {
+    id: 'C', label: 'At the laminator',
+    note: 'If B passes but C fails, trace every contact with the bonding face between them. Look for dust from a guide roller, a liner peel or an exposed span. Measure charge separately before attributing pickup to static.',
+  },
+];
+---
+
+<figure class="line-check">
+  <figcaption>Where do the specks appear?</figcaption>
+  <svg viewBox="0 0 640 210" role="img" aria-label="Film runs from the unwind past A, through a contact cleaner, past B and C, then into the laminating nip.">
+    <g fill="#dce7ed" stroke="#39576a" stroke-width="2">
+      <circle cx="60" cy="153" r="35" />
+      <circle cx="60" cy="153" r="12" fill="white" />
+      <path d="M60 129a24 24 0 1 1-24 24" fill="none" />
+      <circle cx="229" cy="146" r="27" />
+      <circle cx="229" cy="90" r="27" fill="#8fd7ef" />
+      <circle cx="229" cy="40" r="22" fill="white" />
+      <circle cx="229" cy="90" r="7" fill="white" />
+      <circle cx="229" cy="40" r="6" />
+      <circle cx="229" cy="146" r="7" fill="white" />
+      <circle cx="555" cy="88" r="27" />
+      <circle cx="555" cy="146" r="27" />
+      <circle cx="555" cy="88" r="7" fill="white" />
+      <circle cx="555" cy="146" r="7" fill="white" />
+    </g>
+    <path d="M60 118H620" fill="none" stroke="#0075ad" stroke-width="4" />
+    <path d="M528 39V88a27 27 0 0 0 27 27h65" fill="none" stroke="#008277" stroke-width="3" />
+    <path d="M108 108l14 10-14 10M376 108l14 10-14 10M607 106l14 11-14 10" fill="none" stroke="#0075ad" stroke-width="4" />
+    <path d="M250 40h28M256 90l25-23h14" fill="none" stroke="#597a89" stroke-width="1.5" />
+    <g fill="#18394b" font-size="18" font-weight="600">
+      <text x="60" y="91" text-anchor="middle">Unwind</text>
+      <text x="286" y="45">Adhesive roll</text>
+      <text x="302" y="73">Cleaning roller</text>
+      <text x="229" y="199" text-anchor="middle">Support</text>
+      <text x="555" y="199" text-anchor="middle">Laminator</text>
+    </g>
+    {checks.map(({ id }, i) => (
+      <g class={`point point-${id}`} transform={`translate(${[157, 315, 470][i]} 118)`}>
+        <circle r="18" stroke="white" stroke-width="3" />
+        <text text-anchor="middle" y="7" fill="white" font-weight="700" font-size="20">{id}</text>
+      </g>
+    ))}
+  </svg>
+  {checks.map(({ id, label, note }, i) => (
+    <details class={`check check-${id}`} name="web-check" open={i === 1}>
+      <summary><span>{id}</span>{label}</summary>
+      <div>{note}</div>
+    </details>
+  ))}
+</figure>
+
+<style>
+  .line-check { margin: 24px 0; padding: clamp(14px, 3vw, 24px); background: #f3f7f9; border: 1px solid var(--ed-line); border-radius: 8px; }
+  .line-check figcaption { color: var(--ed-ink); font-size: 19px; font-weight: 650; line-height: 1.35; }
+  svg { display: block; width: 100%; margin: 8px auto 18px; max-width: 660px; }
+  .point { fill: #244355; }
+  .line-check:has(.check-A[open]) .point-A,
+  .line-check:has(.check-B[open]) .point-B,
+  .line-check:has(.check-C[open]) .point-C { fill: var(--ed-blue); }
+  .check { border-top: 1px solid #cedee5; }
+  .check summary { display: flex; align-items: center; gap: 12px; cursor: pointer; list-style: none; min-height: 48px; font-size: 16px; font-weight: 600; color: var(--ed-ink); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; margin-left: auto; font-size: 22px; color: var(--ed-blue); }
+  [open] summary::after { content: '−'; }
+  summary span { display: grid; place-items: center; color: white; background: #244355; border-radius: 50%; width: 24px; height: 24px; font-size: 14px; }
+  [open] span { background: var(--ed-blue); }
+  .check div { font-size: 15px; padding: 0 12px 16px 36px; line-height: 1.6; }
+  @media (max-width: 520px) {
+    .check div { padding-left: 0; }
+    svg { width: calc(100% + 16px); margin-left: -8px; }
+    svg text { font-size: 21px; }
+  }
+</style>

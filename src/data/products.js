@@ -39,31 +39,31 @@ const barProducts = [
 ];
 const blowerProducts = [
   {
-    name: 'ST-S200 Mini Ionizer Fan', slug: 'st-s200', cat: 'Ionizing Blowers', code: 'ST-S200',
+    name: 'ST-S200 Compact Ionizing Blower', slug: 'st-s200', cat: 'Ionizing Blowers', code: 'ST-S200',
     url: canonical + '/st-s200', image: base + '/assets/img/static-eliminator/st-s200.jpg',
     img: '/assets/img/static-eliminator/st-s200',
     desc: 'The smallest unit in the range, small enough to build into a machine. Synchronous positive and negative emitters at ±5000 V with tungsten-alloy tips and a decoupled discharge barrel. Coverage area 450 × 450 mm. Decay is rated ≤1.5 s at a single point 150 mm in front of the outlet, not across the area. Under 38.9 dB and 0.05 ppm ozone. 128 × 53.5 × 180 mm, 400 g, CE marked, one-year warranty.',
     specs: ['450 × 450 mm coverage', '≤1.5 s at 150 mm', '≤48.2 CFM', 'CE · 1-year warranty']
   },
   {
-    name: 'ST101A Desktop Ionizing Air Blower', slug: 'st-101a', cat: 'Ionizing Blowers', code: 'ST101A',
+    name: 'ST101A Benchtop Ionizer', slug: 'st-101a', cat: 'Ionizing Blowers', code: 'ST101A',
     url: canonical + '/st-101a', image: base + '/assets/img/static-eliminator/st-101a.jpg',
     img: '/assets/img/static-eliminator/st-101a',
     desc: 'A desktop blower for one operator position or inspection table. Airflow is adjustable from 45 to 110 CFM over a 40 × 60 cm area, with ion balance held at 0 V ±10 V. At 3.3 kg and 90 × 170 × 260 mm it sits beside a microscope or rework station without taking the bench.',
     specs: ['45–110 CFM', 'Ion balance 0 V ±10 V', '40 × 60 cm', '3.3 kg']
   },
   {
-    name: 'ST104A Horizontal Ion Blower', slug: 'st-104a', cat: 'Ionizing Blowers', code: 'ST104A',
+    name: 'ST104A Horizontal Ionizing Air Blower', slug: 'st-104a', cat: 'Ionizing Blowers', code: 'ST104A',
     url: canonical + '/st-104a', image: base + '/assets/img/static-eliminator/st-104a.jpg',
     img: '/assets/img/static-eliminator/st-104a',
     desc: 'The ST104A pushes air horizontally across a 60 × 120 cm zone at 70 to 120 CFM, for a larger work area than the desktop unit, with ion balance held at 0 V ±10 V. Suited to a two-operator bench, a packing station, or the open side of a conveyor.',
     specs: ['70–120 CFM', 'Ion balance 0 V ±10 V', '60 × 120 cm', '5.8 kg']
   },
   {
-    name: 'ST1200 Horizontal Ion Fan', slug: 'st-1200', cat: 'Ionizing Blowers', code: 'ST1200',
+    name: 'ST1200 Overhead Ionizing Air Blower', slug: 'st-1200', cat: 'Ionizing Blowers', code: 'ST1200',
     url: canonical + '/st-1200', image: base + '/assets/img/static-eliminator/st-1200.jpg',
     img: '/assets/img/static-eliminator/st-1200',
-    desc: 'The widest coverage in the range: 140 × 120 cm at 150 to 360 CFM. At 1280 mm long the ST1200 spans a full line rather than a single station and draws 40 to 80 W. Ion balance is held at 0 V ±10 V.',
+    desc: 'The widest coverage in the range: 140 × 120 cm at 150 to 360 CFM. The 1280 mm housing can be suspended over the line or mounted on a bench. Power draw is 40 to 80 W. Ion balance is held at 0 V ±10 V.',
     specs: ['150–360 CFM', 'Ion balance 0 V ±10 V', '140 × 120 cm', '40–80 W']
   },
 ];
@@ -94,7 +94,7 @@ const sheetProducts = [
     specs: ['50–600 mm cleaning width', '0–45 m/min conveyor speed', 'Single or double sided', 'Conveyor bypass']
   },
   {
-    name: 'PCB Surface Cleaner', slug: 'pcb-cleaner', cat: 'Sheet & Board', code: null,
+    name: 'STKF Series PCB Cleaner', slug: 'pcb-cleaner', cat: 'Sheet & Board', code: null,
     note: 'Loose particles on rigid boards',
     url: canonical + '/pcb-cleaner', image: base + '/assets/img/cleaning-machine/pcb-cleaner.jpg',
     img: '/assets/img/cleaning-machine/pcb-cleaner',
@@ -148,10 +148,10 @@ const webProducts = [
     specs: ['0.065–0.68 mm', '99.9 % rated removal', '0–40 m/min', 'Static <100 V']
   },
   {
-    name: 'Roll-to-Roll Cleaner', slug: 'roll-chip-cleaner', cat: 'Roll & Sheet', code: 'Coil Universal',
+    name: 'Web Cleaner for Film', slug: 'roll-chip-cleaner', cat: 'Roll & Sheet', code: null,
     url: canonical + '/roll-chip-cleaner', image: base + '/assets/img/cleaning-machine/roll-chip-cleaner.jpg',
     img: '/assets/img/cleaning-machine/roll-chip-cleaner',
-    specs: ['0.05–2 mm', 'Surface static <50 V', '0–20 m/min', 'Roll and sheet']
+    specs: ['Film rolls and cut sheets', 'Adhesive roller', 'Integrated static control', '220 V / 50 Hz']
   },
 ];
   return { sheetProducts, webProducts };

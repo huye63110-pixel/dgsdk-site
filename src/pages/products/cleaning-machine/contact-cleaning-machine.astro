@@ -39,8 +39,8 @@ const faqItems = [
 ---
 
 <ProductLayout
-  title="Contact Cleaning Machine | Adhesive Roller Dust Removal | Shidike"
-  description="Compare adhesive roller cleaning for panels and moving webs. Check surface contact and use your trial intervals to estimate cleaning stops for a job."
+  title="Contact Cleaning Machine for Webs and Panels | Shidike"
+  description="Select a contact web cleaner for film or a roller cleaner for panels. Check coating compatibility, roller tack and cleaning stops using measured trial intervals."
   image="/assets/img/cleaning-machine/contact-cleaning-machine.jpg"
   category="Industrial Cleaning Machine">
 
@@ -61,7 +61,7 @@ const faqItems = [
         <span>/</span>
         <a href="/products/cleaning-machine">Cleaning Machine</a>
         <span>/</span>
-        <span>Contact</span>
+        <span>Contact Cleaning Machine for Webs and Panels</span>
       </div>
 
       <div class="product-top">
@@ -94,7 +94,7 @@ const faqItems = [
         </div>
 
         <div class="product-summary">
-          <h1>Contact Cleaning Machine</h1>
+          <h1>Contact Cleaning Machine for Webs and Panels</h1>
           <p class="product-short-desc">
             An elastomer roller lifts loose dust from boards, sheets or film and transfers it to adhesive paper.
             For individual panels, check the conveyor fit. For continuous film, check the web path and tension.
@@ -118,10 +118,10 @@ const faqItems = [
       </div>
 
       <section class="detail-block pd-section" id="web-cleaning-system">
-        <h2>Will a Contact Cleaner Fit Your Web Cleaning System?</h2>
-        <p class="pd-lede">A sheet-fed cleaner supports individual boards on a conveyor. A continuous film stays under tension between rollers. A sample sheet can reveal a mark, but only a moving web can show how the film tracks through the proposed roller path.</p>
+        <h2>Will a contact web cleaner fit your line?</h2>
+        <p class="pd-lede">A conveyor supports individual boards. Continuous film stays under tension between rollers. Start with a sample sheet to check for marks, then run a <a href="/products/cleaning-machine/roll-chip-cleaner#film-trials">moving film trial</a> to check tracking and release.</p>
         <h3>Define the path and equipment scope</h3>
-        <p>Mark the cleaning position on a line drawing between the unwind and the next coating, printing or lamination step. Include minimum and maximum film width, thickness, normal and peak speed, operating tension, unsupported spans and the face each roller touches.</p>
+        <p>Draw the web path from the unwind through the cleaner to the coater, printer or laminator. Mark travel direction and the face each roller touches. Include minimum and maximum film width, thickness, normal and peak speed, operating tension and unsupported spans.</p>
         <p>Use the <a href="/guides/what-is-web-cleaning#integration">web cleaning integration checklist</a> to agree who supplies the cleaning head, support rollers, tension control, line interfaces and any unwind or rewind equipment. Confirm what the existing line already provides before comparing quotations.</p>
         <h3>Approve roller contact on the actual finish</h3>
         <p>Identify any face that must stay clear of rollers. Agree on acceptable marks and particle counts by size range. For a <a href="/blog/surface-roughness-particle-adhesion">smooth versus textured film trial</a>, use comparable starting loads, the same inspected area and matching speed and tension. Check both edges and the centre for particle pickup, tracking and new marks. Inspect again just before the next operation to spot contamination picked up during transfer.</p>
@@ -159,14 +159,22 @@ const faqItems = [
       </section>
 
       <div class="pd-mid-cta">
-        <p>Send the material, the width, the line speed and the defect you are seeing. We come back with a belt, a roller, a width and a configuration.</p>
+        <p>Send your material grade, working width, line speed and a photo of the defect. Mark any coating or exposed face that must stay clear of the rollers.</p>
         <a href="/contact?type=selection&amp;product=Contact%20Cleaning%20Machine#ct-form">Send your material details &rarr;</a>
       </div>
 
       <section class="detail-block pd-section">
-        <h2>How It Works</h2>
-        <p>The material runs between elastomer rollers under a controlled gap. Loose particles transfer from the surface onto the roller face and then onto adhesive paper. Single-sided and double-sided configurations are available. The CCL configuration uses four adhesive rollers and two paper rolls in a double-sided, double-pass arrangement.</p>
-        <p>Inlet and outlet ionizers on the SMT600 help reduce electrostatic attraction. Check the remaining charge on the material at the cleaner exit and at the next process under the agreed test conditions.</p>
+        <h2>How contact web cleaning transfers dust to the paper roll</h2>
+        <p>The elastomer cleaning roller touches the moving surface and lifts loose particles. A separate adhesive roll collects them from the elastomer before it touches the material again.</p>
+        <figure class="pd-figure transfer-path">
+          <picture>
+            <source media="(max-width: 600px)" srcset="/assets/img/blog/cleaning-roller-particle-transfer-v1-mobile.webp" width="800" height="1200" />
+            <img src="/assets/img/blog/cleaning-roller-particle-transfer-v1.webp" alt="Particles travel from the sheet to the cleaning roller, then to an adhesive collection roll that touches only the roller." width="1600" height="1000" loading="lazy" decoding="async" />
+          </picture>
+          <figcaption>When a band of dust returns, <a href="/blog/cleaning-roller-adhesive-roll-particle-transfer#separate-the-checks">trace that lane across the film and both rollers</a> before replacing a consumable.</figcaption>
+        </figure>
+        <p>Single-sided and double-sided configurations are available. The CCL configuration uses four adhesive rollers and two paper rolls in a double-sided, double-pass arrangement.</p>
+        <p>On the SMT600, ionizers help reduce static attraction before and after particle pickup. Measure surface voltage and count particles separately at the cleaner exit and at the next process. A low voltage reading alone cannot confirm that the surface is clean.</p>
         <p>The ST-DT1340 uses a magnetic levitation drive. For thin or warped boards, verify transport and inspect the edges after a trial pass. Allow service clearance for the rollers and paper rolls.</p>
       </section>
 
@@ -258,6 +266,11 @@ const faqItems = [
 </ProductLayout>
 
 <style>
+  .transfer-path { max-width: 660px; margin: 24px auto; }
+  .transfer-path img { display: block; width: 100%; height: auto; margin-bottom: 10px; }
+  @media (max-width: 600px) {
+    .transfer-path { max-width: 350px; }
+  }
   /* Keep the shared column headers in the accessibility tree. On narrow
      screens, show the model name next to every value in reading order. */
   @media (max-width: 640px) {

@@ -1,14 +1,15 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import WebCleaningCheck from '../../components/WebCleaningCheck.astro';
 
-const title = 'What Is Web Cleaning? Methods & Equipment Selection | DGSDK';
-const headline = 'What Is Web Cleaning? Methods, equipment, and line selection';
-const description = 'Can rollers touch your film? Compare contact and non-contact web cleaning systems for film, foil and paper. Download a free lamination trial record.';
+const title = 'What Is Web Cleaning? Web Cleaners for Film & Paper | Shidike';
+const headline = 'What Is Web Cleaning? Choosing a System for Film and Paper';
+const description = 'Compare contact and non-contact web cleaners for film, foil and paper. Trace dust from unwind to lamination and download a surface cleaning trial sheet.';
 const canonical = 'https://www.dg-sdk.com/guides/what-is-web-cleaning';
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Article', '@id': `${canonical}#article`, headline, description, url: canonical, mainEntityOfPage: canonical, datePublished: '2026-09-12', dateModified: '2026-12-14', inLanguage: 'en-US', image: 'https://www.dg-sdk.com/assets/img/cleaning-machine/roll-chip-cleaner.jpg', author: { '@type': 'Organization', name: 'DGSDK / Shidike', url: 'https://www.dg-sdk.com' }, publisher: { '@type': 'Organization', name: 'Shidike', url: 'https://www.dg-sdk.com' } },
+    { '@type': 'Article', '@id': `${canonical}#article`, headline, description, url: canonical, mainEntityOfPage: canonical, datePublished: '2026-09-12', dateModified: '2026-12-17', inLanguage: 'en-US', image: 'https://www.dg-sdk.com/assets/img/cleaning-machine/roll-chip-cleaner.jpg', author: { '@type': 'Organization', name: 'DGSDK / Shidike', url: 'https://www.dg-sdk.com' }, publisher: { '@type': 'Organization', name: 'Shidike', url: 'https://www.dg-sdk.com' } },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.dg-sdk.com' },
       { '@type': 'ListItem', position: 2, name: 'Guides', item: 'https://www.dg-sdk.com/guides' },
@@ -35,31 +36,37 @@ const structuredData = {
 
       <h2 id="definition">What is a web cleaning system?</h2>
       <p>A <strong>web</strong> is a continuous strip of material that travels through a line under tension. A dry web cleaning system lifts loose particles from that strip and collects them on an adhesive roll or in an extraction unit. Ionization can reduce the static attraction between the web and the particles.</p>
-      <p>Can a roller touch the coated face without leaving marks? <a href="#methods">Compare contact and non-contact methods</a>, decide <a href="#cut-position">where to clean relative to the cutter</a> and use the <a href="#validation">film trial record</a> to check whether the surface stays clean until bonding.</p>
+      <p>On coated film, the first question is whether a roller can touch the bonding face without leaving marks. On paper, check how quickly loose fibers fill the collector. Both decisions affect how long the line can run between stops.</p>
+      <nav class="guide-jumps" aria-label="Web cleaning guide sections">
+        <a href="#methods">Compare web cleaners</a>
+        <a href="#cut-position">Place the cleaner</a>
+        <a href="#integration">Trace dust on the line</a>
+        <a href="#validation">Get the trial sheet</a>
+      </nav>
 
       <figure style="margin:24px auto;max-width:630px;">
         <picture>
           <source srcset="/assets/img/cleaning-machine/roll-chip-cleaner.webp" type="image/webp" />
           <img src="/assets/img/cleaning-machine/roll-chip-cleaner.jpg" alt="Unwind stand on the left, Shidike roller cleaner in the center and rewind stand on the right" width="630" height="362" style="width:100%;height:auto;display:block;" loading="lazy" />
         </picture>
-        <figcaption>The unwind stand on the left feeds film through the cleaner in the center. The rewind stand on the right collects the cleaned film. Check the <a href="#integration">equipment list in the quotation</a> to see which units the supplier includes.</figcaption>
+        <figcaption>From left to right, the unwind stand, <a href="/products/cleaning-machine/roll-chip-cleaner">web cleaner for optical and protective film</a> and rewind stand. Confirm which units the quotation includes.</figcaption>
       </figure>
 
-      <h2 id="methods">Contact and non-contact web cleaning</h2>
-      <p>Classify a cleaner by what touches the material during cleaning. The drive type, presence of a vacuum, or absence of adhesive does not determine whether the cleaning process is non-contact.</p>
+      <h2 id="methods">How do contact and non-contact web cleaners compare?</h2>
+      <p>Follow one face of the web through the machine. Check every roller, brush and support that can touch it. If a coating must stay untouched, check the clearance at full speed, including any flutter between supports.</p>
       <div class="spec-table-wrap table-responsive" style="margin:24px 0;" role="region" aria-label="Web cleaning method comparison" tabindex="0">
         <table class="spec-table">
-          <caption>Particle removal and collection are separate functions</caption>
+          <caption>Choose a cleaning method by surface, particle load and permitted contact.</caption>
           <thead><tr style="background:#f5c400;color:#111;"><th scope="col" style="text-align:left;padding:10px 14px;">Method</th><th scope="col" style="text-align:left;padding:10px 14px;">Surface contact</th><th scope="col" style="text-align:left;padding:10px 14px;">How particles are handled</th><th scope="col" style="text-align:left;padding:10px 14px;">What to evaluate</th></tr></thead>
           <tbody>
-            <tr><td><strong>Elastomer roller contact cleaning</strong></td><td>Cleaning roller touches the material.</td><td>Particles transfer to the cleaning roller, then to an adhesive collection roll.</td><td>Surface compatibility, roller material, contact settings, and collection-roll use.</td></tr>
-            <tr><td><strong>Brush and vacuum cleaning</strong></td><td>Contact where the brush touches the material.</td><td>Brushes loosen debris for extraction into a collector.</td><td>Brush marks, wear, particle loading, and extraction capacity.</td></tr>
-            <tr><td><strong>Non-contact air and vacuum cleaning</strong></td><td>Cleaning head operates with clearance from the surface.</td><td>Airflow dislodges particles for extraction. Ionization can assist.</td><td>Head clearance, web stability, airflow, ducting, and filtration.</td></tr>
-            <tr><td><strong>Ionization alone</strong></td><td>No mechanical surface contact.</td><td>Can reduce electrostatic attraction. A separate method must collect the particles.</td><td>Neutralization at the working distance and line speed, plus a removal method.</td></tr>
+            <tr><th scope="row"><a href="/products/cleaning-machine/contact-cleaning-machine#web-cleaning-system">Contact roller</a></th><td>An elastomer roller touches an approved face of the film or foil.</td><td>Particles transfer to the roller, then to an adhesive collection roll.</td><td>Inspect the coating for marks and check film release at the lowest production tension.</td></tr>
+            <tr><th scope="row">Brush and vacuum</th><td>Brush fibers touch the surface.</td><td>Brushes loosen debris for extraction into a collector.</td><td>On dusty stock, check for brush marks and measure how quickly the filter loads.</td></tr>
+            <tr><th scope="row">Non-contact air and vacuum</th><td>The head stays clear of the web.</td><td>Airflow dislodges particles and extraction captures them.</td><td>On sensitive coatings, verify the gap across the width, airflow and collection at both edges.</td></tr>
+            <tr><th scope="row"><a href="/guides/what-is-an-ionizing-bar">Ionization</a></th><td>No mechanical contact.</td><td>Ions help reduce static attraction. The line still needs a way to collect particles.</td><td>Measure charge at line speed and inspect the film again before bonding.</td></tr>
           </tbody>
         </table>
       </div>
-      <p>A brush cleaner remains a contact process even if it has no sticky rollers. Likewise, a magnetic drive does not make its cleaning rollers non-contact. Inspect the actual cleaning interface, including any optional brushes or supporting surfaces.</p>
+      <p>A vacuum port or a magnetic drive tells you little about surface contact. For example, the brushes on a <a href="/products/cleaning-machine/non-contact-cleaning-machine">brush and vacuum panel cleaner</a> touch the board. Check the web path separately when comparing roll-fed equipment.</p>
       <h3>What can dry web cleaning remove?</h3>
       <p>Loose dust, fibers, and process debris need a different cleaning approach from oil, flux, cured coatings, or ionic residues. Identify the contaminant before specifying equipment. A dry roller cleaner is not an aqueous or solvent washing process.</p>
 
@@ -70,18 +77,21 @@ const structuredData = {
         <li><strong>Film running under tension.</strong> Check the <a href="/products/cleaning-machine/contact-cleaning-machine#web-cleaning-system">roller path and support requirements</a> at line speed. Slitting a roll into narrower continuous strips still leaves you with moving webs.</li>
         <li><strong>Individual sheets cut to length.</strong> Check how the thinnest sheet enters and leaves the cleaning rollers. A free edge can lift or skew as it passes through. See the <a href="/products/cleaning-machine/roll-chip-cleaner#film-trials">roll and sheet trial procedures</a>.</li>
       </ul>
-      <h3>When do contact cleaning rollers work well?</h3>
-      <p>For smooth film or foil with light, loose dust, try a cleaning roller on an approved face. Inspect for marks, coating transfer and complete release from the roller. With thin or low-tension film, check for stretch and wrapping during the run.</p>
+      <h3>What changes between a paper and a film trial?</h3>
+      <p>For smooth film or foil with light, loose dust, try a roller on an approved face. Inspect for marks and coating transfer. If thin film follows the roller, check <a href="/blog/cleaning-roller-adhesive-roll-particle-transfer#tack-and-contamination">tack, film release and static pickup</a> in separate tests.</p>
       <p>Paper that sheds fibers can load a collection roll quickly. Record how much web passes between roll changes and compare that interval with your planned stops. If the roll loads too quickly, test extraction for the bulk debris before deciding whether a finishing roller adds value.</p>
       <h3>Web tension matters even with non-contact cleaning</h3>
       <p>Head clearance must remain controlled while the material moves. Record the operating tension, unsupported spans, support rollers, and proposed web path when requesting a recommendation. Verify stable transport and clearance at the intended line speed during the cleaning trial.</p>
 
-      <h2 id="integration">A cleaning head is one part of a web cleaning system</h2>
-      <p>A typical process sequence is <strong>unwind → clean and collect particles → print, coat, or laminate → rewind or cut</strong>. Check which equipment the line already provides. Confirm who supplies the unwind, tension controls, cleaning head, collector and rewind or cutting station.</p>
-      <h3>Should the system clean one face or both?</h3>
+      <p>When comparing a <a href="/products/cleaning-machine/contact-cleaning-machine#paper-and-film">web cleaning system for paper and film</a>, ask the supplier to show results for each material using its own acceptance criteria.</p>
+      <h2 id="integration">Where does the cleaner go on a converting line?</h2>
+      <p>On a roll-to-roll line, the web unwinds, passes through the cleaning head and enters the printer, coater or laminator. The finished web is rewound or cut. A particle found at lamination can come from a roller downstream of the cleaner.</p>
+      <WebCleaningCheck />
+      <h3>When do you need double-sided web cleaning?</h3>
       <p>For film entering a laminator, trace the bonding face from the liner peel to the laminating nip. If only that face has a particle limit, start with a single-sided trial. Check whether the reverse face can touch a support roller without marking. If both faces have limits, inspect each separately and ask how the second cleaning step will protect the first face.</p>
-      <p>For a roller proposal, use the <a href="/products/cleaning-machine/contact-cleaning-machine#web-cleaning-system">contact cleaner integration checklist</a> to review the surfaces each roller touches. A sheet sample can reveal marking. A continuous run is needed to check tracking under tension.</p>
+      <p>For a narrow web that runs off center, mark both edges on the line drawing at the extremes of lateral travel. Check that the active cleaning width covers both positions. A sheet sample can reveal marking. A continuous run shows how the web tracks under tension.</p>
       <h3>What to compare in web cleaning system quotations</h3>
+      <p>Mark which parts of the line you already have. Confirm who supplies the unwind, tension controls, cleaning head, collector and rewind or cutting station.</p>
       <ol>
         <li><strong>Material and production range.</strong> Specify the coating on each face, minimum and maximum width, thickness, normal and peak line speed, and operating tension.</li>
         <li><strong>Web path and mechanical access.</strong> Share a drawing showing direction, free spans, support rollers, mounting space, threading access, and splices. Include the opening needed for cleaning and consumable changes.</li>
@@ -152,3 +162,18 @@ const structuredData = {
 
   <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
 </Layout>
+
+<style>
+  .guide-jumps { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 28px; }
+  .category-info-block nav.guide-jumps a {
+    display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 14px; line-height: 1.35; font-weight: 600;
+    min-height: 44px; padding: 9px 13px; border: 1px solid #b6d5e1; border-radius: 6px; text-decoration: none;
+  }
+  .guide-jumps a::after { content: '↓'; }
+  .guide-jumps a:is(:hover, :focus-visible) { background: var(--ed-wash); }
+  @media (max-width: 600px) {
+    .guide-jumps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .category-info-block nav.guide-jumps a { padding: 9px; }
+  }
+</style>

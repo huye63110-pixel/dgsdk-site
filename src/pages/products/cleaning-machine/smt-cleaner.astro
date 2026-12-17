@@ -26,7 +26,7 @@ const faqItems = [
 ---
 
 <ProductLayout
-  title="SMT600 Inline PCB Cleaning Machine | Shidike"
+  title="SMT600 Inline PCB Cleaning Machine | Before Paste Printing | Shidike"
   description="Remove loose dust and fibers from bare PCBs before solder paste printing. Compare SMT600 cleaning modes, 50–600 mm cleaning width and conveyor requirements."
   image="/assets/img/cleaning-machine/smt-cleaner.jpg"
   sku="SMT600"
@@ -77,9 +77,9 @@ const faqItems = [
         <div class="product-summary">
           <h1>SMT600 Inline PCB Cleaning Machine</h1>
           <p class="product-short-desc">
-            The SMT600 removes loose dust and fibers from bare PCBs between the board loader
-            and the solder paste printer. Choose single-sided or double-sided dry cleaning
-            according to which surfaces can take roller contact.
+            The SMT600 removes loose dust and fibers from bare PCBs between the board loader and the
+            solder paste printer. Choose single-sided or double-sided roller contact.
+            Stencil washing and post-reflow flux removal require separate equipment.
           </p>
 
           <div class="product-actions">
@@ -105,11 +105,16 @@ const faqItems = [
       </div>
 
       <section class="detail-block">
-        <h2>Where dry cleaning fits on an SMT line</h2>
+        <h2>Connecting the SMT cleaner to the paste printer</h2>
         <p>
-          If fibers or dust reach the stencil, check the board at loading and again at the printer.
-          Locate the cleaner downstream of the step that introduces particles, while the board is
-          still bare. Inspect the transfer to the printer for fresh contamination.
+          Compare the loader exit, cleaner and printer infeed on the same drawing. Mark the fixed rail,
+          conveyor height, travel direction and usable edge clearance. Check how the printer signals
+          that it can accept the next board and where a waiting panel will stop.
+        </p>
+        <p>
+          If fibers reach the stencil, inspect the same areas at loading, at the cleaner exit and at
+          the printer infeed. A rise in particle count only at the printer points to the final transfer.
+          Use the <a href="#board-trial">pre-print trial record</a> to check both cleanliness and timing.
         </p>
         <p>
           Flux residue after reflow and ionic contamination require a separate process assessment.

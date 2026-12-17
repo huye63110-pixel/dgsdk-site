@@ -14,18 +14,20 @@ moving-material processes.
 - [ST-G Series](https://www.dg-sdk.com/products/static-eliminator/st-g-series): Pulsed AC ionizing bar, ion balance ±50 V, 30–1000 mm working range, made to length from 300 mm to 3 m.
 - [ST-E Series](https://www.dg-sdk.com/products/static-eliminator/st-e-series): High-frequency pulsed DC ionizing bar for wide-span work.
 - [ST-F Series](https://www.dg-sdk.com/products/static-eliminator/st-f-series): Pulsed DC ionizing bar, faster neutralising.
-- [ST-S200](https://www.dg-sdk.com/products/static-eliminator/st-s200): Mini ionizing air blower, 450 × 450 mm coverage area, decay rated ≤1.5 s at 150 mm from the outlet (one point, not across the area), 128 × 53.5 × 180 mm, CE marked.
-- [ST101A](https://www.dg-sdk.com/products/static-eliminator/st-101a): Desktop ionizing air blower, alternating current, 40 × 60 cm coverage, 45–110 CFM.
+- [ST-S200](https://www.dg-sdk.com/products/static-eliminator/st-s200): Compact 24 V DC ionizing blower, 450 × 450 mm coverage area, decay rated ≤1.5 s at 150 mm from the outlet (one point, not across the area), 128 × 53.5 × 180 mm, CE marked.
+- [ST101A](https://www.dg-sdk.com/products/static-eliminator/st-101a): Benchtop ionizer, alternating current, 40 × 60 cm coverage, 45–110 CFM.
 - [ST104A](https://www.dg-sdk.com/products/static-eliminator/st-104a): Horizontal ionizing air blower, 60 × 120 cm coverage, 70–120 CFM, optional real-time ion-balance monitoring.
-- [ST1200](https://www.dg-sdk.com/products/static-eliminator/st-1200): Wide-area ionizing air blower, 140 × 120 cm coverage, 1280 mm, suspended or bench mounted.
+- [ST1200](https://www.dg-sdk.com/products/static-eliminator/st-1200): Overhead ionizing air blower, 140 × 120 cm coverage, 1280 mm, suspended or bench mounted.
 - [Ionizing Air Blowers](https://www.dg-sdk.com/products/static-eliminator/ionizing-air-blowers): Compare four blowers and download a CSV to check each pickup point on a shared bench.
 
 ## Industrial Cleaning Machines
 
-Second product line. Every machine is built to the customer's material; there is no
-standard model.
+Select equipment by material, handling method and the next process. Confirm the trial conditions for each job.
 
-- [PCB surface cleaner](https://www.dg-sdk.com/products/cleaning-machine/pcb-cleaner#panel-trial): Check both faces of a rigid panel and record counts by zone before cleaning, at exit and after transfer.
+- [Film web cleaner](https://www.dg-sdk.com/products/cleaning-machine/roll-chip-cleaner): Compare contact, release and tracking on optical film rolls and thin cut sheets.
+- [SMT600 inline PCB cleaning machine](https://www.dg-sdk.com/products/cleaning-machine/smt-cleaner): Check bare board clearance and transfer before solder paste printing.
+
+- [STKF Series PCB cleaner](https://www.dg-sdk.com/products/cleaning-machine/pcb-cleaner#panel-trial): Check both faces of a rigid panel and record counts by zone before cleaning, at exit and after transfer.
 - [Dry Surface Cleaning Machines](https://www.dg-sdk.com/products/cleaning-machine): Category overview, for PCB, FPC, sheet and film.
 - [Contact Cleaning Machine](https://www.dg-sdk.com/products/cleaning-machine/contact-cleaning-machine): The ST-DT1340 lists 0.05–3 mm laminate thickness and 0–70 m/min conveyor speed. The SMT600 lists 50–600 mm cleaning width and 0–45 m/min conveyor speed. For continuous webs, confirm speed, tension, contact and the web path separately.
 - [Web cleaning downtime calculator](https://www.dg-sdk.com/products/cleaning-machine/contact-cleaning-machine#roll-planner): Compare two observed collection intervals for one roll-fed job. Export the estimated stops and added minutes as a CSV.
