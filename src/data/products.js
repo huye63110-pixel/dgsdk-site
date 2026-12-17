@@ -53,14 +53,14 @@ const blowerProducts = [
     specs: ['45–110 CFM', 'Ion balance 0 V ±10 V', '40 × 60 cm', '3.3 kg']
   },
   {
-    name: 'ST104A Horizontal Ionizing Air Blower', slug: 'st-104a', cat: 'Ionizing Blowers', code: 'ST104A',
+    name: 'ST104A Horizontal Blower', slug: 'st-104a', cat: 'Ionizing Blowers', code: 'ST104A',
     url: canonical + '/st-104a', image: base + '/assets/img/static-eliminator/st-104a.jpg',
     img: '/assets/img/static-eliminator/st-104a',
     desc: 'The ST104A pushes air horizontally across a 60 × 120 cm zone at 70 to 120 CFM, for a larger work area than the desktop unit, with ion balance held at 0 V ±10 V. Suited to a two-operator bench, a packing station, or the open side of a conveyor.',
     specs: ['70–120 CFM', 'Ion balance 0 V ±10 V', '60 × 120 cm', '5.8 kg']
   },
   {
-    name: 'ST1200 Overhead Ionizing Air Blower', slug: 'st-1200', cat: 'Ionizing Blowers', code: 'ST1200',
+    name: 'ST1200 Overhead Blower', slug: 'st-1200', cat: 'Ionizing Blowers', code: 'ST1200',
     url: canonical + '/st-1200', image: base + '/assets/img/static-eliminator/st-1200.jpg',
     img: '/assets/img/static-eliminator/st-1200',
     desc: 'The widest coverage in the range: 140 × 120 cm at 150 to 360 CFM. The 1280 mm housing can be suspended over the line or mounted on a bench. Power draw is 40 to 80 W. Ion balance is held at 0 V ±10 V.',
@@ -174,7 +174,7 @@ export const productCategories = [
   {
     id: 'air-blowers',
     label: 'Ionizing Air Blowers',
-    heading: 'Ionizing Air Blowers',
+    heading: 'Compare blower models',
     href: '/products/static-eliminator/ionizing-air-blowers',
     base: '/products/static-eliminator',
     items: blowerProducts,

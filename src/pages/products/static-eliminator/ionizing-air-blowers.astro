@@ -21,13 +21,13 @@ const rows = [
   { label: 'Listed ion balance', key: 'balance' },
 ] as const;
 const faqs = [
-  { question: 'What is an ionizing air blower?', answer: 'An ionizing air blower uses a fan to deliver positive and negative ions to charged surfaces. It is used for static control at workstations and inside equipment, especially where insulating parts cannot be discharged by grounding.' },
-  { question: 'Should I choose a benchtop or overhead ionizer?', answer: 'A benchtop ionizer suits a single pickup point with a clear path from the side. If trays or tools block that path, check whether overhead mounting gives the blower a clear view of the working area. Measure decay time at the farthest part position before choosing the mounting height.' },
-  { question: 'Is an ESD ionizer fan the same as an ordinary fan?', answer: 'No. An ESD ionizer fan includes an ion generator as well as a fan. Air movement alone does not provide a controlled source of both ion polarities. Select and verify the ionizer as part of the workplace ESD control program.' },
-  { question: 'Does the coverage area specify the working distance?', answer: 'No. Coverage describes an area; working distance is the gap between the outlet and the target. The listed area does not guarantee the same decay time or ion balance at every point. Check the actual distance, airflow path and acceptance limits.' },
-  { question: 'Do these blowers require a compressed air line?', answer: 'These four models use an electric fan to move air. Select the correct electrical supply and allow room for the inlet and outlet. A compressed-air gun or nozzle is a different type of equipment.' },
-  { question: 'Can I replace an ionizing bar with a blower?', answer: 'A blower is useful when air can reach a work area or irregular part. A bar is often easier to integrate across a moving web at a defined process point. Compare access, target width, available treatment time and airflow tolerance before changing the installation.' },
-  { question: 'What should I send for a model recommendation?', answer: 'Send the material, working area, outlet-to-target distance, a photo or layout, surface voltage if measured, cycle time or line speed, available power, and any airflow, cleanliness or monitoring requirements. Include your required charge-decay and ion-balance limits if known.' },
+  { question: 'How does an ionizing air blower work?', answer: 'The fan carries positive and negative ions to the part. A charged surface draws in ions of the opposite sign. This helps remove charge from plastic trays and films that cannot drain it through a ground wire.' },
+  { question: 'Should I choose a benchtop or overhead ionizer?', answer: 'Use a bench unit if air can reach the part from the side. If trays block the path, check for a clear route from above. Test the point farthest from the fan before you set the height.' },
+  { question: 'Can I use an ordinary fan for ESD control?', answer: 'No. An ESD ionizer fan has a source of both positive and negative ions. An ordinary fan only moves air. Keep the grounding and other controls in your electrostatic discharge (ESD) plan in place.' },
+  { question: 'How far should the fan sit from the part?', answer: 'Measure the gap from the outlet to the part. The coverage figure gives you an area, not this gap. Test both ends of the work area at the planned distance. Check decay time and ion balance against your site limits.' },
+  { question: 'Do I need a compressed air line?', answer: 'No. All four units use an electric fan. Check the power supply and leave space for air to enter and leave the housing. Air guns and nozzles use a different setup.' },
+  { question: 'Can I replace an ionizing bar with a blower?', answer: 'A fan can reach several faces of a part on a bench. A bar can span a moving web at one point on the line. Check the width, the time available to remove charge and how much airflow the part can take.' },
+  { question: 'What should I send for a model recommendation?', answer: 'Send a photo or sketch. Mark the work area and the gap to the part. List the material, cycle time or line speed, power supply and any limits on airflow or dust. Include surface readings, decay and balance limits, and any need for monitoring.' },
 ];
 const schema = {
   '@context': 'https://schema.org',
@@ -99,12 +99,12 @@ const schema = {
 
     <div class="headline"><h2 id="installation-heading">Plan the airflow path and installation</h2></div>
     <ol>
-      <li><strong>Find the charged work.</strong> Record material, measured surface voltage and the point where handling, peeling or friction creates the problem. Include the available treatment time.</li>
-      <li><strong>Check the path from outlet to target.</strong> Fixtures, guards and stacked parts can block ion delivery. Check the nearest, farthest and obstructed positions with the machine in its normal configuration.</li>
-      <li><strong>Allow for the operator and the process.</strong> Test whether airflow moves light parts, disturbs inspection or conflicts with extraction and cleanroom flow. Leave access to the inlet and emitter points for maintenance.</li>
-      <li><strong>Confirm mounting and power.</strong> Check the body dimensions, support load and supply voltage. ST-S200 uses DC 24 V; the three larger units list 110 V / 60 Hz or 220 V / 50 Hz versions.</li>
+      <li><strong>Find where charge builds up.</strong> Watch one full cycle. Does a part stick as it leaves a tray? Does a film cling as the liner peels off? Note the material, surface voltage and time left before the next step.</li>
+      <li><strong>Trace the air path.</strong> Leave guards, trays and tools in their usual places. Look for a clear path from the fan to each point where a part rests.</li>
+      <li><strong>Check for side effects.</strong> Watch for light parts that shift in the air stream. Check for changes to dust extraction or cleanroom flow. Leave room to service the inlet and the emitter points.</li>
+      <li><strong>Check the mount and power supply.</strong> Allow for the size and weight of the unit. The ST-S200 runs on 24 V DC. The three larger models come in 110 V / 60 Hz or 220 V / 50 Hz versions.</li>
     </ol>
-    <h3 id="bench-check">How to check an ionizing air blower at a shared bench</h3>
+    <h3 id="bench-check">How to test both sides of a shared bench</h3>
     <figure class="bench-plan">
       <svg viewBox="0 0 340 218" role="img" aria-labelledby="bench-title bench-desc">
         <title id="bench-title">Shared bench viewed from above</title>
@@ -137,21 +137,31 @@ const schema = {
         <small>Example layout, top view. Positions are illustrative.</small>
       </figcaption>
     </figure>
-    <p>The <a href="/products/static-eliminator/st-104a#decay-map">ST104A decay table</a> shows how results vary across three positions at four distances. For a wide overhead installation, see the <a href="/products/static-eliminator/st-1200#decay-map">ST1200 readings at the centre and edges</a>.</p>
-    <p>Use a charged plate monitor to evaluate positive and negative decay time and offset voltage. Record the distance, fan setting, test positions, plate setup, temperature and humidity so later checks use the same conditions. Confirm actual material charge separately using a suitable field meter and its specified measurement geometry.</p>
+    <h3 id="bench-results">What if only one tray fails the test?</h3>
+    <p>First check the gap. A tray can sit farther back than it looks. Then check what lies between the fan and the part. Use the same test plate and fan setting for each run.</p>
+    <ul>
+      <li><strong>A passes, but both B and C are slow.</strong> Compare the two gaps to the outlet. Check whether the parts at the back stay in the air stream long enough. Try a closer mounting point if the layout allows it.</li>
+      <li><strong>B passes, but C is slow.</strong> Look along the top edge of the tray. Does the wall block the part? Try a clear path from above on a test bench. Recheck all three points after the change.</li>
+      <li><strong>All three pass, but parts still stick.</strong> Follow a part to the next step. Check its charge just before and after a peel or lift. A new charge can build up after the part leaves the air stream.</li>
+    </ul>
+    <p>For example, the <a href="/products/static-eliminator/st-104a#decay-map">ST104A test table</a> shows 2.2 s at 600 mm from the outlet and 3.6 s at 900 mm. Both readings are on the centreline. Moving the test point 300 mm farther back added 1.4 s in that test. For a wide bench, check the <a href="/products/static-eliminator/st-1200#decay-map">ST1200 readings at the centre and edges</a> too.</p>
+
+    <h3>What to record for the next shift</h3>
+    <p>Use a charged plate monitor. Record both positive and negative decay times and the offset voltage at each point. Note the gap, fan speed, plate setup, room temperature and humidity.</p>
+    <p>Check the part itself with a suitable field meter. Follow the meter instructions for angle and distance. Keep those readings separate from the plate test.</p>
     <p><a href="/downloads/ionizing-blower-bench-check.csv" download>Download the blower check sheet (CSV)</a> to compare positions against the limits in your ESD control plan. Keep grounding and other required controls in place.</p>
     <p class="small">Use the <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">ionizer comparison worksheet</a> to record test conditions and results. For background on ionization and ESD controls, see the <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/">EOS/ESD Association guide</a>.</p>
 
     <h3>When an ionizing bar or a cleaner is the better fit</h3>
-    <p>For a moving film or sheet passing a fixed point, compare <a href={`${category}#bars`}>ST-G, ST-E and ST-F ionizing bars</a>. A bar can follow the substrate width without adding a bench fan to the machine. Choose by mounting space, line speed and the available time to neutralize charge.</p>
-    <p>Ionization can reduce electrostatic particle attraction, but it does not collect the particles. If the process needs controlled removal and collection, compare <a href="/products/cleaning-machine">industrial substrate cleaning machines</a> alongside static control.</p>
+    <p>Does every sheet pass the same point on a line? A bar can span the full width there. Compare <a href={`${category}#bars`}>ST-G, ST-E and ST-F ionizing bars</a> by mounting space, line speed and time in reach of the bar.</p>
+    <p>Dust can still sit on a part after the charge drops. If you need to lift and collect loose dust, compare <a href="/products/cleaning-machine">dry surface cleaning machines</a>.</p>
     </section>
   </CatalogLayout>
 
   <section class="faq-tail">
     <div class="container">
       <h2>Match a blower to your process</h2>
-      <p>Send a photo or layout, target area, material, outlet-to-target distance, cycle time and power supply. Include measured charge and required decay or balance limits when available.</p>
+      <p>Send a photo with the nearest and farthest parts marked. Add the two distances, material, cycle time and power supply. Include your charge readings and test limits if you have them.</p>
       <p><a class="send-cta" href="/contact?type=selection&amp;product=Ionizing%20Air%20Blowers#ct-form">Request a model recommendation →</a></p>
       <h2>Ionizing blower questions</h2>
       <div class="faq-list">
