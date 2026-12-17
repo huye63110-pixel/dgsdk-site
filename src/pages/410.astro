@@ -7,21 +7,21 @@ import Layout from '../layouts/Layout.astro';
   description="This product range has been discontinued. Explore current Shidike equipment or contact us about an earlier order."
   noindex={true}
 >
-  <section class="retired container">
-    <p class="label">410 / Product archive</p>
+  <div class="retired container">
+    <p class="label">410 / Page removed</p>
     <h1>This product range has been retired</h1>
-    <p>We no longer offer the products on this page. For questions about an earlier order, <a href="/contact">contact our team</a> with your order number.</p>
+    <p>For help with an earlier order, <a href="/contact">contact our team</a> with your order number. You can also browse our current equipment below.</p>
     <nav aria-label="Current equipment">
       <a href="/products/static-eliminator">Static control equipment <span aria-hidden="true">→</span></a>
       <a href="/products/cleaning-machine">Surface cleaning machines <span aria-hidden="true">→</span></a>
     </nav>
-  </section>
+  </div>
 </Layout>
 
 <style>
   .retired { padding-block: clamp(64px, 9vw, 120px); }
   .label { color: #006e9d; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
-  h1 { color: #102632; font-size: clamp(32px, 4vw, 52px); line-height: 1.12; max-width: 22ch; margin: 12px 0 20px; }
+  h1 { color: #102632; font-size: clamp(32px, 4vw, 52px); font-weight: 650; letter-spacing: -.035em; line-height: 1.12; text-wrap: balance; max-width: 22ch; margin: 12px 0 20px; }
   p { max-width: 60ch; margin: 0; }
   p a { color: #006e9d; text-decoration: underline; }
   nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
