@@ -10,6 +10,7 @@ const {
   description = "Shidike manufactures industrial static eliminators, ionizing bars, ionizing blowers, and precision cleaning machines for production lines worldwide.",
   image = "/assets/img/static-eliminator/banner-bg2.webp",
   canonical: _rawCanonical = Astro.url.href,
+  noindex = false,
   noLangAlternates = false,
   // Page-level switch for the hreflang pair in the head. On a single-language
   // page the only alternate is the page itself, so a page whose query-string
@@ -62,10 +63,10 @@ const design = designForPage();
     <!-- Primary SEO -->
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
 
     <!-- hreflang for multilingual versions -->
-    {emitHreflang && (
+    {!noindex && emitHreflang && (
       <>
         <link rel="alternate" hreflang="en" href={`${base}${path}`} />
         <link rel="alternate" hreflang="x-default" href={`${base}${path}`} />
@@ -77,7 +78,7 @@ const design = designForPage();
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={`https://www.dg-sdk.com${image}`} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:site_name" content="Shidike" />
 
     <!-- Twitter Card -->
@@ -87,7 +88,7 @@ const design = designForPage();
     <meta name="twitter:image" content={`https://www.dg-sdk.com${image}`} />
 
     <!-- Extra SEO -->
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <meta name="author" content="Dongguan Shidike Intelligent Equipment Co., Ltd." />
     <meta name="keywords" content="static eliminator, ionizing bar, ionizer bar, static eliminator bar, static control bar, ionizing blower, industrial cleaning machine, web cleaning system" />
 
