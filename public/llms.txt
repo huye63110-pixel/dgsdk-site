@@ -54,6 +54,8 @@ backlight panel, LCM module and roll material.
 - [Battery production](https://www.dg-sdk.com/blog/lithium-battery-ionizing-bar-guide): Compare electrode edges and measure separator film before winding.
 - [Photovoltaic glass](https://www.dg-sdk.com/blog/photovoltaic-ionizing-bar-guide): Compare matched images after washing and before layup.
 - [Optical film dust removal](https://www.dg-sdk.com/blog/optical-film-cleaner-tutorial): Nine steps to evaluate contact cleaning on coated sheets.
+- [How to Trace a Fisheye Paint Defect on a Coating Line](https://www.dg-sdk.com/blog/fisheye-paint-defect): Distinguish craters from raised specks and pinholes. Swap test panels to check guide contact and spray position.
+- [How to Remove Static Electricity from Plastic After Molding](https://www.dg-sdk.com/blog/how-to-remove-static-electricity-from-plastic): Check whether ionized air reaches the recess and whether handling brings charge back.
 - [Dark Field Illumination for Checking Dust After Cleaning](https://www.dg-sdk.com/blog/dark-field-illumination): Compare bright and dark field images of the same patch of optical film before and after a cleaning trial.
 - [What Is Corona Treatment, and Why Does Dust Still Stick?](https://www.dg-sdk.com/blog/what-is-corona-treatment): Separate wetting tests from electric field readings and particle counts on plastic film before printing.
 - [Particle Contamination Inspections: Identity vs Source](https://www.dg-sdk.com/blog/particle-contamination-inspections-identity-source): Read particle contamination inspections without confusing appearance, elemental or molecular findings, and evidence of a process source. Includes a blank review record.

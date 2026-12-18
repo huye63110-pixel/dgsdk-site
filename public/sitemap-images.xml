@@ -229,6 +229,21 @@
 
   <!-- ========== Blog / Tutorial Pages ========== -->
   <url>
+    <loc>https://www.dg-sdk.com/blog/fisheye-paint-defect</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/fisheye-paint-cross-sections.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.dg-sdk.com/blog/how-to-remove-static-electricity-from-plastic</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/molded-plastic-inspection.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/plastic-fixture-check.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.dg-sdk.com/blog/dark-field-illumination</loc>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/blog/dark-field-inspection.jpg</image:loc>
