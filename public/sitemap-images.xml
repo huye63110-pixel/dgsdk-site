@@ -229,6 +229,15 @@
 
   <!-- ========== Blog / Tutorial Pages ========== -->
   <url>
+    <loc>https://www.dg-sdk.com/blog/how-to-measure-static-electricity</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/applications/roll-to-roll-line.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/cross-web-field-map.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.dg-sdk.com/blog/fisheye-paint-defect</loc>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/blog/fisheye-paint-cross-sections.jpg</image:loc>

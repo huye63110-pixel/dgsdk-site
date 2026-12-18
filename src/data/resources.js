@@ -10,6 +10,17 @@
 // reword it here too.
 export const posts = [
   {
+    slug: 'how-to-measure-static-electricity',
+    category: 'Static Control',
+    title: 'How to Measure Static Electricity Across a Film Web',
+    excerpt: 'Is the field stronger at one edge, or did it rise while you measured? Mark three points across the film and repeat the readings in reverse order.',
+    date: 'December 19, 2026',
+    datePublished: '2026-12-19',
+    tags: ['Field Measurement', 'Static Control', 'Film Converting'],
+    image: '/assets/img/applications/roll-to-roll-line',
+    readTime: '5 min read',
+  },
+  {
     slug: 'fisheye-paint-defect',
     category: 'Surface Cleaning',
     title: 'How to Trace a Fisheye Paint Defect on a Coating Line',

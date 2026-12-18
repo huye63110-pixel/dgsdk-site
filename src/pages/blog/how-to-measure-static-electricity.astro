@@ -1,0 +1,174 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const base = 'https://www.dg-sdk.com';
+const url = base + '/blog/how-to-measure-static-electricity';
+const title = 'How to Measure Static Electricity Across a Film Web';
+const seoTitle = 'How to Measure Static Electricity on a Film Line';
+const description = 'Map the electric field across a moving film web. Reverse the order of readings to see if a peak follows one edge or changes over time before a bar trial.';
+---
+
+<Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
+  image="/assets/img/applications/roll-to-roll-line.jpg">
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: base },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: base + '/blog' },
+      { '@type': 'ListItem', position: 3, name: title, item: url }
+    ]
+  })} />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
+    image: base + '/assets/img/applications/roll-to-roll-line.jpg',
+    author: { '@type': 'Organization', name: 'Shidike', url: base },
+    publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
+    datePublished: '2026-12-19', dateModified: '2026-12-19', mainEntityOfPage: url
+  })} />
+
+  <article class="post">
+    <header class="post-head">
+      <div class="container post-col">
+        <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Measuring Static on Film</div>
+        <div class="post-tags"><span class="blog-tag">Field Measurement</span><span class="blog-tag">Static Control</span><span class="blog-tag">Film Converting</span></div>
+        <h1>{title}</h1>
+        <p class="post-lead">To measure static electricity across a film web, use a noncontact field meter at the specified distance from the film. Record the polarity, value, unit and time at each position. Repeat the scan in reverse order to separate a persistent edge pattern from a field that changes during the scan.</p>
+        <div class="post-info"><span>December 19, 2026</span><span>Shidike Technical Team</span><span>5 min read</span></div>
+      </div>
+    </header>
+    <div class="container post-col post-body">
+      <picture class="post-figure">
+        <source srcset="/assets/img/applications/roll-to-roll-line.webp" type="image/webp" width="960" height="540" />
+        <img src="/assets/img/applications/roll-to-roll-line.jpg" alt="A roll of transparent film feeds through a line with a central processing unit and rollers on either side." width="960" height="540" fetchpriority="high" decoding="async" />
+      </picture>
+      <p><em>On a roll-to-roll line, name the two rollers that bound the section of film you want to check. That gives the next shift a way to find the same spot.</em></p>
+      <section class="py-0" id="instrument">
+        <h2>Which unit should you record for an electrostatic measurement?</h2>
+        <p>Some static meters display electric field strength in kilovolts per meter (kV/m) at the sensor. Others estimate surface voltage in kilovolts (kV) for a specified distance and target geometry. Record field and voltage in separate columns and identify the meter model and operating mode.</p>
+        <p>Static charges can vary across the width of the web. A field meter helps locate strong fields, but a single reading cannot tell you the total charge in coulombs. The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-4-training-and-auditing/" target="_blank" rel="noopener noreferrer">EOS/ESD Association explains the limits of handheld meters</a>. For net charge on a separate sample, see <a href="/blog/faraday-cup-net-charge-surface-patterns#net-charge-quantity">what a Faraday cup measures</a>.</p>
+        <p>Check the calibration date and follow the manufacturer’s instructions for grounding, zeroing and range selection. If the field exceeds the selected range, record the overload and the range limit. Entering that limit as a measured value could make two different peaks appear equal.</p>
+      </section>
+      <section class="py-0" id="positions">
+        <h2>Where should you measure across the web?</h2>
+        <p>Locate the span between rollers closest to the first visible defect. Mark the measurement positions on a line drawing. If lint collects along one edge, include the affected strip, the center and a strip at the same distance from the opposite edge.</p>
+        <h3>Keep the sensor in the same position relative to the film</h3>
+        <p>Maintain the same film face, sensor angle and <a href="https://www.esda.org/assets/Issue-3-Feb-2014-PDF-v2.pdf#page=4" target="_blank" rel="noopener noreferrer">measuring distance specified for the meter</a>. If a metal bracket sits behind one edge while the center spans open air, record that difference in backing. Flag any reading taken while flutter moves the web outside the permitted distance range.</p>
+        <p>Use approved fixed sensors or a guarded scanning system for measurements on running machinery. Keep <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.212" target="_blank" rel="noopener noreferrer">machine guards</a> in place. Never reach across moving film or between rollers with a handheld meter.</p>
+        <h3>Measure every offset from one named edge</h3>
+        <p>On a 600 mm web, the positions might be 100, 300 and 500 mm from the operator side. Check the meter’s required target area before choosing your offsets. The <a href="https://doi.org/10.1016/j.elstat.2009.01.053" target="_blank" rel="noopener noreferrer">area a noncontact probe sees</a> depends on sensor size and distance. If that area extends beyond the film edge, the reading can include the background.</p>
+        <picture class="post-figure">
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/cross-web-field-map-mobile.webp" type="image/webp" width="800" height="1350" />
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/cross-web-field-map-mobile.jpg" type="image/jpeg" width="800" height="1350" />
+          <source srcset="/assets/img/blog/cross-web-field-map.webp" type="image/webp" />
+          <img src="/assets/img/blog/cross-web-field-map.jpg" alt="Three positions on a 600 mm web are 100, 300 and 500 mm from one edge. The two passes run in opposite order." width="1440" height="850" loading="lazy" decoding="async" />
+        </picture>
+        <p><em>Example survey plan viewed from above. The arrows show the order of readings. The web continues to run in its usual direction.</em></p>
+        <p>Record lateral movement of the web during each pass. If the film moves 15 mm toward the operator, a fixed sensor initially 100 mm from that edge now reads 115 mm in. A narrow strip of lint could move outside the area the sensor covers.</p>
+        <p>Log each point with its time and actual offset from the edge. Use the <a href="/downloads/film-resistance-and-voltage.csv" download>film measurement sheet (CSV)</a> to record the station, face, probe distance, speed and backing.</p>
+      </section>
+      <section class="py-0" id="read-order">
+        <h2>Why take the second set in reverse order?</h2>
+        <p>A scanning sensor samples positions A, B and C at different times. As film becomes electrically charged during startup, the field may increase across the entire width. The sensor can then register the highest value at the end of the scan in either direction.</p>
+        <p>In this hypothetical example, the numbers in parentheses give the sampling order. Read the first row from left to right and the return row from right to left.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Two example passes with reading order in parentheses and field in kilovolts per meter">
+          <table>
+            <thead><tr><th scope="col">Field (kV/m)</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">First pass</th><td>+2 (1)</td><td>+4 (2)</td><td>+6 (3)</td></tr>
+              <tr><th scope="row">Return pass</th><td>+12 (6)</td><td>+10 (5)</td><td>+8 (4)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Position C has the highest reading on the first pass, while A has the highest on the return. In time order, the readings rise by 2 kV/m at each step, from +2 to +12 kV/m.</p>
+        <p>Averaging each pair of readings gives a different impression. At A the mean is (+2 + 12) ÷ 2 = +7 kV/m. Both B and C also average +7 kV/m. A plot of the three means would conceal the increase during the survey.</p>
+        <p>Compare the timestamps with the speed log and repeat the scans once the line reaches steady speed. If fixed sensors sample all three positions simultaneously, compare readings from the same instant. That comparison removes the delay between positions.</p>
+        <p><a href="https://itl.nist.gov/div898/handbook/pmd/section4/pmd443.htm" target="_blank" rel="noopener noreferrer">NIST explains why collection order can hide drift</a>. A reverse pass gives a quick clue. It cannot separate every change in time from a difference across the film. For fast fluctuations, compare synchronized sensors whose readings have been checked against each other.</p>
+      </section>
+      <section class="py-0" id="persistent-pattern">
+        <h2>What if the same strip keeps showing a stronger field?</h2>
+        <p>Compare each strip across several passes at steady speed. Record the roll ID, time, speed, temperature and humidity for each pass. Retain the polarity of every reading because an average across the width can conceal a change in sign.</p>
+        <p>For example, readings of +6 and −6 kV/m at opposite edges average to zero. Reporting the two signed readings alongside their mean makes the opposite polarities visible.</p>
+        <p>Rank positions by field magnitude while retaining the original signs. A reading of −8 kV/m indicates a stronger field than +3 kV/m. If the same strip consistently shows the largest magnitude, compare its position with the band of lint.</p>
+        <p>Check for nearby metal, contact with a guide or a change in <a href="/blog/static-voltage-capacitance">measurement geometry</a>. If the lint lies elsewhere, trace its source separately. A peak in the field map alone cannot establish why that strip collected debris.</p>
+      </section>
+      <div class="post-cta">
+        <h2>Planning an ionizing bar trial?</h2>
+        <p>Before evaluating a static eliminator, save the baseline map, working width and available mounting space. Repeat the survey at the same speed and station after the change. Compare field magnitude and lint counts over equal areas where the defect first appeared.</p>
+        <p><a class="send-cta" href="/products/static-eliminator#bars">Compare ionizing bars &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Film%20Static%20Control#ct-form">Discuss a film trial &rarr;</a></p>
+      </div>
+    </div>
+  </article>
+  <style>
+    .post-col { max-width: 780px; }
+    .post-head { background: #f7f8fa; padding: 48px 0 34px; border-bottom: 1px solid var(--hairline); }
+    .post-head .breadcrumb { font-size: 13px; color: #7d8d97; margin-bottom: 18px; }
+    .post-head .breadcrumb a { color: var(--brand-deep); text-decoration: none; }
+    .post-head .breadcrumb span { margin: 0 8px; }
+    .post-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .blog-tag {
+      font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      background: #eef4f8; color: #4a6373; padding: 4px 9px; border-radius: 999px;
+    }
+    .post-head h1 {
+      font-size: clamp(1.7rem, 3.4vw, 2.5rem); line-height: 1.2; font-weight: 800;
+      letter-spacing: -.02em; color: var(--navy); margin: 0 0 14px;
+    }
+    .post-lead { font-size: 1.05rem; line-height: 1.75; color: #46545f; margin: 0 0 18px; }
+    .post-info { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: #8a99a4; }
+
+    .post-body { padding: 34px 0 70px; }
+    .post-figure { display: block; margin: 0 0 30px; }
+    .post-figure img {
+      display: block; width: 100%; height: auto; border: 1px solid var(--hairline); border-radius: 8px;
+    }
+    .post-body h2 {
+      font-size: 1.42rem; font-weight: 700; letter-spacing: -.01em; color: var(--navy);
+      margin: 34px 0 12px;
+    }
+    .post-body p { font-size: 16px; line-height: 1.78; color: #3d4a54; margin: 0 0 15px; }
+    .post-body a { color: var(--brand-deep); }
+    .post-body h3 {
+      font-size: 1.12rem; font-weight: 700; color: var(--navy); margin: 26px 0 10px;
+    }
+    .post-body ul, .post-body ol { margin: 0 0 15px; padding-left: 22px; }
+    .post-body li { font-size: 16px; line-height: 1.78; color: #3d4a54; margin: 0 0 7px; }
+    .post-body blockquote, .post-body .blog-quote {
+      margin: 0 0 18px; padding: 13px 16px; background: #f2f6f9;
+      border-left: 3px solid var(--brand-deep); border-radius: 0 8px 8px 0;
+    }
+    .post-body .blog-quote p:last-child { margin-bottom: 0; }
+    .post-body .step-block { margin: 0 0 22px; }
+    .post-body .step-num {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em;
+      text-transform: uppercase; background: var(--navy); color: #fff;
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .formula {
+      font-size: 1.2rem !important; font-weight: 700; text-align: center; color: var(--navy) !important;
+      background: #f2f6f9; border: 1px solid var(--hairline); border-radius: 8px; padding: 14px;
+    }
+
+    .table-wrap { overflow-x: auto; margin: 0 0 20px; }
+    .post-body table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    .post-body th, .post-body td {
+      text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top;
+    }
+    .post-body thead th { background: #f2f6f9; font-weight: 700; color: var(--navy); }
+    .post-body tbody th { width: 22%; font-weight: 700; color: var(--navy); background: #fafbfc; }
+
+    .faq-list { display: flex; flex-direction: column; margin: 6px 0 0; border-top: 1px solid var(--hairline); }
+    .faq-item { padding: 15px 4px; border-bottom: 1px solid var(--hairline); }
+    .faq-item summary { cursor: pointer; font-weight: 700; color: var(--navy); font-size: 15.5px; }
+    .faq-item p { margin: 10px 0 0; }
+
+    .post-cta {
+      margin-top: 40px; padding: 26px 26px 22px; background: #f7f8fa;
+      border: 1px solid var(--hairline); border-radius: 10px;
+    }
+    .post-cta h2 { margin-top: 0; font-size: 1.25rem; }
+    .send-cta, .send-alt { display: inline-block; font-weight: 700; margin-right: 22px; }
+    @media (max-width: 767px) {
+      .post-body { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</Layout>
