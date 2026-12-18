@@ -1,0 +1,185 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const base = 'https://www.dg-sdk.com';
+const url = base + '/blog/how-to-remove-static-electricity-from-plastic';
+const title = 'How to Remove Static Electricity from Plastic After Molding';
+const seoTitle = 'How to Remove Static from Plastic After Molding';
+const description = 'Find where a molded housing picks up dust. Check the recess after ejection, direct ionized air into it and repeat the check after handling.';
+---
+
+<Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
+  image="/assets/img/blog/molded-plastic-inspection.jpg">
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: base },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: base + '/blog' },
+      { '@type': 'ListItem', position: 3, name: title, item: url }
+    ]
+  })} />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
+    image: base + '/assets/img/blog/molded-plastic-inspection.jpg',
+    author: { '@type': 'Organization', name: 'Shidike', url: base },
+    publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
+    datePublished: '2026-12-19', dateModified: '2026-12-19', mainEntityOfPage: url
+  })} />
+
+  <article class="post">
+    <header class="post-head">
+      <div class="container post-col">
+        <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Static on Molded Plastic</div>
+        <div class="post-tags"><span class="blog-tag">Injection Molding</span><span class="blog-tag">Static Control</span><span class="blog-tag">Inspection</span></div>
+        <h1>{title}</h1>
+        <p class="post-lead">To remove static electricity from plastic after molding, direct ionized air at the charged face once the part leaves the mold. For deep housings, turn the opening toward the airflow. Check again after the last tray lift to see whether charge builds up during separation.</p>
+        <div class="post-info"><span>December 19, 2026</span><span>Shidike Technical Team</span><span>6 min read</span></div>
+      </div>
+    </header>
+    <div class="container post-col post-body">
+      <picture class="post-figure">
+        <source media="(max-width: 600px)" srcset="/assets/img/blog/molded-plastic-inspection-mobile.webp" type="image/webp" width="800" height="450" />
+        <source media="(max-width: 600px)" srcset="/assets/img/blog/molded-plastic-inspection-mobile.jpg" type="image/jpeg" width="800" height="450" />
+        <source srcset="/assets/img/blog/molded-plastic-inspection.webp" type="image/webp" />
+        <img src="/assets/img/blog/molded-plastic-inspection.jpg" alt="A fine white fiber inside a dark gray molded plastic housing with its opening facing up." width="1440" height="810" fetchpriority="high" decoding="async" />
+      </picture>
+      <p><em>Was the fiber already there when the housing arrived at the bench? Check the same corner before the first contact with the fixture. AI-generated illustration.</em></p>
+      <section class="py-0" id="grounding">
+        <h2>Will a grounded fixture discharge the plastic?</h2>
+        <p>A grounded metal fixture can hold a plastic part that still carries a static charge. Think of a housing that rests on its rim. In an insulator, an electrostatic charge on the inner wall has no easy path to the metal.</p>
+        <p>Static eliminators such as ionizing blowers supply positive and negative air ions. A charged patch draws in ions of the opposite sign. Those ions reduce the charge where they land. The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/" target="_blank" rel="noopener noreferrer">EOS/ESD Association explains how ionization and grounding work together</a>.</p>
+        <p>Keep required grounding in place. For a conductive or <a href="/blog/low-charging-vs-dissipative-materials#charge-flow">static dissipative grade</a>, check the material specification and the actual path to ground.</p>
+      </section>
+      <section class="py-0" id="expose-the-recess">
+        <h2>How can you neutralize static inside a plastic housing?</h2>
+        <p>When you’re deciding how to get rid of static electricity on plastic, start with the hardest spot to reach. To eliminate static electricity inside a recess, check the path from the ionizing blower. The air may reach the back of the housing while the holder blocks the opening.</p>
+        <p>Look for a moment in the cycle when the gripper holds the part clear of the holder. Can you direct ionized air into the opening then? Note how long the part stays in that position. A blower that runs all shift may have only a brief chance to reach the inside.</p>
+        <picture class="post-figure">
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/plastic-fixture-check-mobile.webp" type="image/webp" width="800" height="1460" />
+          <source media="(max-width: 600px)" srcset="/assets/img/blog/plastic-fixture-check-mobile.jpg" type="image/jpeg" width="800" height="1460" />
+          <source srcset="/assets/img/blog/plastic-fixture-check.webp" type="image/webp" />
+          <img src="/assets/img/blog/plastic-fixture-check.jpg" alt="Two views of a plastic housing show the recess covered by a fixture and the opening facing the ionized airflow before seating." width="1440" height="884" loading="lazy" decoding="async" />
+        </picture>
+        <p><em>Trace the path from the outlet to the inside corner. The arrows illustrate possible airflow. Check each face separately for signs of dust pickup.</em></p>
+        <p>NASA’s <a href="https://standards.nasa.gov/sites/default/files/standards/NASA/Baseline/0/nasa-hdbk-873921.pdf#page=38" target="_blank" rel="noopener noreferrer">guidance on air ionizers</a> calls for a clear path for the air. Look at the full cycle with the gripper or the operator’s hand in its usual place. In a side view, check the lip of the housing and any ribs between the outlet and the corner.</p>
+        <p>Next, follow the part to the point where you first see dust. Each time a gripper lets go of the rim or a housing leaves its tray, that <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/" target="_blank" rel="noopener noreferrer">contact and separation</a> can charge the surface. If dust first shows up at unpacking, include that last lift in your test.</p>
+      </section>
+      <section class="py-0" id="comparison">
+        <h2>How can you tell whether the change helped?</h2>
+        <p>Compare the usual process with a run that exposes the recess before the part enters the holder. Use equal numbers of parts from the same resin lot and mold cavity. Alternate the two methods so both groups include parts from early and late in the shift.</p>
+        <p>Keep the grip points, blower setting, total time in the air stream and delay before inspection the same. Leave all required protective controls in service.</p>
+        <p>If the new method takes an extra turn of the wrist, write that down. The part may rub a different pad as it turns. You can still compare the two ways of handling it. It takes a separate test to tell how much the airflow helped.</p>
+        <h3>Count new fibers in the same corner</h3>
+        <p>Give each housing an ID in the photo log. Pick a spot you can find on every part, such as the corner next to a screw boss. Photograph that corner on arrival, just before seating if it’s in view, and after the lift. Use the same lighting and magnification for each shot.</p>
+        <p>Count each part with at least one new fiber in that corner. A housing with two new fibers counts once. Score the same size patch on an outer wall in a separate column. That way, an improvement on the outside can’t hide a problem inside.</p>
+        <p>Keep an “unclear” column too. If the gripper hid the corner in the first photo, you can’t tell when a fiber got there. Flag that pair and report how many pairs you could score. Adjust the camera view for the next run.</p>
+        <h3>Check the field with the part in a repeatable position</h3>
+        <p>Return each part to the same inspection position. Keep the nearby metalwork, orientation and <a href="https://www.esda.org/assets/Issue-3-Feb-2014-PDF-v2.pdf#page=4" target="_blank" rel="noopener noreferrer">specified meter distance</a> fixed. Record the sign, value and unit at the same reference point on every part.</p>
+        <p>The <a href="https://doi.org/10.1016/j.elstat.2009.01.053" target="_blank" rel="noopener noreferrer">area a noncontact sensor measures</a> depends on its size and distance from the surface. If that area spans the rim and the recess, label the result as a check of the whole area. A low reading there can’t tell you whether the corner still holds a charge.</p>
+        <p>Match each reading to a photo and a step in the cycle. A reading taken as the part leaves the blower tells you little about its state after the next lift. If you can check only once, choose the step where dust causes the problem.</p>
+      </section>
+      <section class="py-0" id="next-check">
+        <h2>What do the inspection results tell you?</h2>
+        <p>Suppose you have 20 clear pairs of photos. Housings 2, 7 and 11 arrive with fibers. Five have fibers after the lift. Did just two parts pick up new fibers?</p>
+        <p>Check the IDs. Say 2 and 7 kept their original fibers, 11 came out clean and 4, 8 and 19 each picked up a fiber. Three parts had new fibers, even though the total number of parts with fibers rose by only two. For that run the share with new pickup was 3 ÷ 20 = 15%.</p>
+        <p>Do the same count for the other method. Compare the same corner at the same stage. These figures show how to count the parts. Use your own limits for acceptance and repeat the trial across batches.</p>
+        <p>Once you know which parts picked up fibers, go back through their photos. The first image with a new fiber narrows the search.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Where fibers first appear on a molded housing and what to check next">
+          <table>
+            <thead><tr><th scope="col">Observation</th><th scope="col">Next check</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Fibers on arrival</th><td>Inspect the incoming tray and the transfer from the mold. Track existing debris separately from new pickup.</td></tr>
+              <tr><th scope="row">Fewer affected parts with the recess open</th><td>Repeat at normal cycle time. Check whether the improvement survives the final lift and packing step.</td></tr>
+              <tr><th scope="row">New fibers after lifting from the holder</th><td>Inspect the contact pads for shedding. Repeat the lift with a clean, equivalent holder while keeping the air exposure unchanged.</td></tr>
+              <tr><th scope="row">Lower field, same fiber count</th><td>Check which surface the meter covers and <a href="/blog/particle-contamination-inspections-identity-source#source-investigation">trace the fibers to a possible source</a>. Neutralizing charge alone cannot collect debris.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>If the outside improves while the same inner corner still collects fibers, check whether a rib blocks the air. Try changing the angle of the open housing while keeping the same grip. Repeat at line speed. A result that depends on pausing the part may be hard to reproduce in production.</p>
+      </section>
+      <div class="post-cta">
+        <h2>Would an ionizing air blower fit this bench?</h2>
+        <p>Consider a blower if air can reach the problem surface without shifting the part or disturbing inspection. Use the <a href="/downloads/ionizing-blower-bench-check.csv" download>blower check sheet (CSV)</a> to log equipment performance at the work position. Keep the housing photos and part counts alongside it.</p>
+        <picture class="post-figure">
+          <source srcset="/assets/img/static-eliminator/st-101a.webp" type="image/webp" width="1136" height="855" />
+          <img src="/assets/img/static-eliminator/st-101a.jpg" alt="Front grille and fan adjustment knob of the Shidike ST101A desktop ionizing air blower." width="1136" height="855" loading="lazy" decoding="async" />
+        </picture>
+        <p><em>The <a href="/products/static-eliminator/st-101a">Shidike ST101A</a> is a desktop model. For a trial, share the housing dimensions, a side view of the fixture and the time the recess stays open.</em></p>
+        <p><a class="send-cta" href="/products/static-eliminator/ionizing-air-blowers#installation">Check the airflow path &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Ionizing%20Air%20Blowers#ct-form">Discuss a bench trial &rarr;</a></p>
+      </div>
+    </div>
+  </article>
+  <style>
+    .post-col { max-width: 780px; }
+    .post-head { background: #f7f8fa; padding: 48px 0 34px; border-bottom: 1px solid var(--hairline); }
+    .post-head .breadcrumb { font-size: 13px; color: #7d8d97; margin-bottom: 18px; }
+    .post-head .breadcrumb a { color: var(--brand-deep); text-decoration: none; }
+    .post-head .breadcrumb span { margin: 0 8px; }
+    .post-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .blog-tag {
+      font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      background: #eef4f8; color: #4a6373; padding: 4px 9px; border-radius: 999px;
+    }
+    .post-head h1 {
+      font-size: clamp(1.7rem, 3.4vw, 2.5rem); line-height: 1.2; font-weight: 800;
+      letter-spacing: -.02em; color: var(--navy); margin: 0 0 14px;
+    }
+    .post-lead { font-size: 1.05rem; line-height: 1.75; color: #46545f; margin: 0 0 18px; }
+    .post-info { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: #8a99a4; }
+
+    .post-body { padding: 34px 0 70px; }
+    .post-figure { display: block; margin: 0 0 30px; }
+    .post-figure img {
+      display: block; width: 100%; height: auto; border: 1px solid var(--hairline); border-radius: 8px;
+    }
+    .post-body h2 {
+      font-size: 1.42rem; font-weight: 700; letter-spacing: -.01em; color: var(--navy);
+      margin: 34px 0 12px;
+    }
+    .post-body p { font-size: 16px; line-height: 1.78; color: #3d4a54; margin: 0 0 15px; }
+    .post-body a { color: var(--brand-deep); }
+    .post-body h3 {
+      font-size: 1.12rem; font-weight: 700; color: var(--navy); margin: 26px 0 10px;
+    }
+    .post-body ul, .post-body ol { margin: 0 0 15px; padding-left: 22px; }
+    .post-body li { font-size: 16px; line-height: 1.78; color: #3d4a54; margin: 0 0 7px; }
+    .post-body blockquote, .post-body .blog-quote {
+      margin: 0 0 18px; padding: 13px 16px; background: #f2f6f9;
+      border-left: 3px solid var(--brand-deep); border-radius: 0 8px 8px 0;
+    }
+    .post-body .blog-quote p:last-child { margin-bottom: 0; }
+    .post-body .step-block { margin: 0 0 22px; }
+    .post-body .step-num {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em;
+      text-transform: uppercase; background: var(--navy); color: #fff;
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .formula {
+      font-size: 1.2rem !important; font-weight: 700; text-align: center; color: var(--navy) !important;
+      background: #f2f6f9; border: 1px solid var(--hairline); border-radius: 8px; padding: 14px;
+    }
+
+    .table-wrap { overflow-x: auto; margin: 0 0 20px; }
+    .post-body table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    .post-body th, .post-body td {
+      text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top;
+    }
+    .post-body thead th { background: #f2f6f9; font-weight: 700; color: var(--navy); }
+    .post-body tbody th { width: 22%; font-weight: 700; color: var(--navy); background: #fafbfc; }
+
+    .faq-list { display: flex; flex-direction: column; margin: 6px 0 0; border-top: 1px solid var(--hairline); }
+    .faq-item { padding: 15px 4px; border-bottom: 1px solid var(--hairline); }
+    .faq-item summary { cursor: pointer; font-weight: 700; color: var(--navy); font-size: 15.5px; }
+    .faq-item p { margin: 10px 0 0; }
+
+    .post-cta {
+      margin-top: 40px; padding: 26px 26px 22px; background: #f7f8fa;
+      border: 1px solid var(--hairline); border-radius: 10px;
+    }
+    .post-cta h2 { margin-top: 0; font-size: 1.25rem; }
+    .send-cta, .send-alt { display: inline-block; font-weight: 700; margin-right: 22px; }
+    @media (max-width: 767px) {
+      .post-body { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</Layout>

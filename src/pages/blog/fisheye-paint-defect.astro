@@ -1,0 +1,172 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const base = 'https://www.dg-sdk.com';
+const url = base + '/blog/fisheye-paint-defect';
+const title = "How to Trace a Fisheye Paint Defect on a Coating Line";
+const seoTitle = 'Fisheye Paint Defects on a Coating Line';
+const description = 'Tell a fisheye paint defect from a raised speck. Compare test panels to trace craters to a guide or spray position and decide when to try dry cleaning.';
+---
+
+<Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
+  image="/assets/img/blog/fisheye-paint-cross-sections.jpg">
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: base },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: base + '/blog' },
+      { '@type': 'ListItem', position: 3, name: title, item: url }
+    ]
+  })} />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
+    image: base + '/assets/img/blog/fisheye-paint-cross-sections.jpg',
+    author: { '@type': 'Organization', name: 'Shidike', url: base },
+    publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
+    datePublished: '2026-12-19', dateModified: '2026-12-19', mainEntityOfPage: url
+  })} />
+
+  <article class="post">
+    <header class="post-head">
+      <div class="container post-col">
+        <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Fisheyes in Paint</div>
+        <div class="post-tags"><span class="blog-tag">Liquid Coatings</span><span class="blog-tag">Surface Cleaning</span><span class="blog-tag">Inspection</span></div>
+        <h1>{title}</h1>
+        <p class="post-lead">A fisheye paint defect is a small, round crater where wet paint pulls away from a spot. Oil or silicone can cause it. To trace the source, note when the crater forms and where it sits on the panel.</p>
+        <div class="post-info"><span>December 19, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
+      </div>
+    </header>
+    <div class="container post-col post-body">
+      <picture class="post-figure">
+        <source media="(max-width: 600px)" srcset="/assets/img/blog/fisheye-paint-cross-sections-mobile.webp" type="image/webp" width="800" height="1480" />
+        <source media="(max-width: 600px)" srcset="/assets/img/blog/fisheye-paint-cross-sections-mobile.jpg" type="image/jpeg" width="800" height="1480" />
+        <source srcset="/assets/img/blog/fisheye-paint-cross-sections.webp" type="image/webp" />
+        <img src="/assets/img/blog/fisheye-paint-cross-sections.jpg" alt="Cross sections show paint thinning at the center of a crater and rising over a solid speck on a panel." width="1440" height="884" fetchpriority="high" decoding="async" />
+      </picture>
+      <p><em>A speck can sit inside a crater. Look for both shapes under magnification.</em></p>
+      <section class="py-0" id="recognize-the-mark">
+        <h2>How do you tell a fisheye defect from a speck or pinhole?</h2>
+        <p>Shine light across the panel. Photograph the same spot while wet and after cure. Can you see the dip in both shots?</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Paint defects and observations to confirm">
+          <table>
+            <thead><tr><th scope="col">Mark</th><th scope="col">What to look for</th><th scope="col">What to check next</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Fisheye (fish eye)</th><td>The paint draws back. A thin or bare spot forms in the center.</td><td>Trace what touched the panel and the wet paint.</td></tr>
+              <tr><th scope="row">Dirt speck</th><td>Paint rises over a solid speck or fiber.</td><td>Compare its shape with loose debris seen before painting.</td></tr>
+              <tr><th scope="row">Pinhole</th><td>A narrow hole runs into the film.</td><td>If holes form as the paint dries, ask the supplier to check film thickness and drying conditions.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The <a href="https://industrial.sherwin-williams.com/content/dam/pcg/sherwin-williams/general-industrial/emeai/gb/en-gb/pdfs/troubleshootings/liquid-coatings-troubleshooting-guide-sherwin.pdf" target="_blank" rel="noopener noreferrer">Sherwin-Williams guide to liquid coating defects</a> shows all three marks.</p>
+      </section>
+      <section class="py-0" id="contamination-paths">
+        <h2>What makes the paint pull away?</h2>
+        <p>A trace of oil can change how paint spreads. If a drop has lower surface tension than the wet paint, the paint can flow away from it. A thin spot remains.</p>
+        <h3>Something touched the panel before painting</h3>
+        <p>Does the mark keep showing up in one corner? Check the glove, guide stop and sheet above it in the stack.</p>
+        <h3>Something reached the paint during application</h3>
+        <p><a href="https://www.byk.com/en/service/ebooks/surface-additives/preventing-cratering" target="_blank" rel="noopener noreferrer">BYK explains how overspray and dust</a> can start craters in wet paint. Check spray hoses and the <a href="/blog/compressed-air-purity-surface-cleaning#sampling-location">air supply at the point of use</a>.</p>
+      </section>
+      <section class="py-0" id="panel-comparison">
+        <h2>How can two panels narrow the search?</h2>
+        <p>If craters line the guide edge, try this with two approved test panels.</p>
+        <ol>
+          <li><strong>Match the panels.</strong> Use the same lot, finish, prep and wait time. Mark the guide edge on a sketch.</li>
+          <li><strong>Change one contact.</strong> Use the usual guide for panel A. Use the approved method to properly clean a matching guide for B. Keep the same grip and angle.</li>
+          <li><strong>Spray both together.</strong> Use the same paint and settings. Record booth positions. Swap sides for the next pair without turning the panels.</li>
+          <li><strong>Count craters.</strong> Check equal areas along the edge and at the center. Log raised specks separately.</li>
+        </ol>
+        <p>Say panel A sits on the left and has more edge craters. Put the next A panel on the right. If the extra craters move right too, inspect the usual guide. If they stay on the left, check spray and air sources on that side.</p>
+        <p>Repeat with fresh pairs. If both panels look alike, review shared steps such as prep and paint supply.</p>
+        <p>Keep a marked sample. To identify a contaminant, you need <a href="/blog/particle-contamination-inspections-identity-source#analytical-evidence">evidence from the suspect material</a>.</p>
+      </section>
+      <section class="py-0" id="rework">
+        <h2>Can you repair the affected finish?</h2>
+        <p>Check the depth first. <a href="https://www.ppg.com/en-US/refinish/fisheyes" target="_blank" rel="noopener noreferrer">PPG’s refinish guidance</a> covers leveling and repainting after cure. Ask your coating supplier to confirm the repair and required coverage. Test it on a panel before release.</p>
+      </section>
+      <div class="post-cta">
+        <h2>When is a dry cleaning trial useful?</h2>
+        <p>Try it if flat sheets carry loose dust just before painting. If the dust count falls but craters persist, check for surface films and review the spray process.</p>
+        <picture class="post-figure">
+          <source srcset="/assets/img/cleaning-machine/contact-cleaning-machine.webp" type="image/webp" width="1400" height="895" />
+          <img src="/assets/img/cleaning-machine/contact-cleaning-machine.jpg" alt="Shidike sheet cleaner with green conveyor belts and a roller assembly pulled out beside the frame." width="1400" height="895" loading="lazy" decoding="async" />
+        </picture>
+        <p><em>Check roller materials against your coating requirements, especially on lines that restrict silicone. Dry pickup alone can’t tell you if an oil film is gone.</em></p>
+        <p><a class="send-cta" href="/products/cleaning-machine/contact-cleaning-machine">Review roller materials &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Contact%20Cleaning%20Machine#ct-form">Discuss a sheet trial &rarr;</a></p>
+      </div>
+    </div>
+  </article>
+  <style>
+    .post-col { max-width: 780px; }
+    .post-head { background: #f7f8fa; padding: 48px 0 34px; border-bottom: 1px solid var(--hairline); }
+    .post-head .breadcrumb { font-size: 13px; color: #7d8d97; margin-bottom: 18px; }
+    .post-head .breadcrumb a { color: var(--brand-deep); text-decoration: none; }
+    .post-head .breadcrumb span { margin: 0 8px; }
+    .post-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .blog-tag {
+      font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      background: #eef4f8; color: #4a6373; padding: 4px 9px; border-radius: 999px;
+    }
+    .post-head h1 {
+      font-size: clamp(1.7rem, 3.4vw, 2.5rem); line-height: 1.2; font-weight: 800;
+      letter-spacing: -.02em; color: var(--navy); margin: 0 0 14px;
+    }
+    .post-lead { font-size: 1.05rem; line-height: 1.75; color: #46545f; margin: 0 0 18px; }
+    .post-info { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: #8a99a4; }
+
+    .post-body { padding: 34px 0 70px; }
+    .post-figure { display: block; margin: 0 0 30px; }
+    .post-figure img {
+      display: block; width: 100%; height: auto; border: 1px solid var(--hairline); border-radius: 8px;
+    }
+    .post-body h2 {
+      font-size: 1.42rem; font-weight: 700; letter-spacing: -.01em; color: var(--navy);
+      margin: 34px 0 12px;
+    }
+    .post-body p { font-size: 16px; line-height: 1.78; color: #3d4a54; margin: 0 0 15px; }
+    .post-body a { color: var(--brand-deep); }
+    .post-body h3 {
+      font-size: 1.12rem; font-weight: 700; color: var(--navy); margin: 26px 0 10px;
+    }
+    .post-body ul, .post-body ol { margin: 0 0 15px; padding-left: 22px; }
+    .post-body li { font-size: 16px; line-height: 1.78; color: #3d4a54; margin: 0 0 7px; }
+    .post-body blockquote, .post-body .blog-quote {
+      margin: 0 0 18px; padding: 13px 16px; background: #f2f6f9;
+      border-left: 3px solid var(--brand-deep); border-radius: 0 8px 8px 0;
+    }
+    .post-body .blog-quote p:last-child { margin-bottom: 0; }
+    .post-body .step-block { margin: 0 0 22px; }
+    .post-body .step-num {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em;
+      text-transform: uppercase; background: var(--navy); color: #fff;
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .formula {
+      font-size: 1.2rem !important; font-weight: 700; text-align: center; color: var(--navy) !important;
+      background: #f2f6f9; border: 1px solid var(--hairline); border-radius: 8px; padding: 14px;
+    }
+
+    .table-wrap { overflow-x: auto; margin: 0 0 20px; }
+    .post-body table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    .post-body th, .post-body td {
+      text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top;
+    }
+    .post-body thead th { background: #f2f6f9; font-weight: 700; color: var(--navy); }
+    .post-body tbody th { width: 22%; font-weight: 700; color: var(--navy); background: #fafbfc; }
+
+    .faq-list { display: flex; flex-direction: column; margin: 6px 0 0; border-top: 1px solid var(--hairline); }
+    .faq-item { padding: 15px 4px; border-bottom: 1px solid var(--hairline); }
+    .faq-item summary { cursor: pointer; font-weight: 700; color: var(--navy); font-size: 15.5px; }
+    .faq-item p { margin: 10px 0 0; }
+
+    .post-cta {
+      margin-top: 40px; padding: 26px 26px 22px; background: #f7f8fa;
+      border: 1px solid var(--hairline); border-radius: 10px;
+    }
+    .post-cta h2 { margin-top: 0; font-size: 1.25rem; }
+    .send-cta, .send-alt { display: inline-block; font-weight: 700; margin-right: 22px; }
+    @media (max-width: 767px) {
+      .post-body { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</Layout>

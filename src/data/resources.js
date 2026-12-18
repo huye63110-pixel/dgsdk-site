@@ -10,6 +10,28 @@
 // reword it here too.
 export const posts = [
   {
+    slug: 'fisheye-paint-defect',
+    category: 'Surface Cleaning',
+    title: 'How to Trace a Fisheye Paint Defect on a Coating Line',
+    excerpt: 'Do the craters follow the guide edge or stay on one side of the spray booth? Swap two test panels to narrow the search before changing the cleaning process.',
+    date: 'December 19, 2026',
+    datePublished: '2026-12-19',
+    tags: ['Liquid Coatings', 'Surface Cleaning', 'Inspection'],
+    image: '/assets/img/blog/fisheye-paint-cross-sections',
+    readTime: '3 min read',
+  },
+  {
+    slug: 'how-to-remove-static-electricity-from-plastic',
+    category: 'Static Control',
+    title: 'How to Remove Static Electricity from Plastic After Molding',
+    excerpt: 'A housing can leave the mold clean and pick up fibers at the next lift. Check the same recess after ejection, in the fixture and after handling.',
+    date: 'December 19, 2026',
+    datePublished: '2026-12-19',
+    tags: ['Injection Molding', 'Static Control', 'Ionizing Blowers'],
+    image: '/assets/img/blog/molded-plastic-inspection',
+    readTime: '6 min read',
+  },
+  {
     slug: 'dark-field-illumination',
     category: 'Surface Cleaning',
     title: 'Dark Field Illumination for Checking Dust After Cleaning',
