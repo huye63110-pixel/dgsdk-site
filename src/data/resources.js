@@ -10,12 +10,23 @@
 // reword it here too.
 export const posts = [
   {
+    slug: 'ionic-contamination-pcb-testing',
+    category: 'Surface Cleaning',
+    title: 'How to Read a PCB Ionic Contamination Report',
+    excerpt: 'A ROSE result and a chloride reading can carry the same units. Check what each test measured before comparing two lots or changing a cleaning step.',
+    date: 'December 20, 2026',
+    datePublished: '2026-12-20',
+    tags: ['PCB Manufacturing', 'Residues', 'Quality Control'],
+    image: '/assets/img/blog/pcb-ionic-test-map',
+    readTime: '4 min read',
+  },
+  {
     slug: 'how-to-measure-static-electricity',
     category: 'Static Control',
     title: 'How to Measure Static Electricity Across a Film Web',
     excerpt: 'Is the field stronger at one edge, or did it rise while you measured? Mark three points across the film and repeat the readings in reverse order.',
-    date: 'December 19, 2026',
-    datePublished: '2026-12-19',
+    date: 'December 20, 2026',
+    datePublished: '2026-12-20',
     tags: ['Field Measurement', 'Static Control', 'Film Converting'],
     image: '/assets/img/applications/roll-to-roll-line',
     readTime: '5 min read',

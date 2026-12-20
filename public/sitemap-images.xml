@@ -229,6 +229,15 @@
 
   <!-- ========== Blog / Tutorial Pages ========== -->
   <url>
+    <loc>https://www.dg-sdk.com/blog/ionic-contamination-pcb-testing</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/pcb-ionic-test-map.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/applications/pcb-fpc-ccl.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.dg-sdk.com/blog/how-to-measure-static-electricity</loc>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/applications/roll-to-roll-line.jpg</image:loc>
