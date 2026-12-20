@@ -1,0 +1,175 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const base = 'https://www.dg-sdk.com';
+const url = base + '/blog/ionic-contamination-pcb-testing';
+const title = "How to Read a PCB Ionic Contamination Report";
+const seoTitle = 'PCB Ionic Contamination Test Results Explained';
+const description = 'Read ROSE, ion chromatography and SIR results for a PCB. Check which lots you can compare and why a particle count cannot verify ionic cleanliness.';
+---
+
+<Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
+  image="/assets/img/blog/pcb-ionic-test-map.jpg">
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: base },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: base + '/blog' },
+      { '@type': 'ListItem', position: 3, name: title, item: url }
+    ]
+  })} />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
+    image: base + '/assets/img/blog/pcb-ionic-test-map.jpg',
+    author: { '@type': 'Organization', name: 'Shidike', url: base },
+    publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
+    datePublished: '2026-12-20', dateModified: '2026-12-20', mainEntityOfPage: url
+  })} />
+
+  <article class="post">
+    <header class="post-head">
+      <div class="container post-col">
+        <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>PCB Ionic Contamination</div>
+        <div class="post-tags"><span class="blog-tag">PCB Manufacturing</span><span class="blog-tag">Residues</span><span class="blog-tag">Quality Control</span></div>
+        <h1>{title}</h1>
+        <p class="post-lead">Ionic contamination on a printed circuit board comes from residues that release ions when they dissolve. A spotless PCB surface can still carry these residues. Start with the units on the lab report. A salt equivalent, a chloride concentration and an electrical resistance reading each answer a different question.</p>
+        <div class="post-info"><span>December 20, 2026</span><span>Shidike Technical Team</span><span>4 min read</span></div>
+      </div>
+    </header>
+    <div class="container post-col post-body">
+      <picture class="post-figure">
+        <source media="(max-width: 600px)" srcset="/assets/img/blog/pcb-ionic-test-map-mobile.webp" type="image/webp" width="800" height="1440" />
+        <source media="(max-width: 600px)" srcset="/assets/img/blog/pcb-ionic-test-map-mobile.jpg" type="image/jpeg" width="800" height="1440" />
+        <source srcset="/assets/img/blog/pcb-ionic-test-map.webp" type="image/webp" />
+        <img src="/assets/img/blog/pcb-ionic-test-map.jpg" alt="A conductivity probe, chromatography peaks and a comb-shaped test pattern illustrate three ways to investigate PCB residues." width="1440" height="850" fetchpriority="high" decoding="async" />
+      </picture>
+      <p><em>Choose a method by the question you need to answer. The probe, peaks and comb pattern are schematic.</em></p>
+      <section class="py-0" id="risk">
+        <h2>Why can a clean-looking board develop leakage?</h2>
+        <p>A thin layer of moisture can dissolve residues between neighboring conductors. With voltage across the gap, the liquid can carry current. Under some conditions metal deposits can grow across that gap. The UK National Physical Laboratory describes this combination of <a href="https://www.npl.co.uk/products-services/electronics-reliability/condensation-testing-of-electronic-assemblies" target="_blank" rel="noopener noreferrer">contamination, moisture and electrical bias</a>.</p>
+        <p>Locate the sampling point in the manufacturing process. For a bare board, review fabrication, rinsing and handling. For a soldered PCB assembly, check for flux residue and review the soldering process. A sample taken before paste printing cannot capture residues that reach the board during assembly.</p>
+      </section>
+      <section class="py-0" id="choose-a-test">
+        <h2>Which ionic contamination test should you request?</h2>
+        <p>For ionic contamination testing, tell the lab what you need to learn. Has the process changed? Is chloride present? Could the residue cause leakage? Each question calls for a different test.</p>
+        <h3>ROSE for a change in the process</h3>
+        <p>Resistivity of solvent extract (ROSE) gives a bulk indication of the ionic material that the solvent picked up. The instrument measures how well the extract conducts electricity. A report in µg NaCl equivalent/cm² expresses the amount of sodium chloride that would give an equivalent response per unit area.</p>
+        <p>Different ionic residues can give the same ROSE test result. <a href="https://www.electronics.org/sites/default/files/test_methods_docs/2-3_2-3-25d.pdf" target="_blank" rel="noopener noreferrer">IPC-TM-650 method 2.3.25D</a> describes this as a process control tool. Compare the trend with your established baseline using the same extraction method and equipment. The result alone cannot predict service life or identify a salt.</p>
+        <h3>Ion chromatography for a named residue</h3>
+        <p>Request ion chromatography (IC) if you need to know how much chloride, sulfate or another specified ion the lab recovered. Ask which ions the analysis covers. If the lab extracted the whole assembly in one container, a reported chloride level cannot tell you which connector carried it.</p>
+        <h3>Surface insulation resistance for electrical behavior</h3>
+        <p>Surface insulation resistance (SIR) testing follows resistance between conductors under defined conditions. For a humidity-related complaint, ask how closely the test pattern, conductor spacing and process chemistry match your assembly. <a href="https://www.npl.co.uk/products-services/electronics-reliability/surface-insulation-resistance" target="_blank" rel="noopener noreferrer">NPL describes using representative test coupons</a> and tracking changes over time.</p>
+      </section>
+      <section class="py-0" id="chloride-example">
+        <h2>How do you check the chloride result on a report?</h2>
+        <p>Subtract the blank once, multiply by the final extract volume and divide by the sampled surface area. The blank helps account for ions contributed by the extraction materials. If the lab has already corrected the concentration, skip the subtraction.</p>
+        <p>For example, a 10 cm × 5 cm board has 100 cm² across both faces. Assume the lab can quantify chloride below 0.02 µg/mL in the undiluted extracts.</p>
+        <p>The table follows <a href="https://www.electronics.org/sites/default/files/test_methods_docs/2-3_2-3-28b.pdf#page=2" target="_blank" rel="noopener noreferrer">IPC-TM-650 method 2.3.28B, section 5.3</a>.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Illustrative chloride calculation for a bare board">
+          <table>
+            <thead><tr><th scope="col">Step</th><th scope="col">Calculation</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Correct for the blank</th><td>0.12 µg/mL sample − 0.02 µg/mL blank</td><td>0.10 µg/mL</td></tr>
+              <tr><th scope="row">Find the mass</th><td>0.10 µg/mL × 50 mL of extract</td><td>5 µg of chloride</td></tr>
+              <tr><th scope="row">Divide by area</th><td>5 µg ÷ 100 cm²</td><td>0.05 µg/cm² of chloride</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Using only the footprint of 50 cm² doubles the result to <strong>0.10 µg/cm²</strong>. The lab still recovered 5 µg of chloride. Before investigating an apparent jump between lots, check how each lab counted the faces and any components. Your product specification sets the acceptance criteria.</p>
+      </section>
+      <section class="py-0" id="lot-comparison">
+        <h2>Can you compare the new lot with last month’s?</h2>
+        <p>Check the name beside the number first. Two rows may both end in µg/cm² while one reports chloride and the other reports NaCl equivalent. You cannot use those two numbers to calculate a percentage improvement.</p>
+        <ul>
+          <li><strong>Match the specimens.</strong> Record the part revision, batch, assembly stage, sampled region and area convention.</li>
+          <li><strong>Match the method.</strong> Confirm the extraction conditions, equipment, reporting units and blank correction. Check the reporting limit for each ion.</li>
+          <li><strong>Keep samples in reserve.</strong> If a retest is likely, agree on matched specimens with the lab. Extraction can change the board and deplete the residue you wanted to measure.</li>
+        </ul>
+        <p>Suppose last month’s report listed chloride below 0.10 µg/cm². This month’s result is 0.05 µg/cm². The earlier value could have been 0.03 or 0.08. The two reports leave the direction of change unresolved.</p>
+      </section>
+      <div class="post-cta">
+        <h2>What should you check at a dry PCB cleaner?</h2>
+        <p>Inspect loose particles on each face of the rigid bare panel. If you also need chemical evidence, plan the lab samples separately. Our guide to <a href="/blog/dry-pcb-cleaning-vs-flux-removal#process-selection">particle pickup and flux removal</a> maps these tasks to the production stage.</p>
+        <picture class="post-figure">
+          <source srcset="/assets/img/applications/pcb-fpc-ccl.webp" type="image/webp" width="960" height="540" />
+          <img src="/assets/img/applications/pcb-fpc-ccl.jpg" alt="Flat panels on the conveyor of a dry surface cleaner in a production area." width="960" height="540" loading="lazy" decoding="async" />
+        </picture>
+        <p><em>Use the <a href="/downloads/rigid-pcb-face-check.csv" download>two-sided panel sheet (CSV)</a> to log visible debris. Link the separate lab report by lot and sample ID.</em></p>
+        <p><a class="send-cta" href="/products/cleaning-machine/pcb-cleaner#panel-trial">Plan a dry panel trial &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=STKF%20Series%20PCB%20surface%20cleaner#ct-form">Discuss panel handling &rarr;</a></p>
+      </div>
+    </div>
+  </article>
+  <style>
+    .post-col { max-width: 780px; }
+    .post-head { background: #f7f8fa; padding: 48px 0 34px; border-bottom: 1px solid var(--hairline); }
+    .post-head .breadcrumb { font-size: 13px; color: #7d8d97; margin-bottom: 18px; }
+    .post-head .breadcrumb a { color: var(--brand-deep); text-decoration: none; }
+    .post-head .breadcrumb span { margin: 0 8px; }
+    .post-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .blog-tag {
+      font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      background: #eef4f8; color: #4a6373; padding: 4px 9px; border-radius: 999px;
+    }
+    .post-head h1 {
+      font-size: clamp(1.7rem, 3.4vw, 2.5rem); line-height: 1.2; font-weight: 800;
+      letter-spacing: -.02em; color: var(--navy); margin: 0 0 14px;
+    }
+    .post-lead { font-size: 1.05rem; line-height: 1.75; color: #46545f; margin: 0 0 18px; }
+    .post-info { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: #8a99a4; }
+
+    .post-body { padding: 34px 0 70px; }
+    .post-figure { display: block; margin: 0 0 30px; }
+    .post-figure img {
+      display: block; width: 100%; height: auto; border: 1px solid var(--hairline); border-radius: 8px;
+    }
+    .post-body h2 {
+      font-size: 1.42rem; font-weight: 700; letter-spacing: -.01em; color: var(--navy);
+      margin: 34px 0 12px;
+    }
+    .post-body p { font-size: 16px; line-height: 1.78; color: #3d4a54; margin: 0 0 15px; }
+    .post-body a { color: var(--brand-deep); }
+    .post-body h3 {
+      font-size: 1.12rem; font-weight: 700; color: var(--navy); margin: 26px 0 10px;
+    }
+    .post-body ul, .post-body ol { margin: 0 0 15px; padding-left: 22px; }
+    .post-body li { font-size: 16px; line-height: 1.78; color: #3d4a54; margin: 0 0 7px; }
+    .post-body blockquote, .post-body .blog-quote {
+      margin: 0 0 18px; padding: 13px 16px; background: #f2f6f9;
+      border-left: 3px solid var(--brand-deep); border-radius: 0 8px 8px 0;
+    }
+    .post-body .blog-quote p:last-child { margin-bottom: 0; }
+    .post-body .step-block { margin: 0 0 22px; }
+    .post-body .step-num {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em;
+      text-transform: uppercase; background: var(--navy); color: #fff;
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .formula {
+      font-size: 1.2rem !important; font-weight: 700; text-align: center; color: var(--navy) !important;
+      background: #f2f6f9; border: 1px solid var(--hairline); border-radius: 8px; padding: 14px;
+    }
+
+    .table-wrap { overflow-x: auto; margin: 0 0 20px; }
+    .post-body table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    .post-body th, .post-body td {
+      text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top;
+    }
+    .post-body thead th { background: #f2f6f9; font-weight: 700; color: var(--navy); }
+    .post-body tbody th { width: 22%; font-weight: 700; color: var(--navy); background: #fafbfc; }
+
+    .faq-list { display: flex; flex-direction: column; margin: 6px 0 0; border-top: 1px solid var(--hairline); }
+    .faq-item { padding: 15px 4px; border-bottom: 1px solid var(--hairline); }
+    .faq-item summary { cursor: pointer; font-weight: 700; color: var(--navy); font-size: 15.5px; }
+    .faq-item p { margin: 10px 0 0; }
+
+    .post-cta {
+      margin-top: 40px; padding: 26px 26px 22px; background: #f7f8fa;
+      border: 1px solid var(--hairline); border-radius: 10px;
+    }
+    .post-cta h2 { margin-top: 0; font-size: 1.25rem; }
+    .send-cta, .send-alt { display: inline-block; font-weight: 700; margin-right: 22px; }
+    @media (max-width: 767px) {
+      .post-body { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</Layout>
