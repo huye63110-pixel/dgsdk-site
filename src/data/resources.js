@@ -10,6 +10,17 @@
 // reword it here too.
 export const posts = [
   {
+    slug: 'triboelectric-charging',
+    category: 'Static Control',
+    title: 'Tracing Triboelectric Charging in Pick-and-Place',
+    excerpt: 'A plastic part sticks to the pickup pad. Swap tray rows and pickup heads to trace the fault, then check whether ionized air can reach the part before release.',
+    date: 'December 21, 2026',
+    datePublished: '2026-12-21',
+    tags: ['Assembly', 'Contact Charging', 'Static Control'],
+    image: '/assets/img/guides/how-to-prevent-static',
+    readTime: '6 min read',
+  },
+  {
     slug: 'ionic-contamination-pcb-testing',
     category: 'Surface Cleaning',
     title: 'How to Read a PCB Ionic Contamination Report',

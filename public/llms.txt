@@ -54,6 +54,7 @@ backlight panel, LCM module and roll material.
 - [Battery production](https://www.dg-sdk.com/blog/lithium-battery-ionizing-bar-guide): Compare electrode edges and measure separator film before winding.
 - [Photovoltaic glass](https://www.dg-sdk.com/blog/photovoltaic-ionizing-bar-guide): Compare matched images after washing and before layup.
 - [Optical film dust removal](https://www.dg-sdk.com/blog/optical-film-cleaner-tutorial): Nine steps to evaluate contact cleaning on coated sheets.
+- [Tracing Triboelectric Charging in Pick-and-Place](https://www.dg-sdk.com/blog/triboelectric-charging): Test tray and pickup pad contacts separately, count failed releases and check where ionized air can reach a part.
 - [How to Read a PCB Ionic Contamination Report](https://www.dg-sdk.com/blog/ionic-contamination-pcb-testing): Compare ROSE, ion chromatography and SIR reports and check which lots can be compared.
 - [How to Measure Static Electricity Across a Film Web](https://www.dg-sdk.com/blog/how-to-measure-static-electricity): Mark three positions across a moving film and reverse the scan order to check for changes in the field over time.
 - [How to Trace a Fisheye Paint Defect on a Coating Line](https://www.dg-sdk.com/blog/fisheye-paint-defect): Distinguish craters from raised specks and pinholes. Swap test panels to check guide contact and spray position.
