@@ -229,6 +229,15 @@
 
   <!-- ========== Blog / Tutorial Pages ========== -->
   <url>
+    <loc>https://www.dg-sdk.com/blog/high-surface-energy-plastics</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/tape-bonding-surfaces.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/cleaning-machine/web-cleaning-line.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.dg-sdk.com/blog/triboelectric-charging</loc>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/guides/how-to-prevent-static.jpg</image:loc>
