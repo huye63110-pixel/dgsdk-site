@@ -6,10 +6,6 @@
 // same reason as /blog: the design's short "Guides" would drop the keywords
 // this indexed page currently ranks on.
 //
-// All seven guides are listed. The design reference shows four, one of which
-// ("5 Benefits of an Ionizing Bar in Your Workspace") has no page on this site;
-// dropping the other three would have orphaned live URLs, so the layout is
-// adopted and the list stays complete.
 import Layout from '../../layouts/Layout.astro';
 import ResourceIndex from '../../components/ResourceIndex.astro';
 import ResourceFeature from '../../components/ResourceFeature.astro';
@@ -26,7 +22,7 @@ const rail = items.filter((g) => g !== featured).slice(0, 3);
 
 <Layout
   title="Static Control &amp; Surface Cleaning Guides | Shidike"
-  description="Guides on the two methods this equipment covers: static control — what ESD is, how to prevent it, ionizing bars and blowers — and dry surface cleaning, including how to classify a web cleaning method and what to record in a trial."
+  description="Learn how ionizing bars and air blowers control static, check exposure time at a workbench and plan a web cleaning machine trial for film or paper."
 >
   <link slot="head" rel="stylesheet" href="/css/resource-pages.css" />
 
@@ -42,7 +38,7 @@ const rail = items.filter((g) => g !== featured).slice(0, 3);
   <ResourceIndex
     eyebrow="Resources · Guides"
     heading="Static Control & Surface Cleaning Guides"
-    lead="Understand the methods behind static control and surface cleaning. Build a foundation for equipment selection and process checks."
+    lead="Check when a part picks up charge, where dust reaches a web and what to measure before choosing equipment."
     crumb="Guides"
     active="guides"
     cta={{
@@ -63,7 +59,7 @@ const rail = items.filter((g) => g !== featured).slice(0, 3);
     <ResourceGrid
       eyebrow="Explore by topic"
       heading="All Guides."
-      lead="Explore ionization, practical static prevention and web-cleaning methods."
+      lead="Compare static control methods, check blower timing and plan a cleaning trial on a moving web."
       items={items}
       categories={categoriesOf(items)}
       kind="Guides"

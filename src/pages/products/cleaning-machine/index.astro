@@ -24,7 +24,7 @@ type Cleaner = {
 const groups: { id: string; label: string; heading: string; intro: string; machines: Cleaner[] }[] = [
   {
     id: 'sheet', label: 'PCB & sheet', heading: 'PCB and sheet cleaners',
-    intro: 'Start with the next operation. A bare board entering a paste printer needs a timed handoff. A rigid panel entering lamination needs a clean, unmarked bonding face.',
+    intro: 'Choose PCB cleaning equipment for the next operation. A bare board entering a paste printer needs a timed handoff. A rigid panel entering lamination needs a clean, unmarked bonding face.',
     machines: boards
   },
   {
@@ -198,7 +198,7 @@ const faqItems = [
 
         {id === 'sheet' && (
           <details class="cleaning-notes">
-            <summary>Which cleaner fits printing, lamination or routing?</summary>
+            <summary>Which PCB cleaner fits printing, lamination or routing?</summary>
             <dl class="process-routes">
               <div>
                 <dt>Before paste printing</dt>
@@ -206,7 +206,7 @@ const faqItems = [
               </div>
               <div>
                 <dt>Before lamination</dt>
-                <dd><a href="/products/cleaning-machine/pcb-cleaner">STKF Series rigid panel cleaner</a> · Inspect both faces for roller marks and particle pickup. For boards carried on edge, see the <a href="/products/cleaning-machine/pcb-vertical-cleaner">vertical cleaner</a>.</dd>
+                <dd><a href="/products/cleaning-machine/pcb-cleaner#panel-trial">STKF Series rigid panel trial</a> · Inspect both faces for roller marks and particle pickup. For boards carried on edge, see the <a href="/products/cleaning-machine/pcb-vertical-cleaner">vertical cleaner</a>.</dd>
               </div>
               <div>
                 <dt>After drilling or routing</dt>
@@ -273,7 +273,8 @@ const faqItems = [
         {id === 'web' && (
           <div class="cleaning-actions">
             <a href="/guides/what-is-web-cleaning#integration">Web cleaning integration guide <CatalogIcon name="arrow" /></a>
-            <span>Check which rollers, controls and unwind or rewind equipment the quotation needs to cover.</span>
+            <a href="/guides/web-cleaning-machine-setup#width">Check the active width <CatalogIcon name="arrow" /></a>
+            <span>For a roll-fed line, mark which rollers, controls and winding stations you need the quotation to include.</span>
           </div>
         )}
       </section>

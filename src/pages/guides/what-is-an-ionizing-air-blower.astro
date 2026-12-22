@@ -1,0 +1,119 @@
+---
+import FieldGuide from '../../layouts/FieldGuide.astro';
+import GuideCheck from '../../components/GuideCheck.astro';
+---
+
+<FieldGuide
+  title="How an Ionizing Air Blower Works and When to Use One"
+  headline="How Does an Ionizing Air Blower Work?"
+  description="See how an ESD ionizer fan neutralizes plastic parts. Compare the time before pickup with two discharge readings and learn when to test a bar instead."
+  published="2026-12-22"
+  lead="An ionizing air blower uses a fan to carry positive and negative ions to a charged surface. On a parts tray, the crucial question is how long those ions can reach the plastic before the gripper arrives."
+  heroAlt="A benchtop ionizing blower facing a gray tray of connectors with a tall divider at one end"
+  caption="The end divider changes the path from the blower to the last connector. Check the part at pickup height."
+  sections={[
+    ['principle', 'How it works'], ['timing', 'Check the timing'],
+    ['readings', 'Read the results'], ['applications', 'Choose a format'],
+  ]}
+  nextTitle="Planning a bench or machine installation?"
+  next="Mark the pickup points, outlet distance and available time on a side view of the loaded fixture. Include the airflow limit for the lightest part."
+  product={{ href: '/products/static-eliminator/ionizing-air-blowers#compare', label: 'Compare four blowers' }}
+  worksheet={{ href: '/downloads/ionizing-blower-bench-check.csv', label: 'Bench check sheet (CSV)' }}
+>
+  <h2 id="principle">What does an ionizer fan do that a normal fan cannot?</h2>
+  <p>
+    A plastic housing can pick up charge as it separates from a molded pocket. A grounded fixture can drain
+    charge from a conductive tool, but charge can stay on the insulating housing. An ordinary fan moves air.
+    An ionizing blower also produces charged molecules in the air around its emitter points.
+  </p>
+  <p>
+    The fan delivers those ions to the work area. A negatively charged patch attracts positive ions.
+    A positively charged patch attracts negative ions. As charge falls, the attraction that holds a light
+    housing against its tray can weaken. A tight pocket, a vacuum leak or a mechanical snag can still
+    cause a missed pick.
+  </p>
+  <p>
+    Keep the grounding controls in your ESD plan. The
+    <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/">EOS/ESD Association’s control guidance</a>
+    explains where ionization helps with insulating materials.
+  </p>
+
+  <h3>When does the charged face actually see the air?</h3>
+  <p>
+    Watch one pickup cycle. If the underside stays pressed against the tray until the gripper lifts
+    the part, air passing over the top cannot directly reach that underside. A longer wait before lifting
+    may change very little. Mark the instant the two surfaces separate and the first point where air
+    can reach the newly exposed face. For a fault at release, watch the pad and the receiving nest as well.
+  </p>
+  <figure>
+    <picture class="post-figure">
+      <source srcset="/assets/img/static-eliminator/st-101a3.webp" type="image/webp" width="1200" height="1600" />
+      <img src="/assets/img/static-eliminator/st-101a3.jpg" alt="Rear guard, housing and supply cable on the Shidike ST101A desk unit" width="1500" height="2000" loading="lazy" decoding="async" />
+    </picture>
+    <figcaption>The back of the ST101A. Include rear clearance in a bench drawing, especially when the unit sits against a partition.</figcaption>
+  </figure>
+
+  <h2 id="timing">How much time is available before pickup?</h2>
+  <p>
+    Start the clock when the charged face enters the ionized airflow. Stop at the first operation that
+    needs the charge under control. Count only the continuous time with the face exposed. A two-second
+    machine cycle with the cover closed for the first 0.75 seconds leaves at most 1.25 seconds.
+  </p>
+  <h3>Worked example using a published blower test</h3>
+  <p>
+    At 300 mm directly in front of the <a href="/products/static-eliminator/st-101a#decay-map">ST101A</a>,
+    the published test lists 1.2 seconds for positive discharge and 1.3 seconds for negative discharge.
+    The voltage magnitude went from 1,000 V to 100 V at 22 °C and 75% relative humidity.
+    The table gives no fan setting. These readings describe a test plate at that position.
+  </p>
+  <GuideCheck kind="timing">
+    The starting values combine a hypothetical cycle with the published example. Replace both readings
+    with measurements at the same position, settings and voltage endpoints.
+  </GuideCheck>
+  <p>
+    In the example, averaging the readings gives exactly 1.25 seconds and hides the slower polarity.
+    A longer exposure than both readings still leaves an open question. What charge remains on the part
+    at handoff? Check it independently under your site procedure.
+  </p>
+
+  <h2 id="readings">What if the fan runs but the part still clings?</h2>
+  <p>
+    A charged plate monitor measures how quickly a test plate discharges from each starting polarity.
+    A separate offset voltage check tells you how the ion balance affects the plate.
+    <a href="https://www.esda.org/store/standards/product/264/ansiesd-stm3-1-2024/">ANSI/ESD STM3.1</a>
+    describes the measurement methods. Apply the limits in your own control plan.
+  </p>
+  <div class="table-wrap" role="region" aria-label="Troubleshooting a fan at pickup" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">Observation</th><th scope="col">Next check</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The center clears quickly. One row sticks.</th><td>Compare an open and a screened position at the same distance. Keep the tray and extraction in place. Use the <a href="/blog/ion-transport-recombination-static-eliminators#blower-placement">fixture test</a> to isolate the obstruction.</td></tr>
+        <tr><th scope="row">Both polarities slow down everywhere.</th><td>Compare the distance, speed setting and inlet clearance with the last verified setup. Use the manufacturer’s service procedure and <a href="/blog/ionizer-maintenance-records#maintenance-record">record the retest</a>.</td></tr>
+        <tr><th scope="row">Plate results meet limits. The part sticks after lifting.</th><td>Check for fresh contact and separation at the pickup pad. Compare tray rows and pickup heads in a <a href="/blog/triboelectric-charging">pick-and-place fault check</a>.</td></tr>
+        <tr><th scope="row">Charge drops. Specks remain.</th><td>Inspect the surface under consistent lighting. An ionizer has no dust collector. Determine how to lift and collect the particles before increasing airflow.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="applications">Where does an ionizing air blower fit?</h2>
+  <p>
+    At an inspection bench, side delivery can reach a single exposed tray. An overhead position may clear
+    the walls of several trays. Inside a machine, check whether the exhaust pulls air away from the part.
+    If loose components move, include that movement in your trial criteria.
+  </p>
+  <figure>
+    <picture class="post-figure">
+      <source srcset="/assets/img/static-eliminator/st-104a.webp" type="image/webp" width="1200" height="900" />
+      <img src="/assets/img/static-eliminator/st-104a.jpg" alt="Wide horizontal ST104A ionizing blower on a tilting stand" width="1180" height="885" loading="lazy" decoding="async" />
+    </picture>
+    <figcaption>A horizontal ST104A serves a wider work area. Its <a href="/products/static-eliminator/st-104a#decay-map">distance table</a> shows why the near and far pickup positions deserve separate checks.</figcaption>
+  </figure>
+  <h3>When would a bar work better?</h3>
+  <p>
+    On a moving film, every part of the web passes the same transverse line. A
+    <a href="/guides/what-is-an-ionizing-bar">bar across the web</a> can treat the exposed face at that location.
+    When a liner has just peeled away, compare the available run to the next roller with the
+    <a href="/blog/ionizing-bar-line-speed-travel-time">travel time at production speed</a>.
+    If the film also carries debris, plan a separate <a href="/guides/what-is-web-cleaning">particle collection step</a>.
+  </p>
+</FieldGuide>

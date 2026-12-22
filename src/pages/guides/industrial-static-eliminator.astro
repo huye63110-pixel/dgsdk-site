@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import GuideCredit from '../../components/GuideCredit.astro';
 
 const headline = 'How to Choose an Industrial Static Control System';
 const description = 'Compare ionizing bars for moving film with blowers for workbenches. Check coverage, working distance and charge at the next step before choosing a system.';
@@ -19,12 +20,13 @@ const faqs = [
     answer: 'Follow the maintenance instructions for the model. Record emitter condition, offset voltage and decay time at each inspection. If results drift as deposits build up, review the service interval and repeat the same measurements after maintenance.'
   }
 ];
+const updated = '2026-12-22';
 ---
 
 <Layout title={`${headline} | Shidike`} description={description} image={image}>
   <link slot="head" rel="stylesheet" href="/css/equipment-hero.css" />
   <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.dg-sdk.com"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.dg-sdk.com/guides"}, {"@type": "ListItem", "position": 3, "name": headline, "item": "https://www.dg-sdk.com/guides/industrial-static-eliminator"}]})} />
-  <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context": "https://schema.org", "@type": "Article", "headline": headline, "description": description, "url": "https://www.dg-sdk.com/guides/industrial-static-eliminator", "image": `https://www.dg-sdk.com${image}`, "datePublished": "2026-05-26", "dateModified": "2026-12-15", "author": {"@type": "Organization", "name": "Shidike", "url": "https://www.dg-sdk.com"}, "publisher": {"@type": "Organization", "name": "Shidike", "legalName": "Dongguan Shidike Intelligent Equipment Co., Ltd."}, "mainEntityOfPage": "https://www.dg-sdk.com/guides/industrial-static-eliminator", "inLanguage": "en"})} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context": "https://schema.org", "@type": "Article", "headline": headline, "description": description, "url": "https://www.dg-sdk.com/guides/industrial-static-eliminator", "image": `https://www.dg-sdk.com${image}`, "datePublished": "2026-05-26", "dateModified": updated, "author": {"@type": "Organization", "name": "Shidike", "url": "https://www.dg-sdk.com/about"}, "publisher": {"@type": "Organization", "name": "Shidike", "legalName": "Dongguan Shidike Intelligent Equipment Co., Ltd."}, "mainEntityOfPage": "https://www.dg-sdk.com/guides/industrial-static-eliminator", "inLanguage": "en"})} />
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -48,6 +50,7 @@ const faqs = [
 
   <section class="category-info-block">
     <div class="container" style="max-width:900px;">
+      <GuideCredit {updated} />
 
       <p>
         A display panel may need different checks at two stations. As the liner peels off, can a bar cover both edges of the moving panel? At inspection, can air from a blower reach the same face when the panel sits in its fixture?
@@ -155,6 +158,14 @@ const faqs = [
         inside a machine is tight, check the ST-S200 dimensions. The
         <a href="/products/static-eliminator/ionizing-air-blowers#compare">four-model blower comparison</a>
         pairs each decay figure with its test distance.
+      </p>
+      <h3>What if the same panel needs both checks?</h3>
+      <p>
+        At the peel station, divide the exposed run by line speed. At inspection, time the interval
+        between opening the fixture and lifting the part. A panel that waits under a closed cover
+        may get very little exposure to the fan. Use the
+        <a href="/guides/what-is-an-ionizing-air-blower#timing">blower timing check</a>
+        to compare that interval with both discharge readings at the pickup position.
       </p>
       <p>
         Ask for readings at the edges and at any position behind a fixture. The path from emitter

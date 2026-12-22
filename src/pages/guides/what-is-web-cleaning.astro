@@ -1,15 +1,17 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import GuideCredit from '../../components/GuideCredit.astro';
 import WebCleaningCheck from '../../components/WebCleaningCheck.astro';
 
 const title = 'What Is Web Cleaning? Web Cleaners for Film & Paper | Shidike';
 const headline = 'What Is Web Cleaning? Choosing a System for Film and Paper';
 const description = 'Compare contact and non-contact web cleaners for film, foil and paper. Trace dust from unwind to lamination and download a surface cleaning trial sheet.';
 const canonical = 'https://www.dg-sdk.com/guides/what-is-web-cleaning';
+const updated = '2026-12-22';
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'Article', '@id': `${canonical}#article`, headline, description, url: canonical, mainEntityOfPage: canonical, datePublished: '2026-09-12', dateModified: '2026-12-17', inLanguage: 'en-US', image: 'https://www.dg-sdk.com/assets/img/cleaning-machine/roll-chip-cleaner.jpg', author: { '@type': 'Organization', name: 'DGSDK / Shidike', url: 'https://www.dg-sdk.com' }, publisher: { '@type': 'Organization', name: 'Shidike', url: 'https://www.dg-sdk.com' } },
+    { '@type': 'Article', '@id': `${canonical}#article`, headline, description, url: canonical, mainEntityOfPage: canonical, datePublished: '2026-09-12', dateModified: updated, inLanguage: 'en-US', image: 'https://www.dg-sdk.com/assets/img/cleaning-machine/roll-chip-cleaner.jpg', author: { '@type': 'Organization', name: 'Shidike', url: 'https://www.dg-sdk.com/about' }, publisher: { '@type': 'Organization', name: 'Shidike', url: 'https://www.dg-sdk.com' } },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.dg-sdk.com' },
       { '@type': 'ListItem', position: 2, name: 'Guides', item: 'https://www.dg-sdk.com/guides' },
@@ -34,6 +36,7 @@ const structuredData = {
   <section class="category-info-block">
     <div class="container" style="max-width:900px;">
 
+      <GuideCredit {updated} />
       <h2 id="definition">What is a web cleaning system?</h2>
       <p>A <strong>web</strong> is a continuous strip of material that travels through a line under tension. A dry web cleaning system lifts loose particles from that strip and collects them on an adhesive roll or in an extraction unit. Ionization can reduce the static attraction between the web and the particles.</p>
       <p>On coated film, the first question is whether a roller can touch the bonding face without leaving marks. On paper, check how quickly loose fibers fill the collector. Both decisions affect how long the line can run between stops.</p>
@@ -77,6 +80,15 @@ const structuredData = {
         <li><strong>Film running under tension.</strong> Check the <a href="/products/cleaning-machine/contact-cleaning-machine#web-cleaning-system">roller path and support requirements</a> at line speed. Slitting a roll into narrower continuous strips still leaves you with moving webs.</li>
         <li><strong>Individual sheets cut to length.</strong> Check how the thinnest sheet enters and leaves the cleaning rollers. A free edge can lift or skew as it passes through. See the <a href="/products/cleaning-machine/roll-chip-cleaner#film-trials">roll and sheet trial procedures</a>.</li>
       </ul>
+      <h3>What if the film moves sideways?</h3>
+      <p>Mark both extreme edge positions on the drawing. A roller as wide as the nominal web can miss a narrow strip during startup. The <a href="/guides/web-cleaning-machine-setup#width">web cleaning machine setup guide</a> shows how to calculate the required active width for a fixed centerline and how to check a missed edge.</p>
+      <figure style="margin:24px auto;max-width:630px;">
+        <picture>
+          <source srcset="/assets/img/cleaning-machine/contact-cleaning-machine.webp" type="image/webp" />
+          <img src="/assets/img/cleaning-machine/contact-cleaning-machine.jpg" width="1400" height="895" alt="Shidike contact cleaning unit with a flat green conveyor supporting individual panels" loading="lazy" decoding="async" />
+        </picture>
+        <figcaption>The conveyor on this <a href="/products/cleaning-machine/contact-cleaning-machine">sheet and panel cleaner</a> supports a free leading edge. A web under tension needs a different support arrangement.</figcaption>
+      </figure>
       <h3>What changes between a paper and a film trial?</h3>
       <p>For smooth film or foil with light, loose dust, try a roller on an approved face. Inspect for marks and coating transfer. If thin film follows the roller, check <a href="/blog/cleaning-roller-adhesive-roll-particle-transfer#tack-and-contamination">tack, film release and static pickup</a> in separate tests.</p>
       <p>Paper that sheds fibers can load a collection roll quickly. Record how much web passes between roll changes and compare that interval with your planned stops. If the roll loads too quickly, test extraction for the bulk debris before deciding whether a finishing roller adds value.</p>

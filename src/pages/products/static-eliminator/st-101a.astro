@@ -118,7 +118,7 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
       </section>
 
       <section class="detail-block pd-section">
-        <h2>Decay Time &mdash; Measured</h2>
+        <h2 id="decay-map">ST101A discharge times by distance</h2>
         <p>Directly in front of the ST101A, positive decay took 1.2 s at 300 mm and 3.9 s at 900 mm. Check the distance to the part at the far side of the bench as well as the nearest one.</p>
         <div class="spec-table-wrap decay-scroll" role="region" aria-label="ST101A decay measurements by distance" tabindex="0">
           <table class="decay-table">
@@ -135,6 +135,7 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
         </div>
         <p class="decay-note">Charge decay measured from 1 kV to 100 V, unit running on 110/220 V, ambient 22 &deg;C and 75 %RH.</p>
         <p>Offset voltage indicates ion balance at the test plate. The readings at 300 mm were +8 V and −7 V. Measure charge on the workpiece separately.</p>
+        <p>For a pick-and-place cycle, <a href="/guides/what-is-an-ionizing-air-blower#timing">compare both discharge times with the available exposure</a>. On the cycle diagram, mark any interval when the tray wall or tooling shields the charged face. Exclude that interval from the exposure time.</p>
       </section>
 
 

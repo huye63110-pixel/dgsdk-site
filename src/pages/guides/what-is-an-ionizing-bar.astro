@@ -1,11 +1,13 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import GuideCredit from '../../components/GuideCredit.astro';
 
 const description = 'An ionizing bar neutralizes static on moving film and parts. See where to place one on an assembly line, how to read voltage ratings and when to use a blower.';
+const updated = '2026-12-22';
 ---
 
 <Layout title="What Is an Ionizing Bar? How It Works & When to Use One | DGSDK"
-  description={description}>
+  description={description} image="/assets/img/guides/ionizing-bar-action.jpg">
   <link slot="head" rel="stylesheet" href="/css/equipment-hero.css" />
   <section
     class="products-hero equipment-hero"
@@ -22,6 +24,7 @@ const description = 'An ionizing bar neutralizes static on moving film and parts
 
   <section class="category-info-block">
     <div class="container" style="max-width:900px;">
+      <GuideCredit {updated} />
 
       <h2>What Is an Ionizing Bar?</h2>
       <p>
@@ -169,6 +172,7 @@ const description = 'An ionizing bar neutralizes static on moving film and parts
       </ul>
 
       <h3 id="assembly-line">Where should an ionizing bar go on an assembly line?</h3>
+      <p>On an indexing conveyor, follow a single carrier through the dwell and transfer. A bar over the dwell point has little effect on a face hidden against the carrier. If that face separates only as the gripper lifts, evaluate the next exposed span and record how long the part spends there.</p>
       <p>
         Suppose a plastic panel sticks to a fixture after a protective liner peels away. If the peel creates the charge, evaluate a bar across the exposed panel <strong>after the peel and before the fixture</strong>. A bar upstream of the peel would miss the charge created there.
       </p>
@@ -176,7 +180,7 @@ const description = 'An ionizing bar neutralizes static on moving film and parts
         Check both edges and the center at the transfer point. Compare how often panels stick before and after the change, using the same number of cycles at the same line speed.
       </p>
       <p>
-        For a panel that follows a fixed path, <a href="/products/static-eliminator#bars">compare assembly line ionizer bars</a> by the width they cover at the available mounting distance. If the part turns in a fixture, check whether a blower can reach the charged face throughout the turn.
+        For a panel that follows a fixed path, <a href="/products/static-eliminator#bars">compare assembly line ionizer bars</a> by the width they cover at the available mounting distance. If the part turns in a fixture, check <a href="/guides/what-is-an-ionizing-air-blower#timing">how long the exposed face receives ionized air</a>.
       </p>
 
       <picture>
@@ -456,5 +460,5 @@ const description = 'An ionizing bar neutralizes static on moving film and parts
   </script>
 
   <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.dg-sdk.com"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.dg-sdk.com/guides"}, {"@type": "ListItem", "position": 3, "name": "What Is an Ionizing Bar?", "item": "https://www.dg-sdk.com/guides/what-is-an-ionizing-bar"}]})} />
-  <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context": "https://schema.org", "@type": "Article", "headline": "What Is an Ionizing Bar? How It Works & When to Use One", "description": description, "url": "https://www.dg-sdk.com/guides/what-is-an-ionizing-bar", "image": "https://www.dg-sdk.com/assets/img/guides/ionizing-bar-action.jpg", "datePublished": "2026-05-26", "dateModified": "2026-12-14", "author": {"@type": "Organization", "name": "Shidike", "url": "https://www.dg-sdk.com"}, "publisher": {"@type": "Organization", "name": "Shidike", "legalName": "Dongguan Shidike Intelligent Equipment Co., Ltd."}, "mainEntityOfPage": "https://www.dg-sdk.com/guides/what-is-an-ionizing-bar", "inLanguage": "en"})} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context": "https://schema.org", "@type": "Article", "headline": "What Is an Ionizing Bar? How It Works & When to Use One", "description": description, "url": "https://www.dg-sdk.com/guides/what-is-an-ionizing-bar", "image": "https://www.dg-sdk.com/assets/img/guides/ionizing-bar-action.jpg", "datePublished": "2026-05-26", "dateModified": updated, "author": {"@type": "Organization", "name": "Shidike", "url": "https://www.dg-sdk.com/about"}, "publisher": {"@type": "Organization", "name": "Shidike", "legalName": "Dongguan Shidike Intelligent Equipment Co., Ltd."}, "mainEntityOfPage": "https://www.dg-sdk.com/guides/what-is-an-ionizing-bar", "inLanguage": "en"})} />
 </Layout>

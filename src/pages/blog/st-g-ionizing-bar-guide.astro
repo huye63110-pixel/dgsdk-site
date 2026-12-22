@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import GuideCheck from '../../components/GuideCheck.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/st-g-ionizing-bar-guide';
@@ -13,7 +14,7 @@ const faqItems = [
     answer: 'No. The rating describes the ionizer’s offset voltage on a test plate. Measure your board at the process step where charge matters, with the actual fixture and line speed. Use the limit specified for that measurement.'
   },
   {
-    question: 'How far from the material should the bar be mounted?',
+    question: 'How far should I mount the bar from the material?',
     answer: 'The ST-G lists a working distance of 30–1000 mm. Check the nearest and farthest positions as the material moves, then test the proposed gap at production speed. The 1 s decay rating has no published test distance.'
   },
   {
@@ -51,14 +52,14 @@ const faqItems = [
     headline: title,
     description: description,
     image: base + '/assets/img/static-eliminator/st-g.jpg',
-    author: { '@type': 'Organization', name: 'Shidike', url: base },
+    author: { '@type': 'Organization', name: 'Shidike', url: base + '/about' },
     publisher: {
       '@type': 'Organization',
       name: 'Shidike',
       legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.'
     },
     datePublished: '2026-09-01',
-    dateModified: '2026-12-17',
+    dateModified: '2026-12-22',
     mainEntityOfPage: url
   })} />
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
@@ -83,9 +84,9 @@ const faqItems = [
           <span class="blog-tag">Selection Guide</span>
         </div>
         <h1>How to Mount and Test an ST-G Ionizing Bar</h1>
-        <p class="post-lead">A sheet feeder lifts two sheets at once. The bar shows no alarm. Should you buy a longer ionizing bar? First check which faces cling as the top sheet lifts. An emitter above the stack can reach the top face while the two faces that stick together are still hidden.</p>
+        <p class="post-lead">When a feeder picks up two sheets, check where they first separate before ordering a longer ionizing bar. An ST-G above the stack may reach the top surface while the two faces that cling together remain hidden. The first useful dimension is the opening between those sheets.</p>
         <div class="post-info">
-          <span>September 1, 2026</span><span>Updated December 17, 2026</span><span>Shidike Technical Team</span><span>9 min read</span>
+          <span>September 1, 2026</span><span>Updated <time datetime="2026-12-22">December 22, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>9 min read</span>
         </div>
       </div>
     </header>
@@ -102,9 +103,16 @@ const faqItems = [
           <img src="/assets/home/stack-misregister.webp" width="960" height="540" alt="A stack of sheets between the side guides of a feeder" loading="lazy" decoding="async" />
           <figcaption>The top face is visible before pickup. The two mating faces become accessible only as the sheets part. Mark that opening on a side view of the feeder.</figcaption>
         </figure>
-      <p>Sheets can exchange charge as they touch and separate. Opposite charges can pull a light sheet along with its neighbour. A change in curl, feeder vacuum or separator timing can also give you a double feed. Keep the stock and feed settings fixed during the first approved ionizer trial.</p>
+      <p>Sheets can exchange charge as they touch and separate. Opposite charges can pull a light sheet along with its neighbor. A change in curl, feeder vacuum or separator timing can also give you a double feed. Keep the stock and feed settings fixed during the first approved ionizer trial.</p>
       <p>On a film line the equivalent event may be a liner peeling away after cleaning. Compare readings on the same face before and after the peel, with the meter distance and backing recorded.</p>
       <p>If charge rises only after peeling, evaluate access to the newly exposed face at that point. See <a href="/blog/static-returns-after-ionization">how to trace a second source of static</a>.</p>
+
+      <h3>How long does the opening face the ionizing bar?</h3>
+      <p>For a sheet feeder, the cycle time sets an upper bound on exposure. The useful interval starts when the charged faces separate enough for ions to reach them. It ends when a gripper, guide or adjacent sheet blocks that path.</p>
+      <p>Consider an illustrative feeder running at 6,000 picks per hour. Each cycle lasts 3,600 ÷ 6,000 = 0.60 seconds. In a recording at 100 frames per second, the gap first opens at frame 12. A guide obscures it at frame 24.</p>
+      <p>Subtract the frame numbers and divide by the recording rate. The result is (24 − 12) ÷ 100 = <strong>0.12 seconds of access</strong>. This interval describes the geometry of the feeder. Only a measurement at the actual separation point can show how much charge remains.</p>
+      <p>Use an approved recording or the machine builder’s timing diagram. Compare a full stack with a nearly empty one. The pickup height may stay constant on a lift table, so check the actual path before attributing a change to stack height.</p>
+      <p><a href="https://meech.com/application/sheet-feeder/">Meech’s sheet-feeder example</a> illustrates why access between sheets matters. If the first opening is too narrow for the proposed layout, review the separation method with the equipment supplier.</p>
 
       <h2>What the ST-G ion balance tells you</h2>
       <p>
@@ -139,7 +147,7 @@ const faqItems = [
               <td><a href="/products/static-eliminator/st-e-series">ST-E</a></td>
               <td>±80 V</td>
               <td>High-frequency pulsed DC, alternating fixed-polarity pins</td>
-              <td>On a wide web, compare both edges with the centre.</td>
+              <td>On a wide web, compare both edges with the center.</td>
             </tr>
             <tr>
               <td><a href="/products/static-eliminator/st-f-series">ST-F</a></td>
@@ -152,7 +160,7 @@ const faqItems = [
       </div>
 
       <p>
-        The ST-G catalogue lists a <strong>1 s</strong> static elimination time. It gives no starting voltage,
+        The ST-G catalog lists a <strong>1 s</strong> static elimination time. It gives no starting voltage,
         end voltage, test distance or air speed for that figure. You cannot use it to predict a one-second
         result across the full 30–1000 mm working range or to set a conveyor speed.
       </p>
@@ -161,12 +169,14 @@ const faqItems = [
         If the transfer is 0.5 m downstream, check the sheet there at production speed.
       </p>
 
-      <h2>What is the voltage output of the ST-G ionizing bar?</h2>
-      <p>The ST-G takes <strong>24 V DC</strong> at 12 W. Its internal generator supplies a rated <strong>6.5 kV pulse</strong> to the emitters. That saves space for a separate high-voltage box and the route for its cable. The machine still needs a suitable low-voltage supply.</p>
-      <p>The catalogue leaves the waveform measurement convention open. See <a href="/guides/ionizing-bar-voltage-output">ionizing bar voltage output</a> before comparing kV figures. The ST-G raises an alarm and cuts high voltage if it detects abnormal discharge. A normal panel tells you nothing about how many sheets travelled through the feeder together.</p>
+      <h2>On an ST-G ionizer bar, what is the voltage output?</h2>
+      <p>The ST-G supplies a rated <strong>6.5 kV pulse</strong> to the emitters. Its internal generator runs from a <strong>24 V DC</strong> supply at 12 W. The internal generator eliminates the need for a separate high-voltage box and cable.</p>
+      <p>A purchasing drawing needs three separate entries. Specify the supply in V DC and the emitter output in kV with its waveform. Report the plate offset in volts alongside the measurement conditions.</p>
+      <p>The <strong>±50 V</strong> ion balance rating refers to the offset on a test plate. The <a href="/guides/ionizing-bar-voltage-output#compare">three-model voltage comparison</a> shows why the same output rating can appear beside different balance figures.</p>
+      <p>The catalog leaves the waveform measurement convention open. Ask how the supplier measured the pulse before comparing kV figures. The ST-G raises an alarm and cuts high voltage if it detects abnormal discharge. A normal panel alone cannot tell you whether two sheets rose together.</p>
       <h3>What would the controls save on your machine?</h3>
-      <p>Where would an external high-voltage box and cable fit? With the <a href="/products/static-eliminator/st-g-series">ST-G</a>, ask for the network interface details and the adjustment range for your build. The pulse rate is adjustable up to 100 Hz. Ask the controls engineer which signals the line can use.</p>
-      <p>Integrated power is available on other bars too. For a replacement project, <a href="/blog/comparing-ionizer-datasheets#model-comparison">compare the ST-G, IQ Easy LP and Hyperion options</a> with cables, controls and mounting included. Price the complete installation against the same feed test.</p>
+      <p>Which network interface comes with the <a href="/products/static-eliminator/st-g-series">ST-G</a>? Ask your controls engineer which signals the line can read. The bar supports pulse rates up to 100 Hz. Confirm the adjustment range for the unit on your drawing.</p>
+      <p>Other bars also offer integrated power. <a href="/blog/comparing-ionizer-datasheets#model-comparison">Compare ST-G, IQ Easy LP and Hyperion</a> under the same feeder conditions. Include cables, control interfaces and mounting hardware in the installed cost.</p>
 
       <h2>ST-G specifications for the line drawing</h2>
       <div class="table-wrap">
@@ -184,39 +194,51 @@ const faqItems = [
 
       <h2>Will the brackets fit your frame?</h2>
       <p>
-        For the two-hole arrangement shown in the ST-G installation drawing, use the overall bar length
-        <strong>L</strong> to estimate the centre-to-centre mounting pitch <strong>P</strong>.
+        The ST-G installation drawing shows a two-hole arrangement. Use the overall housing length <strong>L</strong> to estimate the center-to-center mounting pitch <strong>P</strong>.
       </p>
       <p class="formula">P = L &minus; 120 mm</p>
       <p>
-        For a 1500 mm housing, the centres sit 1380 mm apart. For a 2400 mm housing, the pitch is 2280 mm.
+        For a 1500 mm housing, the centers sit 1380 mm apart. For a 2400 mm housing, the pitch is 2280 mm.
         Check the bracket positions and service clearance against the drawing for the ordered configuration
         before drilling the frame.
       </p>
       <p>
         Specify the <strong>active emitter span</strong> separately. The housing can extend beyond the
-        outermost pins. Check that the charged area stays within the effective coverage as the web tracks
-        sideways, and verify both edges at the installed gap.
+        outermost pins. Allow for sideways web movement when checking coverage. Verify both edges at the installed gap.
       </p>
 
       <h2>Did the feeder stop picking up two sheets?</h2>
       <p><strong>At the feeder,</strong> record double picks per 1,000 feed attempts before and after the approved change. Use the same stock, speed and starting stack height. If the field reading falls and the second sheet still lifts, check the separator and vacuum settings with the machine supplier.</p>
+      <p>For example, suppose you count six double picks in 1,000 attempts on Monday and four in 500 on Tuesday. The count fell, but the rate rose from six to eight per 1,000. Repeat both trials over comparable runs before drawing a conclusion.</p>
+      <GuideCheck kind="picks">
+        Count one double pick when a feed attempt lifts two sheets together. Record missed pickups and downstream jams separately.
+      </GuideCheck>
+      <p><a href="/downloads/st-g-feeder-trial.csv" download><strong>Download the two-run feeder record (CSV)</strong></a>. Record the full counts, even when a run has no faults. A blank entry means the operator did not check that item.</p>
+      <h3>How to interpret a static control trial</h3>
+      <p>Agree on the acceptance criteria before changing the setup. Identify the sheet grade, separator setting and production speed for both runs. If an operator changes the vacuum during a run, start a separate record for the new setting.</p>
       <p>
         <strong>At the bar,</strong> record the offset and the positive and negative discharge times at
         the working distance. Include the test locations, voltage endpoints and airflow settings. Repeat
         under the same conditions after service to spot a change in performance.
       </p>
       <p>
-        <strong>On the material,</strong> take readings from safe, fixed positions before the bar, just
-        beyond it and at the next operation. Keep the instrument, sensing distance, angle and backing
-        consistent where possible.</p>
+        <strong>On the sheet,</strong> follow one face from pickup to the handoff. Use approved, fixed sensor positions before and after the bar and at the transfer. Keep the meter, gap, angle and backing consistent. Note any change the machine layout forces.</p>
       <p>Record the units the instrument reports. Compare a field reading with
         a field limit and a surface voltage reading with a voltage limit for that setup.
       </p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Interpreting the feeder trial">
+        <table>
+          <thead><tr><th scope="col">Trial observation</th><th scope="col">What to check next</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">The plate passes, yet the same corner still lifts.</th><td>Map that corner against the outer emitter and the nearest obstruction. Repeat the material reading at the edge.</td></tr>
+            <tr><th scope="row">The field falls but double picks continue.</th><td>Compare curl, vacuum release and separator timing before changing the ionizer settings.</td></tr>
+            <tr><th scope="row">Double picks decline but the field barely changes.</th><td>Check for changes in airflow or stock. The feed result alone cannot establish the electrical cause.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><a href="https://webstore.iec.ch/en/publication/68397">IEC 61340-4-7</a> advises users to adapt the test to their process. Ask the supplier which gap and airflow they used. Keep the plate report and the production run record together.</p>
       <p>
-        <strong>For loose dust on bare PCBs before solder paste printing,</strong> count particles in
-        matching areas at the cleaner inlet, outlet and printer infeed. Use the same size bands, lighting and
-        magnification. A low voltage reading cannot tell you whether fibres remain on a pad.</p>
+        <strong>For a bare PCB,</strong> count loose particles before solder paste printing. Compare matching areas at the cleaner inlet, outlet and printer infeed. Keep the particle size bands, lighting and microscope settings constant. A low voltage reading cannot tell you whether fibers remain on a pad.</p>
       <p>For this
         application, the <a href="/products/cleaning-machine/smt-cleaner#board-trial">SMT600 board trial</a>
         also covers surface marks and transfer timing. Judge cleanliness at the printer against the agreed
@@ -236,9 +258,7 @@ const faqItems = [
       <div class="post-cta">
         <h2>Get a mounting layout for your feeder or web</h2>
         <p>
-          Give us the material, the charged width, the line speed, the mounting space and either a measured surface
-          voltage or the defect you are seeing. We will come back with a series, a bar length, a mounting position
-          and a unit count.
+          Send a side view with the sheet path and available mounting space. Include the material, charged width and line speed. Add a voltage reading with the meter distance, or describe where the double pick starts. We can then suggest a series, bar length, mounting position and unit count.
         </p>
         <p>
           <a class="send-cta" href="/contact?type=selection&amp;product=ST-G%20Pulsed%20AC%20Ionizing%20Bar#ct-form">Send your application details &rarr;</a>

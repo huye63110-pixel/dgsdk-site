@@ -3,11 +3,7 @@
 // `posts` was moved verbatim out of src/pages/blog/index.astro, which now
 // imports it, so the blog listing and the nav can never disagree.
 //
-// `guides` is new data, but every field is copied from what the pages already
-// publish: the titles and blurbs are the ones on /guides, and each image is the
-// hero that guide page already loads. /guides keeps its own hand-written markup
-// — this list does not render it — so if a guide blurb is ever reworded there,
-// reword it here too.
+// The first three guides represent our main equipment families in the menu.
 export const posts = [
   {
     slug: 'triboelectric-charging',
@@ -452,6 +448,27 @@ export const posts = [
 
 export const guides = [
   {
+    href: '/guides/what-is-an-ionizing-air-blower',
+    category: 'Static Control',
+    title: 'How an Ionizing Air Blower Works',
+    blurb: 'See how air carries ions to a part and compare the time before pickup with discharge readings at your bench.',
+    image: '/assets/img/guides/ionizing-air-blower-bench',
+  },
+  {
+    href: '/guides/web-cleaning-machine-setup',
+    category: 'Web Cleaning',
+    title: 'Web Cleaning Machine Setup',
+    blurb: 'Trace the exposed face of a moving film, calculate the width a cleaner must cover and investigate a dusty edge.',
+    image: '/assets/img/guides/web-cleaning-film-path',
+  },
+  {
+    href: '/guides/what-is-an-ionizing-bar',
+    category: 'Static Control',
+    title: 'What Is an Ionizing Bar?',
+    blurb: 'Understand ionization, working distance and the role of charge measurement.',
+    image: '/assets/img/guides/ionizing-bar-action',
+  },
+  {
     href: '/guides/what-is-esd',
     category: 'Static Control',
     title: 'What Is ESD?',
@@ -478,13 +495,6 @@ export const guides = [
     title: 'Industrial Static Eliminator Solutions',
     blurb: 'Static eliminator applications by industry — electronics, display, printing, plastics, and cleanroom manufacturing, with product selection guidance.',
     image: '/assets/img/guides/industrial-dust-removal',
-  },
-  {
-    href: '/guides/what-is-an-ionizing-bar',
-    category: 'Static Control',
-    title: 'What Is an Ionizing Bar?',
-    blurb: 'Understand ionization, working distance and the role of charge measurement.',
-    image: '/assets/img/guides/ionizing-bar-action',
   },
   {
     href: '/guides/ionizing-bar-voltage-output',

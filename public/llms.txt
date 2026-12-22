@@ -49,6 +49,8 @@ backlight panel, LCM module and roll material.
 - [How to Prevent Static Electricity](https://www.dg-sdk.com/guides/how-to-prevent-static): Industrial static prevention.
 - [Industrial Static Eliminators](https://www.dg-sdk.com/guides/industrial-static-eliminator): Selection guide for manufacturing.
 - [ESD Control Products](https://www.dg-sdk.com/guides/esd-control-products): Buyer's guide.
+- [How an Ionizing Air Blower Works](https://www.dg-sdk.com/guides/what-is-an-ionizing-air-blower): Compare the time before pickup with both discharge polarities at a bench.
+- [Web Cleaning Machine Setup](https://www.dg-sdk.com/guides/web-cleaning-machine-setup): Trace a film face, check edge travel and calculate active width before a trial.
 - [What Is Web Cleaning](https://www.dg-sdk.com/guides/what-is-web-cleaning): Contact against non-contact dry particle removal, and what a cleaning trial has to record.
 - [Technical Blog](https://www.dg-sdk.com/blog): Field checks for static control and dry surface cleaning.
 - [Battery production](https://www.dg-sdk.com/blog/lithium-battery-ionizing-bar-guide): Compare electrode edges and measure separator film before winding.
