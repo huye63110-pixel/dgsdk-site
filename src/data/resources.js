@@ -6,6 +6,17 @@
 // The first three guides represent our main equipment families in the menu.
 export const posts = [
   {
+    slug: 'high-surface-energy-plastics',
+    category: 'Surface Cleaning',
+    title: 'Which High Surface Energy Plastics Bond Well with Tape?',
+    excerpt: 'A label holds on a clear sample but lifts at the print edge. Use one tape to compare bare plastic, ink and the boundary before testing a cleaning step.',
+    date: 'December 22, 2026',
+    datePublished: '2026-12-22',
+    tags: ['Plastic Film', 'Adhesion', 'Lamination'],
+    image: '/assets/img/cleaning-machine/web-cleaning-line',
+    readTime: '7 min read',
+  },
+  {
     slug: 'triboelectric-charging',
     category: 'Static Control',
     title: 'Tracing Triboelectric Charging in Pick-and-Place',

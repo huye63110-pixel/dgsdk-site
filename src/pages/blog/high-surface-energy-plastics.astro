@@ -1,0 +1,189 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const base = 'https://www.dg-sdk.com';
+const url = base + '/blog/high-surface-energy-plastics';
+const title = "Which High Surface Energy Plastics Bond Well with Tape?";
+const seoTitle = 'High Surface Energy Plastics for Tape Bonding';
+const description = 'Why does tape lift on printed plastic after it held on a sample? Compare clear and inked areas, check the print edge and test for trapped particles.';
+---
+
+<Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
+  image="/assets/img/cleaning-machine/web-cleaning-line.jpg">
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: base },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: base + '/blog' },
+      { '@type': 'ListItem', position: 3, name: title, item: url }
+    ]
+  })} />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
+    image: base + '/assets/img/cleaning-machine/web-cleaning-line.jpg',
+    author: { '@type': 'Organization', name: 'Shidike', url: base },
+    publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
+    datePublished: '2026-12-22', dateModified: '2026-12-22', mainEntityOfPage: url
+  })} />
+
+  <article class="post">
+    <header class="post-head">
+      <div class="container post-col">
+        <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Plastic Surfaces and Tape</div>
+        <div class="post-tags"><span class="blog-tag">Plastic Film</span><span class="blog-tag">Adhesion</span><span class="blog-tag">Lamination</span></div>
+        <h1>{title}</h1>
+        <p class="post-lead">If a label lifts, check which layer touches the adhesive at the loose edge. Tape guides often list polycarbonate, ABS and polyester as high surface energy plastics. Test the same tape on the bare plastic and on any ink or hard coat it crosses.</p>
+        <div class="post-info"><span>December 22, 2026</span><span>Shidike Technical Team</span><span>7 min read</span></div>
+      </div>
+    </header>
+    <div class="container post-col post-body">
+      <picture class="post-figure">
+        <source media="(max-width: 600px)" srcset="/assets/img/blog/tape-bonding-surfaces-mobile.webp" type="image/webp" width="800" height="836" />
+        <source media="(max-width: 600px)" srcset="/assets/img/blog/tape-bonding-surfaces-mobile.jpg" type="image/jpeg" width="800" height="836" />
+        <source srcset="/assets/img/blog/tape-bonding-surfaces.webp" type="image/webp" />
+        <img src="/assets/img/blog/tape-bonding-surfaces.jpg" alt="In two cross sections, the same tape touches bare polycarbonate on one sample and a green hard coat on another." width="1440" height="884" fetchpriority="high" decoding="async" />
+      </picture>
+      <p><em>Follow the adhesive to the layer beneath it. The two sheets have the same base resin and different bonding surfaces. Layer thicknesses are illustrative.</em></p>
+      <section class="py-0" id="material-lists">
+        <h2>Which plastics belong on a high surface energy list?</h2>
+        <p>Many pressure-sensitive adhesives wet bare polycarbonate more readily than untreated polyethylene or polypropylene. A chart that includes glass and metals may put polycarbonate in the middle of the range. Check which materials each chart compares.</p>
+        <p>The <a href="https://multimedia.3m.com/mws/media/1137591O/1507-01839-msp-surfaceprotection-eng-pdf.pdf#page=5" target="_blank" rel="noopener noreferrer">3M specialty tape guide</a> groups the following materials by how readily an adhesive can wet the surface. Its <a href="https://www.3m.com/3M/en_US/bonding-and-assembly-us/resources/science-of-adhesion/categorizing-surface-energy/" target="_blank" rel="noopener noreferrer">broader guide to surface energy</a> includes a middle category for many engineering plastics.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Relative surface energy of plastic substrates in a tape selection guide">
+          <table>
+            <thead><tr><th scope="col">Relative group</th><th scope="col">Examples</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Higher</th><td>Polycarbonate (PC), ABS, polyester and polyimide film</td></tr>
+              <tr><th scope="row">Lower</th><td>Polyethylene (PE), polypropylene (PP) and PTFE</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The first guide gives a rough scale. It lists both PC and ABS at 42 millijoules per square meter (mJ/m²) and PP at 29 mJ/m². These figures describe energy per unit of surface area. Formulation can change the values, so use them only as a starting point.</p>
+        <p>Suppliers also call this property surface free energy. It helps narrow the choice of adhesive for a particular substrate. Surface preparation and test conditions also affect how much force you need to peel the tape.</p>
+        <p>How far a drop spreads depends on the liquid’s surface tension, the solid’s surface energy and the interaction between them. Water may bead up on a sheet that another liquid wets with ease.</p>
+        <p>On a textured panel, a tape may touch only the highest points at first. Pressure helps the adhesive conform to the surface. The extent of contact also depends on application temperature and dwell time.</p>
+        <p>For PP, ask whether the supplier tested that grade as supplied or after treatment. For coated PC, ask whether the test covered the finish on your drawing. Send a sample with the coat in place.</p>
+      </section>
+      <section class="py-0" id="drawing">
+        <h2>What if tape sticks to the sample but lifts on the line?</h2>
+        <p>Compare the reference panel with a rejected part before removing the label. Photograph the lifted corner alongside any print boundary, coating edge or trapped particle. That photograph preserves the original position even if the adhesive stretches during removal.</p>
+        <h3>Check the exposed finish</h3>
+        <p>Suppose the supplier tested a clear PC sheet. The part you receive has a hard coat on the front to resist scratches. The back has a band of black ink around the edge. A label that crosses the band touches two surfaces on the same side of the part.</p>
+        <p>On the drawing, the label edge sits 2 mm short of the ink. On a part from the line, the edge lies 1 mm inside the black band.</p>
+        <p>A shift of just 3 mm has changed what the last millimeter of tape grips. Check where the label lands on parts that pass as well as on those that fail.</p>
+        <p>On a roll, locate the printed border. Follow that face from the unwind stand to the point where the rollers press the tape onto the film. Mark the face on a retained sample. A note like “top side” loses its meaning as soon as someone flips the cut sheet.</p>
+        <h3>Match the treatment and storage history</h3>
+        <p>To check whether corona treatment increases surface energy on your film, retain matched samples before and after treatment. Mark the treated face and record the time.</p>
+        <p>Ask the lab to estimate surface free energy from <a href="https://www.iso.org/standard/87262.html" target="_blank" rel="noopener noreferrer">contact angle measurements</a> on uniform areas of each sample. Record the liquids and calculation method. Keep separate specimens for the tape trial.</p>
+        <p>Suppose the supplier tested fresh film, but the converter applies labels ten days later. Compare treated and untreated samples from the same lot after the same ten days in storage. Keep a fresh pair for comparison if you also want to check the effect of storage.</p>
+        <p>Identify the test face on every report. A contact angle measured with water in the clear center tells you how water wets that spot. It leaves the printed band untested.</p>
+        <h3>Check what the peel report measured</h3>
+        <p>Look for the surface that separated from the adhesive. A steel panel test measures adhesion to steel. A liner release test measures the force needed to remove the liner. Neither tells you how well the tape holds on the printed part.</p>
+        <p>Check the strip width before comparing forces. Suppose a 25 mm strip takes 6 N to peel and a 12.5 mm strip takes 3 N. Does the first result show a stronger bond?</p>
+        <p>Divide force by width. The first strip gives 6 N ÷ 25 mm = 0.24 N/mm. The second gives 3 N ÷ 12.5 mm = 0.24 N/mm.</p>
+        <p>The first strip is twice as wide, and both results give the same force per unit width. Repeat the comparison at the same width, peel angle and speed before ranking the surfaces.</p>
+      </section>
+      <section class="py-0" id="peel-comparison">
+        <h2>How do you test tape across a printed edge?</h2>
+        <p>Use one tape roll to compare three positions on the same side of the sheet. Test the clear area, the ink and a strip that crosses the print edge. Keep the peel direction relative to the edge consistent across repeats.</p>
+        <p>For a single-coated tape, <a href="https://store.astm.org/d3330_d3330m-04r25.html" target="_blank" rel="noopener noreferrer">ASTM D3330/D3330M</a> describes a 180° peel in Method A and a 90° peel in Method F. Method D concerns liner release. Agree on a peel method before cutting. The three positions below are a practical diagnostic check.</p>
+        <ol>
+          <li><strong>Identify each specimen on the reverse side.</strong> Record the plastic grade, finish, lot and face. Mark the three strip positions. If the band is too narrow, ask the printer for a wider test patch made in the same run.</li>
+          <li><strong>Apply each strip the same way.</strong> Match the width, pressure and temperature. Note how you prepared each face. Record the application time for each specimen to keep the dwell time consistent.</li>
+          <li><strong>Record where the bond gives way.</strong> Keep the peel angle and rate fixed. Report force with strip width. Photograph the tape and the sheet side by side. Mark where the peel crossed the print edge and note any change in force there.</li>
+        </ol>
+        <p><strong>Black ink transfers to the tape.</strong> Compare the outline of the missing print with the material on the adhesive. Retain both specimens so the printer can distinguish separation within the ink from failure at the ink–plastic interface.</p>
+        <p><strong>The ink remains intact.</strong> If the tape releases more readily from the printed area than from clear PC, repeat the comparison at several positions. Send the actual printed stock to the adhesive supplier.</p>
+        <p><strong>Only the strip crossing the boundary lifts.</strong> Inspect the step at the edge of the ink for a gap beneath the adhesive. If the drawing permits, compare the current label position with one that clears the boundary entirely.</p>
+        <p>A final trial on the finished part can reveal a problem that flat specimens miss. A flat peel test leaves out the bend in a label that wraps around a corner. Photograph the corner before and after the service trial.</p>
+      </section>
+      <section class="py-0" id="particle-trial">
+        <h2>Would removing particles help the bond?</h2>
+        <p>If you see specks under the tape, compare neighboring samples from the same roll before changing the cleaning process. Pick matching print locations and leave one sample as received. Try dry cleaning on the other only if the supplier approves roller contact with that finish.</p>
+        <p>Inspect equal areas of the bonding face under the same lighting before and after cleaning. Record particle counts and any marks or coating transfer. Apply the tape at the same distance from the print edge on both samples and repeat the peel check.</p>
+        <p>A lower count with persistent edge lift points back to the print boundary. Recheck label position and the height of the ink step. If both particle count and edge lift fall, repeat the comparison on fresh pairs before changing the line. A <a href="/blog/water-break-test-contact-angle-particle-cleanliness#separate-evidence">wetting check</a> alone cannot establish either result.</p>
+        <picture class="post-figure">
+          <source srcset="/assets/img/cleaning-machine/web-cleaning-line.webp" type="image/webp" width="1600" height="900" />
+          <img src="/assets/img/cleaning-machine/web-cleaning-line.jpg" alt="A film cleaning station sits between separate unwind and rewind stands on a production floor." width="1600" height="900" loading="lazy" decoding="async" />
+        </picture>
+        <p><em>Trace the bonding face between the unwind and rewind stands. Leave any release liner in place for the first trial. Keep exposed adhesive away from the rollers.</em></p>
+      </section>
+      <div class="post-cta">
+        <p>For a film trial, mark the bonding face, the print edge and the proposed cleaning point on a roll diagram.</p>
+        <p><a class="send-cta" href="/products/cleaning-machine/roll-chip-cleaner#film-trials">Review film trials &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Roll%20and%20Sheet%20Film%20Cleaning#ct-form">Discuss your film layers &rarr;</a></p>
+      </div>
+    </div>
+  </article>
+  <style>
+    .post-col { max-width: 780px; }
+    .post-head { background: #f7f8fa; padding: 48px 0 34px; border-bottom: 1px solid var(--hairline); }
+    .post-head .breadcrumb { font-size: 13px; color: #7d8d97; margin-bottom: 18px; }
+    .post-head .breadcrumb a { color: var(--brand-deep); text-decoration: none; }
+    .post-head .breadcrumb span { margin: 0 8px; }
+    .post-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .blog-tag {
+      font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      background: #eef4f8; color: #4a6373; padding: 4px 9px; border-radius: 999px;
+    }
+    .post-head h1 {
+      font-size: clamp(1.7rem, 3.4vw, 2.5rem); line-height: 1.2; font-weight: 800;
+      letter-spacing: -.02em; color: var(--navy); margin: 0 0 14px;
+    }
+    .post-lead { font-size: 1.05rem; line-height: 1.75; color: #46545f; margin: 0 0 18px; }
+    .post-info { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: #8a99a4; }
+
+    .post-body { padding: 34px 0 70px; }
+    .post-figure { display: block; margin: 0 0 30px; }
+    .post-figure img {
+      display: block; width: 100%; height: auto; border: 1px solid var(--hairline); border-radius: 8px;
+    }
+    .post-body h2 {
+      font-size: 1.42rem; font-weight: 700; letter-spacing: -.01em; color: var(--navy);
+      margin: 34px 0 12px;
+    }
+    .post-body p { font-size: 16px; line-height: 1.78; color: #3d4a54; margin: 0 0 15px; }
+    .post-body a { color: var(--brand-deep); }
+    .post-body h3 {
+      font-size: 1.12rem; font-weight: 700; color: var(--navy); margin: 26px 0 10px;
+    }
+    .post-body ul, .post-body ol { margin: 0 0 15px; padding-left: 22px; }
+    .post-body li { font-size: 16px; line-height: 1.78; color: #3d4a54; margin: 0 0 7px; }
+    .post-body blockquote, .post-body .blog-quote {
+      margin: 0 0 18px; padding: 13px 16px; background: #f2f6f9;
+      border-left: 3px solid var(--brand-deep); border-radius: 0 8px 8px 0;
+    }
+    .post-body .blog-quote p:last-child { margin-bottom: 0; }
+    .post-body .step-block { margin: 0 0 22px; }
+    .post-body .step-num {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em;
+      text-transform: uppercase; background: var(--navy); color: #fff;
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .formula {
+      font-size: 1.2rem !important; font-weight: 700; text-align: center; color: var(--navy) !important;
+      background: #f2f6f9; border: 1px solid var(--hairline); border-radius: 8px; padding: 14px;
+    }
+
+    .table-wrap { overflow-x: auto; margin: 0 0 20px; }
+    .post-body table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    .post-body th, .post-body td {
+      text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top;
+    }
+    .post-body thead th { background: #f2f6f9; font-weight: 700; color: var(--navy); }
+    .post-body tbody th { width: 22%; font-weight: 700; color: var(--navy); background: #fafbfc; }
+
+    .faq-list { display: flex; flex-direction: column; margin: 6px 0 0; border-top: 1px solid var(--hairline); }
+    .faq-item { padding: 15px 4px; border-bottom: 1px solid var(--hairline); }
+    .faq-item summary { cursor: pointer; font-weight: 700; color: var(--navy); font-size: 15.5px; }
+    .faq-item p { margin: 10px 0 0; }
+
+    .post-cta {
+      margin-top: 40px; padding: 26px 26px 22px; background: #f7f8fa;
+      border: 1px solid var(--hairline); border-radius: 10px;
+    }
+    .post-cta h2 { margin-top: 0; font-size: 1.25rem; }
+    .send-cta, .send-alt { display: inline-block; font-weight: 700; margin-right: 22px; }
+    @media (max-width: 767px) {
+      .post-body { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</Layout>
