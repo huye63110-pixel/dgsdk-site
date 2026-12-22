@@ -91,7 +91,9 @@
     const updateControls = () => {
       if (toggle) {
         toggle.disabled = reducedMotion.matches;
-        toggle.textContent = reducedMotion.matches ? 'Autoplay off' : userPaused ? (isMarquee ? 'Resume autoplay' : 'Resume scrolling') : (isMarquee ? 'Pause autoplay' : 'Pause scrolling');
+        const label = reducedMotion.matches ? 'Autoplay off' : userPaused ? (isMarquee ? 'Resume autoplay' : 'Resume scrolling') : (isMarquee ? 'Pause autoplay' : 'Pause scrolling');
+        // Focus can change between pointer down and click. Keep the text node if the label is unchanged.
+        if (toggle.textContent !== label) toggle.textContent = label;
         toggle.setAttribute('aria-pressed', String(userPaused || reducedMotion.matches));
         if (section.classList.contains('certificate-showcase')) toggle.setAttribute('aria-label', toggle.textContent);
         toggle.title = reducedMotion.matches ? 'Automatic movement is off for your reduced-motion preference.' : '';
