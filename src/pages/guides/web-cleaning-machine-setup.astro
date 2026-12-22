@@ -1,6 +1,7 @@
 ---
 import FieldGuide from '../../layouts/FieldGuide.astro';
 import GuideCheck from '../../components/GuideCheck.astro';
+import TrialComparison from '../../components/TrialComparison.astro';
 ---
 
 <FieldGuide
@@ -87,16 +88,15 @@ import GuideCheck from '../../components/GuideCheck.astro';
     from all runs on one drawing.
   </p>
 
-  <div class="table-wrap" role="region" aria-label="Example film edge positions relative to the nominal centerline" tabindex="0">
-    <table>
-      <thead><tr><th scope="col">520 mm web position</th><th scope="col">Left edge</th><th scope="col">Right edge</th><th scope="col">With a centered 534 mm head</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">4 mm left</th><td>−264 mm</td><td>+256 mm</td><td>3 mm spare on the left</td></tr>
-        <tr><th scope="row">Centered</th><td>−260 mm</td><td>+260 mm</td><td>7 mm spare on each side</td></tr>
-        <tr><th scope="row">10 mm right</th><td>−250 mm</td><td>+270 mm</td><td>3 mm outside the right end</td></tr>
-      </tbody>
-    </table>
-  </div>
+  <TrialComparison
+    label="Example film edge positions relative to the nominal centerline"
+    columns={['520 mm web position', 'Left edge', 'Right edge', 'With a centered 534 mm head']}
+    rows={[
+      ['4 mm left', '−264 mm', '+256 mm', '3 mm spare on the left'],
+      ['Centered', '−260 mm', '+260 mm', '7 mm spare on each side'],
+      ['10 mm right', '−250 mm', '+270 mm', '3 mm outside the right end'],
+    ]}
+  />
   <p>In this example, zero is the line center. Negative positions lie to the left. Mark the same reference on the machine drawing and record both edges before and after a guide correction.</p>
   <h2 id="edge">What does a dusty strip along one edge tell you?</h2>
   <p>
