@@ -18,7 +18,7 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
           <div class="product-main-image slider-wrapper">
             <button class="slider-arrow left" id="prevImage">&lsaquo;</button>
             <picture><source srcset="/assets/img/static-eliminator/st-104a.webp" type="image/webp" /><img
-              id="mainProductImage"
+              id="mainProductImage" fetchpriority="high" loading="eager"
               src="/assets/img/static-eliminator/st-104a.jpg"
               alt="Shidike ST104A horizontal ionizing air blower, 60 by 120 cm coverage"
             /></picture>

@@ -38,6 +38,7 @@ const faqItems = [
   description={description}
   image="/assets/img/about/engineering-bench.jpg"
 >
+  <link slot="head" rel="preload" as="image" type="image/webp" href="/assets/img/static-eliminator/static-eliminator-category-banner.webp" fetchpriority="high" />
   <link slot="head" rel="stylesheet" href="/css/equipment-hero.css" />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context':'https://schema.org','@type':'BreadcrumbList',
@@ -182,7 +183,7 @@ const faqItems = [
     }
     .mf-body { padding: 40px 0 70px; }
     .mf-col { max-width: 800px; }
-    .mf-body .breadcrumb { font-size: 13px; color: #7d8d97; margin-bottom: 22px; }
+    .mf-body .breadcrumb { font-size: 13px; color: var(--ink-muted); margin-bottom: 22px; }
     .mf-body .breadcrumb a { color: var(--brand-deep); text-decoration: none; }
     .mf-body .breadcrumb span { margin: 0 8px; }
     .mf-answer {

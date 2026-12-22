@@ -33,6 +33,7 @@ const faqs = [
 ---
 
 <Layout title={headline + ' | Shidike'} canonical={canonical} description={description} image={image}>
+  <link slot="head" rel="preload" as="image" type="image/jpeg" href="/assets/img/static-eliminator/bg-2.jpg" fetchpriority="high" />
   <link slot="head" rel="stylesheet" href="/css/equipment-hero.css" />
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',

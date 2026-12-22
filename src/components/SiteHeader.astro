@@ -43,7 +43,7 @@ const menuGuides = guides.slice(0, 3);
     <a class="brand" href="/" aria-label="Shidike home">
       <picture>
         <source srcset="/logo-300.webp 300w, /logo.webp 600w" sizes="168px" type="image/webp" />
-        <img src="/logo.png" alt="Shidike" width="600" height="168" loading="eager" fetchpriority="high" />
+        <img src="/logo.png" alt="Shidike" width="600" height="168" loading="eager" />
       </picture>
     </a>
 
@@ -279,6 +279,7 @@ const menuGuides = guides.slice(0, 3);
         btn.addEventListener('click', function (e) {
           e.preventDefault();
           e.stopPropagation();
+          window.clearTimeout(openTimer);
           var wasOpen = item.classList.contains('is-open');
           closeItems();
           if (!wasOpen) openItem(item);
@@ -287,8 +288,9 @@ const menuGuides = guides.slice(0, 3);
 
       // Tabbing into the item opens it; tabbing past the last link inside
       // closes it again.
-      item.addEventListener('focusin', function () {
-        if (desktop.matches && !suppressFocusOpen) openItem(item);
+      item.addEventListener('focusin', function (e) {
+        // A press focuses the chevron before the click. Let the click toggle it once.
+        if (e.target !== btn && desktop.matches && !suppressFocusOpen) openItem(item);
       });
       item.addEventListener('focusout', function (e) {
         if (!desktop.matches) return;
@@ -377,6 +379,7 @@ const menuGuides = guides.slice(0, 3);
 
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
+      window.clearTimeout(openTimer);
       var openItemEl = nav.querySelector('.nav-item.is-open');
       if (openItemEl) {
         var btn = openItemEl.querySelector('.nav-expand');

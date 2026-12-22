@@ -56,6 +56,7 @@ const faqItems = [
   image={shareImage}
   description={description}
 >
+  <link slot="head" rel="preload" as="image" type="image/webp" href="/assets/img/static-eliminator/static-eliminator-category-banner.webp" fetchpriority="high" />
   <link slot="head" rel="stylesheet" href="/css/equipment-hero.css" />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',

@@ -44,7 +44,7 @@ const faqItems = [
         <div class="product-gallery">
           <div class="product-main-image slider-wrapper">
             <button class="slider-arrow left" id="prevImage">‹</button>
-            <img id="mainProductImage" src="/assets/img/cleaning-machine/roll-chip-cleaner.jpg" alt="Shidike film cleaning machine between separate unwind and rewind stands" />
+            <img id="mainProductImage" fetchpriority="high" loading="eager" src="/assets/img/cleaning-machine/roll-chip-cleaner.jpg" alt="Shidike film cleaning machine between separate unwind and rewind stands" />
             <button class="slider-arrow right" id="nextImage">›</button>
           </div>
 
@@ -68,15 +68,15 @@ const faqItems = [
 
           <div class="product-highlights">
             <div class="highlight-item">
-              <h4>Rolls and Cut Sheets</h4>
+              <strong class="highlight-label">Rolls and Cut Sheets</strong>
               <p>Choose the feed arrangement for continuous film or individual sheets.</p>
             </div>
             <div class="highlight-item">
-              <h4>Adhesive Rollers</h4>
+              <strong class="highlight-label">Adhesive Rollers</strong>
               <p>Match roller tack and contact pressure to a sample of your film.</p>
             </div>
             <div class="highlight-item">
-              <h4>Maintenance Access</h4>
+              <strong class="highlight-label">Maintenance Access</strong>
               <p>The access window lets operators reach the cleaning roller and paper roll.</p>
             </div>
           </div>
@@ -185,17 +185,17 @@ const faqItems = [
         <div class="related-slider-wrap" data-current="roll-chip-cleaner">
           <h2>Related Products</h2>
           <div class="related-slider-track">
-            <a href="/products/cleaning-machine/polarizer-cleaner"><picture><source srcset="/assets/img/cleaning-machine/polarizer-cleaner.webp" type="image/webp" /><img src="/assets/img/cleaning-machine/polarizer-cleaner.jpg" loading="lazy" alt="Shidike polarizer precision cleaning machine for optical film" /></picture><h4>Polarizer Cleaning</h4></a>
-            <a href="/products/cleaning-machine/fpc-4-axis-cleaner"><picture><source srcset="/assets/img/cleaning-machine/fpc-4-axis-cleaner.webp" type="image/webp" /><img src="/assets/img/cleaning-machine/fpc-4-axis-cleaner.jpg" loading="lazy" alt="FPC 4 Axis Cleaning Machine" /></picture><h4>FPC 4 Axis</h4></a>
-            <a href="/products/cleaning-machine/fpc-8-axis-cleaner"><img src="/assets/img/cleaning-machine/fpc-8-axis-cleaner.jpg" loading="lazy" alt="FPC 8 Axis Cleaning Machine" /><h4>FPC 8 Axis</h4></a>
-            <a href="/products/cleaning-machine/optical-film-cleaner"><picture><source srcset="/assets/img/cleaning-machine/optical.webp" type="image/webp" /><img src="/assets/img/cleaning-machine/optical.jpg" loading="lazy" alt="Optical Film Cleaning Machine" /></picture><h4>Optical Film</h4></a>
-            <a href="/products/cleaning-machine/lcm-cleaner"><img src="/assets/img/cleaning-machine/lcm-cleaner.jpg" loading="lazy" alt="Shidike LCM module cleaning machine for display assembly lines" /><h4>LCM Cleaning</h4></a>
-            <a href="/products/cleaning-machine/pcb-cleaner"><img src="/assets/img/cleaning-machine/pcb-cleaner.jpg" loading="lazy" alt="Shidike PCB surface cleaning machine with adhesive rollers" /><h4>PCB Cleaning</h4></a>
-            <a href="/products/cleaning-machine/pcb-vertical-cleaner"><img src="/assets/img/cleaning-machine/stick-pcb-vertical-cleaning-machine.jpg" loading="lazy" alt="PCB Vertical Cleaning Machine" /><h4>PCB Vertical</h4></a>
-            <a href="/products/cleaning-machine/smt-cleaner"><picture><source srcset="/assets/img/cleaning-machine/smt-cleaner.webp" type="image/webp" /><img src="/assets/img/cleaning-machine/smt-cleaner.jpg" loading="lazy" alt="Shidike SMT600 inline cleaning machine for PCB before solder paste printing" /></picture><h4>SMT</h4></a>
-            <a href="/products/cleaning-machine/backlight-cleaner"><img src="/assets/img/cleaning-machine/backlight-cleaner.jpg" loading="lazy" alt="Shidike backlight panel cleaning machine for display production" /><h4>Backlight</h4></a>
-            <a href="/products/cleaning-machine/ccl-cleaner"><img src="/assets/img/cleaning-machine/ccl-cleaner.jpg" loading="lazy" alt="Shidike ST-DT1340 CCL cleaning machine for copper clad laminate" /><h4>CCL</h4></a>
-            <a href="/products/cleaning-machine/inspection-cleaner"><img src="/assets/img/cleaning-machine/inspection-cleaner.jpg" loading="lazy" alt="Shidike inspection stage cleaning machine for PCB surfaces" /><h4>Inspection</h4></a>
+            <a href="/products/cleaning-machine/polarizer-cleaner"><picture><source srcset="/assets/img/cleaning-machine/polarizer-cleaner.webp" type="image/webp" /><img src="/assets/img/cleaning-machine/polarizer-cleaner.jpg" loading="lazy" alt="Shidike polarizer precision cleaning machine for optical film" /></picture><h3>Polarizer Cleaning</h3></a>
+            <a href="/products/cleaning-machine/fpc-4-axis-cleaner"><picture><source srcset="/assets/img/cleaning-machine/fpc-4-axis-cleaner.webp" type="image/webp" /><img src="/assets/img/cleaning-machine/fpc-4-axis-cleaner.jpg" loading="lazy" alt="FPC 4 Axis Cleaning Machine" /></picture><h3>FPC 4 Axis</h3></a>
+            <a href="/products/cleaning-machine/fpc-8-axis-cleaner"><img src="/assets/img/cleaning-machine/fpc-8-axis-cleaner.jpg" loading="lazy" alt="FPC 8 Axis Cleaning Machine" /><h3>FPC 8 Axis</h3></a>
+            <a href="/products/cleaning-machine/optical-film-cleaner"><picture><source srcset="/assets/img/cleaning-machine/optical.webp" type="image/webp" /><img src="/assets/img/cleaning-machine/optical.jpg" loading="lazy" alt="Optical Film Cleaning Machine" /></picture><h3>Optical Film</h3></a>
+            <a href="/products/cleaning-machine/lcm-cleaner"><img src="/assets/img/cleaning-machine/lcm-cleaner.jpg" loading="lazy" alt="Shidike LCM module cleaning machine for display assembly lines" /><h3>LCM Cleaning</h3></a>
+            <a href="/products/cleaning-machine/pcb-cleaner"><img src="/assets/img/cleaning-machine/pcb-cleaner.jpg" loading="lazy" alt="Shidike PCB surface cleaning machine with adhesive rollers" /><h3>PCB Cleaning</h3></a>
+            <a href="/products/cleaning-machine/pcb-vertical-cleaner"><img src="/assets/img/cleaning-machine/stick-pcb-vertical-cleaning-machine.jpg" loading="lazy" alt="PCB Vertical Cleaning Machine" /><h3>PCB Vertical</h3></a>
+            <a href="/products/cleaning-machine/smt-cleaner"><picture><source srcset="/assets/img/cleaning-machine/smt-cleaner.webp" type="image/webp" /><img src="/assets/img/cleaning-machine/smt-cleaner.jpg" loading="lazy" alt="Shidike SMT600 inline cleaning machine for PCB before solder paste printing" /></picture><h3>SMT</h3></a>
+            <a href="/products/cleaning-machine/backlight-cleaner"><img src="/assets/img/cleaning-machine/backlight-cleaner.jpg" loading="lazy" alt="Shidike backlight panel cleaning machine for display production" /><h3>Backlight</h3></a>
+            <a href="/products/cleaning-machine/ccl-cleaner"><img src="/assets/img/cleaning-machine/ccl-cleaner.jpg" loading="lazy" alt="Shidike ST-DT1340 CCL cleaning machine for copper clad laminate" /><h3>CCL</h3></a>
+            <a href="/products/cleaning-machine/inspection-cleaner"><img src="/assets/img/cleaning-machine/inspection-cleaner.jpg" loading="lazy" alt="Shidike inspection stage cleaning machine for PCB surfaces" /><h3>Inspection</h3></a>
           </div>
         </div>
       </section>

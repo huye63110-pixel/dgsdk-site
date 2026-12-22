@@ -22,6 +22,7 @@ const structuredData = {
 ---
 
 <Layout title={title} description={description} canonical={canonical} image="/assets/img/cleaning-machine/roll-chip-cleaner.webp">
+  <link slot="head" rel="preload" as="image" type="image/webp" href="/assets/img/static-eliminator/banner-bg.webp" fetchpriority="high" />
   <link slot="head" rel="stylesheet" href="/css/equipment-hero.css" />
   <section
     class="products-hero equipment-hero"
@@ -57,7 +58,7 @@ const structuredData = {
 
       <h2 id="methods">How do contact and non-contact web cleaners compare?</h2>
       <p>Follow one face of the web through the machine. Check every roller, brush and support that can touch it. If a coating must stay untouched, check the clearance at full speed, including any flutter between supports.</p>
-      <div class="spec-table-wrap table-responsive" style="margin:24px 0;" role="region" aria-label="Web cleaning method comparison" tabindex="0">
+      <div class="spec-table-wrap table-responsive web-methods" style="margin:24px 0;" role="region" aria-label="Web cleaning method comparison" tabindex="0">
         <table class="spec-table">
           <caption>Choose a cleaning method by surface, particle load and permitted contact.</caption>
           <thead><tr style="background:#f5c400;color:#111;"><th scope="col" style="text-align:left;padding:10px 14px;">Method</th><th scope="col" style="text-align:left;padding:10px 14px;">Surface contact</th><th scope="col" style="text-align:left;padding:10px 14px;">How particles are handled</th><th scope="col" style="text-align:left;padding:10px 14px;">What to evaluate</th></tr></thead>

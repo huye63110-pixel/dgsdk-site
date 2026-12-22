@@ -56,7 +56,8 @@ body[data-design] .site-header {
 .site-header .mega a:focus-visible { outline-color:#60d5ff; }
 @media(min-width:801px) and (max-width:1050px) {
   .site-header .container.header-inner { width:calc(100% - 36px); }
-  .site-header #main-nav { gap:clamp(9px,1.5vw,15px);font-size:12.5px; }
+  .site-header #main-nav { gap:clamp(9px,calc(2.5vw - 11px),15px);font-size:12.5px; }
+  .site-header #main-nav :is(.nav-link,.quote-button) { white-space:nowrap; }
   .site-header #main-nav .quote-button { font-size:13px; padding:0 11px;gap:7px; }
   .site-header .brand { width:132px; }
 }

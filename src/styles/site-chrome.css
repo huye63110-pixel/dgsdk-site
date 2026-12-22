@@ -291,7 +291,8 @@ body { margin: 0; }
 #main-nav .nav-item-head { display: flex; align-items: center; gap: 2px; }
 #main-nav .nav-item .nav-link { position: relative; }
 #main-nav .nav-expand {
-  display: flex; align-items: center; padding: 6px 2px;
+  display: flex; align-items: center; justify-content: center;
+  min-width: 28px; min-height: 32px; padding: 6px 2px;
   color: inherit; font-size: 13px; line-height: 1; cursor: pointer;
   background: none; border: 0;
   transition: transform .18s ease, color .18s ease;

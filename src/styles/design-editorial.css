@@ -307,12 +307,19 @@ body[data-design="editorial"] .post-head {
   padding: 32px 0;
   border-bottom: 1px solid var(--ed-line);
 }
-body[data-design="editorial"] .post-head .breadcrumb {
+body[data-design="editorial"] #main .post-head .breadcrumb {
   font-size: 13px;
   line-height: 1.55;
   margin: 0 0 24px;
   color: var(--ed-muted);
 }
+body[data-design="editorial"] #main .vg-body .breadcrumb { color: var(--ed-muted); }
+body[data-design="editorial"] .post-head .post-info a {
+  color: #006b98;
+  text-decoration: underline;
+  text-underline-offset: .17em;
+}
+body[data-design="editorial"] .post-head .post-info a:hover { color: var(--ed-ink); }
 body[data-design="editorial"] .post-head .breadcrumb span { margin-inline: 5px; }
 body[data-design="editorial"] .post-head .breadcrumb a { color: var(--ed-blue); }
 body[data-design="editorial"] .post-head .breadcrumb a:hover { text-decoration: underline; }
@@ -477,6 +484,45 @@ body[data-design="editorial"] :is(.table-wrap, .esd-table-wrap, .spec-table-wrap
   vertical-align: top;
   padding: 12px 15px;
   border-bottom: 1px solid var(--ed-line);
+}
+/* A row label is part of the light table body, even when the legacy spec table styles all th cells as dark headers. */
+body[data-design="editorial"] .spec-table tbody th[scope="row"] {
+  background: var(--ed-wash);
+  color: var(--ed-ink);
+}
+@media (max-width: 700px) {
+  body[data-design="editorial"] .web-methods {
+    --method-col: 112px;
+    padding: 0 !important; /* Counter the narrow-screen .spec-table-wrap gutter in nav.css. */
+    container-type: inline-size;
+    scroll-padding-left: var(--method-col);
+    scroll-snap-type: x proximity;
+  }
+  body[data-design="editorial"] #main .web-methods table {
+    /* Limit each of the three comparison columns to the space beside the row label. */
+    width: calc(var(--method-col) + 3 * min(200px, 100cqi - var(--method-col)));
+    min-width: 100%;
+    table-layout: fixed;
+  }
+  body[data-design="editorial"] .web-methods tr > th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: var(--method-col);
+    box-shadow: 1px 0 var(--ed-line);
+  }
+  body[data-design="editorial"] .web-methods thead th:first-child::after {
+    content: "↔";
+    margin-left: 6px;
+    color: #a5e4ff;
+  }
+  body[data-design="editorial"] .web-methods th[scope="col"] + th { scroll-snap-align: none start; }
+  body[data-design="editorial"] .web-methods caption {
+    width: 100cqi;
+    position: sticky;
+    left: 0;
+    padding: 10px 14px;
+  }
 }
 body[data-design="editorial"] :is(.table-wrap, .esd-table-wrap, .spec-table-wrap) :is(thead th, tr:first-child > th:not([scope="row"])) {
   background: var(--ed-ink) !important;
