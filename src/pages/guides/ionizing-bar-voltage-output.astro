@@ -1,5 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import GuideCredit from '../../components/GuideCredit.astro';
+
+const updated = '2026-12-14';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/guides/ionizing-bar-voltage-output';
@@ -49,10 +52,10 @@ const faqItems = [
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context':'https://schema.org','@type':'Article',
     headline, description, url,
-    author:{'@type':'Organization',name:'Shidike',url:base},
+    author:{'@type':'Organization',name:'Shidike',url:base + '/about'},
     publisher:{'@type':'Organization',name:'Shidike',
       legalName:'Dongguan Shidike Intelligent Equipment Co., Ltd.'},
-    datePublished:'2026-09-01', dateModified:'2026-12-14',
+    datePublished:'2026-09-01', dateModified:updated,
     mainEntityOfPage:url, inLanguage:'en'
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
@@ -81,6 +84,7 @@ const faqItems = [
         <a href="/">Home</a><span>/</span><a href="/guides">Guides</a><span>/</span><span>Ionizing Bar Voltage Output</span>
       </div>
 
+      <GuideCredit {updated} />
       <p class="vg-answer">
         <strong>The ST-G, ST-E and ST-F each generate a rated 6.5 kV pulse at the emitter pins.</strong>
         The built-in generator takes a 24 V DC supply. To find out how much charge remains on your film,

@@ -1,5 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import GuideCredit from '../../components/GuideCredit.astro';
+
+const updated = '2026-12-14';
 
 const canonical = 'https://www.dg-sdk.com/guides/what-is-esd';
 const headline = 'What Is ESD? Electrostatic Discharge Explained';
@@ -41,9 +44,9 @@ const faqs = [
   })} />
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Article', headline, description, url: canonical,
-    author: { '@type': 'Organization', name: 'Shidike', url: 'https://www.dg-sdk.com' },
+    author: { '@type': 'Organization', name: 'Shidike', url: 'https://www.dg-sdk.com/about' },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.' },
-    mainEntityOfPage: canonical, inLanguage: 'en', datePublished: '2026-05-26', dateModified: '2026-12-14',
+    mainEntityOfPage: canonical, inLanguage: 'en', datePublished: '2026-05-26', dateModified: updated,
     image: new URL(image, canonical).href
   })} />
   <section
@@ -62,6 +65,7 @@ const faqs = [
   <section class="category-info-block esd-guide">
     <article class="container" style="max-width:900px;" aria-label="Electrostatic discharge guide">
 
+      <GuideCredit {updated} />
       <nav class="esd-toc" aria-label="On this page">
         <strong>On this page</strong>
         <div><a href="#causes">Causes</a><a href="#voltage">Voltage and sensitivity</a><a href="#models">HBM vs. CDM</a><a href="#damage">Types of damage</a><a href="#industries">Handling examples</a><a href="#prevention">ESD controls</a><a href="#standards">Standards</a><a href="#products">Products</a><a href="#faq">FAQ</a></div>
@@ -142,7 +146,7 @@ const faqs = [
       <h2 id="standards">ESD standards and routine verification</h2>
       <p><a href="https://www.esda.org/store/search/product/314/ansiesd-s20-20-2021?l=en_US">ANSI/ESD S20.20-2021</a> and <a href="https://webstore.iec.ch/en/publication/74748">IEC 61340-5-1:2024</a> address ESD control programs for electronic parts and assemblies. Follow the edition your organization or customer requires. Document the control limits, staff training, checks and actions to take when a check fails.</p>
       <p>For ionizers, <a href="https://webstore.iec.ch/en/publication/68397">IEC 61340-4-7:2025</a> describes tests for decay time and offset voltage (ion balance). Decay time tells you how quickly a charged test plate loses charge. Offset voltage tells you the voltage at which the plate settles under ionization. Record both at the intended working position.</p>
-      <p>Then check the actual process. For instance, a feeder guide could block airflow between a blower and a carrier pocket. A good result in front of the blower says little about the sheltered pocket. Use the <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">ionizer comparison worksheet</a> to record distance, airflow settings and test conditions.</p>
+      <p>Then check the actual process. For instance, a feeder guide could block airflow between a blower and a carrier pocket. A good result in front of the blower says little about the sheltered pocket. <a href="/guides/what-is-an-ionizing-air-blower#readings">Check the airflow path at the tray</a>. Use the <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">ionizer comparison worksheet</a> to record distance, airflow settings and test conditions.</p>
 
       <h2 id="products">When should you consider an ionizing bar or blower?</h2>
       <p>When selecting <a href="/products/static-eliminator">static control equipment</a>, start with the width of the surface and the time available before the next contact.</p>
@@ -160,7 +164,7 @@ const faqs = [
       <div class="esd-callout esd-cta">
         <h2>Discuss your ESD control application</h2>
         <p>Share your material, handling process, available mounting space, and required performance limits. We can help identify product options for your evaluation.</p>
-        <a class="esd-contact" href="/contact?type=selection&amp;product=ESD%20Control">Get a product recommendation →</a>
+        <a class="esd-contact" href="/contact?type=selection&amp;product=ESD%20Control#ct-form">Get a product recommendation →</a>
       </div>
     </article>
   </section>

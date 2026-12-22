@@ -76,10 +76,10 @@ const breadcrumbItems = [
     "publisher": { "@id": "https://www.dg-sdk.com/#organization" }
   })} />
 
-  <!-- 内容 -->
-  <main class="product-main">
+  <!-- Layout provides the page's main landmark. -->
+  <div class="product-main">
     <slot />
-  </main>
+  </div>
 
   <!-- Product quote modal. The only lead-capture UI on a product page, so it
        carries the page's own context: which product, which model, and which of

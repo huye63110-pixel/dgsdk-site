@@ -1,15 +1,17 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import GuideCredit from '../../components/GuideCredit.astro';
 
 const headline = 'How to Prevent Static Buildup on Production Lines';
 const description = 'Control static electricity at an electronics bench or on a film line. Check grounding and use a worksheet to track charge from liner removal to lamination.';
 const image = '/assets/img/guides/how-to-prevent-static.jpg';
+const updated = '2026-12-22';
 ---
 
 <Layout title={`${headline} | Shidike`} description={description} image={image}>
   <link slot="head" rel="stylesheet" href="/css/equipment-hero.css" />
   <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.dg-sdk.com"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.dg-sdk.com/guides"}, {"@type": "ListItem", "position": 3, "name": headline, "item": "https://www.dg-sdk.com/guides/how-to-prevent-static"}]})} />
-  <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context": "https://schema.org", "@type": "Article", "headline": headline, "description": description, "url": "https://www.dg-sdk.com/guides/how-to-prevent-static", "image": `https://www.dg-sdk.com${image}`, "datePublished": "2026-05-26", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "Shidike", "url": "https://www.dg-sdk.com"}, "publisher": {"@type": "Organization", "name": "Shidike", "legalName": "Dongguan Shidike Intelligent Equipment Co., Ltd."}, "mainEntityOfPage": "https://www.dg-sdk.com/guides/how-to-prevent-static", "inLanguage": "en"})} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context": "https://schema.org", "@type": "Article", "headline": headline, "description": description, "url": "https://www.dg-sdk.com/guides/how-to-prevent-static", "image": `https://www.dg-sdk.com${image}`, "datePublished": "2026-05-26", "dateModified": updated, "author": {"@type": "Organization", "name": "Shidike", "url": "https://www.dg-sdk.com/about"}, "publisher": {"@type": "Organization", "name": "Shidike", "legalName": "Dongguan Shidike Intelligent Equipment Co., Ltd."}, "mainEntityOfPage": "https://www.dg-sdk.com/guides/how-to-prevent-static", "inLanguage": "en"})} />
   <section
     class="products-hero equipment-hero"
     style="background: linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.18)), url('/assets/img/static-eliminator/bg-2.jpg') center/cover no-repeat; background-attachment: fixed;">
@@ -24,7 +26,15 @@ const image = '/assets/img/guides/how-to-prevent-static.jpg';
 
   <section class="category-info-block">
     <div class="container" style="max-width:900px;">
+      <GuideCredit {updated} />
 
+      <h2 id="static-control">What is static control on a production line?</h2>
+      <p>
+        Static control means limiting how much charge a process creates and giving remaining charge
+        a way to dissipate before it can cause a problem. Identify the surface that carries the charge
+        and the moment it matters. A part can release cleanly from a tray and recharge on a gripper
+        a second later.
+      </p>
       <p>
         A plastic tray can stay charged on a grounded workbench. If parts cling as you lift them out, check the tray and the part separately. Compare readings on each surface before contact and after separation.
       </p>
@@ -78,8 +88,8 @@ const image = '/assets/img/guides/how-to-prevent-static.jpg';
       </p>
       <p>
         <strong>Bench or fixture.</strong> Compare <a href="/products/static-eliminator/ionizing-air-blowers#compare">ionizing air blowers</a>
-        at the intended working distance. Verify that airflow reaches the part with fixtures in place and leaves
-        lightweight components undisturbed.
+        at the intended working distance. Check <a href="/guides/what-is-an-ionizing-air-blower#principle">which face the air reaches</a>
+        with fixtures in place and confirm that lightweight components stay put.
         To <a href="/blog/how-to-remove-static-electricity-from-plastic">remove static from molded plastic parts</a>, check that ionized air reaches each recess and test again after handling.
       </p>
 

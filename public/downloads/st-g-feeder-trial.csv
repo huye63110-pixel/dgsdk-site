@@ -1,0 +1,37 @@
+Section,Check,Run A,Run B,How to record it
+Run,Date and operator,,,Use a new record for each pair of runs.
+Run,Machine and station ID,,,Identify the pick point and handoff.
+Run,One planned change,,,Name the baseline and the approved change.
+Run,Acceptance limits and reference,,,Agree on electrical and feed criteria in advance.
+Stock,"Grade, lot and face",,,Keep the same grade and lot for a comparison.
+Stock,Stack height at start and finish (mm),,,Describe lift table and changes in pickup height.
+Stock,Curl and conditioning,,,Record the direction of curl and storage conditions.
+Setup,Feeder speed (picks/h),,,Confirm with the recorded line speed.
+Setup,Vacuum setting and units,,,Open a new record after a change.
+Setup,Separator setting and timing,,,Record changes in the air jet or mechanical separator.
+Setup,Air temperature (C) and relative humidity (%),,,Record conditions near the feeder.
+Setup,"Ionizer model, ID and settings",,,Include pulse and air settings where applicable.
+Setup,"Mounting gap, angle and active span",,,Specify units and the reference surface.
+Access,Approved video or timing diagram ID,,,Identify camera view or the drawing revision.
+Access,Recording rate (frames/s),,,"Use capture rate, not playback speed."
+Access,First frame with an open path,,,Record the first opening at the problem corner.
+Access,First frame when path closes,,,Note the obstructing element.
+Access,Access time (s),,,Subtract opening frame from closing frame and divide by capture rate.
+Plate,"Monitor ID, location and conditions",,,Use a separate copy for each position. Include distance and airflow.
+Plate,Positive start and end (V),,,Record actual endpoints with signs.
+Plate,Positive discharge time (s),,,Use the agreed procedure.
+Plate,Negative start and end (V),,,Record actual endpoints with signs.
+Plate,Negative discharge time (s),,,Use the same location and procedure.
+Plate,Offset voltage (V),,,Record the sign and measurement interval.
+Material,"Instrument, reading type and unit",,,Distinguish electric field from surface voltage.
+Material,"Sheet face, meter gap, angle and backing",,,Document geometry at each fixed position.
+Material,Before the bar,,,"Record signed value, unit and location."
+Material,After the bar,,,Use the same face and note changes in geometry.
+Material,Transfer point,,,Check the affected edge as well as the center.
+Feeding,Feed attempts,,,Enter total attempts. Leave unchecked fields blank.
+Feeding,Double picks,,,Count at most one per attempt. Enter 0 if checked and none occurred.
+Feeding,Missed pickups,,,Keep these separate from double picks.
+Feeding,Downstream jams,,,Note where jams occur.
+Feeding,"Double picks per 1,000 attempts",,,"Multiply double picks by 1,000 and divide by positive attempts."
+Review,Exceptions and evidence,,,"Include image references, stops or changes during the run."
+Review,Decision and next run,,,Assess the feed and electrical results separately. Name the reviewer.

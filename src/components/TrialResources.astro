@@ -16,6 +16,12 @@ const groups = [
         file: '/downloads/ionizing-blower-bench-check.csv',
       },
       {
+        title: 'Time before pickup',
+        text: 'Compare the time a part spends in ionized air with both discharge readings at the work position.',
+        href: '/guides/what-is-an-ionizing-air-blower#timing',
+        action: 'Check exposure time',
+      },
+      {
         title: 'Ionizer maintenance log',
         text: 'Connect a service event with the verification result and follow-up decision.',
         href: '/blog/ionizer-maintenance-records#maintenance-record',
@@ -31,6 +37,12 @@ const groups = [
         text: 'Record the web path and compare particle counts and surface marks before and after cleaning.',
         href: '/guides/what-is-web-cleaning#validation',
         file: '/downloads/web-cleaning-trial-record.pdf',
+      },
+      {
+        title: 'Web cleaning width',
+        text: 'Allow for sideways travel at each edge of the film, including an off-center run.',
+        href: '/guides/web-cleaning-machine-setup#width',
+        action: 'Calculate width',
       },
       {
         title: 'Web cleaning downtime',
@@ -118,7 +130,7 @@ const groups = [
   .trial-columns { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(18px,3vw,42px); }
   .trial-group { display: grid; grid-template-rows: auto 1fr; }
   .trial-group h3 { margin: 0; padding: 14px 0; border-top: 3px solid #049acb; color: #132f46; font-size: 19px; font-weight: 700; line-height: 1.4; }
-  .trial-group ul { display: grid; grid-template-rows: repeat(3,1fr); padding: 0; margin: 0; list-style: none; }
+  .trial-group ul { display: grid; grid-auto-rows: 1fr; padding: 0; margin: 0; list-style: none; }
   .trial-group li { display: flex; flex-direction: column; padding: 18px 0; border-top: 1px solid #dae4e9; margin: 0; }
   .trial-group h4 { font-size: 17px; font-weight: 650; color: #102b3f; line-height: 1.35; margin: 0 0 7px; }
   .trial-group p { font-size: 14px; line-height: 1.58; color: #465d6c; margin: 0 0 12px; }
@@ -131,7 +143,7 @@ const groups = [
   @media (max-width: 940px) {
     .trial-library { padding-top: 34px; }
     .trial-columns { grid-template-columns: minmax(0,1fr); }
-    .trial-group ul { grid-template-rows: none; }
+    .trial-group ul { grid-auto-rows: auto; }
     .trial-group li { display: grid; grid-template-columns: minmax(0,1fr) auto; column-gap: 20px; align-items: center; }
     .trial-group p { margin: 0; }
     .trial-actions { grid-column: 2; grid-row: 1 / 3; margin-top: 0; }

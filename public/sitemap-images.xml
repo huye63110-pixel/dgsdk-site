@@ -531,6 +531,71 @@
   </url>
 
   <url>
+    <loc>https://www.dg-sdk.com/guides/what-is-web-cleaning</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/cleaning-machine/roll-chip-cleaner.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/cleaning-machine/contact-cleaning-machine.jpg</image:loc>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://www.dg-sdk.com/guides/what-is-an-ionizing-bar</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/guides/ionizing-bar-action.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/guides/ionizing-bar-st-g-closeup.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/guides/ionizing-bar-film.jpg</image:loc>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://www.dg-sdk.com/guides/web-cleaning-machine-setup</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/guides/web-cleaning-film-path.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/cleaning-machine/roll-chip-cleaner.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/line-scenes/cleaning-roller-adhesive-roll-particle-transfer.jpg</image:loc>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://www.dg-sdk.com/guides/what-is-an-ionizing-air-blower</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/guides/ionizing-air-blower-bench.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-101a3.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-104a.jpg</image:loc>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://www.dg-sdk.com/products/static-eliminator/ionizing-air-blowers</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-s200.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-101a.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-104a.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-1200.jpg</image:loc>
+    </image:image>
+  </url>
+
+  <url>
     <loc>https://www.dg-sdk.com/guides/ionizing-bar-voltage-output</loc>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-g.jpg</image:loc>

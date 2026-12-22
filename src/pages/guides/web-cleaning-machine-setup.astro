@@ -1,0 +1,131 @@
+---
+import FieldGuide from '../../layouts/FieldGuide.astro';
+import GuideCheck from '../../components/GuideCheck.astro';
+---
+
+<FieldGuide
+  title="Web Cleaning Machine Setup for Film Lines"
+  headline="Where Should a Web Cleaning Machine Go on a Film Line?"
+  description="Trace the exposed film face from unwind to lamination, calculate the width a web cleaner must cover and check why a dusty strip remains along one edge."
+  published="2026-12-22"
+  lead="Place the cleaner after the last step that deposits loose particles on the critical face and before that face enters the coating head or laminating nip. First check which side is exposed at the proposed location."
+  heroAlt="Clear film passing from a roll over polished idlers on a converting line"
+  caption="Follow the surface that will receive the coating. The side facing up changes as the film wraps a roller."
+  sections={[
+    ['path', 'Trace the face'], ['width', 'Check the width'],
+    ['edge', 'Trace edge dust'], ['trial', 'Plan a trial'],
+  ]}
+  nextTitle="Ready to review a roll-fed setup?"
+  next="Send the layer stack, the permitted contact side, the measured width range and a side view of the available span. Mark any support roller that touches the cleaned face."
+  product={{ href: '/products/cleaning-machine/contact-cleaning-machine#web-cleaning-system', label: 'Review contact web cleaners' }}
+  worksheet={{ href: '/downloads/web-cleaning-trial-record.pdf', label: 'Film trial sheet (PDF)' }}
+>
+  <h2 id="path">Which face will the cleaner touch?</h2>
+  <p>
+    Imagine a laminator running clear film with a removable liner. An operator finds a speck inside
+    the finished laminate. The drawing shows a cleaner just before the peel roller. The first thing
+    to identify is the layer that carried the speck. Upstream of the peel, a cleaner on the liner side
+    touches the liner. The surface under it is still covered.
+  </p>
+  <p>
+    On a side view, label the two film faces A and B. Draw the liner as a separate line and follow it
+    to its own rewind. Trace A and B over each roller to the nip. If the exposed layer is tacky,
+    do not assume a cleaning roller can touch it. Review the material supplier’s limits and
+    <a href="/guides/what-is-web-cleaning#methods">compare contact and non-contact methods</a>.
+  </p>
+  <figure>
+    <picture class="post-figure">
+      <source srcset="/assets/img/cleaning-machine/roll-chip-cleaner.webp" type="image/webp" />
+      <img src="/assets/img/cleaning-machine/roll-chip-cleaner.jpg" alt="Three separate Shidike modules, with an unwind stand on the left, the cleaning unit in the middle and a rewind on the right" width="630" height="362" loading="lazy" decoding="async" />
+    </picture>
+    <figcaption>Shidike’s <a href="/products/cleaning-machine/roll-chip-cleaner">roll-fed film equipment</a>. On an existing line, mark which stations are already installed and who controls web tension across the cleaner.</figcaption>
+  </figure>
+  <h3 id="web-handling">Which web handling checks come before sizing a cleaner?</h3>
+  <p>
+    On a web converting line, a continuous strip of film travels through operations such as coating,
+    slitting or lamination. Web handling keeps that strip moving along the intended path. Two details
+    matter at the proposed cleaning point.
+  </p>
+  <ul>
+    <li><strong>Pull along the film.</strong> Mark the rolls that control tension on either side. Record the tension and line speed for each trial. Ask the line builder how the proposed cleaner would affect this span.</li>
+    <li><strong>Movement across the line.</strong> Mark the guide sensor and the film edge it follows. Check the edge position at the cleaner itself, especially during startup. An edge reading at the unwind may miss movement farther down the line.</li>
+  </ul>
+  <p>
+    <a href="https://dfe.com/applications/tension-control-web-guiding-troubleshooting/">Dover Flexo explains how tension and guiding differ</a>.
+    For the width check below, use the extreme edge positions at the cleaning point.
+  </p>
+  <h3>Three locations worth checking on the drawing</h3>
+  <ul>
+    <li><strong>After unwinding.</strong> Check for loose particles already present on the incoming roll. Inspect the same face again after the next roller. An early cleaner cannot collect debris added farther along.</li>
+    <li><strong>After slitting.</strong> Look for a narrow band along a freshly cut edge. If the strips stay under tension, map each lane. If the cutter produces individual sheets, check <a href="/products/cleaning-machine/roll-chip-cleaner#film-trials">leading-edge support and handoff</a> instead.</li>
+    <li><strong>Before coating or lamination.</strong> Count contacts between the proposed outlet and the next process. A short route still needs web support, room for threading and space to service the collector.</li>
+  </ul>
+
+  <h2 id="width">How wide should the active cleaning area be?</h2>
+  <p>
+    Take the widest running web and measure its sideways movement at the proposed cleaning head.
+    Use a fixed centerline on the machine drawing. Record how far the left edge moves beyond its
+    nominal left position and how far the right edge moves beyond its nominal right position.
+    Use the same web width throughout this check.
+  </p>
+  <GuideCheck kind="width">
+    Enter travel outwards from each nominal edge. Use zero if an edge never travels beyond its
+    nominal position. The result excludes mounting tolerances, end clearances and inactive roller ends.
+  </GuideCheck>
+  <h3>Why can a 534 mm cleaner still miss one edge?</h3>
+  <p>
+    A 520 mm film extends 260 mm each side of the centerline. With 4 mm of movement to the left
+    and 10 mm to the right, the outer edges reach 264 mm left and 270 mm right. Together they span
+    <strong>534 mm</strong>. A centered head of that width reaches only 267 mm on each side.
+    The right edge can escape cleaning by 3 mm.
+  </p>
+  <p>
+    If the head must stay centered, double the larger reach to get <strong>540 mm</strong>.
+    If the line can accommodate an offset, a 534 mm active span centered 3 mm to the right covers
+    the same envelope on paper. Confirm added allowances and usable width with the machine supplier.
+    For changing widths or independently moving slit lanes, plot the outermost measured edges
+    from all runs on one drawing.
+  </p>
+
+  <h2 id="edge">What does a dusty strip along one edge tell you?</h2>
+  <p>
+    Label samples by the operator side and drive side before comparing them. Record both the
+    distance of the strip from the film edge and its position relative to the machine frame.
+    When the web shifts, check which of those two measurements stays constant.
+  </p>
+  <div class="table-wrap" role="region" aria-label="Dust patterns and checks along the web path" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">Pattern on matched samples</th><th scope="col">Where to look next</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The strip follows a cut edge.</th><td>Compare the same lane before and after slitting. Check for trim fragments or a lane-specific source.</td></tr>
+        <tr><th scope="row">The strip stays at one machine position.</th><td>Compare that position with the end of the active cleaning area, roller loading and downstream contacts. Inspect equipment under the approved service procedure.</td></tr>
+        <tr><th scope="row">The exit is clean. Specks appear at the nip.</th><td>Trace the exposed span, liner peel and idlers. Compare a steady run with the <a href="/blog/film-cleanliness-before-lamination#section-traceability">film left exposed during a stop</a>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <picture class="post-figure">
+      <source srcset="/assets/img/blog/line-scenes/cleaning-roller-adhesive-roll-particle-transfer.webp" type="image/webp" />
+      <img src="/assets/img/blog/line-scenes/cleaning-roller-adhesive-roll-particle-transfer.jpg" alt="A narrow dark band of particles on a blue cleaning roller below the collection roll" width="1536" height="1024" loading="lazy" decoding="async" />
+    </picture>
+    <figcaption>AI illustration. A band on a roller gives you a position to investigate. Compare it with the film and the <a href="/blog/cleaning-roller-adhesive-roll-particle-transfer#diagnostic-patterns">transfer pattern on the adhesive roll</a>.</figcaption>
+  </figure>
+
+  <h2 id="trial">How can you verify the proposed location?</h2>
+  <ol>
+    <li><strong>Choose a repeatable sample.</strong> Use approved inspection points or retained samples. Mark the same face, lane, roll section and viewing area. Keep the lighting angle and particle size bands fixed.</li>
+    <li><strong>Compare three observations.</strong> Inspect upstream, at the outlet and just before the next process. Record surface marks separately. A cleaner that removes particles but marks the coating creates a different defect.</li>
+    <li><strong>Repeat at the intended settings.</strong> Record line speed, tension, edge positions and time since the last collector change. Compare startup with steady running. Agree on acceptance limits at the process that needs the clean surface.</li>
+  </ol>
+  <p>
+    If charge rises after the last roller, <a href="/blog/static-returns-after-ionization#three-point-map">map the charge at successive positions</a>.
+    Neutralizing the film may reduce fresh attraction. The cleaning system still needs a way to collect loose material.
+  </p>
+  <h3>Technical references and limits</h3>
+  <p>
+    The <a href="https://www.flexography.org/industry-news/finding-right-web-cleaning-solution/">Flexographic Technical Association article on web cleaning</a>
+    discusses substrate, speed and tension. A <a href="https://www.kist-escherich.com/en/industry-solutions/cutting-and-winding-technology/cleaning-film-and-foil-webs">film cutting application from KIST + ESCHERICH</a>
+    illustrates how cutting and transport can introduce particles. The width example above uses
+    hypothetical dimensions to explain the geometry. It does not specify a particular machine.
+  </p>
+</FieldGuide>
