@@ -96,15 +96,7 @@ const design = designForPage();
     <meta name="geo.region" content="CN-GD" />
     <meta name="geo.placename" content="Dongguan, Guangdong, China" />
 
-    <!-- Performance hints -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
-
-    <!-- Inter font -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="preload" as="font" href="/assets/home/fonts/geist-variable-latin.woff2" type="font/woff2" crossorigin="anonymous" />
 
     <!-- Critical CSS -->
     {legacyCss && <link rel="stylesheet" href="/css/styles.css" />}
@@ -426,10 +418,6 @@ const design = designForPage();
       }
     </style>
 
-    <!-- Font Awesome: deferred (non-render-blocking) -->
-    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" /></noscript>
-
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
@@ -504,7 +492,7 @@ const design = designForPage();
     </main>
 
     <!-- BACK TO TOP (social moved into the footer and the contact page) -->
-    <div class="floating-social floating-top-only">
+    <div class="floating-social floating-top-only" role="navigation" aria-label="Page shortcuts">
       <a href="#page-top" aria-label="Back to Top" class="float-btn top">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 20V4m-7 7 7-7 7 7" />

@@ -106,6 +106,7 @@ const faqItems = [
 
 <Layout title={`${title} | Shidike`} description={description} image={shareImage}>
 
+  <link slot="head" rel="preload" as="image" type="image/webp" href="/assets/img/cleaning-machine/web-cleaning-line.webp" fetchpriority="high" />
   <link slot="head" rel="stylesheet" href="/css/equipment-hero.css" />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',

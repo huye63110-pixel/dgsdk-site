@@ -19,7 +19,7 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
         <div class="product-gallery">
           <div class="product-main-image slider-wrapper">
             <button class="slider-arrow left" id="prevImage">‹</button>
-            <img id="mainProductImage" src="/assets/img/cleaning-machine/polarizer-cleaner.webp" alt="Polarizer Precision Cleaning Machine" loading="lazy" />
+            <img id="mainProductImage" fetchpriority="high" src="/assets/img/cleaning-machine/polarizer-cleaner.webp" alt="Polarizer Precision Cleaning Machine" loading="eager" />
             <button class="slider-arrow right" id="nextImage">›</button>
           </div>
 
@@ -43,15 +43,15 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
 
           <div class="product-highlights">
             <div class="highlight-item">
-              <h4>Optical Material Ready</h4>
+              <strong class="highlight-label">Optical Material Ready</strong>
               <p>Suitable for sensitive polarizer and display-related materials.</p>
             </div>
             <div class="highlight-item">
-              <h4>High Cleanliness</h4>
+              <strong class="highlight-label">High Cleanliness</strong>
               <p>Helps improve surface quality before downstream processes.</p>
             </div>
             <div class="highlight-item">
-              <h4>Stable Operation</h4>
+              <strong class="highlight-label">Stable Operation</strong>
               <p>Industrial structure supports reliable long-term production.</p>
             </div>
           </div>
@@ -119,7 +119,11 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
           </table>
         </div>
         <div class="spec-custom-note">
-          <i class="fas fa-info-circle"></i>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="#b45309" style="flex: none; margin-top: 3px">
+            <circle cx="8" cy="8" r="8" />
+            <circle cx="8" cy="4.5" r="1" fill="white" />
+            <path stroke="white" stroke-width="1.75" stroke-linecap="round" d="M8 7.5v4" />
+          </svg>
           <p>This machine is built to order. Cleaning width, dimensions, and integration parameters are configured based on your production line requirements. <a href="/contact?type=selection&amp;product=Polarizer%20Cleaning%20Machine#ct-form">Contact us</a> to discuss your application.</p>
         </div>
       </section>
@@ -194,18 +198,18 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
             </div>
           </div>
           <div class="related-slider-track">
-            <a href="/products/cleaning-machine/polarizer-cleaner" class="related-slide-card" data-key="polarizer-cleaner"><img src="/assets/img/cleaning-machine/polarizer-cleaner.webp" alt="Polarizer Precision Cleaning Machine" loading="lazy" /><h4>Polarizer Precision Cleaning Machine</h4></a>
-            <a href="/products/cleaning-machine/fpc-4-axis-cleaner" class="related-slide-card" data-key="fpc-4-axis-cleaner"><picture><source srcset="/assets/img/cleaning-machine/fpc-4-axis-cleaner.webp" type="image/webp" /><img src="/assets/img/cleaning-machine/fpc-4-axis-cleaner.jpg" alt="FPC 4-Axis High Precision Cleaning Machine" loading="lazy" /></picture><h4>FPC 4-Axis High Precision Cleaning Machine</h4></a>
-            <a href="/products/cleaning-machine/fpc-8-axis-cleaner" class="related-slide-card" data-key="fpc-8-axis-cleaner"><img src="/assets/img/cleaning-machine/fpc-8-axis-cleaner.jpg" alt="FPC 8-Axis Advanced Cleaning Machine" loading="lazy" /><h4>FPC 8-Axis Advanced Cleaning Machine</h4></a>
-            <a href="/products/cleaning-machine/optical-film-cleaner" class="related-slide-card" data-key="optical-film-cleaner"><picture><source srcset="/assets/img/cleaning-machine/optical.webp" type="image/webp" /><img src="/assets/img/cleaning-machine/optical.jpg" alt="Large Size Optical Film Cleaning Machine" loading="lazy" /></picture><h4>Large Size Optical Film Cleaning Machine</h4></a>
-            <a href="/products/cleaning-machine/lcm-cleaner" class="related-slide-card" data-key="lcm-cleaner"><img src="/assets/img/cleaning-machine/lcm-cleaner.jpg" alt="LCM Module Industrial Cleaning Machine" loading="lazy" /><h4>LCM Module Industrial Cleaning Machine</h4></a>
-            <a href="/products/cleaning-machine/pcb-cleaner" class="related-slide-card" data-key="pcb-cleaner"><img src="/assets/img/cleaning-machine/pcb-cleaner.jpg" alt="PCB Surface Cleaning Machine" loading="lazy" /><h4>PCB Surface Cleaning Machine</h4></a>
-            <a href="/products/cleaning-machine/pcb-vertical-cleaner" class="related-slide-card" data-key="pcb-vertical-cleaner"><img src="/assets/img/cleaning-machine/stick-pcb-vertical-cleaning-machine.jpg" alt="PCB Vertical Cleaning System" loading="lazy" /><h4>PCB Vertical Cleaning System</h4></a>
-            <a href="/products/cleaning-machine/roll-chip-cleaner" class="related-slide-card" data-key="roll-chip-cleaner"><img src="/assets/img/cleaning-machine/roll-chip-cleaner.jpg" alt="Roll Chip Universal Cleaning Machine" loading="lazy" /><h4>Roll Chip Universal Cleaning Machine</h4></a>
-            <a href="/products/cleaning-machine/smt-cleaner" class="related-slide-card" data-key="smt-cleaner"><picture><source srcset="/assets/img/cleaning-machine/smt-cleaner.webp" type="image/webp" /><img src="/assets/img/cleaning-machine/smt-cleaner.jpg" alt="SMT Inline Cleaning Machine (SMT600 Series)" loading="lazy" /></picture><h4>SMT Inline Cleaning Machine (SMT600 Series)</h4></a>
-            <a href="/products/cleaning-machine/backlight-cleaner" class="related-slide-card" data-key="backlight-cleaner"><img src="/assets/img/cleaning-machine/backlight-cleaner.jpg" alt="Backlight Panel Cleaning Machine" loading="lazy" /><h4>Backlight Panel Cleaning Machine</h4></a>
-            <a href="/products/cleaning-machine/ccl-cleaner" class="related-slide-card" data-key="ccl-cleaner"><img src="/assets/img/cleaning-machine/ccl-cleaner.jpg" alt="CCL Cleaning Machine ST DT1340" loading="lazy" /><h4>CCL Cleaning Machine ST DT1340</h4></a>
-            <a href="/products/cleaning-machine/inspection-cleaner" class="related-slide-card" data-key="inspection-cleaner"><img src="/assets/img/cleaning-machine/inspection-cleaner.jpg" alt="Inspection Stage Cleaning Machine" loading="lazy" /><h4>Inspection Stage Cleaning Machine</h4></a>
+            <a href="/products/cleaning-machine/polarizer-cleaner" class="related-slide-card" data-key="polarizer-cleaner"><img src="/assets/img/cleaning-machine/polarizer-cleaner.webp" alt="Polarizer Precision Cleaning Machine" loading="lazy" /><h3>Polarizer Precision Cleaning Machine</h3></a>
+            <a href="/products/cleaning-machine/fpc-4-axis-cleaner" class="related-slide-card" data-key="fpc-4-axis-cleaner"><picture><source srcset="/assets/img/cleaning-machine/fpc-4-axis-cleaner.webp" type="image/webp" /><img src="/assets/img/cleaning-machine/fpc-4-axis-cleaner.jpg" alt="FPC 4-Axis High Precision Cleaning Machine" loading="lazy" /></picture><h3>FPC 4-Axis High Precision Cleaning Machine</h3></a>
+            <a href="/products/cleaning-machine/fpc-8-axis-cleaner" class="related-slide-card" data-key="fpc-8-axis-cleaner"><img src="/assets/img/cleaning-machine/fpc-8-axis-cleaner.jpg" alt="FPC 8-Axis Advanced Cleaning Machine" loading="lazy" /><h3>FPC 8-Axis Advanced Cleaning Machine</h3></a>
+            <a href="/products/cleaning-machine/optical-film-cleaner" class="related-slide-card" data-key="optical-film-cleaner"><picture><source srcset="/assets/img/cleaning-machine/optical.webp" type="image/webp" /><img src="/assets/img/cleaning-machine/optical.jpg" alt="Large Size Optical Film Cleaning Machine" loading="lazy" /></picture><h3>Large Size Optical Film Cleaning Machine</h3></a>
+            <a href="/products/cleaning-machine/lcm-cleaner" class="related-slide-card" data-key="lcm-cleaner"><img src="/assets/img/cleaning-machine/lcm-cleaner.jpg" alt="LCM Module Industrial Cleaning Machine" loading="lazy" /><h3>LCM Module Industrial Cleaning Machine</h3></a>
+            <a href="/products/cleaning-machine/pcb-cleaner" class="related-slide-card" data-key="pcb-cleaner"><img src="/assets/img/cleaning-machine/pcb-cleaner.jpg" alt="PCB Surface Cleaning Machine" loading="lazy" /><h3>PCB Surface Cleaning Machine</h3></a>
+            <a href="/products/cleaning-machine/pcb-vertical-cleaner" class="related-slide-card" data-key="pcb-vertical-cleaner"><img src="/assets/img/cleaning-machine/stick-pcb-vertical-cleaning-machine.jpg" alt="PCB Vertical Cleaning System" loading="lazy" /><h3>PCB Vertical Cleaning System</h3></a>
+            <a href="/products/cleaning-machine/roll-chip-cleaner" class="related-slide-card" data-key="roll-chip-cleaner"><img src="/assets/img/cleaning-machine/roll-chip-cleaner.jpg" alt="Roll Chip Universal Cleaning Machine" loading="lazy" /><h3>Roll Chip Universal Cleaning Machine</h3></a>
+            <a href="/products/cleaning-machine/smt-cleaner" class="related-slide-card" data-key="smt-cleaner"><picture><source srcset="/assets/img/cleaning-machine/smt-cleaner.webp" type="image/webp" /><img src="/assets/img/cleaning-machine/smt-cleaner.jpg" alt="SMT Inline Cleaning Machine (SMT600 Series)" loading="lazy" /></picture><h3>SMT Inline Cleaning Machine (SMT600 Series)</h3></a>
+            <a href="/products/cleaning-machine/backlight-cleaner" class="related-slide-card" data-key="backlight-cleaner"><img src="/assets/img/cleaning-machine/backlight-cleaner.jpg" alt="Backlight Panel Cleaning Machine" loading="lazy" /><h3>Backlight Panel Cleaning Machine</h3></a>
+            <a href="/products/cleaning-machine/ccl-cleaner" class="related-slide-card" data-key="ccl-cleaner"><img src="/assets/img/cleaning-machine/ccl-cleaner.jpg" alt="CCL Cleaning Machine ST DT1340" loading="lazy" /><h3>CCL Cleaning Machine ST DT1340</h3></a>
+            <a href="/products/cleaning-machine/inspection-cleaner" class="related-slide-card" data-key="inspection-cleaner"><img src="/assets/img/cleaning-machine/inspection-cleaner.jpg" alt="Inspection Stage Cleaning Machine" loading="lazy" /><h3>Inspection Stage Cleaning Machine</h3></a>
           </div>
         </div>
       </section>

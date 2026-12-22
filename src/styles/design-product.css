@@ -223,7 +223,7 @@ body[data-design="product"] :is(.key-specs > div, .highlight-item) {
   border-bottom: 1px solid var(--pd-line);
   box-shadow: none;
 }
-body[data-design="product"] :is(.key-specs dt, .highlight-item h4) {
+body[data-design="product"] :is(.key-specs dt, .highlight-label) {
   margin: 0;
   font-size: 14px;
   font-weight: 600;
@@ -274,13 +274,13 @@ body[data-design="product"] .product-detail-page .detail-block :is(p,li) {
   line-height: 1.66 !important;
 }
 body[data-design="product"] .detail-block > .pd-lede { margin: 0 0 20px; max-width: 86ch; }
-body[data-design="product"] .product-main :is(p,li,td,h3) a:not([class]) {
+body[data-design="product"] .product-main :is(p,li,td,h3,figcaption) a:not([class]) {
   color: var(--pd-blue);
   text-decoration: underline;
   text-underline-offset: .17em;
   text-decoration-thickness: 1px;
 }
-body[data-design="product"] .product-main :is(p,li,td,h3) a:not([class]):hover { color: var(--pd-ink); }
+body[data-design="product"] .product-main :is(p,li,td,h3,figcaption) a:not([class]):hover { color: var(--pd-ink); }
 body[data-design="product"] .product-detail-page .pd-figure img {
   max-height: 530px;
   max-width: 100%;
@@ -400,7 +400,11 @@ body[data-design="product"] .product-main :is(.related-slide-card,.related-item)
   height: 150px;
   object-fit: contain;
 }
-body[data-design="product"] .product-main :is(.related-slide-card h4,.related-name) {
+body[data-design="product"] .product-main .related-slider-track a > h3 {
+  margin: 0;
+  line-height: 1.4;
+}
+body[data-design="product"] .product-main :is(.related-slide-card h3,.related-name) {
   display: flex;
   gap: 12px;
   justify-content: space-between;
@@ -408,7 +412,7 @@ body[data-design="product"] .product-main :is(.related-slide-card h4,.related-na
   font-size: 16px;
   font-weight: 600;
 }
-body[data-design="product"] .product-main :is(.related-slide-card h4,.related-name)::after { content: "→"; }
+body[data-design="product"] .product-main :is(.related-slide-card h3,.related-name)::after { content: "→"; }
 
 @media (min-width: 961px) {
   body[data-design="product"] .detail-block:has(> h2):not(:has(.pd-fix,.scenario-list,.advantage-grid,.related-grid,.fix-list,.planner)) {
