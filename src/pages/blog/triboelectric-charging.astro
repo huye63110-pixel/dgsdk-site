@@ -3,8 +3,8 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/triboelectric-charging';
-const title = 'Tracing Triboelectric Charging in Pick-and-Place';
-const seoTitle = 'Triboelectric Charging in Pick-and-Place';
+const title = 'Pick-and-Place Triboelectric Charging and ESD Ionizer Timing';
+const seoTitle = 'Triboelectric Charging and ESD Ionizer Timing';
 const description = 'A part sticks during pick-and-place. Check the tray and the pickup pad separately to find when charge builds up and where ionized air can reach the part.';
 ---
 
@@ -21,9 +21,9 @@ const description = 'A part sticks during pick-and-place. Check the tray and the
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
     image: base + '/assets/img/guides/how-to-prevent-static.jpg',
-    author: { '@type': 'Organization', name: 'Shidike', url: base },
+    author: { '@type': 'Organization', name: 'Shidike', url: base + '/about' },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-12-21', dateModified: '2026-12-21', mainEntityOfPage: url
+    datePublished: '2026-12-21', dateModified: '2026-12-23', mainEntityOfPage: url
   })} />
 
   <article class="post">
@@ -32,8 +32,8 @@ const description = 'A part sticks during pick-and-place. Check the tray and the
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Triboelectric Charging</div>
         <div class="post-tags"><span class="blog-tag">Assembly</span><span class="blog-tag">Contact Charging</span><span class="blog-tag">Static Control</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">A pickup pad can lift a plastic part straight up and still generate static electricity. Triboelectric charging occurs when two surfaces exchange charge as they touch and separate. In pick-and-place equipment, the part separates from its tray first and from the pickup pad later. Each contact deserves a separate test.</p>
-        <div class="post-info"><span>December 21, 2026</span><span>Shidike Technical Team</span><span>6 min read</span></div>
+        <p class="post-lead">A plastic cover rises with the pickup pad after the vacuum release signal. Will an ESD ionizer help? Trace the two moments of separation first. Triboelectric charging can occur when the cover leaves its tray and again when the pickup pad releases it.</p>
+        <div class="post-info"><span>December 21, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>6 min read</span></div>
       </div>
     </header>
     <div class="container post-col post-body">
@@ -45,13 +45,13 @@ const description = 'A part sticks during pick-and-place. Check the tray and the
       <section class="py-0" id="touch-and-release">
         <h2>How can a simple touch leave a triboelectric charge?</h2>
         <p>Contact electrification begins with charge transfer between two surfaces. Once the materials separate, they can retain opposite electrical charges. On insulating plastic, the charge can persist close to the original contact area.</p>
-        <p>Consider a plastic cover with four raised feet. Each foot makes a small contact with the tray. A soft pickup pad presses a wider ring against the top. The underside has four separate contact patches, while the upper face has a single annular one.</p>
+        <p>Consider a molded cover with four raised feet. Each foot contacts a small area of the tray liner, while a compliant pickup pad forms a wider ring against the upper surface. These contact patterns occupy different faces and separate at different points in the cycle.</p>
         <p>In a <a href="https://www.nature.com/articles/s41598-018-20413-1" target="_blank" rel="noopener noreferrer">laboratory study of polymer and metal surfaces</a>, researchers repeatedly tapped the surfaces together. They recorded distinct electrical signals when the surfaces met and when they separated. A straight lift is worth investigating even when you see no scuff marks.</p>
         <p>In an electron transfer model, differences in the materials’ electron affinities can help explain which surface gains electrons. The surface that gains them takes on a negative charge. The other becomes positive.</p>
-        <p>That model has limits. A field reading on a polymer part cannot establish which charge carriers moved during contact. For a production trial, start with the surfaces you can identify and change independently.</p>
+        <p>A field measurement on an insulating part cannot identify which charge carriers moved during contact. For a production trial, identify the interfaces you can change independently.</p>
       </section>
       <section class="py-0" id="pairs">
-        <h2>Which two contacts should you trace first?</h2>
+        <h2>Which contact creates the static charge?</h2>
         <p>First, look at what the feet touch in each tray pocket. Then check which part of the pad meets the cover. The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/" target="_blank" rel="noopener noreferrer">EOS/ESD Association explains contact charging</a> between similar and dissimilar materials. Even when two trays carry the same resin label, record which surface actually meets the part.</p>
         <picture class="post-figure">
           <source media="(max-width: 600px)" srcset="/assets/img/blog/pickup-contact-pair-mobile.webp" type="image/webp" width="800" height="1550" />
@@ -60,21 +60,21 @@ const description = 'A part sticks during pick-and-place. Check the tray and the
           <img src="/assets/img/blog/pickup-contact-pair.jpg" alt="A pickup pad contacts the top of a part, lifts it off a tray and releases it onto a support. Dashed lines identify the two separations." width="1440" height="860" loading="lazy" decoding="async" />
         </picture>
         <p><em>The underside separates from the tray first. At the destination, the pad separates from the upper face. The receiving support adds another contact.</em></p>
-        <p>If the tray has a liner, write down the liner lot. If the pad has a coating, record its condition. A new liner and a fresh pad can arrive on the same shift. The maintenance log may give you the time of each change.</p>
-        <p>Consider a machine with two pickup heads. Head A picks from the left row of pockets and head B takes the right. If every failed release involves the left row, the record implicates both head A and the left pockets.</p>
-        <p>Where the process allows, run fresh covers from both rows through each head. Log the pocket, head and release result for every attempt.</p>
-        <p>If failures follow head A across both rows, inspect the pickup head. If failures stay on the left with either head, inspect the tray and its position.</p>
-        <p>Keep the exact pocket numbers. If just one pocket accounts for most of the trouble, inspect that spot for a fold in the liner or a mark under one foot.</p>
-        <p>At the far end of the move, note where the support touches the cover. Check the part there if you can. Each time you lift it for a closer look, two more surfaces pull apart.</p>
+        <p>Record the liner lot, pad coating and maintenance history. When a new liner and a replacement pad enter production on the same shift, the timing of the change matters.</p>
+        <p>Suppose head A handles the left row of tray pockets and head B handles the right. A release fault confined to the left row implicates both the pickup head and the tray position.</p>
+        <p>Where production procedures allow, run fresh covers from both rows through each head. Record the pocket number, pickup head and release result for each transfer.</p>
+        <p>If the fault follows head A across both rows, inspect the head. If it stays with one row regardless of the head, inspect the tray and its position.</p>
+        <p>A cluster of failures in a single pocket warrants a closer look at liner folds or marks beneath the contact points.</p>
+        <p>At the destination, document the contact with the receiving fixture before anyone handles the cover. Lifting it for inspection introduces another separation event.</p>
       </section>
       <section class="py-0" id="comparison">
         <h2>How do you isolate the tray from the pickup pad?</h2>
-        <p>Start with the normal transfer. Compare it with two separate trials, one changing only the tray surface and one changing only the pad surface. Use approved substitutes and keep the receiving support the same.</p>
+        <p>Compare the normal transfer with two controlled trials. Substitute only the tray liner in the first trial and only the pickup pad in the second. Use approved materials and keep the receiving fixture unchanged.</p>
         <h3>Define a repeatable result</h3>
-        <p>Decide when a cover counts as stuck. For example, watch the pad as it starts its return stroke. Does the cover rise with it? Use the same point in the cycle for every attempt. Record late drops even if the cover ends up in the right place.</p>
-        <p>For parts that release, wait a fixed time and measure the field over the same face. Record the sign and the units. If the part never reaches the meter, leave the reading blank. Entering zero would bias the comparison.</p>
-        <p>Imagine two runs of 50 transfers each, with no late drops. The first pad releases 49 parts and the second releases 40. Only the parts that land reach the meter, so you have 49 readings for the first pad and 40 for the second.</p>
-        <p>The second pad may give lower field readings. In this example the failure rate still rose from <strong>1 in 50 to 10 in 50</strong>. The missing readings could belong to the parts that carried the most charge. Keep the release counts next to the field data.</p>
+        <p>Define a failed release at a specific point in the machine cycle. For example, count a cover that rises with the pad as the return stroke begins. Record delayed drops separately, even if the part eventually lands in position.</p>
+        <p>For released parts, measure the field over the same face after a fixed delay. Record the polarity and units. Leave the measurement blank when a part never reaches the instrument.</p>
+        <p>Consider two runs of 50 transfers with no delayed drops. The first pad releases 49 covers and the second releases 40. A downstream instrument therefore samples 49 covers in the first run and only 40 in the second.</p>
+        <p>Lower readings in the second run can conceal a release failure rate that increased from <strong>1 in 50 to 10 in 50</strong>. The missing measurements may correspond to the most highly charged covers. Report attempted transfers, failed releases and valid measurements together.</p>
         <p>Keep the meter distance, angle and surroundings fixed. A <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-4-training-and-auditing/" target="_blank" rel="noopener noreferrer">field meter</a> gives a reading for the area it sees. A reading over the top face cannot isolate the charge on a single foot underneath.</p>
         <h3>Change one surface at a time</h3>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Proposed comparison of two contact surfaces in a transfer cycle">
@@ -88,20 +88,24 @@ const description = 'A part sticks during pick-and-place. Check the tray and the
             </tbody>
           </table>
         </div>
-        <p>Use fresh parts from one lot. Keep the contact time, force, lift speed and room conditions as steady as you can. Leave the required static controls on. When you test the second pad, put the original liner back first.</p>
-        <p>The last row helps flag possible drift during the trial. Suppose the same setup fails once in 50 attempts at the start and nine times in 50 at the end. The pad may have collected debris during the run.</p>
-        <p>A liner tested late in the sequence could appear to cause more failures simply because of that drift. Check the pad and incoming parts, then repeat the trials in a different order.</p>
+        <p>Use fresh parts from a single production lot. Hold contact time, pickup force, lift speed and environmental conditions constant. Maintain all required static controls. Restore the original liner before comparing pickup pads.</p>
+        <p>Repeating the baseline reveals changes during the trial. If failures rise from one in 50 attempts to nine in 50 with the same configuration, inspect the pad for contamination.</p>
+        <p>A late liner substitution could coincide with that drift. Repeat the comparison in a different order after checking the pad and the incoming parts.</p>
       </section>
       <section class="py-0" id="release">
         <h2>Does a better release prove that static caused the sticking?</h2>
-        <p>No. A new pad can change the grip, seal and area of contact. A cover that rides up on the pad could still be under suction. On a vacuum head, compare the release command with the point when the vacuum actually drops.</p>
-        <p>If fewer parts stick but the field looks much the same, check the pad for tack and review the timing. If the field falls but the parts still stick, you still have a release problem.</p>
-        <p>When both measures improve, check the result again at the speeds and room conditions you expect on the line. A <a href="/blog/triboelectric-series-plastic-film">triboelectric series</a> can suggest which pairs to try. It cannot account for wear on the pad or a change in the finish of the cover.</p>
+        <p>No. Changing the pickup pad can alter adhesion, seal geometry and the contact area. Compare the vacuum release command with the measured pressure response. Residual suction can retain the cover even after the controller commands release.</p>
+        <p>Airflow can displace a lightweight cover without a significant change in the field reading. Record the release position and the electrical measurement separately. To evaluate an ESD ionizer, <a href="/guides/what-is-an-ionizing-air-blower#timing">time the exposed part of the cycle</a>.</p>
+        <h3>What should the ESD program verify?</h3>
+        <p>For <a href="/guides/esd-control-products">ESD control for electronics assembly</a>, distinguish a handling improvement from protection against electrostatic discharge (ESD). A clean release does not establish that the work area meets the requirements for ESD-sensitive components.</p>
+        <p><a href="https://www.esda.org/esd-overview/esd-fundamentals/part-2-principles-of-esd-control/" target="_blank" rel="noopener noreferrer">Air ionization</a> supplies positive and negative ions to neutralize charge on exposed insulating surfaces. Maintain the grounding controls specified for personnel and equipment. Verify ionizer balance and discharge time under the conditions in your ESD program.</p>
+        <p>If the release improves while the field remains unchanged, check pad adhesion and vacuum timing. If the field decreases but failures persist, investigate the mechanical release.</p>
+        <p>Confirm any improvement at the expected production speed and humidity. A <a href="/blog/triboelectric-series-plastic-film">triboelectric series</a> can help select material pairs for comparison, but cannot account for pad wear or surface treatments.</p>
       </section>
       <div class="post-cta">
         <h2>Where could ionized air reach the part?</h2>
-        <p>As the cover clears the tray, the four feet become accessible to ionized air. The pad still shields the ring on the upper face. Mark the duration of exposure for each face on a sketch of the transfer cycle.</p>
-        <p>Air directed at the ring after release may help limit dust pickup downstream. At that point, it arrives too late to correct a failed release.</p>
+        <p>The underside becomes accessible when the feet clear the tray. The pickup pad continues to shield the upper contact ring until release. Mark both exposure intervals on the machine timing diagram.</p>
+        <p>Suppose the cover clears the tray at 80 ms and reaches the receiving fixture at 230 ms. The underside has at most <strong>150 ms</strong> of exposure during transfer. Ionized air reaching the upper ring only after separation may limit subsequent dust attraction, but it arrives too late to correct a failed release.</p>
         <p><a class="send-cta" href="/products/static-eliminator/ionizing-air-blowers#installation">Check blower access &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Ionizing%20Air%20Blowers#ct-form">Review a transfer sequence &rarr;</a></p>
       </div>
     </div>

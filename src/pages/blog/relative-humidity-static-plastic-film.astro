@@ -3,8 +3,8 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/relative-humidity-static-plastic-film';
-const title = 'How Does Humidity Affect Static on Plastic Film?';
-const seoTitle = 'Humidity and Static on Film: Read RH with Temperature';
+const title = 'Humidity and Static Charge on Plastic Film at Unwind';
+const seoTitle = 'Humidity and Static Charge on Plastic Film at Unwind';
 const description = 'Read relative humidity with air temperature when investigating static on plastic film. Separate ambient observations, equipment limits and process acceptance.';
 const faqItems = [
   {
@@ -13,7 +13,7 @@ const faqItems = [
   },
   {
     q: 'What else should I record with RH?',
-    a: 'Air temperature, measured at the same time and location.'
+    a: 'Air temperature, measured at the same point and time as the RH reading.'
   },
   {
     q: 'Does higher humidity prove static control is adequate?',
@@ -39,9 +39,9 @@ const faqItems = [
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
     image: base + '/assets/img/blog/humidity-static-context-v1.jpg',
-    author: { '@type': 'Organization', name: 'Shidike', url: base },
+    author: { '@type': 'Organization', name: 'Shidike', url: base + '/about' },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-10-18', dateModified: '2026-12-17', mainEntityOfPage: url
+    datePublished: '2026-10-18', dateModified: '2026-12-23', mainEntityOfPage: url
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -55,8 +55,8 @@ const faqItems = [
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Humidity and Static on Film</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Film Processing</span><span class="blog-tag">Environmental Context</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">Film clings at the unwind on the night shift. The room display still reads 50% relative humidity. A warmer, drier pocket may exist near the machine. Check humidity and static electricity together at the point where the layers separate.</p>
-        <div class="post-info"><span>October 18, 2026</span><span>Updated December 17, 2026</span><span>Shidike Technical Team</span><span>4 min read</span></div>
+        <p class="post-lead">At the unwind, film clings to the next layer during the night shift. The room display still reads 50% relative humidity (RH). Before changing the setpoint, compare humidity and static electricity at the point where the film separates. Record the local temperature as well as the reading on the wall.</p>
+        <div class="post-info"><span>October 18, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>6 min read</span></div>
       </div>
     </header>
 
@@ -65,17 +65,20 @@ const faqItems = [
         <h2>How does humidity affect static electricity on plastic film?</h2>
         <p>Separating layers can leave a static charge on each face. On some surfaces, moisture helps that charge leak away. How much depends on the exposed material.</p>
         <p>In a <a href="https://ieeexplore.ieee.org/document/9677354/" target="_blank" rel="noopener noreferrer">study of polymer plates rubbed against aluminum</a>, researchers compared 20%, 40% and 80% RH at 25 °C. PVC held less charge at high humidity. Polypropylene retained charge more readily across those conditions. Test the release coating on your own web.</p>
-        <p><a href="https://forecast.weather.gov/glossary.php?word=HUMIDITY" target="_blank" rel="noopener noreferrer">NOAA's National Weather Service</a> explains that RH depends on both atmospheric moisture and temperature. A matching percentage at different temperatures does not establish matching moisture content. Record RH and air temperature together, with a timestamp and sensor location.</p>
+        <p><a href="https://forecast.weather.gov/glossary.php?word=HUMIDITY" target="_blank" rel="noopener noreferrer">NOAA's National Weather Service</a> explains that RH depends on both atmospheric moisture and temperature. A matching percentage at different temperatures does not establish matching moisture content. Record RH and air temperature together, with the time and sensor position.</p>
         <p>A useful first check is to compare local and room sensors at the same time. <a href="https://www.keyence.com/products/static/resources/static-control-resources/how-humidity-affects-static-electricity-and-what-you-can-do-about-it.jsp" target="_blank" rel="noopener noreferrer">KEYENCE’s humidity guide</a> discusses local drying near heated machinery. Pair the local reading with the film face, roll ID, speed and static reading after unwind.</p>
       </section>
 
       <section id="research-context">
-        <h2>Where should you measure humidity on an unwind?</h2>
+        <h2>Where should the humidity sensor go?</h2>
         <figure class="process-photo">
           <img src="/assets/img/blog/static-refresh/rh-at-unwind.svg" alt="An air sensor records relative humidity and temperature near the unwind. A separate sensor monitors the released film." width="760" height="400" loading="lazy" decoding="async" />
           <figcaption>Record air conditions and the electrical reading at the same time. Keep the probe gap and distance from the release point consistent as the roll shrinks.</figcaption>
         </figure>
-        <p>Use a fixed, documented point close to the exposed span, away from a direct air jet unless the jet itself is under investigation. Photograph the sensor locations on the line layout. A reading from the far wall can remain useful as a room reference.</p>
+        <p>Mark a fixed point near the exposed span. Keep the sensor out of a direct air jet unless you are testing that jet. Mark each sensor position on a photo of the line. A reading from the far wall can remain useful as a room reference.</p>
+        <h3>Do both sensors agree in the same air?</h3>
+        <p>In industrial settings, the wall display and the portable sensor often have different response times. When the site procedure permits, compare the two in the same air before interpreting a difference across the room. Allow each instrument to stabilize according to its instructions.</p>
+        <p>Suppose the portable unit reads 46% RH beside a wall sensor showing 50%. At the unwind it reads 44% while the wall display stays at 50%. The portable unit registered a change of two percentage points between positions. The six-point difference between the displays includes a discrepancy you already observed side by side. Check calibration and repeat the comparison.</p>
         <h3>Check the units on a published humidity curve</h3>
         <p><a href="https://arxiv.org/pdf/2206.04345" target="_blank" rel="noopener noreferrer">Xu and Grosshans' 2022 author manuscript</a> describes PMMA particles moving through a duct. Their charge-to-mass ratio rose and then fell as <strong>absolute humidity</strong> increased. The curve cannot predict a moving film’s response to relative humidity.</p>
       </section>
@@ -90,7 +93,8 @@ const faqItems = [
         </picture>
         <p><em>Pair the air readings with the roll and the instrument setup before comparing two shifts.</em></p>
         <p><a class="process-download" href="/assets/img/blog/static-refresh/film-humidity-log.csv" download><strong>Download the two-shift comparison sheet (CSV)</strong></a></p>
-        <p>Enter machine and room observations in the same row. Record inspected length alongside the interruption count to compare shifts with different output.</p>
+        <p>Enter the machine and room observations in the same row. To compare unequal production runs, divide the number of feed interruptions by the inspected length in metres, then multiply by 1,000.</p>
+        <p>Suppose the day shift records four interruptions over 4,000 m. The night shift records three over 1,500 m. The night shift had fewer stops, but its rate was <strong>two interruptions per 1,000 m</strong>, twice the daytime rate. Compare more runs before attributing the difference to humidity.</p>
         <p>Before comparing shift logs, look for these three common differences.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Illustrative comparisons of humidity, material context and electrical observations">
           <table>
@@ -116,7 +120,7 @@ const faqItems = [
         </ul>
         <figure class="process-photo">
           <img src="/assets/home/roll-to-roll-line.webp" alt="A web handling line with exposed film spans on either side of an enclosed process station." width="960" height="540" loading="lazy" decoding="async" />
-          <figcaption>Two locations on one line can experience different air conditions. Give each sensor a location ID and keep the corresponding web station on the same record.</figcaption>
+          <figcaption>Air conditions can vary along one line. Give each sensor an ID and record the nearest web station.</figcaption>
         </figure>
         <p>For example, Shidike lists 0–45 °C and no condensation for the <a href="/products/static-eliminator/st-g-series">ST-G ionizing bar</a>. These conditions concern equipment operation. For a web that clings after unwind, judge a trial by the film reading and feed interruptions at normal production speed.</p>
       </section>
@@ -124,6 +128,7 @@ const faqItems = [
       <section id="humidity-control-guidance">
         <h2>Is 50% RH enough to control static?</h2>
         <p>A 50% room reading alone cannot establish control at the unwind. The <a href="https://www.esda.org/assets/Documents/e280ccf3ff/Humidity-FAQ-final.pdf" target="_blank" rel="noopener noreferrer">EOS/ESD Association's Humidity FAQ</a> explains why the ANSI/ESD S20.20 framework it discusses can work without humidity control.</p>
+        <p>If one shift reports more cling at the same room humidity, compare the roll IDs, time since unwrapping, speed and liner release point. <a href="/guides/how-to-prevent-static#film-checks">Repeat the film check</a> at the same span. A change that appears only after a guide calls for a <a href="/blog/static-returns-after-ionization#three-point-map">position-by-position check</a> before changing room conditions.</p>
         <h3>How can you verify low humidity static protection?</h3>
         <p>Pick a dry shift within the approved operating range. Keep all required controls active. Log the humidity level at the machine, the temperature and the roll diameter. Match those observations to a run with the same film and speed on a more humid shift.</p>
         <p>Compare the field reading just after separation with the number of feed interruptions per 1,000 metres. If the reading falls and the film still sticks, ask the film supplier to check blocking between layers. A room humidity target alone cannot decide which roll to release.</p>
@@ -136,7 +141,7 @@ const faqItems = [
       <div class="post-cta">
         <h2>Compare two shifts on the same line</h2>
         <p>Share the completed shift sheet and mark where layers start sticking. Include the acceptable humidity range for the coating and any limit on added airflow.</p>
-        <p><a class="send-cta" href="/products/static-eliminator/st-g-series">Explore ST-G ionizing bars &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Film%20Humidity%20and%20Static%20Review">Discuss your film-line observations &rarr;</a></p>
+        <p><a class="send-cta" href="/products/static-eliminator/st-g-series">Explore ST-G ionizing bars &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Film%20Humidity%20and%20Static%20Review#ct-form">Discuss your film-line observations &rarr;</a></p>
       </div>
     </div>
   </article>

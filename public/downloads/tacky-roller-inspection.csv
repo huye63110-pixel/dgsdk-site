@@ -1,0 +1,26 @@
+Record,Starting configuration,After the documented change,Operator notes
+"Material grade, lot, face and coating or liner state",,,
+Cleaning roller and collection-roll identifiers,,,
+"Collector batch, installation and current surface condition",,,
+"Run ID, speed and recorded machine settings",,,
+"Inspection point, method, area and lighting or magnification",,,
+Incoming material observation,,,
+Immediate cleaner-exit particle observation,,,
+Point-of-use particle observation,,,
+"Surface marks, residue and handling observations",,,
+Approved change and other conditions that differed,,,
+"Criterion, result, uncertainty and next check",,,
+"Lane ID, face, direction of travel and zero reference",,,Use one retained sample and one longitudinal reference for a set of marks.
+First mark (mm),,,Find the same feature on each successive mark.
+Second mark (mm),,,Record the distance from sample zero.
+Third mark (mm),,,Note a faint mark separately. Leave an uncertain position blank.
+Fourth mark (mm),,,Use the same reference.
+Fifth mark (mm),,,Add more rows if required.
+Observed gap lengths (mm),,,Subtract each position from the next and check for irregular gaps.
+Count of matching marks,,,Include the first mark. Confirm that the marks are consecutive.
+Average spacing (mm),,,"With at least two marks, divide last minus first position by the number of marks minus one."
+Candidate roll diameter and drawing ID,,,Do not measure inside a moving machine. Use the current drawing.
+Expected pitch (mm),,,"For one mark per revolution with no slip, multiply diameter in mm by pi."
+Band and sheet-edge positions (mm),,,Use one frame reference. Mark image IDs and lateral movement.
+Counter at refresh and removal (m),,,Check units and note any counter reset.
+Possible competing source,,,Several rolls may share one diameter. Compare inlet and exit images.

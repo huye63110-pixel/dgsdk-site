@@ -19,7 +19,7 @@ export const posts = [
   {
     slug: 'triboelectric-charging',
     category: 'Static Control',
-    title: 'Tracing Triboelectric Charging in Pick-and-Place',
+    title: 'Pick-and-Place Triboelectric Charging and ESD Ionizer Timing',
     excerpt: 'A plastic part sticks to the pickup pad. Swap tray rows and pickup heads to trace the fault, then check whether ionized air can reach the part before release.',
     date: 'December 21, 2026',
     datePublished: '2026-12-21',
@@ -41,13 +41,13 @@ export const posts = [
   {
     slug: 'how-to-measure-static-electricity',
     category: 'Static Control',
-    title: 'How to Measure Static Electricity Across a Film Web',
+    title: 'How to Use a Static Field Meter on Moving Film',
     excerpt: 'Is the field stronger at one edge, or did it rise while you measured? Mark three points across the film and repeat the readings in reverse order.',
     date: 'December 20, 2026',
     datePublished: '2026-12-20',
     tags: ['Field Measurement', 'Static Control', 'Film Converting'],
     image: '/assets/img/applications/roll-to-roll-line',
-    readTime: '5 min read',
+    readTime: '7 min read',
   },
   {
     slug: 'fisheye-paint-defect',
@@ -69,7 +69,7 @@ export const posts = [
     datePublished: '2026-12-19',
     tags: ['Injection Molding', 'Static Control', 'Ionizing Blowers'],
     image: '/assets/img/blog/molded-plastic-inspection',
-    readTime: '6 min read',
+    readTime: '5 min read',
   },
   {
     slug: 'dark-field-illumination',
@@ -102,7 +102,7 @@ export const posts = [
     datePublished: '2026-12-14',
     tags: ['Surface Cleaning', 'Particle Inspection', 'Source Investigation'],
     image: '/assets/img/blog/line-scenes/particle-contamination-inspections-identity-source',
-    readTime: '4 min read',
+    readTime: '5 min read',
   },
   {
     slug: 'low-charging-vs-dissipative-materials',
@@ -135,7 +135,7 @@ export const posts = [
     datePublished: '2026-11-23',
     tags: ['Static Control', 'Ion Transport', 'Recombination'],
     image: '/assets/img/blog/line-scenes/ion-transport-recombination-static-eliminators',
-    readTime: '3 min read',
+    readTime: '7 min read',
   },
   {
     slug: 'filter-efficiency-vs-bypass-leakage',
@@ -157,7 +157,7 @@ export const posts = [
     datePublished: '2026-11-17',
     tags: ['Static Control', 'Charge Relaxation', 'Ionizer Measurements'],
     image: '/assets/img/blog/line-scenes/charge-relaxation-time-ionizer-decay',
-    readTime: '3 min read',
+    readTime: '5 min read',
   },
   {
     slug: 'dust-collector-airflow-operating-point',
@@ -289,7 +289,7 @@ export const posts = [
     datePublished: '2026-10-22',
     tags: ['Static Control', 'Maintenance Records', 'Verification'],
     image: '/assets/img/blog/line-scenes/ionizer-maintenance-records',
-    readTime: '4 min read',
+    readTime: '5 min read',
   },
   {
     slug: 'water-break-test-contact-angle-particle-cleanliness',
@@ -305,13 +305,13 @@ export const posts = [
   {
     slug: 'relative-humidity-static-plastic-film',
     category: 'Static Control',
-    title: 'How Does Humidity Affect Static on Plastic Film?',
+    title: 'Humidity and Static Charge on Plastic Film at Unwind',
     excerpt: 'Read relative humidity with air temperature, film and process context. Distinguish equipment operating limits from test conditions and process acceptance.',
     date: 'October 18, 2026',
     datePublished: '2026-10-18',
     tags: ['Static Control', 'Film Handling', 'Humidity'],
     image: '/assets/img/blog/humidity-static-context-v1',
-    readTime: '4 min read',
+    readTime: '6 min read',
   },
   {
     slug: 'surface-particle-inspection-report',
@@ -355,7 +355,7 @@ export const posts = [
     datePublished: '2026-10-05',
     tags: ['Static Control', 'Ionizing Bars', 'Application Planning'],
     image: '/assets/img/blog/line-scenes/ionizing-bar-retrofit-planning',
-    readTime: '7 min read',
+    readTime: '5 min read',
   },
   {
     slug: 'cleaning-roller-adhesive-roll-particle-transfer',
@@ -366,7 +366,7 @@ export const posts = [
     datePublished: '2026-10-04',
     tags: ['Surface Cleaning', 'Contact Cleaning', 'Troubleshooting'],
     image: '/assets/img/blog/line-scenes/cleaning-roller-adhesive-roll-particle-transfer',
-    readTime: '7 min read',
+    readTime: '8 min read',
   },
   {
     slug: 'static-returns-after-ionization',
@@ -399,18 +399,18 @@ export const posts = [
     datePublished: '2026-10-01',
     tags: ['Static Control', 'Ionizer Testing', 'Selection Guide'],
     image: '/assets/img/blog/line-scenes/comparing-ionizer-datasheets',
-    readTime: '8 min read',
+    readTime: '6 min read',
   },
   {
     slug: 'dry-pcb-cleaning-vs-flux-removal',
     category: 'Surface Cleaning',
-    title: 'Can Dry PCB Cleaning Remove Flux Residue?',
+    title: 'Can a Dry Inline PCB Cleaner Remove Flux Residue?',
     excerpt: 'A process-stage decision table for dry particles before paste printing, flux residues after assembly, and the separate checks each cleaning task needs.',
     date: 'September 30, 2026',
     datePublished: '2026-09-30',
     tags: ['PCB Cleaning', 'SMT', 'Process Selection'],
     image: '/assets/img/cleaning-machine/smt-cleaner',
-    readTime: '8 min read',
+    readTime: '7 min read',
   },
   {
     slug: 'st-g-ionizing-bar-guide',

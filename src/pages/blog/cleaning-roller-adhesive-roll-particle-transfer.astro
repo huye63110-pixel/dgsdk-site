@@ -8,16 +8,16 @@ const seoTitle = 'Tacky Rollers and Recurring Dust on Film';
 const description = 'Trace recurring dust on film through tacky rollers, the adhesive roll and downstream guides. Use mark spacing to decide which contact to inspect.';
 const faqItems = [
   {
-    q: 'Does the adhesive collection roll touch the material being cleaned?',
-    a: 'In this design, the elastomer roller touches the film. The adhesive roll takes particles from the elastomer. Check the contact path on your machine drawing.'
+    q: 'Does the adhesive roll touch the film?',
+    a: 'In this design it touches only the cleaning roller. Check the contact path on your machine drawing.'
   },
   {
-    q: 'How often should the adhesive sheet be refreshed?',
-    a: 'Follow the equipment instructions. Log incoming dust, collector condition and exit counts at the same intervals. Include changes in material or speed when you review the record.'
+    q: 'When should I refresh the adhesive sheet?',
+    a: 'Follow the machine instructions. Track inlet dust, collector condition and exit counts at set intervals. Record changes in film or speed.'
   },
   {
     q: 'Will a tackier roller fix poor particle removal?',
-    a: 'A tackier roller may also affect film release. Check pickup, transfer to the collector and downstream contact before proposing a change. Confirm the pairing with the supplier.'
+    a: 'Extra tack can make thin film harder to release. Check both transfers and the next guide before changing the roller grade.'
   }
 ];
 const logFields = [
@@ -48,9 +48,9 @@ const logFields = [
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
     image: base + '/assets/img/blog/line-scenes/cleaning-roller-adhesive-roll-particle-transfer.jpg',
-    author: { '@type': 'Organization', name: 'Shidike', url: base },
+    author: { '@type': 'Organization', name: 'Shidike', url: base + '/about' },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-10-04', dateModified: '2026-12-17', mainEntityOfPage: url
+    datePublished: '2026-10-04', dateModified: '2026-12-23', mainEntityOfPage: url
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -64,8 +64,8 @@ const logFields = [
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Cleaning Roller Particle Transfer</div>
         <div class="post-tags"><span class="blog-tag">Surface Cleaning</span><span class="blog-tag">Contact Cleaning</span><span class="blog-tag">Troubleshooting</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">A cluster of specks repeats at regular intervals down one side of a film roll. A tacky roller can lift dust from the web and still carry it back to the next contact. Check whether the adhesive roll collected debris in that lane. Measure the distance between clusters.</p>
-        <div class="post-info"><span>October 4, 2026</span><span>Updated December 17, 2026</span><span>Shidike Technical Team</span><span>7 min read</span></div>
+        <p class="post-lead">Dust that returns every 157 mm may point to a 50 mm roller. A clean exit followed by contamination at the laminator suggests a different problem. Compare the defect spacing and the first location where particles reappear before replacing the tacky rollers.</p>
+        <div class="post-info"><span>October 4, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>8 min read</span></div>
       </div>
     </header>
 
@@ -74,20 +74,20 @@ const logFields = [
         <source srcset="/assets/img/blog/line-scenes/cleaning-roller-adhesive-roll-particle-transfer.webp" type="image/webp" />
         <img src="/assets/img/blog/line-scenes/cleaning-roller-adhesive-roll-particle-transfer.jpg" width="1536" height="1024" alt="A narrow band of specks crosses a blue cleaning roller beneath a white collection roll." fetchpriority="high" decoding="async" />
       </picture>
-      <p><em>AI illustration. Match that lane on the film, the cleaning roller and the collection roll before changing a consumable.</em></p>
+      <p><em>AI illustration. Trace one lane across the film, cleaning roller and adhesive roll.</em></p>
 
 
       <section id="two-separate-roles">
         <h2>How do tacky rollers transfer dust to the adhesive roll?</h2>
-        <p>The elastomer roller lifts loose particles from the film. A second roll of adhesive material collects them from the elastomer. On Shidike’s <a href="/products/cleaning-machine/fpc-4-axis-cleaner">STXT640 and STXT840 flexible circuit cleaners</a>, four rollers clean both faces and two paper rolls collect the debris. Check the machine drawing for the arrangement on your line.</p>
+        <p>In a two-stage contact cleaner, the elastomer roller lifts loose particles from the film and transfers them to an adhesive collection roll. If that second transfer fails, the same spot on the roller can deposit contamination on the next revolution.</p>
         <picture class="post-figure">
           <source media="(max-width: 600px)" srcset="/assets/img/blog/cleaning-roller-particle-transfer-v1-mobile.webp" type="image/webp" width="800" height="1200" />
           <source media="(max-width: 600px)" srcset="/assets/img/blog/cleaning-roller-particle-transfer-v1-mobile.jpg" type="image/jpeg" width="800" height="1200" />
           <source srcset="/assets/img/blog/cleaning-roller-particle-transfer-v1.webp" type="image/webp" />
           <img src="/assets/img/blog/cleaning-roller-particle-transfer-v1.jpg" alt="Conceptual particle transfer from a material surface to an elastomer cleaning roller, then to a separate adhesive collection roll" width="1600" height="1000" loading="lazy" decoding="async" />
         </picture>
-        <p><em>Follow the arrows from the sheet to the collector. At each contact, ask which surface should hold the particles when the two surfaces separate.</em></p>
-        <p>In two-stage web cleaning systems, a speck has to leave the roller before that spot meets the film again. The <a href="https://www.teknek.com/support/teknek-glossary/">Teknek glossary</a> describes how the adhesive roll retains particles from the elastomer. Confirm both part numbers before ordering a replacement.</p>
+        <p><em>Compare the contaminated lane on the elastomer with the corresponding area on the adhesive layer.</em></p>
+        <p>The <a href="https://www.teknek.com/support/teknek-glossary/">Teknek glossary</a> explains the transfer mechanism. On Shidike’s <a href="/products/cleaning-machine/fpc-4-axis-cleaner">STXT640 and STXT840 flexible circuit cleaners</a>, four rollers clean both faces and two paper rolls collect the debris.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Cleaning roller and adhesive collection roll roles">
           <table>
             <thead><tr><th scope="col">Component</th><th scope="col">Contact in this arrangement</th><th scope="col">What to identify</th></tr></thead>
@@ -101,29 +101,34 @@ const logFields = [
       </section>
 
       <section id="separate-the-checks">
-        <h2>Trace the affected lane from inlet to laminator</h2>
+        <h2>Where does the dust first appear?</h2>
         <figure class="process-photo">
           <img src="/assets/img/cleaning-machine/contact-cleaning-machine.webp" width="1400" height="895" alt="Shidike conveyor cleaner with its roller assembly extended beside the belts" loading="lazy" decoding="async" />
           <figcaption>On a sheet-fed cleaner, use the conveyor frame as a fixed reference. Identify the roller and adhesive paper on the equipment drawing before matching a defect to a position.</figcaption>
         </figure>
-        <div class="step-block"><div class="step-num">Check 1</div><h3>What remains immediately after the cleaner?</h3><p>Choose a window on the face that goes into lamination. Photograph it at the inlet and exit under the same light. If the band already exists at the inlet, keep that image with the lot record.</p></div>
-        <div class="step-block"><div class="step-num">Check 2</div><h3>Can particles pass from the cleaning roller to the collector?</h3><p>Compare the roll positions and installed parts with the drawing for your machine revision. Does a loaded band on the cleaning roller face an unused area on the collector? Have the authorized team review contact in that lane.</p></div>
-        <div class="step-block"><div class="step-num">Check 3</div><h3>What happens between the exit and the point of use?</h3><p>Repeat the check just before lamination. A fresh band calls for a look at the last contact or exposed wait. If the film picked up charge after leaving a guide, compare the <a href="/blog/static-returns-after-ionization">static readings after separation</a> with the particle map. Count the particles independently.</p></div>
+        <div class="step-block"><div class="step-num">Check 1</div><h3>What remains at the cleaner exit?</h3><p>Photograph the same inspection area before and after cleaning. Match the illumination, magnification and film orientation so the images are comparable.</p></div>
+        <div class="step-block"><div class="step-num">Check 2</div><h3>Does the collector pick up the particles?</h3><p>A loaded strip opposite an unused adhesive surface suggests uneven contact. Ask the service team to verify alignment and consumable compatibility against the machine drawing.</p></div>
+        <div class="step-block"><div class="step-num">Check 3</div><h3>Where does contamination return?</h3><p>Repeat the inspection immediately before lamination. Compare the particle distribution with the last guide position and the <a href="/blog/static-returns-after-ionization">static readings after separation</a>.</p></div>
         <p>Apply the sequence to the actual line layout. Inspect, refresh or adjust internal components only with the equipment made safe under its own procedure. Use approved observation access and keep guards in place during operation.</p>
       </section>
 
       <section id="diagnostic-patterns">
         <h2>Does the dust repeat once per roller turn?</h2>
-        <p>On a retained length of web, measure the distance along the feed direction between matching marks. Check several repeats. A continuous streak calls for a different comparison across the width.</p>
-        <p>For example, a 50 mm diameter roller travels about 157 mm around its circumference (π × 50 mm). With no slip, the same spot meets the web every 157 mm. Compare that spacing with the pickup roller and each guide in the path.</p>
-        <p>A match gives you a place to look. Several rollers may share a diameter. Use the inlet and exit images to narrow the list before asking for an inspection.</p>
+        <p>On a retained film sample, measure the distance between matching specks along the feed direction. Keep the measurement in one lane.</p>
+        <p>For example, a roller with a 50 mm diameter has a circumference of about 157 mm (π × 50 mm). With no slip, the same spot meets the web every 157 mm. Compare that spacing with the pickup roller and each guide in the path.</p>
+        <p>Suppose five marks sit at 50, 207, 364, 521 and 678 mm. They span 628 mm. Five marks give four gaps, so the mean pitch is 628 ÷ 4 = 157 mm.</p>
+        <p>Check each gap as well. If the mark at 364 mm is faint, the apparent jump from 207 to 521 mm spans two turns of that roller. Inspect the midpoint on the sample before looking for a larger roller.</p>
+        <p>A circumference match identifies a candidate for inspection. If several rollers share that diameter, exclude those downstream of the first recorded defect.</p>
         <h3>Does a continuous band move with the sheet?</h3>
         <p>Use images of two sheets that arrived at different lateral positions during normal production. Measure from the same machine reference to each sheet edge and to the middle of the band. Leave the guides and tracking settings alone.</p>
         <figure class="process-photo">
           <img src="/assets/img/blog/inspection-refresh/band.svg" width="660" height="388" alt="A dust band stays fixed on the conveyor while the sheet edge shifts 35 mm to the right." loading="lazy" decoding="async" />
           <figcaption>Illustrative measurements. The edge shifts 35 mm. The distance from that edge to the band falls from 97 to 62 mm. Both observations locate the band at the same place on the machine.</figcaption>
         </figure>
-        <p>If the band stays in one machine lane, trace that lane through the pickup roller, collector and downstream guides. If it stays the same distance from the cut edge, look at incoming sheets and slitting debris first. Repeat the comparison before attributing a fault to any one part.</p>
+        <p>A stationary band points toward a specific machine lane. Trace that lane through the collector and downstream guides. A band that follows the sheet edge warrants an inspection of incoming material and slitting debris.</p>
+        <h3>Why does static electricity attract dust after cleaning?</h3>
+        <p>Film can acquire charge as it separates from a roller. The electric field redistributes charge within a neutral particle. This <a href="https://openstax.org/books/college-physics/pages/18-2-conductors-and-insulators">polarization</a> can attract particles to the film even when the adhesive roll is collecting normally.</p>
+        <p>A persistent band at the cleaner exit calls for an <a href="/guides/web-cleaning-machine-setup#edge">edge coverage check</a>. If the exit is clean, count specks before and after the next guide. A field reading alone cannot locate the dust source.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Particle transfer troubleshooting checks">
           <table>
             <thead><tr><th scope="col">Observation</th><th scope="col">Next check</th><th scope="col">What it does not prove</th></tr></thead>
@@ -137,20 +142,22 @@ const logFields = [
             </tbody>
           </table>
         </div>
-        <p>When two checks suggest different causes, keep both observations in the log and repeat the one that would separate them.</p>
+        <h3>Did a fresh adhesive layer improve pickup?</h3>
+        <p>Suppose the inspection covers 100 cm² with the same lighting, magnification and minimum particle size. The inlet count falls from 60 to 20 between two runs. Here is how that changes the interpretation.</p>
+        <ul><li><strong>Before the refresh.</strong> The count drops from 60 particles at the inlet to 15 at the exit. The reduction is (60 − 15) ÷ 60 = 75%.</li><li><strong>After the refresh.</strong> The count drops from 20 to 10. The reduction is (20 − 10) ÷ 20 = 50%.</li></ul>
+        <p>The second sample exits with fewer particles despite a lower percentage reduction. Compare samples with similar incoming contamination before judging the new adhesive layer. If the inlet count is zero, report the two counts without a percentage.</p>
       </section>
 
       <section id="refresh-and-compatibility">
         <h2>How much web passes between refreshes?</h2>
-        <p>Pair each exit check with the line counter. Suppose you install a fresh collection surface at 18,450 m and replace it at 21,250 m. That surface ran for 2,800 m. Did pickup decline, or did someone change it during a planned stop?</p>
-        <p>A scheduled change tells you little about the remaining life of the roll. If a five-minute refresh extends a four-minute stop, enter only the extra minute in the <a href="/products/cleaning-machine/contact-cleaning-machine#roll-planner">web cleaning downtime calculator</a>. Follow the machine instructions and agree on inspection intervals with the process owner.</p>
-        <p>Record the refreshed layer, time and paired inlet and exit photographs. An apparent recovery after a roll change means little if a cleaner batch of material arrived at the same time.</p>
-        <p>Log the batch and approved part numbers for both rolls. Ask the supplier to check the pairing before substituting any consumable, even one with identical dimensions.</p>
+        <p>A fresh layer goes on at 18,450 m. The team changes it at 21,250 m. It ran for 2,800 m. Record whether counts rose or the crew simply used a planned stop.</p>
+        <p>A five-minute refresh overlaps four minutes of scheduled maintenance. Only the additional minute belongs in the <a href="/products/cleaning-machine/contact-cleaning-machine#roll-planner">web cleaning downtime calculator</a>.</p>
+        <p>Verify the approved combination of roller grade and adhesive before substituting a consumable of identical dimensions.</p>
       </section>
 
       <section id="tack-and-contamination">
         <h2>Why does thin film stick to the cleaning roller?</h2>
-        <p>If film starts wrapping around the roller, follow the approved stop procedure. Use the run record and existing images to identify where the film first left its normal path. The timing helps narrow the investigation.</p>
+        <p>Follow the approved stop procedure if film starts to wrap. Use existing inspection images to identify the first deviation from normal travel.</p>
         <ul>
           <li><strong>A thinner sheet follows the roller at its leading edge.</strong> Compare the thickness, coating and roller grade with the last sheet that released cleanly. <a href="https://www.teknek.com/media/1k0h1wea/coating.pdf">Teknek’s study of thin display films</a> links release to sheet stiffness and adhesion.</li>
           <li><strong>One edge of a continuous web starts to wander.</strong> Compare the web path and tension records with a stable run at the same speed. Mark the first guide where the edge shifted.</li>
@@ -162,6 +169,7 @@ const logFields = [
 
       <section id="inspection-log">
         <h2>A blank particle-transfer inspection log</h2>
+        <p><a href="/downloads/tacky-roller-inspection.csv" download><strong>Download the particle-transfer log (CSV)</strong></a>. Keep the marks from one lane together. Use a new copy when you switch faces or grades.</p>
         <p>Compare the starting configuration with one approved change. Match photographs to the point IDs and leave missing settings marked “unknown.”</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Blank particle transfer inspection log">
           <table>
@@ -169,7 +177,7 @@ const logFields = [
             <tbody>{logFields.map(field => <tr><th scope="row">{field}</th><td>______</td><td>______</td></tr>)}</tbody>
           </table>
         </div>
-        <p>Use the same inspection area and method for each comparison. Keep the original counts or photographs. Record scuffs, residue and handling problems separately, even when fewer particles remain.</p>
+        <p>Record scratches, residue and release problems as separate defects. Improved particle removal alone does not establish that the film remains suitable for lamination.</p>
         <p>Record what changed and what still needs testing. For a new material, the <a href="/blog/coated-optical-film-cleaning-trial-samples">coated-film trial sample guide</a> covers grade identification and reference samples.</p>
       </section>
 
@@ -178,7 +186,7 @@ const logFields = [
       <div class="post-cta">
         <h2>Where does the dust band begin?</h2>
         <p>Send inlet and exit photos with the same sheet edge marked. Include the coating, the two roll part numbers and the distance from the edge to the band. We can use those details to plan a contact trial.</p>
-        <p><a class="send-cta" href="/products/cleaning-machine/contact-cleaning-machine">Explore Contact Cleaning Equipment &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Contact%20Cleaning%20Particle%20Transfer">Discuss Your Application &rarr;</a></p>
+        <p><a class="send-cta" href="/products/cleaning-machine/contact-cleaning-machine">Explore Contact Cleaning Equipment &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Contact%20Cleaning%20Particle%20Transfer#ct-form">Discuss Your Application &rarr;</a></p>
       </div>
     </div>
   </article>
