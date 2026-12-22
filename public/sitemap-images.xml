@@ -278,6 +278,9 @@
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/blog/plastic-fixture-check.jpg</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-101a.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/dark-field-illumination</loc>
@@ -314,11 +317,29 @@
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/blog/line-scenes/charge-relaxation-time-ionizer-decay.jpg</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/static-refresh/peel-to-nip.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/charge-relaxation-volume-surface-v1.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/guides/ionizing-bar-film.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/cleaning-roller-adhesive-roll-particle-transfer</loc>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/blog/line-scenes/cleaning-roller-adhesive-roll-particle-transfer.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/cleaning-roller-particle-transfer-v1.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/cleaning-machine/contact-cleaning-machine.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/inspection-refresh/band.svg</image:loc>
     </image:image>
   </url>
   <url>
@@ -332,11 +353,29 @@
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/blog/line-scenes/comparing-ionizer-datasheets.jpg</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-g.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-g2.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/compressed-air-purity-surface-cleaning</loc>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/blog/line-scenes/compressed-air-purity-surface-cleaning.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.dg-sdk.com/blog/dry-pcb-cleaning-vs-flux-removal</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/cleaning-machine/smt-cleaner.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/cleaning-machine/smt-cleaner.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/cleaning-refresh/board-track.svg</image:loc>
     </image:image>
   </url>
   <url>
@@ -362,6 +401,9 @@
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/blog/lamination-fiber-inspection.jpg</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/film-cleanliness-handover-v1.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/filter-efficiency-vs-bypass-leakage</loc>
@@ -374,11 +416,26 @@
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/blog/line-scenes/ion-transport-recombination-static-eliminators.jpg</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/ion-transport-recombination-v1.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/static-refresh/blower-decay.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/guides/esd-products-fan.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/ionizer-maintenance-records</loc>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/blog/line-scenes/ionizer-maintenance-records.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-g-details.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/ionizer-maintenance-records-v1.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -391,6 +448,12 @@
     <loc>https://www.dg-sdk.com/blog/ionizing-bar-retrofit-planning</loc>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/blog/line-scenes/ionizing-bar-retrofit-planning.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-g-fix-film-cling.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/ionizing-bar-retrofit-planning-v1.jpg</image:loc>
     </image:image>
   </url>
   <url>
@@ -410,6 +473,12 @@
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/blog/line-scenes/particle-contamination-inspections-identity-source.jpg</image:loc>
     </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/particle-inspection-evidence-v1.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/inspection-refresh/route.svg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/particle-size-distribution-number-vs-volume</loc>
@@ -424,9 +493,27 @@
     </image:image>
   </url>
   <url>
+    <loc>https://www.dg-sdk.com/blog/relative-humidity-static-plastic-film</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/static-refresh/rh-at-unwind.svg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/humidity-static-context-v1.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/home/roll-to-roll-line.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.dg-sdk.com/blog/static-returns-after-ionization</loc>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/blog/line-scenes/static-returns-after-ionization.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/home/film-jam.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/static-returns-observation-map-v1.jpg</image:loc>
     </image:image>
   </url>
   <url>
