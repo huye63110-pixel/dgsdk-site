@@ -5,6 +5,7 @@ import CatalogIcon from '../../../components/CatalogIcon.astro';
 import { sheetProducts, webProducts } from '../../../data/products.js';
 
 const base = 'https://www.dg-sdk.com';
+const shareImage = '/assets/img/cleaning-machine/web-cleaning-line.jpg';
 const canonical = base + '/products/cleaning-machine';
 // Render each machine once, in the same order as the collection schema.
 const boards = sheetProducts.filter(item => !item.fpcRange);
@@ -103,7 +104,7 @@ const faqItems = [
 ];
 ---
 
-<Layout title={`${title} | Shidike`} description={description}>
+<Layout title={`${title} | Shidike`} description={description} image={shareImage}>
 
   <link slot="head" rel="stylesheet" href="/css/equipment-hero.css" />
   <script type="application/ld+json" set:html={JSON.stringify({
@@ -120,6 +121,7 @@ const faqItems = [
     name: title,
     url: canonical,
     description,
+    image: base + shareImage,
     mainEntity: {
       '@type': 'ItemList',
       numberOfItems: allCleaningProducts.length,
@@ -149,7 +151,7 @@ const faqItems = [
       <span class="products-hero-kicker" data-aos="fade-down" data-aos-duration="600">Dry surface cleaning</span>
       <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">Dry PCB Cleaning Equipment, FPC and Film Cleaners</h1>
       <p data-aos="fade-up" data-aos-duration="700" data-aos-delay="200">
-        Remove loose dust and fibres before solder paste printing, coating or lamination.
+        Remove loose dust and fibers from printed circuit boards, flexible circuits and film before printing, coating or lamination.
         Choose a cleaner by the faces that can take contact and how the material moves through your line.
       </p>
     </div>
@@ -160,7 +162,7 @@ const faqItems = [
       <div class="nav-top">
         <div class="headline">
           <h2 id="cleaner-types">Industrial cleaning machines</h2>
-          <p>Choose a cleaning method or go straight to the material you run on your line.</p>
+          <p>For bare boards before solder paste printing, check the <a href="/products/cleaning-machine/smt-cleaner#board-trial">SMT600 trial</a>. For loose particles on a panel, flexible circuit, roll or cut sheet, choose the material below.</p>
         </div>
       </div>
       <nav class="material-links" aria-label="Find machines by material">
@@ -213,7 +215,7 @@ const faqItems = [
                 <dd><a href="/products/cleaning-machine/non-contact-cleaning-machine">STMT750 brush and vacuum machine</a> · Check dust collection and test contact on the actual finish.</dd>
               </div>
             </dl>
-            <p>If the problem appears after soldering, check <a href="/blog/dry-pcb-cleaning-vs-flux-removal">whether the residue is flux</a> before selecting a dry cleaner.</p>
+            <p>For residue after reflow, check <a href="/blog/dry-pcb-cleaning-vs-flux-removal">whether the residue is flux</a> before selecting a dry cleaner.</p>
           </details>
         )}
 

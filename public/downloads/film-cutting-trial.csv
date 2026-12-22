@@ -1,0 +1,12 @@
+Pair ID,Roll ID,Lane,Film grade,Face,Route,Station,Sample ID,Speed (m/min),"Web tension (N, if applicable)",Support or carrier,Particle size range (um),Area per zone (cm2),Edge count,Center count,Release or lift,Surface marks,Image ID,Notes
+,,,,,A - clean before cutting,Before cleaner,,,,,,,,,,,,
+,,,,,A - clean before cutting,After cleaner before cut,,,,,,,,,,,,
+,,,,,A - clean before cutting,After cutting,,,,,,,,,,,,
+,,,,,A - clean before cutting,Next operation,,,,,,,,,,,,
+,,,,,B - clean after cutting,Before cutter,,,,,,,,,,,,
+,,,,,B - clean after cutting,After cut before cleaner,,,,,,,,,,,,
+,,,,,B - clean after cutting,After cleaning,,,,,,,,,,,,
+,,,,,B - clean after cutting,Next operation,,,,,,,,,,,,
+,,,,,Reference - no cleaning,Before cutting,,,,,,,,,,,,
+,,,,,Reference - no cleaning,After cutting,,,,,,,,,,,,
+,,,,,Reference - no cleaning,Next operation,,,,,,,,,,,,

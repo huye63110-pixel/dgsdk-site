@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import GuideCredit from '../../components/GuideCredit.astro';
 
 const description = 'An ionizing bar neutralizes static on moving film and parts. See where to place one on an assembly line, how to read voltage ratings and when to use a blower.';
-const updated = '2026-12-22';
+const updated = '2026-12-23';
 ---
 
 <Layout title="What Is an Ionizing Bar? How It Works & When to Use One | DGSDK"
@@ -66,14 +66,13 @@ const updated = '2026-12-22';
       </p>
 
       <figure class="video-embed">
-        <button type="button" class="video-embed-trigger" data-youtube-id="ozDDssVFxzs" aria-label="Play video">
+        <button type="button" class="video-embed-trigger" data-youtube-id="ozDDssVFxzs" aria-label="Play ionizing bar video on YouTube">
           <img
             class="video-embed-poster"
-            src="https://i.ytimg.com/vi/ozDDssVFxzs/maxresdefault.jpg"
-            data-fallback="https://i.ytimg.com/vi/ozDDssVFxzs/hqdefault.jpg"
+            src="/assets/img/static-eliminator/hero-ionizing-bar.webp"
             alt=""
-            width="1280"
-            height="720"
+            width="1717"
+            height="916"
             loading="lazy"
             decoding="async"
           />
@@ -85,21 +84,21 @@ const updated = '2026-12-22';
           </span>
         </button>
         <figcaption>
-          Hosted on YouTube. Nothing loads from YouTube until you press play.
+          The YouTube player loads when you press play.
           <a href="https://youtu.be/ozDDssVFxzs" target="_blank" rel="noopener noreferrer">Open on YouTube</a>
         </figcaption>
       </figure>
 
-      <h3>Key Components of an Ionizer Bar</h3>
+      <h3 id="electrodes">What does the ionizing bar electrode do?</h3>
       <ul>
-        <li><strong>Emitter needles</strong> — tungsten, stainless steel, or carbon-tipped pins that ionize the surrounding air</li>
-        <li><strong>High-voltage power supply</strong> — generates the corona discharge voltage; AC or DC type</li>
+        <li><strong>Emitter needles.</strong> Each pointed electrode ionizes the air around its tip. Materials include tungsten, stainless steel and carbon-tipped pins.</li>
+        <li><strong>High-voltage power supply.</strong> An AC or DC supply provides the voltage for corona discharge.</li>
         <li><strong>Housing</strong> — encloses the internal components. Follow the model’s grounding instructions.</li>
         <li><strong>Diagnostics</strong> — some models signal abnormal discharge. The faults monitored vary by model.</li>
       </ul>
 
       <h2>Types of Ionizing Bars</h2>
-      <p>The three groupings below differ in how the high voltage is applied and in what the bar does about its own condition. What residual any of them leaves is a property of your material and your line, measured there.</p>
+      <p>Compare how each bar applies high voltage and what its diagnostics can detect. Measure residual charge on your material at production speed.</p>
 
       <h3>1. AC Ionizer Bars</h3>
       <p>
@@ -311,7 +310,7 @@ const updated = '2026-12-22';
   }
   .video-embed-poster { width: 100%; height: 100%; object-fit: cover; display: block; }
   .video-embed-icon {
-    position: absolute; inset: 0; display: grid; place-items: center;
+    position: absolute; inset: 0 53% 0 0; display: grid; place-items: center;
     transition: transform .2s ease;
   }
   .video-embed-icon-bg { fill: #212121; fill-opacity: .8; transition: fill-opacity .2s ease; }
@@ -326,9 +325,9 @@ const updated = '2026-12-22';
     border: 0; border-radius: 12px; display: block;
   }
   .video-embed figcaption {
-    margin-top: 10px; font-size: .875rem; line-height: 1.6; color: #6b7784;
+    margin-top: 10px; font-size: .875rem; line-height: 1.6; color: #4c606c;
   }
-  .video-embed figcaption a { color: var(--brand, #03b1ee); }
+  .video-embed figcaption a { color: #006b98; text-underline-offset: .15em; }
   @media (prefers-reduced-motion: reduce) {
     .video-embed-icon, .video-embed-icon-bg { transition: none; }
   }
@@ -336,14 +335,6 @@ const updated = '2026-12-22';
 
 <script is:inline>
   (function () {
-    document.querySelectorAll('.video-embed-poster[data-fallback]').forEach(function (img) {
-      // maxresdefault does not exist for every video; hqdefault always does.
-      img.addEventListener('error', function handle() {
-        img.removeEventListener('error', handle);
-        img.src = img.dataset.fallback;
-      });
-    });
-
     document.querySelectorAll('.video-embed-trigger').forEach(function (button) {
       button.addEventListener('click', function () {
         var id = button.dataset.youtubeId;

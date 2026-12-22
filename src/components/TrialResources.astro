@@ -22,6 +22,12 @@ const groups = [
         action: 'Check exposure time',
       },
       {
+        title: 'Ionizing bar quote worksheet',
+        text: 'Record the film path, travel, speed and mounting gap for each station.',
+        href: '/static-eliminator-manufacturer#quotation',
+        file: '/downloads/ionizing-bar-quote-worksheet.csv',
+      },
+      {
         title: 'Ionizer maintenance log',
         text: 'Connect a service event with the verification result and follow-up decision.',
         href: '/blog/ionizer-maintenance-records#maintenance-record',
@@ -49,6 +55,12 @@ const groups = [
         text: 'Compare two measured adhesive refresh intervals for the same roll-fed job.',
         href: '/products/cleaning-machine/contact-cleaning-machine#roll-planner',
         action: 'Open calculator',
+      },
+      {
+        title: 'Film cutting trial',
+        text: 'Compare matched samples cleaned before cutting, after cutting and left untreated.',
+        href: '/products/cleaning-machine/roll-chip-cleaner#film-trials',
+        file: '/downloads/film-cutting-trial.csv',
       },
       {
         title: 'Film resistance and voltage',
@@ -90,7 +102,7 @@ const groups = [
         <p class="rx-eyebrow">Production line tools</p>
         <h2 id="trial-heading">Trial sheets and calculators</h2>
       </div>
-      <p class="rx-grid-lead">Open a guide for the test setup. Save the blank PDF or CSV to record results on your own device.</p>
+      <p class="rx-grid-lead">Open the setup instructions or download a worksheet to record results on your own device.</p>
     </div>
     <div class="trial-columns">
       {groups.map(group => (

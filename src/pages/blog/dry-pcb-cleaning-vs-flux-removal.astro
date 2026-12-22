@@ -3,9 +3,9 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/dry-pcb-cleaning-vs-flux-removal';
-const title = 'Can a Dry Inline PCB Cleaner Remove Flux Residue?';
-const seoTitle = 'Can a Dry Inline PCB Cleaner Remove Flux Residue?';
-const description = 'Choose PCB cleaning by process stage and contamination: dry particles before solder paste printing, flux residues after assembly, and separate verification methods.';
+const title = 'Cleaning a PCB Before Soldering and Assessing Flux Afterward';
+const seoTitle = 'Cleaning a PCB Before Soldering and Checking for Flux';
+const description = 'Cleaning a PCB before soldering starts with the board condition. Separate loose dust before paste printing from solder paste misprints and flux after reflow.';
 const faqItems = [
   {
     q: 'Can a dry PCB cleaner remove flux residues?',
@@ -23,7 +23,7 @@ const faqItems = [
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
-  image="/assets/img/cleaning-machine/smt-cleaner.jpg">
+  image="/assets/img/cleaning-machine/smt-cleaner.webp">
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -38,7 +38,7 @@ const faqItems = [
     '@type': 'BlogPosting',
     headline: title,
     description,
-    image: base + '/assets/img/cleaning-machine/smt-cleaner.jpg',
+    image: base + '/assets/img/cleaning-machine/smt-cleaner.webp',
     author: { '@type': 'Organization', name: 'Shidike', url: base + '/about' },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
     datePublished: '2026-09-30',
@@ -92,11 +92,11 @@ const faqItems = [
             </tbody>
           </table>
         </div>
-        <p>A single board can carry more than one type of contamination. Removing visible particles does not establish that oily or ionic residues have also been removed. Where both are relevant, define separate checks before choosing the process.</p>
+        <p>A board can carry both dust and residue. A clean pad in a photo tells you little about oil or salts. Choose a separate test for each concern.</p>
       </section>
 
       <section id="pre-print-cleaning">
-        <h2>Cleaning a PCB before soldering</h2>
+        <h2>Can this board go through an inline PCB cleaner?</h2>
         <p>Has the board already been through the paste printer? A misprint carries paste even though the board has yet to reach the oven. Route it through the approved rework process. On a fresh panel, identify what needs to come off before choosing equipment.</p>
         <p>For a first-pass bare board, mark a pad, a routed edge and an open area on the drawing. Compare each area at the loader and at the printer. If the same edge picks up fibers after cleaning, inspect the handoff. Use a <a href="/products/cleaning-machine/smt-cleaner#board-trial">printer-infeed trial</a> to record the difference before specifying an inline PCB cleaner.</p>
         <h3>Loose particles on a rigid panel during fabrication</h3>
@@ -109,14 +109,14 @@ const faqItems = [
           <img src="/assets/img/cleaning-machine/smt-cleaner.webp" width="849" height="1132" alt="Shidike SMT600 board cleaner with an enclosed roller section and adjustable conveyor." loading="lazy" decoding="async" />
           <figcaption>The SMT600 lists 50–600 mm of cleaning width. Check support rails, carriers, surface finish and warp on the full panel drawing before choosing which face to clean.</figcaption>
         </figure>
-        <p>Keep contact rollers clear of fresh solder paste. When parts are already mounted on the underside, review component height and support clearances before a second-side pass. Use the <a href="#trial-record">bare PCB trial record</a> to compare particle counts on the face selected for inspection.</p>
+        <p>Keep contact rollers clear of fresh solder paste. Does the board already have parts on the underside? Check their height and the space above the supports before a second pass. Use the <a href="#trial-record">bare PCB trial record</a> to compare particle counts on the face selected for inspection.</p>
       </section>
 
       <section id="no-clean-flux">
         <h2>When can no-clean flux stay on an assembly?</h2>
-        <p>Check the exact flux or solder-paste documentation, actual soldering conditions and assembly requirements. If a residue is visible where the process normally leaves none, ask the process owner to identify it before deciding on removal. Appearance alone cannot establish ionic cleanliness.</p>
-        <p>If a conformal coating follows, check its preparation and compatibility requirements. The <a href="https://www.npl.co.uk/products-services/electronics-reliability/surface-insulation-resistance">National Physical Laboratory's surface insulation resistance guidance</a> covers compatibility between coatings and no-clean solder pastes. It describes testing representative circuit geometries with the process chemistries used on the line.</p>
-        <p>If removal is required, qualify the entire process on representative assemblies. Include hard-to-reach areas under components in the residue assessment.</p>
+        <p>Check the flux or paste data sheet, the soldering conditions and the board requirements. If you see a new stain, ask the process owner to identify it. A visual check alone cannot establish ionic cleanliness.</p>
+        <p>If a conformal coating follows, check its preparation and compatibility requirements. The <a href="https://www.npl.co.uk/products-services/electronics-reliability/surface-insulation-resistance">National Physical Laboratory's surface insulation resistance guidance</a> covers compatibility between coatings and no-clean solder pastes. Use test boards that reflect your layout and the materials on your line.</p>
+        <p>If you need to remove flux, test the full cleaning process on sample assemblies. Check for residue under parts as well as on exposed pads.</p>
       </section>
 
       <section id="verification">
@@ -136,7 +136,7 @@ const faqItems = [
         <div class="step-block">
           <div class="step-num">Check 4</div><h3>Chemical and ionic cleanliness</h3>
           <p>Use the residue test and limits in the assembly specification. For example, <a href="https://www.electronics.org/sites/default/files/test_methods_docs/2-3_2-3-28b.pdf">IPC-TM-650 Method 2.3.28</a> uses ion chromatography to measure extractable ionic contamination on printed boards and assemblies. Record these results separately from particle counts and static readings.</p>
-          <p>When you <a href="/blog/ionic-contamination-pcb-testing">read a PCB ionic contamination report</a>, check whether the lab reported a specific ion or a sodium chloride equivalent.</p>
+          <p>First <a href="/blog/ionic-contamination-pcb-testing">read the PCB ionic contamination report</a>. Did the lab name an ion, such as chloride? Or did it report a sodium chloride equivalent?</p>
         </div>
       </section>
 

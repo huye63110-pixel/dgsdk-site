@@ -35,7 +35,7 @@ const faqItems = [
 <Layout
   title={seoTitle + ' | Shidike'}
   description={description}
-  image="/assets/img/static-eliminator/st-g.jpg"
+  image="/assets/img/static-eliminator/st-g.webp"
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org',
@@ -51,7 +51,7 @@ const faqItems = [
     '@type': 'BlogPosting',
     headline: title,
     description: description,
-    image: base + '/assets/img/static-eliminator/st-g.jpg',
+    image: base + '/assets/img/static-eliminator/st-g.webp',
     author: { '@type': 'Organization', name: 'Shidike', url: base + '/about' },
     publisher: {
       '@type': 'Organization',
@@ -59,7 +59,7 @@ const faqItems = [
       legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.'
     },
     datePublished: '2026-09-01',
-    dateModified: '2026-12-22',
+    dateModified: '2026-12-23',
     mainEntityOfPage: url
   })} />
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
@@ -86,7 +86,7 @@ const faqItems = [
         <h1>How to Mount and Test an ST-G Ionizing Bar</h1>
         <p class="post-lead">When a feeder picks up two sheets, check where they first separate before ordering a longer ionizing bar. An ST-G above the stack may reach the top surface while the two faces that cling together remain hidden. The first useful dimension is the opening between those sheets.</p>
         <div class="post-info">
-          <span>September 1, 2026</span><span>Updated <time datetime="2026-12-22">December 22, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>9 min read</span>
+          <span>September 1, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>9 min read</span>
         </div>
       </div>
     </header>
@@ -116,10 +116,9 @@ const faqItems = [
 
       <h2>What the ST-G ion balance tells you</h2>
       <p>
-        The ST-G uses pulsed AC. Each emitter pin alternates between positive and negative high voltage,
+        The ST-G uses pulsed AC. The voltage at each emitter point alternates between positive and negative,
         producing ions of both polarities by corona discharge. Airflow, guards and the gap to the material
-        affect how many ions reach the surface. See <a href="/guides/what-is-an-ionizing-bar">how an ionizing bar works</a>
-        for the role of each component.
+        affect how many ions reach the surface. See <a href="/guides/what-is-an-ionizing-bar#voltage-ratings">how the 24 V input and 6.5 kV pulse output differ</a>.
       </p>
       <p>
         A charged plate monitor lets you check two separate characteristics. <strong>Ion balance</strong>
@@ -138,7 +137,7 @@ const faqItems = [
           </thead>
           <tbody>
             <tr>
-              <td><a href="/products/static-eliminator/st-g-series">ST-G</a></td>
+              <td><a href="/products/static-eliminator/st-g-series">ST-G specifications</a></td>
               <td><strong>±50 V</strong></td>
               <td>Pulsed AC, both polarities on each pin</td>
               <td>Tightest listed balance of the three. Verify the offset at the working gap.</td>
@@ -175,7 +174,7 @@ const faqItems = [
       <p>The <strong>±50 V</strong> ion balance rating refers to the offset on a test plate. The <a href="/guides/ionizing-bar-voltage-output#compare">three-model voltage comparison</a> shows why the same output rating can appear beside different balance figures.</p>
       <p>The catalog leaves the waveform measurement convention open. Ask how the supplier measured the pulse before comparing kV figures. The ST-G raises an alarm and cuts high voltage if it detects abnormal discharge. A normal panel alone cannot tell you whether two sheets rose together.</p>
       <h3>What would the controls save on your machine?</h3>
-      <p>Which network interface comes with the <a href="/products/static-eliminator/st-g-series">ST-G</a>? Ask your controls engineer which signals the line can read. The bar supports pulse rates up to 100 Hz. Confirm the adjustment range for the unit on your drawing.</p>
+      <p>Check the <a href="/products/static-eliminator/st-g-series">ST-G controls and connections</a> against the line drawing. Ask which network interface the quoted unit includes and which signals the line can read. The bar supports pulse rates up to 100 Hz. Confirm the adjustment range for that unit.</p>
       <p>Other bars also offer integrated power. <a href="/blog/comparing-ionizer-datasheets#model-comparison">Compare ST-G, IQ Easy LP and Hyperion</a> under the same feeder conditions. Include cables, control interfaces and mounting hardware in the installed cost.</p>
 
       <h2>ST-G specifications for the line drawing</h2>

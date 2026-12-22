@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/minify-css.js && node scripts/sync-sitemap.js && astro build",
+    "build": "node scripts/minify-css.js && node scripts/sync-sitemap.js && astro build && node scripts/minify-client-js.js",
     "preview": "astro preview",
     "astro": "astro",
     "sync-search": "node scripts/sync-search.js",
@@ -19,5 +19,8 @@
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
     "astro": "^6.1.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.4"
   }
 }

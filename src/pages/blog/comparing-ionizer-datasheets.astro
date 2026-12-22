@@ -3,9 +3,9 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/comparing-ionizer-datasheets';
-const title = 'Comparing Ion Balance and Decay Time on a Packaging Line';
-const seoTitle = 'Ion Balance and Decay Time for an Ionizer Bar';
-const description = 'Compare Shidike ST-G, Simco-Ion IQ Easy LP and Meech Hyperion IPS. Request ion balance and decay results at the same gap, then test the film edges.';
+const title = 'Static Elimination in Packaging With Ionizing Bars';
+const seoTitle = 'Static Elimination in Packaging With Ionizing Bars';
+const description = 'Compare ionizing bars for static elimination in packaging. Ask for ion balance and decay times at the same gap, then check both edges of the film.';
 const faqItems = [
   {
     q: 'Can I compare two ionizers using decay time alone?',
@@ -65,7 +65,7 @@ const comparisonFields = [
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Comparing Ionizer Datasheets</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Ionizer Testing</span><span class="blog-tag">Selection Guide</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">When film clings to one side of a forming collar, ask for the ion balance and discharge times at that edge. A fast result at the center of the bar tells you little about the corner that catches. Give each supplier the same drawing, with the film width, mounting gap and three test positions.</p>
+        <p class="post-lead">If film catches on one side of the forming collar, ask for ion balance and both decay times at that edge. Compare the opposite edge and center at the same gap. For packaging operations with several web widths, mark each width on the test drawing.</p>
         <div class="post-info"><span>October 1, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>6 min read</span></div>
       </div>
     </header>
@@ -75,50 +75,50 @@ const comparisonFields = [
         <source srcset="/assets/img/blog/line-scenes/comparing-ionizer-datasheets.webp" type="image/webp" />
         <img src="/assets/img/blog/line-scenes/comparing-ionizer-datasheets.jpg" width="1536" height="1024" alt="Slotted brackets hold an ionizing bar above a clear film web running over a metal roller." fetchpriority="high" decoding="async" />
       </picture>
-      <p><em>AI illustration. Ask each supplier for positive and negative decay times at the distance your line allows.</em></p>
+      <p><em>This AI illustration shows the film path. Use your actual mounting distance when requesting test results.</em></p>
 
 
       <section id="two-measurements">
         <h2>What does ion balance tell you about an ionizer bar?</h2>
-        <p>Decay time tells you how fast a test plate loses charge between two voltage limits. Ion balance describes the offset voltage on the plate in the ionized air. The <a href="https://www.esda.org/store/standards/product/264/ansiesd-stm3-1-2024/">ESDA summary of ANSI/ESD STM3.1-2024</a> identifies discharge time and offset voltage as separate measurements made under specified conditions.</p>
+        <p>The <a href="https://www.esda.org/store/standards/product/264/ansiesd-stm3-1-2024/">ESDA summary of ANSI/ESD STM3.1-2024</a> separates discharge time from offset voltage. Use both when reviewing a quotation.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Ionizer measurement definitions">
           <table>
             <thead><tr><th scope="col">Reported value</th><th scope="col">What to establish</th><th scope="col">What it does not establish</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Decay or discharge time</th><td>The time for a test target to move between stated voltage endpoints, for a stated polarity.</td><td>A production line speed or a result over every working distance.</td></tr>
-              <tr><th scope="row">Ion balance or offset voltage</th><td>The voltage observed on the test plate in the ionized environment, using the reported measurement method.</td><td>The residual voltage on any film, PCB or insulating part passing through the equipment.</td></tr>
-              <tr><th scope="row">Emitter output voltage</th><td>The electrical quantity, waveform definition and measurement reference behind the kV figure.</td><td>A ranking of neutralization performance based on kV alone.</td></tr>
+              <tr><th scope="row">Decay or discharge time</th><td>Time for a charged plate to move between stated voltage limits for one polarity.</td><td>Maximum line speed or performance at another distance.</td></tr>
+              <tr><th scope="row">Ion balance or offset voltage</th><td>Voltage on the plate in ionized air under the stated conditions.</td><td>Residual voltage on film, a PCB or a molded part.</td></tr>
+              <tr><th scope="row">Emitter output voltage</th><td>Voltage at the emitter with its waveform and reference.</td><td>A performance ranking based on kV alone.</td></tr>
             </tbody>
           </table>
         </div>
-        <p>The shortest decay time and the lowest offset voltage may come from different configurations. Request both measurements at your proposed installation distance.</p>
+        <p>Request both results at one distance and one set of operating settings.</p>
       </section>
 
       <section id="endpoints-polarity">
         <h2>Did the suppliers use the same voltage endpoints?</h2>
-        <p>Suppose one test measures decay from +1,000 V to +100 V. Another starts at +1,000 V and continues to +50 V. Those intervals differ. Dividing the second time by two won’t recover the first result.</p>
-        <p>Request the positive and negative runs separately. Mark each as a typical value, a maximum or an individual result. Keep missing values blank until the supplier confirms them.</p>
+        <p>One test ends at +100 V. Another ends at +50 V. Even with the same +1,000 V start, halving the second time cannot reproduce the first measurement.</p>
+        <p>Request both polarities. Label each result as typical, maximum or individually measured. Leave unconfirmed values blank.</p>
       </section>
 
       <section id="measurement-geometry">
         <h2>Compare the center and both edges of the web</h2>
-        <p>A charged plate monitor (CPM) uses a conductive plate. Ask for the instrument, plate capacitance and measurement positions. Each has its own entry in the <a href="https://www.esda.org/assets/Store/ToC/ANSI-ESD-STM3.1-2024.pdf">ANSI/ESD STM3.1-2024 contents</a>. Use the full method for the actual test.</p>
-        <p>On the packaging line drawing, mark the center of the film and both edges at the proposed bar position. Add the gap from the emitter tips to the web. Ask each supplier to identify their distance reference and show the plate orientation.</p>
-        <p>Consider two illustrative quotations under identical test conditions. Supplier A reports 0.30 s at the center and gives no edge readings. Supplier B reports 0.40 s at the center and 0.65 s at the problem edge.</p>
-        <p>Supplier A has the faster center result. The edge comparison remains open until A supplies a measurement at the same polarity, distance and endpoints as B. These hypothetical times illustrate a coverage gap in the reports.</p>
-        <p>For offset voltage, request the observation period. Ask whether a “±” figure means peak values, an allowed range or another measure. Keep the original statistic beside the reading.</p>
+        <p>Request the charged plate monitor model, plate capacitance and test positions. Refer to the <a href="https://www.esda.org/assets/Store/ToC/ANSI-ESD-STM3.1-2024.pdf">ANSI/ESD STM3.1-2024 contents</a> and use the full test method.</p>
+        <p>Draw the emitter gap at the center and each film edge. Confirm the distance reference and plate orientation with each supplier.</p>
+        <p>In a hypothetical comparison, supplier A reports 0.30 s at the center only. Supplier B reports 0.40 s at the center and 0.65 s at the problem edge.</p>
+        <p>A is faster at the center. The edge comparison still needs a reading from A at the same polarity, gap and voltage limits.</p>
+        <p>For offset voltage, record the observation period and whether “±” denotes peaks, a tolerance or another statistic.</p>
       </section>
 
       <section id="operating-conditions">
         <h2>Which air supply and settings did the test use?</h2>
-        <p>Compare the three options at the same gap with a common target and measurement procedure. Document the operating configuration each supplier recommends for that application.</p>
-        <p>Where applicable, list fan speed, air pressure and flow separately. Identify tubing, nozzle positions and background airflow on the installation drawing.</p>
-        <p>If the supplier changed settings between tests, request offset and decay measurements for one configuration.</p>
+        <p>Compare the recommended settings using one target, gap and procedure.</p>
+        <p>Record fan speed, pressure and airflow where applicable. Mark tubing, nozzles and background airflow on the drawing.</p>
+        <p>If settings changed between tests, request a matched pair of results.</p>
       </section>
 
       <section id="model-comparison">
-        <h2>What do ST-G, IQ Easy LP and Hyperion IPS offer?</h2>
-        <p>All three options generate high voltage inside the bar. Compare connector clearance, controls and maintenance alerts on the same packaging machine drawing.</p>
+        <h2>How do ST-G, IQ Easy LP and Hyperion 945IPS differ?</h2>
+        <p>All three generate high voltage inside the bar. Compare connector clearance, controls and alerts on one machine drawing.</p>
         <picture class="post-figure">
           <source srcset="/assets/img/static-eliminator/st-g.webp" type="image/webp" />
           <img src="/assets/img/static-eliminator/st-g.jpg" alt="Shidike ST-G ionizing bar product view" width="1180" height="885" loading="lazy" decoding="async" />
@@ -133,18 +133,18 @@ const comparisonFields = [
             <tbody>
               <tr><th scope="row"><a href="/products/static-eliminator/st-g-series">Shidike ST-G</a></th><td>24 V DC, 12 W, adjustable pulsed AC up to 100 Hz and abnormal-discharge shutdown.</td><td>Can the existing line read the required signal? Ask for the port specification and a demonstration.</td></tr>
               <tr><th scope="row"><a href="https://www.simco-ion.com/Portals/0/Instruction%20Manuals/IQ%20Bars/5201312%20Rev%20B.pdf?ver=2020-10-29-144432-000#page=5">Simco-Ion IQ Easy LP</a></th><td>24 V DC through a five-pin M12 connector, with power and alarm indicators.</td><td>Can the plant reuse its current control station and cables for this exact model?</td></tr>
-              <tr><th scope="row"><a href="https://meech.com/faq/dc-hyperion/">Meech Hyperion IPS</a></th><td>Meech describes ion-current monitoring and alerts for cleaning and faults.</td><td>Which local or remote alerts are available on the quoted version? Are extra controls needed?</td></tr>
+              <tr><th scope="row"><a href="https://meech.com/wp-content/uploads/2015/05/M0040-Hyperion-945IPS-Operating-Manual-REV2.pdf#page=13">Meech Hyperion 945IPS</a></th><td>The manual distinguishes a low ion current alert from an overcurrent fault.</td><td>Can the controller display these two conditions separately?</td></tr>
             </tbody>
           </table>
         </div>
-        <p>For adjustable pulse frequency, request an ST-G trial at your installation distance. For maintenance scheduling, ask for a cleaning alert demonstration. An abnormal-discharge shutdown serves a separate purpose.</p>
+        <p>Test the ST-G pulse settings at the actual gap. Ask for a separate demonstration of any cleaning alert you require.</p>
         <p><a class="process-download" href="/downloads/ionizing-bar-bid-sheet.csv" download>Download the three-supplier trial and cost sheet (CSV)</a></p>
-        <p>Enter the bar, brackets, supply, controller, cables, commissioning and spare parts in one currency. Keep a quote or test report beside each number.</p>
+        <p>Price brackets, supply, controller, cables, commissioning and spares in one currency. Attach a source to each figure.</p>
       </section>
 
       <section id="comparison-worksheet">
         <h2>Ionizer bar comparison worksheet</h2>
-        <p>Use the table for two candidates or the CSV for three. Enter units and a source page. Distinguish a missing result (“not reported”) from a feature the configuration does not use (“not applicable”).</p>
+        <p>Use the table for two candidates or the CSV for three. Include units and source pages. Distinguish “not reported” from “not applicable.”</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Blank ionizer comparison worksheet">
           <table>
             <thead><tr><th scope="col">Record this field</th><th scope="col">Candidate A</th><th scope="col">Candidate B</th></tr></thead>
@@ -157,12 +157,12 @@ const comparisonFields = [
       <section id="application-check">
         <h2>How do you test static elimination in packaging?</h2>
         <p>The scope of <a href="https://webstore.iec.ch/en/publication/68397">IEC 61340-4-7:2025</a> distinguishes published ionizer performance data from qualification for a specific application. Record the test method and edition for each report.</p>
-        <p>Check where static electricity first affects the package. On a bagger, the symptom may be film clinging to the collar. On a tray sealer, a raised lip can shield the pocket. Request measurements with the tray loaded and <a href="/guides/what-is-an-ionizing-air-blower#timing">compare discharge times with the available exposure</a>.</p>
-        <p>For packaging that protects electronics from electrostatic discharge, keep the approved ESD controls and verification procedures in place. A lower snag rate shows a feeding improvement. It cannot establish how much static charge remains on the film or whether a device is safe to handle.</p>
+        <p>A bagger may snag at the collar. A tray lip may shield a pocket. Test with the tray loaded and <a href="/guides/what-is-an-ionizing-air-blower#timing">compare discharge times with the available exposure</a>.</p>
+        <p>Maintain the approved electrostatic discharge controls for electronic packaging. Fewer snags cannot establish residual static charge or device protection.</p>
         <div class="step-block"><div class="step-num">Step 1</div><h3>Define a repeatable defect</h3><p>For example, count film snags at the collar over a fixed number of packs. Record the film lot, line speed and affected edge.</p></div>
         <div class="step-block"><div class="step-num">Step 2</div><h3>Measure the film separately</h3><p>Choose a repeatable measurement position before the collar. Use the same instrument, gap and backing for every trial. Agree on limits for the film and the snag count.</p></div>
         <div class="step-block"><div class="step-num">Step 3</div><h3>Check the edge again</h3><p>If the electrical reading improves but the film still catches, review tracking and contact at the collar. Compare installed costs for the configurations that meet both limits.</p></div>
-        <p>Our <a href="/products/static-eliminator/ionizing-air-blowers#compare">ionizing air blower comparison</a> keeps reported conditions alongside model data. The <a href="/products/static-eliminator/ionizing-air-blowers#installation">installation planning section</a> separates a test-plate check from a check on the actual part. For a bar application, review the <a href="/products/static-eliminator/st-g-series">ST-G product information</a> together with the conditions needed for your installation.</p>
+        <p>For trays, review the <a href="/products/static-eliminator/ionizing-air-blowers#compare">ionizing air blower comparison</a> and <a href="/products/static-eliminator/ionizing-air-blowers#installation">installation planning section</a>. For film, check the <a href="/products/static-eliminator/st-g-series">ST-G product information</a> against the drawing.</p>
       </section>
 
       <section id="faq"><h2>Frequently asked questions</h2><div class="faq-list">{faqItems.map(item => <details class="faq-item"><summary>{item.q}</summary><p>{item.a}</p></details>)}</div></section>

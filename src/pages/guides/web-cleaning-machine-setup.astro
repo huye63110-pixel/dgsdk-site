@@ -1,13 +1,14 @@
 ---
 import FieldGuide from '../../layouts/FieldGuide.astro';
 import GuideCheck from '../../components/GuideCheck.astro';
+import TrialComparison from '../../components/TrialComparison.astro';
 ---
 
 <FieldGuide
   title="Web Cleaning Machine Setup for Film Lines"
   headline="Where Should a Web Cleaning Machine Go on a Film Line?"
-  description="Trace the exposed film face from unwind to lamination, calculate the width a web cleaner must cover and check why a dusty strip remains along one edge."
-  published="2026-12-22"
+  description="Check web handling before placing a film cleaner. Trace the exposed face, measure edge wander and check whether the active width covers both edges."
+  published="2026-12-22" updated="2026-12-23"
   lead="Place the cleaner after the last step that deposits loose particles on the critical face and before that face enters the coating head or laminating nip. First check which side is exposed at the proposed location."
   heroAlt="Clear film passing from a roll over polished idlers on a converting line"
   caption="Follow the surface that will receive the coating. The side facing up changes as the film wraps a roller."
@@ -48,7 +49,7 @@ import GuideCheck from '../../components/GuideCheck.astro';
   </p>
   <ul>
     <li><strong>Pull along the film.</strong> Mark the rolls that control tension on either side. Record the tension and line speed for each trial. Ask the line builder how the proposed cleaner would affect this span.</li>
-    <li><strong>Movement across the line.</strong> Mark the guide sensor and the film edge it follows. Check the edge position at the cleaner itself, especially during startup. An edge reading at the unwind may miss movement farther down the line.</li>
+    <li><strong>Movement across the line.</strong> Mark the web guiding sensor and the film edge it follows. Check the edge position at the cleaner itself, especially during startup. An edge reading at the unwind may miss movement farther down the line.</li>
   </ul>
   <p>
     <a href="https://dfe.com/applications/tension-control-web-guiding-troubleshooting/">Dover Flexo explains how tension and guiding differ</a>.
@@ -87,6 +88,16 @@ import GuideCheck from '../../components/GuideCheck.astro';
     from all runs on one drawing.
   </p>
 
+  <TrialComparison
+    label="Example film edge positions relative to the nominal centerline"
+    columns={['520 mm web position', 'Left edge', 'Right edge', 'With a centered 534 mm head']}
+    rows={[
+      ['4 mm left', '−264 mm', '+256 mm', '3 mm spare on the left'],
+      ['Centered', '−260 mm', '+260 mm', '7 mm spare on each side'],
+      ['10 mm right', '−250 mm', '+270 mm', '3 mm outside the right end'],
+    ]}
+  />
+  <p>In this example, zero is the line center. Negative positions lie to the left. Mark the same reference on the machine drawing and record both edges before and after a guide correction.</p>
   <h2 id="edge">What does a dusty strip along one edge tell you?</h2>
   <p>
     Label samples by the operator side and drive side before comparing them. Record both the

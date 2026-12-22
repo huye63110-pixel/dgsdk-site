@@ -1,0 +1,56 @@
+---
+type Row = [string, string, string, string];
+interface Props {
+  label: string;
+  columns: Row;
+  rows: Row[];
+}
+
+const { label, columns, rows } = Astro.props;
+const keepUnits = (value: string) => value.replace(/(\d) (mm|s|V)\b/g, '$1\u00a0$2');
+---
+
+<div class="table-wrap trial-comparison">
+  <table aria-label={label} role="table">
+    <thead role="rowgroup">
+      <tr role="row">{columns.map(col => <th scope="col" role="columnheader">{keepUnits(col)}</th>)}</tr>
+    </thead>
+    <tbody role="rowgroup">
+      {rows.map(([name, ...values]) => (
+        <tr role="row">
+          <th scope="row" role="rowheader">{keepUnits(name)}</th>
+          {values.map((value, i) => (
+            <td role="cell"><span aria-hidden="true">{keepUnits(columns[i + 1])}</span>{keepUnits(value)}</td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .trial-comparison { margin-bottom: 18px; }
+  .trial-comparison td span { display: none; }
+  @media (max-width: 640px) {
+    /* Keep each reading next to its label and its original column header available to screen readers. */
+    .trial-comparison.table-wrap { border: none; background: transparent; }
+    .trial-comparison table { display: block; min-width: 0 !important; }
+    .trial-comparison thead {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip-path: inset(50%); white-space: nowrap;
+    }
+    .trial-comparison tbody { display: grid; gap: 14px; }
+    .trial-comparison tbody tr {
+      display: block; border: 1px solid var(--ed-line); border-radius: 8px; overflow: hidden;
+    }
+    .trial-comparison tbody tr th {
+      display: block; padding: 12px 14px; color: #fff; background: var(--ed-ink); font-weight: 600;
+    }
+    .trial-comparison tbody tr td {
+      display: grid; grid-template-columns: 40% 1fr; gap: 12px;
+      margin: 0 14px; padding: 10px 0; overflow-wrap: anywhere;
+    }
+    .trial-comparison tbody tr td:last-child { border-bottom: 0; }
+    .trial-comparison td span { display: block; color: var(--ed-ink); font-weight: 600; }
+  }
+</style>

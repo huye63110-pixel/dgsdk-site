@@ -1,21 +1,23 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import GuideCredit from '../../components/GuideCredit.astro';
-const updated = '2026-12-22';
+const updated = '2026-12-23';
+const headline = 'Choosing ESD Control Products for Electronics Assembly';
+const description = 'Choose ESD control products for electronics assembly. Check the path to ground, identify insulating surfaces and compare bars and blowers at the point of use.';
 ---
 
-<Layout title="ESD Control Products: Anti-Static Buyer's Guide | Shidike"
-  description="Guide to ESD control products: ionizers, static eliminators, ion blowers, and anti-static equipment for electronics manufacturing, PCB production, and display manufacturing.">
+<Layout title="ESD Control Products for Electronics Assembly | Shidike"
+  description={description} image="/assets/img/guides/esd-products-fan.jpg">
   <link slot="head" rel="stylesheet" href="/css/equipment-hero.css" />
-  <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.dg-sdk.com"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.dg-sdk.com/guides"}, {"@type": "ListItem", "position": 3, "name": "ESD Control Products Buyer's Guide", "item": "https://www.dg-sdk.com/guides/esd-control-products"}]})} />
-  <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "Article", "headline": "ESD Control Products Buyer's Guide", "description": "Which ESD control products suit which application: ionizing bars, ion blowers and ion fans, selection criteria and verification.", "url": "https://www.dg-sdk.com/guides/esd-control-products", "image": "https://www.dg-sdk.com/assets/img/guides/esd-products-fan.jpg", "datePublished": "2026-05-26", "dateModified": updated, "author": {"@type": "Organization", "name": "Shidike", "url": "https://www.dg-sdk.com/about"}, "publisher": {"@type": "Organization", "name": "Shidike", "legalName": "Dongguan Shidike Intelligent Equipment Co., Ltd."}, "mainEntityOfPage": "https://www.dg-sdk.com/guides/esd-control-products", "inLanguage": "en"})} />
+  <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.dg-sdk.com"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.dg-sdk.com/guides"}, {"@type": "ListItem", "position": 3, "name": headline, "item": "https://www.dg-sdk.com/guides/esd-control-products"}]})} />
+  <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "Article", "headline": headline, "description": description, "url": "https://www.dg-sdk.com/guides/esd-control-products", "image": "https://www.dg-sdk.com/assets/img/guides/esd-products-fan.jpg", "datePublished": "2026-05-26", "dateModified": updated, "author": {"@type": "Organization", "name": "Shidike", "url": "https://www.dg-sdk.com/about"}, "publisher": {"@type": "Organization", "name": "Shidike", "legalName": "Dongguan Shidike Intelligent Equipment Co., Ltd."}, "mainEntityOfPage": "https://www.dg-sdk.com/guides/esd-control-products", "inLanguage": "en"})} />
   <script type="application/ld+json" set:html={JSON.stringify({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between grounding and ionization?", "acceptedAnswer": {"@type": "Answer", "text": "Grounding gives charge a path away from conductors. On insulating film, charge can stay where it formed. Ionization supplies ions through the air to reduce that charge. Keep personnel and equipment grounding in place."}}, {"@type": "Question", "name": "How often do I need to clean ionizer emitter points?", "acceptedAnswer": {"@type": "Answer", "text": "Follow the maintenance instructions for the model. Record contamination, offset voltage and decay under the same conditions at each inspection. Use the trend to set a cleaning interval for that location."}}, {"@type": "Question", "name": "Can one ionizing bar protect a full production line?", "acceptedAnswer": {"@type": "Answer", "text": "A bar acts at a specific point. Measure again after each separation or contact that could recharge the material. Use those readings to decide whether to move the bar or add another one."}}]})} />
   <section
     class="products-hero equipment-hero"
     style="background: linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.18)), url('/assets/img/static-eliminator/bg-2.jpg') center/cover no-repeat; background-attachment: fixed;">
     <div class="container products-hero-inner">
       <span class="products-hero-kicker" data-aos="fade-down" data-aos-duration="600">ESD Control Guide</span>
-      <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">ESD Control Products Buyer's Guide</h1>
+      <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">{headline}</h1>
       <p>
         Start with the surface that holds charge. Ground conductors and personnel, then check
         where an ionizing bar or blower can reach the insulating material before the next operation.
@@ -29,10 +31,10 @@ const updated = '2026-12-22';
 
       <h2>What Are ESD Control Products?</h2>
       <p>
-        ESD control products are equipment, materials, and systems that prevent electrostatic discharge (ESD) from damaging electronic devices or causing production defects. An ESD event occurs when electrostatic charge transfers rapidly between two surfaces. The resulting damage to sensitive components is often invisible but permanent. Manufacturers across electronics, display, and industrial sectors rely on anti-static equipment to protect devices, reduce scrap rates, and maintain production quality.
+        ESD control products help protect sensitive electronics against electrostatic discharge, a rapid transfer of charge. On an assembly line, start with the component and its handling requirements. Then identify the people, tools, packaging and fixtures that come near it.
       </p>
       <p>
-        A complete ESD control program combines ionizers, grounding equipment, ESD-safe packaging, and monitoring systems. Each element targets a specific failure mode. Ionizers neutralize surface charge on insulating materials. Grounding systems connect conductors to a common point ground so charge drains safely. Monitoring tools confirm that both are working within specification at all times.
+        A grounded metal fixture and an insulating tray need different checks. Verify the fixture’s path to ground under your ESD plan. If an essential plastic tray still carries charge, test whether ions reach the part inside the tray. Specify protective packaging for transfers and check each control at the point of use.
       </p>
       <p>
         Trace the material from the point where charge develops to the step where it causes trouble. A sheet may pick up charge when a liner peels away, lose some of it under an ionizer and pick up fresh charge at the next roller. Measure at each point before deciding where to intervene.

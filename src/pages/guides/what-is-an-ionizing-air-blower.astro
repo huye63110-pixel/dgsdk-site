@@ -1,13 +1,14 @@
 ---
 import FieldGuide from '../../layouts/FieldGuide.astro';
 import GuideCheck from '../../components/GuideCheck.astro';
+import TrialComparison from '../../components/TrialComparison.astro';
 ---
 
 <FieldGuide
   title="How an Ionizing Air Blower Works and When to Use One"
   headline="How Does an Ionizing Air Blower Work?"
-  description="See how an ESD ionizer fan neutralizes plastic parts. Compare the time before pickup with two discharge readings and learn when to test a bar instead."
-  published="2026-12-22"
+  description="How does an ionizing air blower reduce static charge? Compare both discharge times with the time a part spends in the airflow before pickup."
+  published="2026-12-22" updated="2026-12-23"
   lead="An ionizing air blower uses a fan to carry positive and negative ions to a charged surface. On a parts tray, the crucial question is how long those ions can reach the plastic before the gripper arrives."
   heroAlt="A benchtop ionizing blower facing a gray tray of connectors with a tall divider at one end"
   caption="The end divider changes the path from the blower to the last connector. Check the part at pickup height."
@@ -17,12 +18,12 @@ import GuideCheck from '../../components/GuideCheck.astro';
   ]}
   nextTitle="Planning a bench or machine installation?"
   next="Mark the pickup points, outlet distance and available time on a side view of the loaded fixture. Include the airflow limit for the lightest part."
-  product={{ href: '/products/static-eliminator/ionizing-air-blowers#compare', label: 'Compare four blowers' }}
+  product={{ href: '/products/static-eliminator/ionizing-air-blowers#compare', label: 'Compare four blowers by mounting position' }}
   worksheet={{ href: '/downloads/ionizing-blower-bench-check.csv', label: 'Bench check sheet (CSV)' }}
 >
   <h2 id="principle">What does an ionizer fan do that a normal fan cannot?</h2>
   <p>
-    A plastic housing can pick up charge as it separates from a molded pocket. A grounded fixture can drain
+    A plastic housing can pick up static charge as it separates from a molded pocket. A grounded fixture can drain
     charge from a conductive tool, but charge can stay on the insulating housing. An ordinary fan moves air.
     An ionizing blower also produces charged molecules in the air around its emitter points.
   </p>
@@ -66,6 +67,15 @@ import GuideCheck from '../../components/GuideCheck.astro';
     The voltage magnitude went from 1,000 V to 100 V at 22 °C and 75% relative humidity.
     The table gives no fan setting. These readings describe a test plate at that position.
   </p>
+  <TrialComparison
+    label="Example of a blower timing check"
+    columns={['Test position', 'Time before pickup', 'Positive start', 'Negative start']}
+    rows={[
+      ['In front of the outlet, 300 mm away', '1.25 s in this example', '1.20 s, with 0.05 s to spare', '1.30 s, short by 0.05 s'],
+      ['Behind the tray divider at the same distance', 'Time this pocket with the cover in place.', 'Retest from +1,000 V to +100 V.', 'Retest from −1,000 V to −100 V.'],
+    ]}
+  />
+  <p>The divider can block the airflow even when the distance stays the same. If the plate will not fit in the pocket, record where you put it and check the actual part separately.</p>
   <GuideCheck kind="timing">
     The starting values combine a hypothetical cycle with the published example. Replace both readings
     with measurements at the same position, settings and voltage endpoints.

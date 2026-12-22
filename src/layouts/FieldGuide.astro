@@ -8,6 +8,7 @@ interface Props {
   headline: string;
   lead: string;
   published: string;
+  updated?: string;
   heroAlt: string;
   caption: string;
   sections: [string, string][];
@@ -17,7 +18,7 @@ interface Props {
   next: string;
 }
 
-const { title, description, headline, lead, published, heroAlt, caption, sections,
+const { title, description, headline, lead, published, updated = published, heroAlt, caption, sections,
   product, worksheet, nextTitle, next } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '');
 const guide = guides.find(g => g.href === path);
@@ -25,7 +26,7 @@ if (!guide) throw new Error('Missing guide listing for ' + path);
 const base = 'https://www.dg-sdk.com';
 const canonical = base + path;
 const image = guide.image + '.jpg';
-const date = new Date(published + 'T00:00:00Z').toLocaleDateString('en-US',
+const formatDate = (day: string) => new Date(day + 'T00:00:00Z').toLocaleDateString('en-US',
   { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const schema = {
   '@context': 'https://schema.org',
@@ -33,7 +34,7 @@ const schema = {
     {
       '@type': 'Article', '@id': canonical + '#article', headline, description,
       mainEntityOfPage: canonical, url: canonical, image: base + image,
-      inLanguage: 'en-US', datePublished: published, dateModified: published,
+      inLanguage: 'en-US', datePublished: published, dateModified: updated,
       author: { '@type': 'Organization', name: 'Shidike', url: base + '/about' },
       publisher: { '@type': 'Organization', name: 'Shidike', url: base },
     },
@@ -56,7 +57,11 @@ const schema = {
         <p class="rx-eyebrow">Application guide</p>
         <h1>{headline}</h1>
         <p class="post-lead">{lead}</p>
-        <div class="post-info"><span>By <a rel="author" href="/about">Shidike</a></span><time datetime={published}>{date}</time></div>
+        <div class="post-info">
+          <span>By <a rel="author" href="/about">Shidike</a></span>
+          <time datetime={published}>{formatDate(published)}</time>
+          {updated !== published && <span>Updated <time datetime={updated}>{formatDate(updated)}</time></span>}
+        </div>
       </div>
     </header>
     <div class="container post-col post-body">

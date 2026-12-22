@@ -1,0 +1,17 @@
+Item,Example only - not a specification,Station A,Station B,Supplier confirmation requested
+Station and symptom,Film clings after liner peel,,,Check where ions can reach the target face.
+Model and quantity,Open to recommendation - 2 bars,,,Proposed model and quantity per station
+Material and exposed face,PET - liner side,,,Contact and process constraints
+Web width (mm),1000,,,Width tolerance and edge reference
+Outward travel to left (mm),5,,,Verify measured travel at the bar.
+Outward travel to right (mm),5,,,Verify measured travel at the bar.
+Total swept width (mm),1010,,,Active span at the specified working gap and alignment allowance
+Normal and maximum speed (m/min),60 normal - maximum to confirm,,,Time available before the next operation
+Emitter gap (mm),90,,,Minimum and maximum gap over the full cycle
+Mounting space and guards,Drawing to follow,,,Housing length and access for service
+Drawing ID and revision,,,,Bracket drawing and mounting centers
+Test points and conditions,Left / center / right before the nip,,,Instrument and measurement geometry
+Surface reading and acceptance limit,,,,Separate the material reading from the plate test.
+Power and controls,,,,Supply and required alarm signals
+Mounting and connection items,Price brackets and 3 m cables separately,,,List included items and options.
+Destination and required date,,,,Confirm scope and delivery terms.
