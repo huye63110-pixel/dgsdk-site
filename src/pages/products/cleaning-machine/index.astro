@@ -5,6 +5,7 @@ import CatalogIcon from '../../../components/CatalogIcon.astro';
 import { sheetProducts, webProducts } from '../../../data/products.js';
 
 const base = 'https://www.dg-sdk.com';
+const shareImage = '/assets/img/cleaning-machine/web-cleaning-line.jpg';
 const canonical = base + '/products/cleaning-machine';
 // Render each machine once, in the same order as the collection schema.
 const boards = sheetProducts.filter(item => !item.fpcRange);
@@ -103,7 +104,7 @@ const faqItems = [
 ];
 ---
 
-<Layout title={`${title} | Shidike`} description={description}>
+<Layout title={`${title} | Shidike`} description={description} image={shareImage}>
 
   <link slot="head" rel="stylesheet" href="/css/equipment-hero.css" />
   <script type="application/ld+json" set:html={JSON.stringify({
@@ -120,6 +121,7 @@ const faqItems = [
     name: title,
     url: canonical,
     description,
+    image: base + shareImage,
     mainEntity: {
       '@type': 'ItemList',
       numberOfItems: allCleaningProducts.length,

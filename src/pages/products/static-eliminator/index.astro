@@ -6,6 +6,7 @@ import BarCatalog from '../../../components/BarCatalog.astro';
 import { barProducts, blowerProducts } from '../../../data/products.js';
 
 const base = 'https://www.dg-sdk.com';
+const shareImage = '/assets/img/static-eliminator/st-g.webp';
 const canonical = base + '/products/static-eliminator';
 const allStaticProducts = [...barProducts, ...blowerProducts];
 const title = 'Industrial Static Eliminators, Ionizing Bars & Blowers';
@@ -52,7 +53,7 @@ const faqItems = [
 
 <Layout
   title={`${title} | Shidike`}
-  image="/assets/img/static-eliminator/st-g.jpg"
+  image={shareImage}
   description={description}
 >
   <link slot="head" rel="stylesheet" href="/css/equipment-hero.css" />
@@ -70,6 +71,7 @@ const faqItems = [
     name: title,
     url: canonical,
     description,
+    image: base + shareImage,
     mainEntity: {
       '@type': 'ItemList',
       numberOfItems: allStaticProducts.length,

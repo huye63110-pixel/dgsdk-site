@@ -7,6 +7,7 @@ import { models } from '../../../data/blowers.js';
 
 const base = 'https://www.dg-sdk.com';
 const category = '/products/static-eliminator';
+const shareImage = '/assets/img/static-eliminator/st-104a.webp';
 const canonical = `${base}${category}/ionizing-air-blowers`;
 const title = 'Industrial Ionizing Air Blowers & ESD Ionizer Fans | Shidike';
 const description = 'Choose an ionizing air blower for a bench, overhead station or machine. Compare four models and download a worksheet to check coverage at each pickup point.';
@@ -32,10 +33,11 @@ const faqs = [
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'CollectionPage', '@id': `${canonical}#page`, name: title, description, url: canonical,
+    { '@type': 'CollectionPage', '@id': `${canonical}#page`, name: title, description, url: canonical, image: base + shareImage,
       mainEntity: { '@type': 'ItemList', numberOfItems: models.length,
         itemListElement: models.map((model, index) => ({ '@type': 'ListItem', position: index + 1,
-          item: { '@type': 'WebPage', name: `${model.name} ${model.type}`, url: `${base}${category}/${model.slug}` } })) } },
+          item: { '@type': 'WebPage', name: `${model.name} ${model.type}`, url: `${base}${category}/${model.slug}`,
+            image: `${base}/assets/img/static-eliminator/${model.slug}.webp` } })) } },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: base },
       { '@type': 'ListItem', position: 2, name: 'Static Eliminators', item: `${base}${category}` },
@@ -47,7 +49,7 @@ const schema = {
 };
 ---
 
-<Layout {title} {description} {canonical} image="/assets/img/static-eliminator/st-104a.webp">
+<Layout {title} {description} {canonical} image={shareImage}>
   <link slot="head" rel="stylesheet" href="/css/equipment-hero.css" />
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
