@@ -24,11 +24,12 @@ moving-material processes.
 
 Select equipment by material, handling method and the next process. Confirm the trial conditions for each job.
 
-- [Film web cleaner](https://www.dg-sdk.com/products/cleaning-machine/roll-chip-cleaner): Compare contact, release and tracking on optical film rolls and thin cut sheets.
-- [SMT600 inline PCB cleaning machine](https://www.dg-sdk.com/products/cleaning-machine/smt-cleaner): Check bare board clearance and transfer before solder paste printing.
+- [Web cleaning machine for optical and protective film](https://www.dg-sdk.com/products/cleaning-machine/roll-chip-cleaner): Compare cleaning before and after cutting with an untreated sample from the same roll.
+- [STFK sheet cleaning machine for optical film](https://www.dg-sdk.com/products/cleaning-machine/optical-film-cleaner): Check sheet support, roller contact and edge quality after cutting.
+- [SMT600 inline SMT cleaning machine](https://www.dg-sdk.com/products/cleaning-machine/smt-cleaner): Check bare board clearance and transfer before solder paste printing.
 
 - [STKF Series PCB cleaner](https://www.dg-sdk.com/products/cleaning-machine/pcb-cleaner#panel-trial): Check both faces of a rigid panel and record counts by zone before cleaning, at exit and after transfer.
-- [Dry Surface Cleaning Machines](https://www.dg-sdk.com/products/cleaning-machine): Category overview, for PCB, FPC, sheet and film.
+- [Dry surface cleaning machines](https://www.dg-sdk.com/products/cleaning-machine): Compare cleaning equipment for film rolls, sheet materials and bare circuit boards.
 - [Contact Cleaning Machine](https://www.dg-sdk.com/products/cleaning-machine/contact-cleaning-machine): The ST-DT1340 lists 0.05–3 mm laminate thickness and 0–70 m/min conveyor speed. The SMT600 lists 50–600 mm cleaning width and 0–45 m/min conveyor speed. For continuous webs, confirm speed, tension, contact and the web path separately.
 - [Web cleaning downtime calculator](https://www.dg-sdk.com/products/cleaning-machine/contact-cleaning-machine#roll-planner): Compare two observed collection intervals for one roll-fed job. Export the estimated stops and added minutes as a CSV.
 - [Brush and Vacuum Cleaning Machine](https://www.dg-sdk.com/products/cleaning-machine/non-contact-cleaning-machine): STMT750 brushes contact the material. Check the roller arrangement on the drawing. The separate VJ-2.2HLS collector lists 2200 m³/h. Verify surface voltage on the board under agreed test conditions.
@@ -46,12 +47,12 @@ backlight panel, LCM module and roll material.
 - [What Is an Ionizing Bar](https://www.dg-sdk.com/guides/what-is-an-ionizing-bar): How corona discharge neutralises a charged surface, and when to use a bar.
 - [Ionizing Bar Voltage Output](https://www.dg-sdk.com/guides/ionizing-bar-voltage-output): Compare 24 V input, 6.5 kV pulse output and plate offset on the ST-G, ST-E and ST-F.
 - [What Is ESD](https://www.dg-sdk.com/guides/what-is-esd): Electrostatic discharge explained.
-- [How to Prevent Static Electricity](https://www.dg-sdk.com/guides/how-to-prevent-static): Industrial static prevention.
-- [Industrial Static Eliminators](https://www.dg-sdk.com/guides/industrial-static-eliminator): Selection guide for manufacturing.
-- [ESD Control Products](https://www.dg-sdk.com/guides/esd-control-products): Buyer's guide.
-- [How an Ionizing Air Blower Works](https://www.dg-sdk.com/guides/what-is-an-ionizing-air-blower): Compare the time before pickup with both discharge polarities at a bench.
-- [Web Cleaning Machine Setup](https://www.dg-sdk.com/guides/web-cleaning-machine-setup): Trace a film face, check edge travel and calculate active width before a trial.
-- [What Is Web Cleaning](https://www.dg-sdk.com/guides/what-is-web-cleaning): Contact against non-contact dry particle removal, and what a cleaning trial has to record.
+- [Static Electricity Control for Benches and Film Lines](https://www.dg-sdk.com/guides/how-to-prevent-static): Trace charge from a liner peel to the next roller. At a bench, check the ground path and see whether air reaches the part.
+- [Industrial Static Control Systems](https://www.dg-sdk.com/guides/industrial-static-eliminator): Check the ground path, locate the source of charge and compare the positions available for a bar or blower.
+- [ESD Control Products for Electronics Assembly](https://www.dg-sdk.com/guides/esd-control-products): Match personnel grounding, work surfaces and ionizers to the parts and fixtures at each assembly step.
+- [How an Ionizing Air Blower Works](https://www.dg-sdk.com/guides/what-is-an-ionizing-air-blower): Check the time before pickup against discharge times for both polarities. Repeat the test at a position behind a fixture.
+- [Web Cleaning Machine Setup](https://www.dg-sdk.com/guides/web-cleaning-machine-setup): Trace the face to be cleaned, allow for sideways travel and check the usable width with the film running.
+- [Choosing a Web Cleaning System](https://www.dg-sdk.com/guides/what-is-web-cleaning): Compare contact and non-contact cleaning for paper and film. Track particles and surface marks through a trial.
 - [Technical Blog](https://www.dg-sdk.com/blog): Field checks for static control and dry surface cleaning.
 - [Battery production](https://www.dg-sdk.com/blog/lithium-battery-ionizing-bar-guide): Compare electrode edges and measure separator film before winding.
 - [Photovoltaic glass](https://www.dg-sdk.com/blog/photovoltaic-ionizing-bar-guide): Compare matched images after washing and before layup.
@@ -67,7 +68,7 @@ backlight panel, LCM module and roll material.
 - [Particle Contamination Inspections on PCBs – Wipe or Tray?](https://www.dg-sdk.com/blog/particle-contamination-inspections-identity-source): Compare a suspected fiber at the same PCB pad after each transfer. Test the tray liner and cleaning wipe separately.
 - [Low-Charging vs Dissipative Materials](https://www.dg-sdk.com/blog/low-charging-vs-dissipative-materials): Learn why a resistance result does not prove low charging. Separate material chargeability, charge-flow evidence and the installed grounding path.
 - [Surface Particle Sampling: Recovery Checks and Blanks](https://www.dg-sdk.com/blog/surface-particle-sampling-recovery-blanks): Separate sampling recovery from blank background when reviewing surface particle counts, and define which evidence a dry-cleaning trial needs.
-- [How to Check Ionizing Air Blower Coverage Behind a Fixture](https://www.dg-sdk.com/blog/ion-transport-recombination-static-eliminators): Compare charge decay in an open pocket and behind a fixture. Use the position log to record distance, airflow and both starting polarities.
+- [How to Test Ionizing Air Blower Coverage Behind a Fixture](https://www.dg-sdk.com/blog/ion-transport-recombination-static-eliminators): Compare an open pocket with a shielded pocket at the same distance. Record fiber counts and discharge times separately.
 - [Filter Efficiency vs Bypass Leakage in a Cleaning System](https://www.dg-sdk.com/blog/filter-efficiency-vs-bypass-leakage): Read filter ratings, installed-system leakage evidence and material-cleaning results separately when evaluating extraction for a dry surface-cleaning line.
 - [Can Charge Relaxation Time Predict Ionizer Performance?](https://www.dg-sdk.com/blog/charge-relaxation-time-ionizer-decay): Use film speed and distance to check whether a lab decay measurement describes the time available before the lamination nip.
 - [Dust Collector Airflow](https://www.dg-sdk.com/blog/dust-collector-airflow-operating-point): A conceptual fan/system operating-point diagram and blank review record separating supplier airflow data, installed head conditions and material-cleaning evidence.
@@ -91,8 +92,8 @@ backlight panel, LCM module and roll material.
 - [Why Does Dust Return After Tacky Rollers Pick It Up?](https://www.dg-sdk.com/blog/cleaning-roller-adhesive-roll-particle-transfer): Compare particle counts at the inlet, cleaner exit and point of use. Use the inspection sheet to trace repeating marks and dust pickup.
 - [Why Does Film Cling in Only One Lane of a Slitter Rewinder?](https://www.dg-sdk.com/blog/static-returns-after-ionization): Trace a sticking strip through the upper and lower rewind paths. Compare separation points, web tension and field readings at the same film position.
 - [Coated Optical Film Cleaning Trial Samples](https://www.dg-sdk.com/blog/coated-optical-film-cleaning-trial-samples): Identify faces and protective layers, document handling and reference samples, and complete a handover worksheet for separate particle, surface and optical checks.
-- [Comparing Ion Balance and Decay Time on a Packaging Line](https://www.dg-sdk.com/blog/comparing-ionizer-datasheets): Compare ion balance and decay times at the same gap. Check the center and edges of the film before choosing a bar.
-- [Can a Dry Inline PCB Cleaner Remove Flux Residue?](https://www.dg-sdk.com/blog/dry-pcb-cleaning-vs-flux-removal): Separate dry particle removal on bare boards before printing from flux removal after reflow. Test the cleaner with matched boards.
+- [Static Elimination in Packaging With Ionizing Bars](https://www.dg-sdk.com/blog/comparing-ionizer-datasheets): Compare ion balance and decay times at the same gap. Check the center and edges of the film before choosing a bar.
+- [Cleaning a PCB Before Soldering and Assessing Flux Afterward](https://www.dg-sdk.com/blog/dry-pcb-cleaning-vs-flux-removal): Separate dry particle removal before paste printing from residue assessment after reflow.
 
 ## Company
 

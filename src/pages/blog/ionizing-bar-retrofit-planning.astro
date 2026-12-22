@@ -66,7 +66,7 @@ const reviewRows = [
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Ionizing Bar Retrofit Planning</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Ionizing Bars</span><span class="blog-tag">Application Planning</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">Put the static eliminator bar where it can reach the film just after the liner peels away. If the only free crossbeam sits three rollers upstream, the liner still covers the face that sticks. Sketch the peel and the next nip before you order brackets.</p>
+        <p class="post-lead">Position the static eliminator bar just after the peel, facing the exposed film. A crossbeam three rollers upstream may look convenient, but the liner still covers the surface that sticks.</p>
         <div class="post-info"><span>October 5, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>5 min read</span></div>
       </div>
     </header>
@@ -76,81 +76,88 @@ const reviewRows = [
         <source srcset="/assets/img/blog/line-scenes/ionizing-bar-retrofit-planning.webp" type="image/webp" />
         <img src="/assets/img/blog/line-scenes/ionizing-bar-retrofit-planning.jpg" width="1536" height="1024" alt="A crossbeam above blue film behind a clear machine guard, with a door latch and cable conduit at left" fetchpriority="high" decoding="async" />
       </picture>
-      <p><em>AI illustration. Check the clearance above the web and allow space for cables and maintenance access.</em></p>
+      <p><em>This AI illustration shows a candidate position. Allow room for the bracket, cables and service access.</em></p>
 
 
       <section id="existing-line-drawing">
-        <h2>Can a static eliminator bar reach film under a liner?</h2>
-        <p>As the liner separates, static charges can build up on both surfaces. For industrial static control, first decide which surface causes the fault.</p>
-        <p>If the film sticks at the next nip, aim at the exposed film. Treating the waste liner alone can leave the product charged.</p>
+        <h2>Which surface needs static control?</h2>
+        <p>Separating the liner can leave a static charge on both surfaces. If the film clings at the next nip, treating the waste liner alone can leave the film charged.</p>
+
         <figure class="process-photo">
           <img src="/assets/img/static-eliminator/st-g-fix-film-cling.webp" width="960" height="640" alt="A transparent web peeling away from the outside of a roll and crossing an open span" loading="lazy" decoding="async" />
           <figcaption>Mark the peel, travel direction, affected face and nearest guard on a side view.</figcaption>
         </figure>
-        <p>An ionizing bar releases positive and negative ions. A charged face attracts ions of the opposite sign. This flow of ions neutralizes static electricity on the exposed web. See <a href="/guides/what-is-an-ionizing-bar">how an ionizing bar works</a>.</p>
-        <p>Keep the machine grounded. Grounding the frame alone may leave charge on insulating film. The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-2-principles-of-esd-control/">ESD Association</a> explains the two approaches to electrostatic discharge control.</p>
-        <p>If the film touches another roller after the bar, use a <a href="/blog/static-returns-after-ionization">three-point check</a> to see where charge returns.</p>
+        <p>An ionizing bar supplies positive and negative ions. The exposed film attracts ions of the opposite polarity, which neutralize static electricity. See <a href="/guides/what-is-an-ionizing-bar">how an ionizing bar works</a>.</p>
+        <p>Maintain equipment grounding. As the <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-2-principles-of-esd-control/">ESD Association</a> explains, grounding a conductive frame cannot reliably discharge insulating film.</p>
+        <p>After another roller contact, use a <a href="/blog/static-returns-after-ionization">three-point check</a> to locate renewed charging.</p>
       </section>
 
       <section id="material-and-coverage">
-        <h2>Which face will the emitters see?</h2>
-        <p>Mark the coated face A and the reverse B. Follow A around each roller. A label like “top side” can send you to the wrong face after a turn.</p>
+        <h2>What belongs on an industrial static control drawing?</h2>
+        <p>Label the coated face A and the reverse B. Follow A around every roller. Its orientation changes at a turn.</p>
         <picture class="post-figure">
           <source media="(max-width: 600px)" srcset="/assets/img/blog/ionizing-bar-retrofit-planning-v1-mobile.webp" type="image/webp" width="800" height="1400" />
           <source media="(max-width: 600px)" srcset="/assets/img/blog/ionizing-bar-retrofit-planning-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
           <source srcset="/assets/img/blog/ionizing-bar-retrofit-planning-v1.webp" type="image/webp" />
           <img src="/assets/img/blog/ionizing-bar-retrofit-planning-v1.jpg" alt="Conceptual ionizing-bar retrofit planning brief with a side view of the material path and nearby structure, a separate width view for coverage and edge movement, and prompts for access, connections and measurement." width="1600" height="1000" loading="lazy" decoding="async" />
         </picture>
-        <p><em>Planning sketch only. The dashed area marks a possible location. Check coverage against actual edge movement before you choose a mount.</em></p>
-        <p>Mark the extreme edge positions for wide and narrow jobs. Ask the operator what changes during threading and roll changes.</p>
+        <p><em>The dashed area marks a candidate position. Verify coverage across the actual travel range.</em></p>
+        <p>Ask the operator to mark the extreme edge positions during production, threading and roll changes.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Dimensions and coverage to distinguish before selection">
           <table>
             <thead><tr><th scope="col">Drawing item</th><th scope="col">What to confirm</th></tr></thead>
             <tbody>
               <tr><th scope="row">Bar body</th><td>Overall dimensions and occupied space, including connectors.</td></tr>
+              <tr><th scope="row">Peel to first open span</th><td>Distance along the film from separation to the proposed bar, measured separately from the emitter gap.</td></tr>
               <tr><th scope="row">Active span</th><td>First and last emitters relative to both edges at full travel.</td></tr>
               <tr><th scope="row">Mounting pattern</th><td>Attachment locations and the proposed support arrangement.</td></tr>
               <tr><th scope="row">Material envelope</th><td>Material width and the positions its faces and edges can occupy.</td></tr>
             </tbody>
           </table>
         </div>
-        <p>Get the current drawing for the proposed model. Check the housing against the frame and the emitters against the moving web.</p>
+        <p>Compare the housing and mounting dimensions with the current machine drawing.</p>
       </section>
 
       <section id="web-wander">
         <h2>How much extra width does web wander require?</h2>
         <p>A 1,200 mm web that drifts 15 mm each way sweeps <strong>1,230 mm</strong>. A housing of that length may leave an edge untreated. Ask for the active span at your proposed gap.</p>
-        <p>If the web drifts farther to one side, use the <a href="/guides/web-cleaning-machine-setup#width">width calculator for a drifting web</a> to find the midpoint. The calculation gives the travel envelope. The bar supplier must confirm ion coverage.</p>
-        <p>On a slitter rewinder, draw each path after the lanes split. Can one bar reach the affected face on both paths?</p>
+        <p>For asymmetric drift, the <a href="/guides/web-cleaning-machine-setup#width">width calculator for a drifting web</a> gives the midpoint. Confirm coverage with the supplier.</p>
+        <p>On a slitter rewinder, trace each lane separately after the split.</p>
       </section>
 
       <section id="clearance-and-access">
         <h2>Will the bar fit with the guards in place?</h2>
-        <p>Record the emitter gap at both limits of film movement. Have machine engineering check bracket clearance, cable routing and support against the equipment drawings.</p>
-        <p>Draw the guards closed. A photo with the door open can hide a clearance problem. Confirm access for inspection, cleaning and removal under approved service procedures.</p>
+        <p>Record the minimum and maximum emitter gap. Have the machine engineer verify bracket support, cable routing and clearance with the guards closed.</p>
+        <p>Confirm access for inspection, cleaning and removal under approved service procedures.</p>
         <p>Keep guards in place and stay clear of operating equipment.</p>
       </section>
 
+      <section id="air-at-the-peel">
+        <h2>Does an air knife affect clearance?</h2>
+        <p>Mark the air knife or air nozzles on the drawing. If a jet lifts the edge toward the static bar, record the minimum operating gap.</p>
+        <p>For an air-assisted anti-static bar, request air consumption at the specified inlet pressure. Otherwise mark this field as inapplicable.</p>
+        <p>If the aim is to prevent dust from settling again, record particle counts alongside charge readings. A field meter cannot measure cleanliness.</p>
+      </section>
       <section id="connections-and-interfaces">
         <h2>Can the existing controls read the alarm?</h2>
-        <p>A port photo cannot tell you the signal type, pinout or protocol. List the available supply, connector and any status signal the line needs.</p>
-        <p>For example, compare the <a href="/products/static-eliminator/st-g-series">ST-G product information</a> with the line drawing. Ask which version supports the required alarm and request its wiring instructions.</p>
+        <p>Verify the supply, connector, pinout and signal type against the electrical drawing.</p>
+        <p>For the <a href="/products/static-eliminator/st-g-series">ST-G</a>, request wiring instructions for the quoted version and confirm which alarms your controller can read.</p>
       </section>
 
       <section id="planned-verification">
-        <h2>How will you know whether the retrofit worked?</h2>
-        <p><a href="https://webstore.iec.ch/en/publication/68397" target="_blank" rel="noopener noreferrer">IEC 61340-4-7:2025</a> covers ionizer tests. Compare the test gap and airflow with your installation using the <a href="/blog/comparing-ionizer-datasheets">ionizer datasheet comparison guide</a>.</p>
-        <p>Keep plate decay and ion balance separate from readings on moving film. The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-4-training-and-auditing/" target="_blank" rel="noopener noreferrer">ESD Association’s instrumentation guide</a> explains what each instrument measures.</p>
-        <p>Check the film after the peel and before the sticking point. Use approved sensor positions. Keep the meter distance and backing the same at each point across trials.</p>
-        <p>Compare cling stops and lost minutes per kilometer on the same film at the same speed. Exclude unrelated stops.</p>
-        <p>Suppose position A has two stops in 500 m. Position B has four in 1,000 m. Both positions average four stops per kilometer.</p>
-        <p>At A, restarting takes two minutes per stop. At B, it takes 30 seconds. That adds up to <strong>eight minutes lost per kilometer at A and two at B</strong>. Repeat the trial to see if the difference holds.</p>
-        <p>If the film still clings at high speed, check how long it faces the bar. At 120 m/min the web travels 2 m/s. It crosses a 200 mm open span in 0.10 seconds. The effective ion field may cover only part of that span. Check static neutralization at full line speed.</p>
+        <h2>Which position reduces downtime?</h2>
+        <p><a href="https://webstore.iec.ch/en/publication/68397" target="_blank" rel="noopener noreferrer">IEC 61340-4-7:2025</a> covers ionizer tests. Compare airflow and distance in the <a href="/blog/comparing-ionizer-datasheets">ionizer datasheet comparison guide</a>.</p>
+        <p>Record plate decay and ion balance separately from film readings. The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-4-training-and-auditing/" target="_blank" rel="noopener noreferrer">ESD Association’s instrumentation guide</a> explains the measurement methods.</p>
+        <p>Use approved sensor positions after separation and before the sticking point. Keep the film, line speed, backing and measurement distance constant.</p>
+        <p>Count only cling stops. Normalize downtime by the length processed. Consider this example.</p>
+        <p>Position A has two stops in 500 m. Position B has four in 1,000 m. Both average four stops per kilometer.</p>
+        <p>Recovery takes two minutes at A and 30 seconds at B. The line loses <strong>eight minutes per kilometer at A and two at B</strong>. Repeat on another roll.</p>
+        <p>At 120 m/min, the web travels 2 m/s and crosses 200 mm in 0.10 seconds. The ion field may cover only part of that span. Verify static neutralization at production speed.</p>
       </section>
 
       <section id="handover-checklist">
         <h2>What to send with a retrofit inquiry</h2>
-        <p>Attach a side view. Give each open question a drawing reference, a reviewer and a due date.</p>
+        <p>Attach a side view and assign a reviewer and deadline to each open question.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Proposed retrofit issue evidence and owner worksheet">
           <table>
             <thead><tr><th scope="col">Unresolved issue</th><th scope="col">Evidence to request</th><th scope="col">Suggested owner</th></tr></thead>
@@ -158,7 +165,7 @@ const reviewRows = [
           </table>
         </div>
         <h3>Blank handover record</h3>
-        <p><a href="/downloads/liner-peel-retrofit.csv" download><strong>Download the retrofit and trial record (CSV)</strong></a>. Label both positions A and B on the sketch and use one column for each trial.</p>
+        <p><a href="/downloads/liner-peel-retrofit.csv" download><strong>Download the retrofit and trial record (CSV)</strong></a>. Enter one position per column.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Blank ionizing bar retrofit handover record">
           <table>
             <thead><tr><th scope="col">Project information</th><th scope="col">Record or document reference</th></tr></thead>
@@ -171,7 +178,7 @@ const reviewRows = [
 
       <div class="post-cta">
         <h2>Review your proposed bar position</h2>
-        <p>Send a side view of the peel, the target face, the width and the range of edge movement. Include the available mounting space and any signals the line needs.</p>
+        <p>Send the peel drawing, target face, operating width, edge travel, mounting space and signal requirements.</p>
         <p><a class="send-cta" href="/products/static-eliminator#bars">Compare bar lengths and mounting gaps &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Ionizing%20Bar%20Retrofit%20Planning#ct-form">Discuss Your Retrofit &rarr;</a></p>
       </div>
     </div>

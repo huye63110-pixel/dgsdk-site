@@ -8,7 +8,10 @@ Record,Position A,Position B,Operator notes
 Line sketch reference,,,Mark both positions on one side view and show the direction of travel.
 "Stock grade, roll ID and test length (m)",,,Start a new record if material or operating speed changes.
 Target face and last peel,,,Follow the same face from liner release to the next operation.
+Peel to first possible bar position (mm),,,Measure along the web path from liner separation on the drawing.
 Film speed (m/min),,,Record actual line speed while running.
+Air consumption and inlet pressure if applicable,,,Record units and air setting. Mark N/A if no compressed air is used.
+Airflow at peel and closest operating gap (mm),,,Note the active jets and the nearest film position during a normal run.
 "Emitter gap, active span and lateral movement (mm)",,,Use the current drawing and approved measurement locations.
 Plate monitor and test record,,,"Include test position, voltage endpoints and airflow."
 "Meter ID, gap, angle and backing",,,Use the same geometry when comparing readings.
