@@ -21,9 +21,9 @@ const description = 'Compare ionizer decay at an open pocket and behind a fixtur
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
     image: base + '/assets/img/blog/line-scenes/ion-transport-recombination-static-eliminators.jpg',
-    author: { '@type': 'Organization', name: 'Shidike', url: base },
+    author: { '@type': 'Organization', name: 'Shidike', url: base + '/about' },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-11-23', dateModified: '2026-12-17', mainEntityOfPage: url
+    datePublished: '2026-11-23', dateModified: '2026-12-23', mainEntityOfPage: url
   })} />
 
   <article class="post">
@@ -32,8 +32,8 @@ const description = 'Compare ionizer decay at an open pocket and behind a fixtur
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Ion Transport and Recombination</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Ion Transport</span><span class="blog-tag">Recombination</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">Dust collects in the last tray pocket behind a raised wall, yet the center of the bench passes its static check. Compare the slow corner with an open pocket at the same distance from the ionizing air blower. Keep the tooling in its normal position.</p>
-        <div class="post-info"><span>November 23, 2026</span><span>Updated December 17, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
+        <p class="post-lead">An ionizing air blower can clear the center of a tray while the last pocket behind a raised wall still attracts fibers. Compare an open pocket with the affected pocket at the same distance from the outlet. Keep the fixture, extraction and part orientation in their production positions.</p>
+        <div class="post-info"><span>November 23, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>7 min read</span></div>
       </div>
     </header>
     <div class="container post-col post-body">
@@ -41,60 +41,73 @@ const description = 'Compare ionizer decay at an open pocket and behind a fixtur
         <source srcset="/assets/img/blog/line-scenes/ion-transport-recombination-static-eliminators.webp" type="image/webp" />
         <img src="/assets/img/blog/line-scenes/ion-transport-recombination-static-eliminators.jpg" width="1536" height="1024" alt="A benchtop blower faces a parts tray with visible lint in the end pocket beside a raised wall." fetchpriority="high" decoding="async" />
       </picture>
-      <p><em>AI illustration. Compare discharge times at the center and the end pocket with the tray in place. Lint alone cannot tell you how many ions reached the part.</em></p>
+      <p><em>This AI illustration shows the two test positions on a loaded tray. Compare the electrical readings with the fiber count at each position.</em></p>
 
       <h2 id="blower-placement">How does an ionizing air blower work around a fixture?</h2>
-      <p>The emitters produce positive and negative ions. The fan carries them toward the work, where a charged surface attracts ions of the opposite polarity. A raised tray wall can divert the airflow past a recessed part. Two pockets equally far from the outlet can then take different times to discharge.</p>
+      <p>An ionizing blower delivers positive and negative ions in the airstream. A charged surface attracts ions of the opposite polarity. A raised carrier wall can deflect the airstream over a recessed component, creating different discharge conditions at equal distances from the outlet.</p>
       <p>When comparing <a href="/products/static-eliminator/ionizing-air-blowers#compare">benchtop and overhead ionizers</a>, draw each proposed air path on a side view of the loaded tray. Mark where a lip, clamp or adjacent part sits between the outlet and the surface you need to reach.</p>
+      <h3>Does the fault follow the pocket or the part?</h3>
+      <p>Exchange two marked housings between the exposed and recessed positions. Repeat the same number of transfers with the original blower settings. If the failure follows one housing, investigate its fit and contact history. If the failure stays with the pocket, examine the airflow there.</p>
+      <p>Keep one record per housing and position. A total for the whole tray can conceal a persistent problem in one pocket. The exchange helps isolate the position effect. It cannot establish whether electrostatic attraction caused the defect.</p>
+      <p>Time the interval between the moment the gripper exposes the charged face and the next transfer. Use the <a href="/guides/what-is-an-ionizing-air-blower#timing">blower timing check</a> to see whether either discharge reading exceeds that interval.</p>
       <h3>How can you test the pocket behind the wall?</h3>
-      <p>Mark two test positions at part height on the layout. Pick an open position and one behind the wall. Match the distance to the outlet, plate orientation, fan speed and extraction settings as closely as the setup allows.</p>
-      <p>Record the time to discharge the plate from each starting polarity. Use the same voltage endpoints at both positions. Record the offset voltage separately.</p>
+      <p>Select an unobstructed position and a recessed position at component height. Document the outlet distance, plate orientation, fan setting and extraction conditions. Match these variables wherever the fixture permits.</p>
+      <p>Measure the discharge time from each starting polarity with identical voltage endpoints at both positions. Record the offset voltage separately. Identify the test instrument and define the acceptance limits before comparing configurations.</p>
       <div class="blog-quote"><p><strong>If the plate cannot fit inside the pocket,</strong> mark the nearest test point on the drawing. Ask the test team how to check the actual part as it clears the wall.</p></div>
-      <p>Ask each supplier to mark the test positions on your layout and report both decay times and the offset at every point. Request the outlet distance and airflow setting beside each result.</p>
+      <p>Give each supplier the same marked layout. Request positive and negative decay times, offset voltage, operating distance and airflow setting for every position. Ask whether the measurements represent an individual run, an average or a specified maximum.</p>
+      <h3>What would a coverage problem look like in the results?</h3>
+      <p>Suppose a pick-and-place cycle exposes a component to ionized air for 1.5 seconds. The following example uses hypothetical plate readings at the same distance and voltage endpoints. The numbers illustrate the comparison and carry no model rating.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Illustrative decay measurements with a 1.5 second exposure">
+        <table><thead><tr><th scope="col">Test position</th><th scope="col">Positive decay</th><th scope="col">Negative decay</th><th scope="col">Comparison with exposure</th></tr></thead>
+        <tbody><tr><th scope="row">Open pocket</th><td>0.9 s</td><td>1.1 s</td><td>Both readings fall within 1.5 s.</td></tr>
+        <tr><th scope="row">Recessed pocket</th><td>1.2 s</td><td>1.8 s</td><td>Negative decay exceeds the interval by 0.3 s.</td></tr></tbody></table>
+      </div>
+      <p>The two recessed readings average exactly 1.5 seconds. That average conceals the negative result. Check the discharge times individually, then verify the component surface and the original defect under production conditions.</p>
       <picture class="post-figure">
         <source media="(max-width: 600px)" srcset="/assets/img/blog/ion-transport-recombination-v1-mobile.webp" type="image/webp" width="800" height="1400" />
         <source media="(max-width: 600px)" srcset="/assets/img/blog/ion-transport-recombination-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
         <source srcset="/assets/img/blog/ion-transport-recombination-v1.webp" type="image/webp" />
         <img src="/assets/img/blog/ion-transport-recombination-v1.jpg" alt="Conceptual ion delivery diagram separating arrival at the working position from opposite-ion recombination and collection on another surface." width="1600" height="1000" loading="lazy" decoding="async" />
       </picture>
-      <p><em>Concept diagram. The symbols show possible routes for air ions. Their numbers and spacing carry no measurement scale.</em></p>
+      <p><em>In this conceptual diagram, the symbols distinguish possible ion transport paths. Their number and spacing have no quantitative significance.</em></p>
 
       <section id="generation-and-arrival">
         <h2>Can the emitter rating predict how many ions arrive?</h2>
-        <p>One way to describe delivery is to divide the ions reaching the target by those generated over the same interval. <a href="https://www.jstage.jst.go.jp/article/jasvet/33/1/33_49/_article/-char/en" target="_blank" rel="noopener noreferrer">Suzuki and Yosimizu</a> used this delivery fraction to study how operating frequency affects ion transport in an AC ionizer.</p>
+        <p>The ion delivery fraction compares the number of ions reaching the target with the number generated during the same interval. <a href="https://www.jstage.jst.go.jp/article/jasvet/33/1/33_49/_article/-char/en" target="_blank" rel="noopener noreferrer">Suzuki and Yosimizu</a> used this delivery fraction to study how operating frequency affects ion transport in an AC ionizer.</p>
         <p>The emitter voltage on an ionizing air blower gives no delivery fraction. For buying decisions, compare how quickly each model discharges a test plate at the positions where you handle parts.</p>
       </section>
       <section id="air-ion-losses">
         <h2>How do ion recombination and nearby surfaces affect delivery?</h2>
         <ul>
-          <li><strong>Ion recombination.</strong> A positive and a negative ion can meet and neutralize each other in the air. Neither remains available to carry charge to the part.</li>
-          <li><strong>Surface collection.</strong> An ion may reach a nearby fixture or enclosure wall and transfer its charge there.</li>
-          <li><strong>Particle attachment.</strong> An ion may attach to an airborne particle. The particle then carries the charge.</li>
+          <li><strong>Ion recombination</strong> removes a positive and a negative ion when they neutralize each other before reaching the component.</li>
+          <li><strong>Surface collection</strong> occurs when an ion transfers its charge to an adjacent fixture or enclosure wall.</li>
+          <li><strong>Particle attachment</strong> transfers charge to an airborne particle.</li>
         </ul>
         <p><a href="https://acp.copernicus.org/articles/15/7203/2015/acp-15-7203-2015.html" target="_blank" rel="noopener noreferrer">Franchin and colleagues</a> separated these processes in the CLOUD chamber at CERN. The relative losses on a particular production line would require measurements in that installation.</p>
       </section>
       <section id="connected-processes">
         <h2>What can a center reading miss?</h2>
-        <p>In an <a href="https://ijpest.com/Contents/13/1/art03.html" target="_blank" rel="noopener noreferrer">AC ionizer simulation</a>, Okano and colleagues modeled ion production, transport, accumulation and recombination separately. A decay test measures the overall response at one location. A slow result alone cannot tell you which process caused it.</p>
+        <p>In an <a href="https://cir.nii.ac.jp/crid/1390565134815045632" target="_blank" rel="noopener noreferrer">AC ionizer simulation</a>, Okano and colleagues modeled ion production, transport, accumulation and recombination separately. A discharge test measures the combined response at one position. A slow result alone cannot identify the dominant mechanism.</p>
         <h3>How to read a blower decay table</h3>
-        <p>The <a href="/products/static-eliminator/st-1200">ST1200 blower specifications</a> cover decay from 1 kV to 100 V in magnitude at 22 °C. At 900 mm, negative decay took <strong>3.3 s on the left</strong>. The center took 2.5 s and the right took 2.9 s.</p>
+        <p>The <a href="/products/static-eliminator/st-1200#decay-map">ST1200 blower specifications</a> report decay from 1 kV to 100 V in magnitude at 22 °C. At 900 mm, negative decay took <strong>3.3 s on the left</strong>, compared with 2.5 s at the center and 2.9 s on the right.</p>
         <figure class="process-photo">
           <img src="/assets/img/blog/static-refresh/blower-decay.svg" alt="At 900 mm, ST1200 positive decay is 2.9, 2.0 and 2.5 seconds from left to right. Negative decay is 3.3, 2.5 and 2.9 seconds." width="760" height="400" loading="lazy" decoding="async" />
           <figcaption>Shidike ST1200 data at 900 mm. Each pair represents the two starting polarities at one position. The longest time is 3.3 seconds on the left.</figcaption>
         </figure>
-        <p>Suppose every position must reach the negative endpoint in 3.0 seconds. The center and right pass. The left takes 0.8 seconds longer than the center and misses the limit by 0.3 seconds. The readings alone cannot tell you why.</p>
+        <p>Consider an illustrative requirement of 3.0 seconds for negative decay at every occupied position. Both the center and right positions meet that requirement. The left exceeds it by 0.3 seconds. The cross-tray difference of 0.8 seconds between left and center warrants investigation.</p>
+        <p>The same specification table reports 1.1 seconds for negative decay at all three positions at 300 mm. Using that row to evaluate an installation at 900 mm would hide the slower left position. Select the working distance before comparing suppliers.</p>
       </section>
       <section id="working-position">
         <h2>Where should you test an ionizing bar or blower?</h2>
         <p><a href="https://webstore.iec.ch/en/publication/68397" target="_blank" rel="noopener noreferrer">IEC 61340-4-7</a> covers ionizer decay time and offset voltage, also called ion balance. It calls for verification suited to the application. Use the layout to choose points that could change the decision.</p>
         <ul>
-          <li><strong>Moving film.</strong> Mark the center and both edges of the web, including its sideways travel. Show the bar gap and the next roller on the <a href="/blog/ionizing-bar-retrofit-planning">mounting sketch</a>. Verify surface potential on the film downstream at production speed.</li>
-          <li><strong>Workstation.</strong> Mark the nearest and farthest handling positions and any area behind a fixture. Include the fan setting, guards and extraction in the <a href="/products/static-eliminator/ionizing-air-blowers#installation">airflow review</a>.</li>
+          <li><strong>For moving film,</strong> mark the center and both edges of the web, including its sideways travel. Show the bar gap and the next roller on the <a href="/blog/ionizing-bar-retrofit-planning">mounting sketch</a>. Verify surface potential on the film downstream at production speed.</li>
+          <li><strong>At a workstation,</strong> mark the nearest and farthest handling positions and any area behind a fixture. Include the fan setting, guards and extraction in the <a href="/products/static-eliminator/ionizing-air-blowers#installation">airflow review</a>.</li>
         </ul>
       </section>
       <section id="location-record">
-        <h2>Record the test location beside each result</h2>
-        <p>The <a href="https://www.ap-static.com/d/files/ap-m001-self-cleaning-desktop-ionzing-air-blower.pdf#page=3" target="_blank" rel="noopener noreferrer">AP-M001 test sheet</a> maps several measurement positions. It also shows traces taken at 300 mm with maximum airflow. Match distance, lateral position and fan setting before comparing those traces with results at your station.</p>
+        <h2>Which conditions belong in the test record?</h2>
+        <p>The <a href="https://www.ap-static.com/d/files/ap-m001-self-cleaning-desktop-ionzing-air-blower.pdf#page=3" target="_blank" rel="noopener noreferrer">AP-M001 test sheet</a> shows measurement positions and traces at 300 mm with maximum airflow. Before comparing it with another model, match the working distance, lateral position, airflow setting and voltage endpoints.</p>
         <p><a class="process-download" href="/assets/img/blog/static-refresh/blower-position-log.csv" download><strong>Download the blower position log (CSV)</strong></a></p>
         <p>The log covers both edges, the center and an obstructed position. Rename the rows to match your fixture.</p>
         <p>Copy one set of rows per position. Use a common point ID on the drawing and report. Keep readings on the actual material separate from the test plate’s offset voltage.</p>
@@ -112,17 +125,26 @@ const description = 'Compare ionizer decay at an open pocket and behind a fixtur
         <h3>Which test result points to the air path?</h3>
         <figure class="process-photo">
           <img src="/assets/img/guides/esd-products-fan.webp" alt="An overhead blower spans a carrier filled with small workpieces." width="900" height="507" loading="lazy" decoding="async" />
-          <figcaption>Illustrative overhead station. Mark the nearest and farthest occupied pockets, including any position behind a raised carrier wall.</figcaption>
+          <figcaption>Use this overhead station illustration to identify the nearest and farthest occupied pockets, including any position behind a carrier wall.</figcaption>
         </figure>
-        <p>If only the blocked corner is slow, ask the team to test <strong>both pockets</strong> again at each approved blower position. A faster result behind the wall helps only if the open pocket still meets the required limits. Record each new outlet distance.</p>
-        <p>If both points are slow, compare the distance and airflow with the supplier’s test setup. Keep the fixture and extraction settings on the drawing so a second model faces the same conditions.</p>
-        <p>If the plate passes but parts still attract dust, inspect the next <a href="/blog/low-charging-vs-dissipative-materials">tray contact and lift-off</a>.</p>
+        <p>If only the obstructed pocket has a slow response, repeat the measurements at <strong>both positions</strong> for each approved mounting arrangement. Monitor the open pocket for any loss of coverage. Record the revised outlet distance and angle.</p>
+        <p>If both positions show slow decay, compare the working distance and airflow with the supplier’s test configuration. Include the installed fixture and extraction settings in any subsequent model comparison.</p>
+        <p>If both plate measurements meet the requirement but components still attract dust, inspect the next <a href="/blog/low-charging-vs-dissipative-materials">tray contact and lift-off</a>. A housing can acquire charge again when the gripper separates it from a support pad.</p>
         <p>Mark untested points on the layout and request the missing measurements. Use the <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">ionizer comparison worksheet</a> to match test conditions across models.</p>
+      </section>
+      <section id="dust-pickup">
+        <h2>How can you verify that fewer components collect dust?</h2>
+        <p>Photograph a defined inspection area before loading the tray and again after removal. Record the component ID and pocket number for each pair. Keep lighting, magnification and the delay before inspection consistent. For a recessed housing, use the <a href="/blog/how-to-remove-static-electricity-from-plastic#expose-the-recess">same corner inside the opening</a> throughout the comparison.</p>
+        <p>Separate fibers present on arrival from new deposits. If the gripper obscures the original inspection area, report that pair as unscorable and record how many components you could assess at each position.</p>
+        <h3>Check whether an adjustment moved the problem</h3>
+        <p>Imagine a trial with 100 usable image pairs per pocket for each configuration. Initially, eight parts in the recessed pocket and one in the open pocket collect new fibers. After an approved change in blower angle, the counts are three and six.</p>
+        <p>The recessed pocket improved, but the total remained at nine affected components out of 200. The open pocket accounts for the entire difference. Verify electrical performance at both positions and repeat the comparison across production batches before accepting the adjustment.</p>
+        <p>If the field readings improve and fibers still appear, examine the material handling path. A worn insert can shed fibers directly into a pocket. Compare the observed debris with the insert and inspect the surrounding transfer area. Use the <a href="/blog/particle-contamination-inspections-identity-source">particle identification procedure</a> to investigate the suspected source.</p>
       </section>
       <div class="post-cta">
         <h2>Choosing between a bar and a blower?</h2>
-        <p>Share a layout showing where charge builds up, the area the ionizer can reach and the time available before the next operation.</p>
-        <p><a class="send-cta" href="/products/static-eliminator">Explore Static Eliminators &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Ion%20Transport%20Application%20Review">Discuss your static-control application &rarr;</a></p>
+        <p>Mark the charging point and the last pocket that still attracts dust on a side view. Include the fixture height and the time that pocket faces the outlet.</p>
+        <p><a class="send-cta" href="/products/static-eliminator">Explore Static Eliminators &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Ion%20Transport%20Application%20Review#ct-form">Discuss your static-control application &rarr;</a></p>
       </div>
     </div>
   </article>

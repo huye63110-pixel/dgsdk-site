@@ -21,9 +21,9 @@ const description = 'An AOI image shows a fiber on a PCB pad. Compare the same p
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
     image: base + '/assets/img/blog/line-scenes/particle-contamination-inspections-identity-source.jpg',
-    author: { '@type': 'Organization', name: 'Shidike', url: base },
+    author: { '@type': 'Organization', name: 'Shidike', url: base + '/about' },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-12-14', dateModified: '2026-12-17', mainEntityOfPage: url
+    datePublished: '2026-12-14', dateModified: '2026-12-23', mainEntityOfPage: url
   })} />
 
   <article class="post">
@@ -33,7 +33,7 @@ const description = 'An AOI image shows a fiber on a PCB pad. Compare the same p
         <div class="post-tags"><span class="blog-tag">Surface Cleaning</span><span class="blog-tag">Particle Inspection</span><span class="blog-tag">Source Investigation</span></div>
         <h1>{title}</h1>
         <p class="post-lead">Automated optical inspection (AOI) flags a curved fiber across a circuit board pad. The lab finds a polymer in both the wipe and the tray liner. Which should you replace? Start with the last clear image of the pad and the first one showing the fiber.</p>
-        <div class="post-info"><span>December 14, 2026</span><span>Updated December 17, 2026</span><span>Shidike Technical Team</span><span>4 min read</span></div>
+        <div class="post-info"><span>December 14, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>5 min read</span></div>
       </div>
     </header>
     <div class="container post-col post-body">
@@ -90,6 +90,7 @@ const description = 'An AOI image shows a fiber on a PCB pad. Compare the same p
         </figure>
         <h3>How to compare two tray liners</h3>
         <p>Use matched panels and two approved liners. Keep the wipe lot and method, route, wait time and inspection settings constant. Count new fibers per panel across repeated runs. Check whether the first appearances cluster near a point where the board touches the liner.</p>
+        <p>Add an empty-carrier check to the comparison. Found a fiber on the empty liner? Save the image and mark which part of the next panel will touch that spot. Finding a similar fiber later on the panel supports another contact trial. It cannot identify the material or prove that the liner shed it.</p>
         <p>If both liners give similar counts, review shared handling and airborne exposure. For a separate wipe comparison, keep the liner fixed and vary only the approved wipe material.</p>
         <h3>Which evidence would narrow the source?</h3>
         <ol>
@@ -120,7 +121,7 @@ const description = 'An AOI image shows a fiber on a PCB pad. Compare the same p
       <div class="post-cta">
         <h2>Where would a cleaner catch the fiber?</h2>
         <p>Mark the first sighting and the last clean image on the panel route. Send both images, the particle report and the substrate details to assess <a href="/products/cleaning-machine">dry surface-cleaning equipment</a>. For PCB work, first distinguish <a href="/blog/dry-pcb-cleaning-vs-flux-removal">dry particle removal from flux and residue cleaning</a>.</p>
-        <p><a class="send-cta" href="/products/cleaning-machine">Explore Cleaning Machines &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Particle%20Inspection%20Cleaning%20Review">Discuss your cleaning application &rarr;</a></p>
+        <p><a class="send-cta" href="/products/cleaning-machine/pcb-cleaner#panel-trial">Plan a rigid PCB trial &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Particle%20Inspection%20Cleaning%20Review#ct-form">Discuss your cleaning application &rarr;</a></p>
       </div>
     </div>
   </article>

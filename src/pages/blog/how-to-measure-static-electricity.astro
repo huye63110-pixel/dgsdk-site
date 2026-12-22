@@ -3,8 +3,8 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/how-to-measure-static-electricity';
-const title = 'How to Measure Static Electricity Across a Film Web';
-const seoTitle = 'How to Measure Static Electricity on a Film Line';
+const title = 'How to Use a Static Field Meter on Moving Film';
+const seoTitle = 'How to Use a Static Field Meter on Moving Film';
 const description = 'Map the electric field across a moving film web. Reverse the order of readings to see if a peak follows one edge or changes over time before a bar trial.';
 ---
 
@@ -21,9 +21,9 @@ const description = 'Map the electric field across a moving film web. Reverse th
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
     image: base + '/assets/img/applications/roll-to-roll-line.jpg',
-    author: { '@type': 'Organization', name: 'Shidike', url: base },
+    author: { '@type': 'Organization', name: 'Shidike', url: base + '/about' },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-12-20', dateModified: '2026-12-20', mainEntityOfPage: url
+    datePublished: '2026-12-20', dateModified: '2026-12-23', mainEntityOfPage: url
   })} />
 
   <article class="post">
@@ -32,8 +32,8 @@ const description = 'Map the electric field across a moving film web. Reverse th
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Measuring Static on Film</div>
         <div class="post-tags"><span class="blog-tag">Field Measurement</span><span class="blog-tag">Static Control</span><span class="blog-tag">Film Converting</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">To measure static electricity across a film web, use a noncontact field meter at the specified distance from the film. Record the polarity, value, unit and time at each position. Repeat the scan in reverse order to separate a persistent edge pattern from a field that changes during the scan.</p>
-        <div class="post-info"><span>December 20, 2026</span><span>Shidike Technical Team</span><span>5 min read</span></div>
+        <p class="post-lead">When you’re measuring static electricity across moving film, a static field meter can show a peak near the right edge on one pass and near the left on the next. When that happens, compare the timestamps before adjusting an ionizing bar. If the strongest reading always comes last, the field may have been rising throughout the scan.</p>
+        <div class="post-info"><span>December 20, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>7 min read</span></div>
       </div>
     </header>
     <div class="container post-col post-body">
@@ -41,21 +41,25 @@ const description = 'Map the electric field across a moving film web. Reverse th
         <source srcset="/assets/img/applications/roll-to-roll-line.webp" type="image/webp" width="960" height="540" />
         <img src="/assets/img/applications/roll-to-roll-line.jpg" alt="A roll of transparent film feeds through a line with a central processing unit and rollers on either side." width="960" height="540" fetchpriority="high" decoding="async" />
       </picture>
-      <p><em>On a roll-to-roll line, name the two rollers that bound the section of film you want to check. That gives the next shift a way to find the same spot.</em></p>
+      <p><em>For a repeatable electrostatic measurement, identify the span by the two rollers that bound it. Record the film face, polarity, reading, unit and time at each position. Repeat the scan in reverse order.</em></p>
       <section class="py-0" id="instrument">
         <h2>Which unit should you record for an electrostatic measurement?</h2>
-        <p>Some static meters display electric field strength in kilovolts per meter (kV/m) at the sensor. Others estimate surface voltage in kilovolts (kV) for a specified distance and target geometry. Record field and voltage in separate columns and identify the meter model and operating mode.</p>
-        <p>Static charges can vary across the width of the web. A field meter helps locate strong fields, but a single reading cannot tell you the total charge in coulombs. The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-4-training-and-auditing/" target="_blank" rel="noopener noreferrer">EOS/ESD Association explains the limits of handheld meters</a>. For net charge on a separate sample, see <a href="/blog/faraday-cup-net-charge-surface-patterns#net-charge-quantity">what a Faraday cup measures</a>.</p>
-        <p>Check the calibration date and follow the manufacturer’s instructions for grounding, zeroing and range selection. If the field exceeds the selected range, record the overload and the range limit. Entering that limit as a measured value could make two different peaks appear equal.</p>
+        <p>The measurement of static electricity on a converting line often appears in the production record as a single number. Establish what the instrument reports before you compare it with a supplier’s specification.</p>
+        <p>Some instruments display electric field strength at the sensor in kilovolts per meter (kV/m). Others estimate surface voltage in kilovolts (kV) for a specified target geometry and separation.</p>
+        <p>Keep the two quantities in separate columns with the model, operating mode and measurement distance. A field meter helps locate strong fields, but a single reading cannot tell you the total charge in coulombs. The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-4-training-and-auditing/" target="_blank" rel="noopener noreferrer">EOS/ESD Association explains the limits of handheld meters</a>. For net charge on a separate sample, see <a href="/blog/faraday-cup-net-charge-surface-patterns#net-charge-quantity">what a Faraday cup measures</a>.</p>
+        <p>For an accurate measurement, check the calibration date and follow the instrument instructions for grounding, zeroing and range selection. When the reading exceeds the selected range, record the overload and the range limit. Entering the limit as a measurement makes different peaks look identical.</p>
+        <h3>Can a field reading tell you how tightly lint will stick?</h3>
+        <p>To estimate <a href="https://openstax.org/books/college-physics-2e/pages/18-4-electric-field-concept-of-a-field-revisited" target="_blank" rel="noopener noreferrer">Coulomb forces</a> on individual charged particles, you need more than the field map. For a point charge, the electric force is F = qE. Here q is the charge on the particle and E is the external electric field at its position.</p>
+        <p>The meter samples the field at its sensor, some distance from the surface. It cannot give you the charge on a fiber or the force needed to detach it.</p>
       </section>
       <section class="py-0" id="positions">
         <h2>Where should you measure across the web?</h2>
         <p>Locate the span between rollers closest to the first visible defect. Mark the measurement positions on a line drawing. If lint collects along one edge, include the affected strip, the center and a strip at the same distance from the opposite edge.</p>
         <h3>Keep the sensor in the same position relative to the film</h3>
         <p>Maintain the same film face, sensor angle and <a href="https://www.esda.org/assets/Issue-3-Feb-2014-PDF-v2.pdf#page=4" target="_blank" rel="noopener noreferrer">measuring distance specified for the meter</a>. If a metal bracket sits behind one edge while the center spans open air, record that difference in backing. Flag any reading taken while flutter moves the web outside the permitted distance range.</p>
-        <p>Use approved fixed sensors or a guarded scanning system for measurements on running machinery. Keep <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.212" target="_blank" rel="noopener noreferrer">machine guards</a> in place. Never reach across moving film or between rollers with a handheld meter.</p>
+        <p>Use approved fixed sensors or a guarded scanning system for measurements on running machinery. Keep <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.212" target="_blank" rel="noopener noreferrer">machine guards</a> in place. Never reach across moving film or between rollers with a hand-held meter.</p>
         <h3>Measure every offset from one named edge</h3>
-        <p>On a 600 mm web, the positions might be 100, 300 and 500 mm from the operator side. Check the meter’s required target area before choosing your offsets. The <a href="https://doi.org/10.1016/j.elstat.2009.01.053" target="_blank" rel="noopener noreferrer">area a noncontact probe sees</a> depends on sensor size and distance. If that area extends beyond the film edge, the reading can include the background.</p>
+        <p>On a 600 mm web, try points 100, 300 and 500 mm from the operator side. Before you choose those positions, check the <a href="https://www.advancedenergy.com/getmedia/2f2655cd-67a9-474c-9858-9bf25c392ab6/en-esd-locating-static-charge-application-note.pdf" target="_blank" rel="noopener noreferrer">size of the area your probe samples</a> at its specified distance. If that area extends past the edge, the reading can include the background.</p>
         <picture class="post-figure">
           <source media="(max-width: 600px)" srcset="/assets/img/blog/cross-web-field-map-mobile.webp" type="image/webp" width="800" height="1350" />
           <source media="(max-width: 600px)" srcset="/assets/img/blog/cross-web-field-map-mobile.jpg" type="image/jpeg" width="800" height="1350" />
@@ -63,12 +67,15 @@ const description = 'Map the electric field across a moving film web. Reverse th
           <img src="/assets/img/blog/cross-web-field-map.jpg" alt="Three positions on a 600 mm web are 100, 300 and 500 mm from one edge. The two passes run in opposite order." width="1440" height="850" loading="lazy" decoding="async" />
         </picture>
         <p><em>Example survey plan viewed from above. The arrows show the order of readings. The web continues to run in its usual direction.</em></p>
-        <p>Record lateral movement of the web during each pass. If the film moves 15 mm toward the operator, a fixed sensor initially 100 mm from that edge now reads 115 mm in. A narrow strip of lint could move outside the area the sensor covers.</p>
+        <p>Record lateral displacement during each pass. If the film shifts 15 mm toward the operator, a stationary sensor initially 100 mm from that edge now samples a position 115 mm in. A narrow contamination band could move outside the measurement area.</p>
         <p>Log each point with its time and actual offset from the edge. Use the <a href="/downloads/film-resistance-and-voltage.csv" download>film measurement sheet (CSV)</a> to record the station, face, probe distance, speed and backing.</p>
+        <h3>How much film passes between readings?</h3>
+        <p>Suppose a fixed sensor logs one value every 20 milliseconds on a line running at 120 m/min. At 2 m/s, the film advances <strong>2 m/s × 0.020 s = 0.040 m, or 40 mm</strong>, between entries. A 10 mm patch passes that station in 5 milliseconds. The log can miss its peak even when the probe sits directly over the correct lane.</p>
+        <p>Check the instrument response time, averaging settings and acquisition interval separately. Saving more samples cannot recover a peak that the instrument already averaged out. Record these settings before comparing two shifts.</p>
       </section>
       <section class="py-0" id="read-order">
         <h2>Why take the second set in reverse order?</h2>
-        <p>A scanning sensor samples positions A, B and C at different times. As film becomes electrically charged during startup, the field may increase across the entire width. The sensor can then register the highest value at the end of the scan in either direction.</p>
+        <p>A scanning sensor samples positions A, B and C in succession. During acceleration, the entire web may accumulate static charge. The instrument could register the highest field at the end of each traverse, regardless of scanning direction.</p>
         <p>In this hypothetical example, the numbers in parentheses give the sampling order. Read the first row from left to right and the return row from right to left.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Two example passes with reading order in parentheses and field in kilovolts per meter">
           <table>
@@ -81,19 +88,26 @@ const description = 'Map the electric field across a moving film web. Reverse th
         </div>
         <p>Position C has the highest reading on the first pass, while A has the highest on the return. In time order, the readings rise by 2 kV/m at each step, from +2 to +12 kV/m.</p>
         <p>Averaging each pair of readings gives a different impression. At A the mean is (+2 + 12) ÷ 2 = +7 kV/m. Both B and C also average +7 kV/m. A plot of the three means would conceal the increase during the survey.</p>
-        <p>Compare the timestamps with the speed log and repeat the scans once the line reaches steady speed. If fixed sensors sample all three positions simultaneously, compare readings from the same instant. That comparison removes the delay between positions.</p>
+        <p>Compare the measurement timestamps with the line speed record. Repeat the survey under steady operating conditions. If the installation has three synchronized sensors, compare simultaneous readings to eliminate the sampling delay between positions.</p>
         <p><a href="https://itl.nist.gov/div898/handbook/pmd/section4/pmd443.htm" target="_blank" rel="noopener noreferrer">NIST explains why collection order can hide drift</a>. A reverse pass gives a quick clue. It cannot separate every change in time from a difference across the film. For fast fluctuations, compare synchronized sensors whose readings have been checked against each other.</p>
       </section>
       <section class="py-0" id="persistent-pattern">
         <h2>What if the same strip keeps showing a stronger field?</h2>
-        <p>Compare each strip across several passes at steady speed. Record the roll ID, time, speed, temperature and humidity for each pass. Retain the polarity of every reading because an average across the width can conceal a change in sign.</p>
+        <p>Compare each strip across several passes at steady speed. Record the roll ID, time, speed, temperature and relative humidity for each pass. Retain the polarity of each reading. A width average can conceal a reversal in sign.</p>
+        <p>Record each suspect position relative to both the operator-side film edge and a fixed machine reference. If the film shifts 6 mm and the peak follows it by the same distance, investigate that material lane upstream.</p>
+        <p>If the peak stays at the same machine coordinate, examine the surrounding metalwork and sensor alignment first. Use both references to <a href="/guides/what-is-an-ionizing-bar#moving-film-check">check the bar at both film edges</a>.</p>
         <p>For example, readings of +6 and −6 kV/m at opposite edges average to zero. Reporting the two signed readings alongside their mean makes the opposite polarities visible.</p>
         <p>Rank positions by field magnitude while retaining the original signs. A reading of −8 kV/m indicates a stronger field than +3 kV/m. If the same strip consistently shows the largest magnitude, compare its position with the band of lint.</p>
-        <p>Check for nearby metal, contact with a guide or a change in <a href="/blog/static-voltage-capacitance">measurement geometry</a>. If the lint lies elsewhere, trace its source separately. A peak in the field map alone cannot establish why that strip collected debris.</p>
+        <p>Inspect the corresponding lane for contact with a guide, nearby metalwork or a change in <a href="/blog/static-voltage-capacitance">measurement geometry</a>. If a different strip collects lint, investigate the contamination source separately.</p>
+        <h3>Does the peak follow the measurement channel?</h3>
+        <p>Before attributing a persistent difference to the film, compare the sensors against a common reference under the conditions specified for each instrument. Document the serial number, range and channel assignment for every probe. Follow the approved instrument verification procedure.</p>
+        <p>Consider three instruments measuring the same stable reference in sequence. Two display +4.0 kV/m and the third displays +4.6 kV/m. If the third unit also reports a 0.6 kV/m elevation at the film edge, the observed difference could come from the measurement system.</p>
+        <p>Retain the individual results and compare them with the instrument tolerances and the repeatability of the reference check. Subtracting 0.6 kV/m from every subsequent reading would assume the discrepancy stays constant across the full range and both polarities. A single comparison cannot establish that.</p>
       </section>
       <div class="post-cta">
-        <h2>Planning an ionizing bar trial?</h2>
-        <p>Before evaluating a static eliminator, save the baseline map, working width and available mounting space. Repeat the survey at the same speed and station after the change. Compare field magnitude and lint counts over equal areas where the defect first appeared.</p>
+        <h2>How should you evaluate a static elimination trial?</h2>
+        <p>Save the baseline map, working width and available mounting space. Repeat the survey at the same speed and station after installation. Compare field magnitude and lint counts over equal areas at the first point where the defect appeared.</p>
+        <p>If the field drops across all three lanes but the original strip still collects lint, inspect the material that touches that strip upstream. Keep a separate record of field reduction and rejected film. The production team needs both to judge the trial.</p>
         <p><a class="send-cta" href="/products/static-eliminator#bars">Compare ionizing bars &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Film%20Static%20Control#ct-form">Discuss a film trial &rarr;</a></p>
       </div>
     </div>

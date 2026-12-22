@@ -47,9 +47,9 @@ const handoverFields = [
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
     image: base + '/assets/img/blog/lamination-fiber-inspection.jpg',
-    author: { '@type': 'Organization', name: 'Shidike', url: base },
+    author: { '@type': 'Organization', name: 'Shidike', url: base + '/about' },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-10-06', dateModified: '2026-12-17', mainEntityOfPage: url
+    datePublished: '2026-10-06', dateModified: '2026-12-23', mainEntityOfPage: url
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -63,8 +63,8 @@ const handoverFields = [
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Film Cleanliness Before Lamination</div>
         <div class="post-tags"><span class="blog-tag">Surface Cleaning</span><span class="blog-tag">Film Lamination</span><span class="blog-tag">Process Records</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">When a roll laminator restarts, the first few meters can trap fibers along one edge. Start with the film that sat exposed between the last cleaning point and the nip. Compare that edge with the next stretch that ran straight through.</p>
-        <div class="post-info"><span>October 6, 2026</span><span>Updated December 17, 2026</span><span>Shidike Technical Team</span><span>6 min read</span></div>
+        <p class="post-lead">A fiber appears in the laminate just after restart. Did it land on the web while the line stood still? Check the distance between the lamination nip and the inspection camera first. The first material the camera sees may already have passed through the nip before the stop.</p>
+        <div class="post-info"><span>October 6, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>6 min read</span></div>
       </div>
     </header>
 
@@ -73,14 +73,19 @@ const handoverFields = [
         <source srcset="/assets/img/blog/lamination-fiber-inspection.webp" type="image/webp" />
         <img src="/assets/img/blog/lamination-fiber-inspection.jpg" width="1536" height="1024" alt="A pale fibre and two specks under clear film in grazing light" fetchpriority="high" decoding="async" />
       </picture>
-      <p><em>AI illustration. Keep the light angle and background the same for both samples. The image alone cannot identify the fibre source.</em></p>
+      <p><em>AI illustration. Keep the light angle and background the same for both samples. The image alone cannot identify the fiber source.</em></p>
 
 
       <section id="interruption-record">
         <h2>Where was the affected film during the stop?</h2>
         <p>Sketch the lamination process from the last cleaner to the roll laminator nip. Mark where the liner comes off, where the film first sits exposed and where you inspect the laminate.</p>
-        <p>Suppose 2 m of exposed film lie before the nip and the inspection camera sits 3 m downstream. With forward travel and no slip, the first 3 m past the camera had already passed the nip before the stop.</p>
-        <p>Check the next 2 m for trapped fibers, then compare an equal length that ran through without stopping. Recalculate those positions if the crew reversed the web, rethreaded it or changed the length in an accumulator.</p>
+        <p>Suppose the last 2 m of film before the nip were exposed during the stop. The inspection camera sits 3 m downstream. Use the encoder reading at restart as the zero reference in the inspection record. For forward travel without slip, review these three intervals.</p>
+        <ul>
+          <li><strong>0–3 m.</strong> This material had already passed the nip. Use it to check whether the defect existed before the stop.</li>
+          <li><strong>3–5 m.</strong> This is the exposed span. Map the fiber count and the affected edge here.</li>
+          <li><strong>5–7 m.</strong> Compare the same edge on the next 2 m, provided that material stayed protected during the stop.</li>
+        </ul>
+        <p>Use actual web travel from the line record. Multiplying elapsed time by the final speed can misplace a defect during acceleration. If the crew reversed or rethreaded the film, or the accumulator changed position, reconstruct the path before assigning these intervals.</p>
         <h3>Which pattern follows the restart?</h3>
         <ul>
           <li><strong>Only the exposed length has fibers.</strong> Compare it with the protected length and review the handling at the stop. Check any work the crew did above the open span.</li>
@@ -94,22 +99,22 @@ const handoverFields = [
 
       <section id="section-traceability">
         <h2>Can you match the same edge before and after the stop?</h2>
-        <p>A roll ID alone puts both samples in the same batch. Add the distance from a known splice and the edge each sample came from.</p>
+        <p>Identify each sample by roll number, distance from a known splice, film face and offset from the affected edge.</p>
         <picture class="post-figure">
           <source media="(max-width: 600px)" srcset="/assets/img/blog/film-cleanliness-handover-v1-mobile.webp" type="image/webp" width="800" height="1400" />
           <source media="(max-width: 600px)" srcset="/assets/img/blog/film-cleanliness-handover-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
           <source srcset="/assets/img/blog/film-cleanliness-handover-v1.webp" type="image/webp" />
           <img src="/assets/img/blog/film-cleanliness-handover-v1.jpg" alt="Conceptual cleanliness record map with observations before a pause, an event log for a stop or transfer including any liner change, and a new observation before lamination. Match lot, face, segment and inspection method." width="1600" height="1000" loading="lazy" decoding="async" />
         </picture>
-        <p><em>Example handover map. The dotted lines connect entries in the log. To follow a section of film through a stop, record its position, face and roll ID.</em></p>
-        <p>Keep the camera position and the encoder reference with the image. If a splice passed through during the stop, check whether the counter reset.</p>
-        <p>Record the face and the distance in from the edge. If the first sample went to the lab, label the next piece as an adjacent sample.</p>
-        <p>If you cannot match sections, flag that gap. Keep both images without drawing a conclusion about the stop. For checks within a roller cleaner, use the separate <a href="/blog/cleaning-roller-adhesive-roll-particle-transfer">particle-transfer inspection guide</a>.</p>
+        <p><em>The dotted lines connect observations on either side of the production interruption. Match the section and face before comparing images.</em></p>
+        <p>A high-quality image can show individual fibers but still leave their origin uncertain. Save the camera position and encoder reference with each image. Check for counter resets at splices.</p>
+        <p>If the original specimen went to the laboratory, identify its replacement as an adjacent sample.</p>
+        <p>Retain unmatched images as separate observations. For contamination inside the cleaning unit, follow the <a href="/blog/cleaning-roller-adhesive-roll-particle-transfer">particle-transfer inspection guide</a>.</p>
       </section>
 
       <section id="event-state">
         <h2>Which surface did the liner protect?</h2>
-        <p>Identify the face that will meet the adhesive. Was it exposed, back on the roll, resting on a support or still under a liner? An inspection of the liner’s outer face says little about the film underneath.</p>
+        <p>Identify the adhesive-facing surface and its protection during the stop. An image of the outside of a release liner cannot establish the condition of the film underneath.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Event details to retain before lamination">
           <table>
             <thead><tr><th scope="col">Event detail</th><th scope="col">Useful record</th></tr></thead>
@@ -126,15 +131,17 @@ const handoverFields = [
       </section>
 
       <section id="film-trial">
-        <h2>Would a cleaner help at this point?</h2>
-        <p>A <a href="https://www.teknek.com/products/web-cleaning-machines/">web cleaner</a> targets surface contamination. If loose particles are already present at its proposed inlet, test a <a href="/products/cleaning-machine/contact-cleaning-machine#web-cleaning-system">Shidike contact cleaner</a> on a compatible sample. Check the coating for marks as well as counting particles.</p>
-        <p>What if the film is clean until the peel? Review the cleaner location and test ionization at the exposed face. Keep the location, face and defect count on the log below.</p>
+        <h2>Would a web cleaning system catch these fibers?</h2>
+        <p>Would contact cleaning intercept the fibers before the nip? Compare particle counts at the proposed inlet and outlet of the <a href="https://www.teknek.com/products/web-cleaning-machines/">web cleaner</a>. For a <a href="/products/cleaning-machine/contact-cleaning-machine#web-cleaning-system">Shidike contact cleaner trial</a>, confirm roller compatibility on a representative sample and inspect for coating marks.</p>
+        <h3>Did the specks follow a change in tracking?</h3>
+        <p>Compare the lateral position of the affected edge during acceleration with its position at steady speed. Did the <a href="/guides/web-cleaning-machine-setup#width">cleaning head cover the full excursion</a>? A narrow lane can escape cleaning during restart and return to the contact area as the web recenters.</p>
+        <p>If the film stays clean until the liner peels away, identify the newly exposed face and check its charge separately. Record the face, inspection point and particle count in the restart log. Keep the cause open until a repeat run supports it.</p>
       </section>
 
       <section id="review-and-disposition">
         <h2>Which section needs another inspection?</h2>
-        <p>Give the quality team the start and end positions of the suspect section. Include both edge images, the stop record and any gap in tracking. Use your existing criteria to decide which material to hold or inspect again.</p>
-        <p>For a repeat inspection, record the method, face, area, lighting and result reference. Flag any change in viewing conditions.</p>
+        <p>Provide the quality team with both edge images, the suspect interval, the stop record and any uncertainty in the material tracking. Apply the existing criteria for inspection, hold and release.</p>
+        <p>Document repeat inspections by method, face, area and illumination. Identify any departure from the original viewing conditions.</p>
         <p><a href="https://www.iso.org/standard/76889.html" target="_blank" rel="noopener noreferrer">ISO 14644-9:2022</a> addresses surface particles. The lamination team still needs to set its own acceptance criterion.</p>
         <p>Record who made the decision, what material it covers and which criterion applies. Check adhesive compatibility and bond quality separately. Our <a href="/guides/what-is-web-cleaning">web-cleaning guide</a> covers the broader equipment and process choices.</p>
       </section>
@@ -157,7 +164,7 @@ const handoverFields = [
       <div class="post-cta">
         <h2>Where would a film cleaner help?</h2>
         <p>Send the coating and liner details, a sketch from the cleaner to the nip and the first affected edge image. Include the position where the fibers disappear.</p>
-        <p><a class="send-cta" href="/products/cleaning-machine/optical-film-cleaner">Explore Optical Film Cleaning &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Film%20Cleanliness%20Before%20Lamination">Discuss Your Film Application &rarr;</a></p>
+        <p><a class="send-cta" href="/products/cleaning-machine/optical-film-cleaner">Explore Optical Film Cleaning &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Film%20Cleanliness%20Before%20Lamination#ct-form">Discuss Your Film Application &rarr;</a></p>
       </div>
     </div>
   </article>

@@ -35,9 +35,9 @@ const faqItems = [
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
     image: base + '/assets/img/blog/line-scenes/ionizer-maintenance-records.jpg',
-    author: { '@type': 'Organization', name: 'Shidike', url: base },
+    author: { '@type': 'Organization', name: 'Shidike', url: base + '/about' },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-10-22', dateModified: '2026-12-17', mainEntityOfPage: url
+    datePublished: '2026-10-22', dateModified: '2026-12-23', mainEntityOfPage: url
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -56,7 +56,7 @@ const faqItems = [
           <a href="/downloads/ionizer-maintenance-record.csv" download="ionizer-maintenance-record.csv">Download the blank record (CSV)</a>
           <a href="#maintenance-record">Preview the fields</a>
         </p>
-        <div class="post-info"><span>October 22, 2026</span><span>Updated December 17, 2026</span><span>Shidike Technical Team</span><span>4 min read</span></div>
+        <div class="post-info"><span>October 22, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>5 min read</span></div>
       </div>
     </header>
 
@@ -74,10 +74,10 @@ const faqItems = [
         <p>Compare the same paper grade at the same speed and pile height. If Friday’s second shift changed stock, check whether the fault followed the new stack.</p>
         <figure class="process-photo">
           <img src="/assets/img/static-eliminator/st-g-details.webp" width="1448" height="1086" alt="ST-G component views showing the panel, connections, emitter and mounting bracket" loading="lazy" decoding="async" />
-          <figcaption>Use the asset number and location to identify the bar. Record the panel message exactly and mark any bracket or gap change in the service entry.</figcaption>
+          <figcaption>Use the asset number and station to identify the bar. Record the panel message exactly and mark any bracket or gap change in the service entry.</figcaption>
         </figure>
         <h3>What does the alarm actually cover?</h3>
-        <p>On a <a href="/products/static-eliminator/st-g-series">Shidike ST-G</a>, abnormal discharge triggers an alarm and high-voltage shutdown. <a href="https://meech.com/faq/dc-hyperion/">Meech describes separate cleaning and fault alerts</a> in its Hyperion range. Keep the exact model and message on the ticket. A generic entry such as “red light cleared” loses the distinction.</p>
+        <p>On a <a href="/products/static-eliminator/st-g-series">Shidike ST-G</a>, abnormal discharge triggers an alarm and high-voltage shutdown. On a Meech 971IPS, the <a href="https://meech.com/wp-content/uploads/2016/05/971IPS-30kV-Long-Range-DC-Bar-Operating-Manual-March-2021-1.pdf#page=10" target="_blank" rel="noopener noreferrer">manual distinguishes a flashing red light from a steady one</a>. Flashing means the bar needs cleaning. Steady red indicates a fault. Record the model and the exact alert. A note such as “red light cleared” loses that distinction.</p>
         <p>Follow the manufacturer’s instructions and site isolation procedure. After approved checks, repeat the original job under matched conditions.</p>
         <p>Compare double picks over an equal number of feeds. For example, two doubles in 200 feeds and five in 500 both work out to one in 100. The larger total alone gives no reason to blame the bar.</p>
         <p>If decay improves and double picks persist, send the feed counts and pick images to the machine team.</p>
@@ -85,7 +85,7 @@ const faqItems = [
 
       <section id="work-and-verification">
         <h2>Which charged plate monitor report belongs to Friday’s work?</h2>
-        <p>Match the ESD ionizer asset tag to the feeder location and service ticket. Check the measurement time on the charged plate monitor file. A Friday report printed after lunch can still contain readings taken before the cleaning.</p>
+        <p>Match the ESD ionizer asset tag to the feeder ID and the service ticket. Check the measurement time in the charged plate monitor file. A Friday report printed after lunch can still contain readings taken before cleaning.</p>
         <picture class="post-figure">
           <source media="(max-width: 600px)" srcset="/assets/img/blog/ionizer-maintenance-records-v1-mobile.webp" type="image/webp" width="800" height="1400" />
           <source media="(max-width: 600px)" srcset="/assets/img/blog/ionizer-maintenance-records-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
@@ -95,12 +95,14 @@ const faqItems = [
         <p><em>Original proposed record structure. The diagram contains no measured results or prescribed service sequence.</em></p>
         <p><a href="https://webstore.iec.ch/en/publication/68397" target="_blank" rel="noopener noreferrer">IEC 61340-4-7:2025</a> identifies ionizer offset voltage and decay time as measurements made under specified conditions. It also describes application-specific qualification and periodic performance verification.</p>
         <p>The <a href="https://www.esda.org/store/standards/product/465/ansiesd-sp3-3-2026/" target="_blank" rel="noopener noreferrer">ANSI/ESD SP3.3-2026 listing</a> separately addresses periodic verification of air-ionizer performance. Its public description is not a cleaning instruction or a rule for testing after every service action.</p>
-        <p>For each test point, save the monitor ID, plate position, gap and voltage endpoints. Record positive and negative decay times separately, then add the offset voltage and the site limit.</p>
+        <p>Why keep two decay times? An ionizer supplies <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/" target="_blank" rel="noopener noreferrer">positive and negative ions</a>. A plate with a positive static charge attracts negative ions. Reverse the charge on the plate and you check the other polarity. An average can hide a slow result on one side.</p>
+        <p>For each test point, save the monitor ID, plate position, gap and voltage endpoints. Record both decay times separately, then add the offset voltage and the site limit. If the report shows just one time, check which polarity the technician tested.</p>
       </section>
 
       <section id="asset-and-event">
         <h2>What if the bracket moved?</h2>
         <p>Check the mounting sketch before comparing readings. If the bracket moved on Friday, label Tuesday’s gap and Friday’s gap separately. A change in decay time could reflect the new test distance.</p>
+        <p>For a benchtop ionizer such as the <a href="/products/static-eliminator/st-101a">ST101A</a>, log the outlet angle as well as the gap. A unit can pivot in its stand without moving the foot. Take a side photo with the outlet, tray lip and target in one frame. The next shift can use it to repeat the <a href="/guides/what-is-an-ionizing-air-blower#readings">air path check</a> after service.</p>
         <p>Record the name of the technician, the instruction they followed and what they changed. Include replacement parts and any new settings.</p>
         <p>Keep reports from other bars or earlier setups under their own asset IDs and dates. For interpreting the measurements themselves, use our <a href="/blog/comparing-ionizer-datasheets">ionizer test-condition comparison</a>.</p>
       </section>
@@ -139,7 +141,7 @@ const faqItems = [
       <div class="post-cta">
         <h2>Review the bar and feeder setup</h2>
         <p>Send the bar model, bracket drawing and service date. Include the charged plate report and feed counts for the paper grade that still sticks.</p>
-        <p><a class="send-cta" href="/products/static-eliminator">Explore Static Control Equipment &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Ionizer%20Maintenance%20Record%20Review">Discuss your maintenance record &rarr;</a></p>
+        <p><a class="send-cta" href="/products/static-eliminator">Explore Static Control Equipment &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Ionizer%20Maintenance%20Record%20Review#ct-form">Discuss your maintenance record &rarr;</a></p>
       </div>
     </div>
   </article>

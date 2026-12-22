@@ -13,7 +13,7 @@ const faqItems = [
   },
   {
     q: 'Is ion balance the residual voltage on my film or PCB?',
-    a: 'No. Ion balance describes the offset voltage on a test plate. Choose a measurement location, method and acceptance limit for the material separately.'
+    a: 'No. Ion balance describes the offset voltage on a test plate. Choose a measurement position, method and acceptance limit for the material separately.'
   },
   {
     q: 'What should I request when a datasheet omits test conditions?',
@@ -49,9 +49,9 @@ const comparisonFields = [
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
     image: base + '/assets/img/blog/line-scenes/comparing-ionizer-datasheets.jpg',
-    author: { '@type': 'Organization', name: 'Shidike', url: base },
+    author: { '@type': 'Organization', name: 'Shidike', url: base + '/about' },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-10-01', dateModified: '2026-12-17', mainEntityOfPage: url
+    datePublished: '2026-10-01', dateModified: '2026-12-23', mainEntityOfPage: url
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -65,8 +65,8 @@ const comparisonFields = [
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Comparing Ionizer Datasheets</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Ionizer Testing</span><span class="blog-tag">Selection Guide</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">Film clings to one side of the forming collar, yet the supplier’s test shows fast discharge at the center of the bar. Ask for results at the troublesome edge. To compare three bars fairly, give each supplier the same film width, mounting gap and test positions.</p>
-        <div class="post-info"><span>October 1, 2026</span><span>Updated December 17, 2026</span><span>Shidike Technical Team</span><span>8 min read</span></div>
+        <p class="post-lead">When film clings to one side of a forming collar, ask for the ion balance and discharge times at that edge. A fast result at the center of the bar tells you little about the corner that catches. Give each supplier the same drawing, with the film width, mounting gap and three test positions.</p>
+        <div class="post-info"><span>October 1, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>6 min read</span></div>
       </div>
     </header>
 
@@ -91,33 +91,34 @@ const comparisonFields = [
             </tbody>
           </table>
         </div>
-        <p>Keep results from the same setup together. Check whether the fastest decay and the smallest offset came from the same gap, position and operating mode.</p>
+        <p>The shortest decay time and the lowest offset voltage may come from different configurations. Request both measurements at your proposed installation distance.</p>
       </section>
 
       <section id="endpoints-polarity">
         <h2>Did the suppliers use the same voltage endpoints?</h2>
-        <p>Imagine a test that stops at +100 V and another that stops at +50 V. Even if both start at +1,000 V, the second test covers a different interval. You cannot convert one result to the other by dividing the time by two.</p>
+        <p>Suppose one test measures decay from +1,000 V to +100 V. Another starts at +1,000 V and continues to +50 V. Those intervals differ. Dividing the second time by two won’t recover the first result.</p>
         <p>Request the positive and negative runs separately. Mark each as a typical value, a maximum or an individual result. Keep missing values blank until the supplier confirms them.</p>
       </section>
 
       <section id="measurement-geometry">
         <h2>Compare the center and both edges of the web</h2>
-        <p>A charged plate monitor (CPM) uses a conductive plate. Ask for the instrument, plate capacitance and test locations. Each has its own entry in the <a href="https://www.esda.org/assets/Store/ToC/ANSI-ESD-STM3.1-2024.pdf">ANSI/ESD STM3.1-2024 contents</a>. Use the full method for the actual test.</p>
+        <p>A charged plate monitor (CPM) uses a conductive plate. Ask for the instrument, plate capacitance and measurement positions. Each has its own entry in the <a href="https://www.esda.org/assets/Store/ToC/ANSI-ESD-STM3.1-2024.pdf">ANSI/ESD STM3.1-2024 contents</a>. Use the full method for the actual test.</p>
         <p>On the packaging line drawing, mark the center of the film and both edges at the proposed bar position. Add the gap from the emitter tips to the web. Ask each supplier to identify their distance reference and show the plate orientation.</p>
-        <p>If the report covers only the center, leave both edges open. Ask for the same tests at the outer positions, including the edge that clings to the collar.</p>
+        <p>Consider two illustrative quotations under identical test conditions. Supplier A reports 0.30 s at the center and gives no edge readings. Supplier B reports 0.40 s at the center and 0.65 s at the problem edge.</p>
+        <p>Supplier A has the faster center result. The edge comparison remains open until A supplies a measurement at the same polarity, distance and endpoints as B. These hypothetical times illustrate a coverage gap in the reports.</p>
         <p>For offset voltage, request the observation period. Ask whether a “±” figure means peak values, an allowed range or another measure. Keep the original statistic beside the reading.</p>
       </section>
 
       <section id="operating-conditions">
         <h2>Which air supply and settings did the test use?</h2>
-        <p>Match the target, gap and test method across the three options. Let each supplier specify the operating mode and air supply its model needs to meet the requirement.</p>
-        <p>Record fan speed or air pressure and flow where applicable. Show tubing, nozzles and background airflow on the sketch. Keep pressure and flow in separate columns.</p>
-        <p>If a supplier changes settings between the offset and decay tests, ask for both results using the configuration proposed for your line.</p>
+        <p>Compare the three options at the same gap with a common target and measurement procedure. Document the operating configuration each supplier recommends for that application.</p>
+        <p>Where applicable, list fan speed, air pressure and flow separately. Identify tubing, nozzle positions and background airflow on the installation drawing.</p>
+        <p>If the supplier changed settings between tests, request offset and decay measurements for one configuration.</p>
       </section>
 
       <section id="model-comparison">
         <h2>What do ST-G, IQ Easy LP and Hyperion IPS offer?</h2>
-        <p>Suppose the packaging machine has little room for a separate high-voltage supply. All three options below generate high voltage inside the bar. Compare mounting space, controls and the alerts your operators need during a shift.</p>
+        <p>All three options generate high voltage inside the bar. Compare connector clearance, controls and maintenance alerts on the same packaging machine drawing.</p>
         <picture class="post-figure">
           <source srcset="/assets/img/static-eliminator/st-g.webp" type="image/webp" />
           <img src="/assets/img/static-eliminator/st-g.jpg" alt="Shidike ST-G ionizing bar product view" width="1180" height="885" loading="lazy" decoding="async" />
@@ -136,38 +137,40 @@ const comparisonFields = [
             </tbody>
           </table>
         </div>
-        <p>For a line that needs adjustable pulse frequency, ask for an ST-G trial at the available gap. For a line that schedules maintenance by alarm, ask each supplier to demonstrate the exact cleaning alert. A shutdown after abnormal discharge serves a different purpose.</p>
+        <p>For adjustable pulse frequency, request an ST-G trial at your installation distance. For maintenance scheduling, ask for a cleaning alert demonstration. An abnormal-discharge shutdown serves a separate purpose.</p>
         <p><a class="process-download" href="/downloads/ionizing-bar-bid-sheet.csv" download>Download the three-supplier trial and cost sheet (CSV)</a></p>
         <p>Enter the bar, brackets, supply, controller, cables, commissioning and spare parts in one currency. Keep a quote or test report beside each number.</p>
       </section>
 
       <section id="comparison-worksheet">
         <h2>Ionizer bar comparison worksheet</h2>
-        <p>Use this worksheet to compare two quotes or the CSV above for all three. Enter each result with its units and source page. Mark missing values “not reported.” Reserve “not applicable” for features the configuration does not use.</p>
+        <p>Use the table for two candidates or the CSV for three. Enter units and a source page. Distinguish a missing result (“not reported”) from a feature the configuration does not use (“not applicable”).</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Blank ionizer comparison worksheet">
           <table>
             <thead><tr><th scope="col">Record this field</th><th scope="col">Candidate A</th><th scope="col">Candidate B</th></tr></thead>
             <tbody>{comparisonFields.map(field => <tr><th scope="row">{field}</th><td>________</td><td>________</td></tr>)}</tbody>
           </table>
         </div>
-        <p>Attach the test sketch. Use a separate copy for each plate position so you can compare the same edge across suppliers.</p>
+        <p>Attach the drawing and complete one worksheet per plate position.</p>
       </section>
 
       <section id="application-check">
-        <h2>What should the packaging line trial prove?</h2>
+        <h2>How do you test static elimination in packaging?</h2>
         <p>The scope of <a href="https://webstore.iec.ch/en/publication/68397">IEC 61340-4-7:2025</a> distinguishes published ionizer performance data from qualification for a specific application. Record the test method and edition for each report.</p>
+        <p>Check where static electricity first affects the package. On a bagger, the symptom may be film clinging to the collar. On a tray sealer, a raised lip can shield the pocket. Request measurements with the tray loaded and <a href="/guides/what-is-an-ionizing-air-blower#timing">compare discharge times with the available exposure</a>.</p>
+        <p>For packaging that protects electronics from electrostatic discharge, keep the approved ESD controls and verification procedures in place. A lower snag rate shows a feeding improvement. It cannot establish how much static charge remains on the film or whether a device is safe to handle.</p>
         <div class="step-block"><div class="step-num">Step 1</div><h3>Define a repeatable defect</h3><p>For example, count film snags at the collar over a fixed number of packs. Record the film lot, line speed and affected edge.</p></div>
         <div class="step-block"><div class="step-num">Step 2</div><h3>Measure the film separately</h3><p>Choose a repeatable measurement position before the collar. Use the same instrument, gap and backing for every trial. Agree on limits for the film and the snag count.</p></div>
         <div class="step-block"><div class="step-num">Step 3</div><h3>Check the edge again</h3><p>If the electrical reading improves but the film still catches, review tracking and contact at the collar. Compare installed costs for the configurations that meet both limits.</p></div>
-        <p>For related product context, our <a href="/products/static-eliminator/ionizing-air-blowers#compare">ionizing air blower comparison</a> keeps reported conditions alongside model data. The <a href="/products/static-eliminator/ionizing-air-blowers#installation">installation planning section</a> separates a test-plate check from a check on the actual part. For a bar application, review the <a href="/products/static-eliminator/st-g-series">ST-G product information</a> together with the conditions needed for your installation.</p>
+        <p>Our <a href="/products/static-eliminator/ionizing-air-blowers#compare">ionizing air blower comparison</a> keeps reported conditions alongside model data. The <a href="/products/static-eliminator/ionizing-air-blowers#installation">installation planning section</a> separates a test-plate check from a check on the actual part. For a bar application, review the <a href="/products/static-eliminator/st-g-series">ST-G product information</a> together with the conditions needed for your installation.</p>
       </section>
 
       <section id="faq"><h2>Frequently asked questions</h2><div class="faq-list">{faqItems.map(item => <details class="faq-item"><summary>{item.q}</summary><p>{item.a}</p></details>)}</div></section>
 
       <div class="post-cta">
         <h2>Need help comparing ionizer configurations?</h2>
-        <p>Send the available datasheets, a layout sketch and your process requirement. Our team can review the documented conditions, identify missing information and discuss a suitable application trial.</p>
-        <p><a class="send-cta" href="/products/static-eliminator">View Static Control Equipment &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Ionizer%20Specification%20Comparison">Discuss Your Application &rarr;</a></p>
+        <p>Send the datasheets, a layout sketch and the acceptance criteria. We can identify missing measurements and help plan a packaging line trial.</p>
+        <p><a class="send-cta" href="/products/static-eliminator#bars">Compare ionizing bar specifications &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Ionizer%20Specification%20Comparison#ct-form">Discuss Your Application &rarr;</a></p>
       </div>
     </div>
   </article>

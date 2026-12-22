@@ -1,0 +1,23 @@
+Record,Position A,Position B,Operator notes
+"Machine ID, drawing revision and candidate position",,,
+"Material, target face, width and movement range",,,
+"Product drawing, support and access review",,,
+"Supply, connector and intended interfaces",,,
+"Measurement plan, criterion and named acceptance owner",,,
+"Open issue, requested evidence, reviewer and decision date",,,
+Line sketch reference,,,Mark both positions on one side view and show the direction of travel.
+"Stock grade, roll ID and test length (m)",,,Start a new record if material or operating speed changes.
+Target face and last peel,,,Follow the same face from liner release to the next operation.
+Film speed (m/min),,,Record actual line speed while running.
+"Emitter gap, active span and lateral movement (mm)",,,Use the current drawing and approved measurement locations.
+Plate monitor and test record,,,"Include test position, voltage endpoints and airflow."
+"Meter ID, gap, angle and backing",,,Use the same geometry when comparing readings.
+Material reading just after peel,,,Include unit and sign.
+Material reading before first sticking point,,,Describe the reference point on the side view.
+Total film processed (m),,,Enter a positive measured length for this run.
+Stops due to sticking,,,Enter 0 for a checked run with no sticking stops. Leave unknown values blank.
+Total time lost to sticking (min),,,"Add the time for the counted stops only. Use minutes, not seconds."
+Stops per km,,,Multiply sticking stops by 1000 and divide by meters processed.
+Lost minutes per km,,,Multiply lost minutes by 1000 and divide by meters processed.
+Other stops and changes,,,Keep unrelated faults out of the sticking totals.
+"Decision, date and next check",,,Review matched runs before selecting the final position.

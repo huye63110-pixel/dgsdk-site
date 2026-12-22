@@ -3,21 +3,21 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/dry-pcb-cleaning-vs-flux-removal';
-const title = 'Can Dry PCB Cleaning Remove Flux Residue?';
-const seoTitle = 'Dry PCB Cleaning vs Flux Removal';
+const title = 'Can a Dry Inline PCB Cleaner Remove Flux Residue?';
+const seoTitle = 'Can a Dry Inline PCB Cleaner Remove Flux Residue?';
 const description = 'Choose PCB cleaning by process stage and contamination: dry particles before solder paste printing, flux residues after assembly, and separate verification methods.';
 const faqItems = [
   {
     q: 'Can a dry PCB cleaner remove flux residues?',
-    a: 'The dry contact-cleaning process described here targets loose particles on an unpopulated board before solder paste printing. It is not a validated flux-removal or ionic-cleanliness process. Flux residues need a separate method matched to the flux, assembly materials and customer requirements.'
+    a: 'The rollers target loose particles on bare boards. To verify flux removal, choose a test that covers the flux, assembly materials and customer requirements. A lower particle count cannot establish ionic cleanliness.'
   },
   {
     q: 'Where should dry PCB cleaning go in an SMT line?',
-    a: 'For the pre-print application discussed here, evaluate cleaning after particle-generating handling or marking and before the solder paste printer. Check the transfer path to the printer for renewed contamination. Confirm board support, contact compatibility and line interfaces for the actual installation.'
+    a: 'Test it after the last step that sheds debris and before the paste printer. Check board support and roller contact on both faces. Inspect the path from the cleaner to the printer for fresh debris.'
   },
   {
     q: 'Does no-clean flux always need cleaning?',
-    a: 'No. Whether residues may remain depends on the specific flux, its processing conditions and the assembly requirements. Check the flux supplier guidance and any reliability or conformal-coating requirements. If cleaning is necessary, validate the removal method instead of assuming that wiping away visible residue is sufficient.'
+    a: 'No. Check the flux supplier’s instructions, soldering conditions and assembly requirements, including any coating step. If you need to remove the residue, verify the result under components as well as on the exposed surface.'
   }
 ];
 ---
@@ -39,10 +39,10 @@ const faqItems = [
     headline: title,
     description,
     image: base + '/assets/img/cleaning-machine/smt-cleaner.jpg',
-    author: { '@type': 'Organization', name: 'Shidike', url: base },
+    author: { '@type': 'Organization', name: 'Shidike', url: base + '/about' },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
     datePublished: '2026-09-30',
-    dateModified: '2026-12-20',
+    dateModified: '2026-12-23',
     mainEntityOfPage: url
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
@@ -60,8 +60,8 @@ const faqItems = [
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Dry PCB Cleaning</div>
         <div class="post-tags"><span class="blog-tag">PCB Cleaning</span><span class="blog-tag">SMT</span><span class="blog-tag">Process Selection</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">A loose fiber crosses a pad on a printed circuit board before solder paste printing. A sticky ring surrounds a joint after reflow. Dry PCB cleaning can lift the fiber from a bare board. The ring needs a separate residue assessment before anyone decides on flux removal.</p>
-        <div class="post-info"><span>September 30, 2026</span><span>Updated December 17, 2026</span><span>Shidike Technical Team</span><span>8 min read</span></div>
+        <p class="post-lead">A dry inline PCB cleaner can lift a loose fiber from a pad before solder paste printing. Don’t rely on those rollers to remove flux residue after reflow. If you find a sticky ring around a solder joint, identify the residue and check the assembly requirements before choosing a cleaning method.</p>
+        <div class="post-info"><span>September 30, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>7 min read</span></div>
       </div>
     </header>
 
@@ -96,8 +96,9 @@ const faqItems = [
       </section>
 
       <section id="pre-print-cleaning">
-        <h2>How should you clean a PCB before soldering?</h2>
-        <p>Ask whether the panel is entering the printer for the first time or returning after a misprint. Both stages come before soldering. A misprint already carries paste and needs the approved rework process. For an unprinted panel, identify what needs to come off before choosing equipment.</p>
+        <h2>Cleaning a PCB before soldering</h2>
+        <p>Has the board already been through the paste printer? A misprint carries paste even though the board has yet to reach the oven. Route it through the approved rework process. On a fresh panel, identify what needs to come off before choosing equipment.</p>
+        <p>For a first-pass bare board, mark a pad, a routed edge and an open area on the drawing. Compare each area at the loader and at the printer. If the same edge picks up fibers after cleaning, inspect the handoff. Use a <a href="/products/cleaning-machine/smt-cleaner#board-trial">printer-infeed trial</a> to record the difference before specifying an inline PCB cleaner.</p>
         <h3>Loose particles on a rigid panel during fabrication</h3>
         <p>When both faces permit roller contact, use a <a href="/products/cleaning-machine/pcb-cleaner#panel-trial">two-sided rigid PCB cleaning trial</a>. Record particles and surface marks on each face separately. If a fingerprint remains after loose fibers disappear, report the film as a separate residue issue.</p>
         <h3>Loose fibers at the solder paste printer</h3>
@@ -122,7 +123,7 @@ const faqItems = [
         <h2>Use separate checks for particles, surface condition and residues</h2>
         <div class="step-block">
           <div class="step-num">Check 1</div><h3>Particles and the inspection method</h3>
-          <p>Compare agreed areas before and after cleaning using the same lighting, magnification and recording method. Record board identification and the location of defects. Define what counts as a particle and what result is acceptable before the trial. Keep images with the inspection settings.</p>
+          <p>Use the same lighting, magnification and inspection area for every image. Record each board ID and mark affected sites on a drawing. Agree on the smallest fiber you will count and the acceptance limit before the first trial.</p>
         </div>
         <div class="step-block">
           <div class="step-num">Check 2</div><h3>The board surface and handling path</h3>
@@ -141,7 +142,7 @@ const faqItems = [
 
       <section id="trial-record">
         <h2>How to record a bare PCB cleaning trial</h2>
-        <p><a href="/downloads/bare-pcb-cleaning-trial-record.pdf" download><strong>Download the bare PCB cleaning trial record (fillable PDF, 1 page)</strong></a>. Track loose particles in the same three areas of a panel before cleaning, at the cleaner exit and at the printer infeed.</p>
+        <p><a href="/downloads/bare-pcb-cleaning-trial-record.pdf" download><strong>Download the bare PCB cleaning trial record (fillable PDF, 1 page)</strong></a>. Choose three areas on the panel. Count loose particles in each area at the inlet, cleaner exit and printer infeed.</p>
         <h3>Example of a fiber returning at the printer</h3>
         <p>A trial board enters with two fibers. Both disappear at the cleaner exit. A new fiber appears beside a guide at the printer. Check that same edge on a matched board in bypass. If both routes show the pattern, inspect their shared transfer path.</p>
         <figure class="process-photo">
@@ -151,7 +152,7 @@ const faqItems = [
         <p>Attach the following details when sharing trial results with the production engineer and equipment supplier.</p>
         <ol>
           <li><strong>Board state</strong> — dimensions, thickness, warp, surface finish, coating and whether paste or components are present.</li>
-          <li><strong>Contamination</strong> — observed material, suspected source, affected side and locations, with representative samples or images.</li>
+          <li><strong>Contamination</strong> — observed material, suspected source, affected face and board coordinates, with representative samples or images.</li>
           <li><strong>Process position</strong> — the preceding and following operations, allowed contact areas and the transfer path after cleaning.</li>
           <li><strong>Line integration</strong> — conveyor height and direction, edge support, required cycle time and the actual upstream/downstream interface requirements.</li>
           <li><strong>Acceptance</strong> — separate criteria and methods for particles, surface condition, static and chemical residues, marking each as applicable or not applicable.</li>

@@ -22,9 +22,9 @@ const description = 'Calculate charge relaxation time, compare film and ionizer 
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
     image: base + '/assets/img/blog/line-scenes/charge-relaxation-time-ionizer-decay.jpg',
-    author: { '@type': 'Organization', name: 'Shidike', url: base },
+    author: { '@type': 'Organization', name: 'Shidike', url: base + '/about' },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-11-17', dateModified: '2026-12-17', mainEntityOfPage: url
+    datePublished: '2026-11-17', dateModified: '2026-12-23', mainEntityOfPage: url
   })} />
 
   <article class="post">
@@ -33,8 +33,8 @@ const description = 'Calculate charge relaxation time, compare film and ionizer 
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Charge Relaxation Time</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Charge Relaxation</span><span class="blog-tag">Ionizer Measurements</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">Suppose film reaches the laminator 0.30 seconds after peeling. The blower supplier quotes a discharge time for a metal plate. Will the film still attract dust at the nip? The plate test alone cannot answer that. Ask for a charge decay trace on the exposed film at the time it reaches the nip.</p>
-        <div class="post-info"><span>November 17, 2026</span><span>Updated December 17, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
+        <p class="post-lead">Charge relaxation time alone cannot predict how much static remains on a film after ionization. The material calculation describes charge redistribution inside a uniform conductor. To evaluate the film at a lamination nip, request a surface potential trace that covers the actual travel time from peeling to lamination.</p>
+        <div class="post-info"><span>November 17, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>5 min read</span></div>
       </div>
     </header>
     <div class="container post-col post-body">
@@ -42,18 +42,18 @@ const description = 'Calculate charge relaxation time, compare film and ionizer 
         <source srcset="/assets/img/blog/line-scenes/charge-relaxation-time-ionizer-decay.webp" type="image/webp" />
         <img src="/assets/img/blog/line-scenes/charge-relaxation-time-ionizer-decay.jpg" width="1536" height="1024" alt="A noncontact probe suspended above a clear plastic film sample held flat by two clamps" fetchpriority="high" decoding="async" />
       </picture>
-      <p><em>AI illustration. Record the probe gap and the delay between peeling the film and taking the first reading.</em></p>
+      <p><em>In this AI illustration, the probe gap and the interval between peeling and measurement define two conditions to record.</em></p>
 
-      <p>Have bulk conductivity and permittivity values? <a href="#relaxation-calculator">Calculate the relaxation time and fraction remaining</a> for a uniform material.</p>
+      <p>Use bulk conductivity and absolute permittivity to <a href="#relaxation-calculator">calculate the relaxation time and fraction remaining</a> for a uniform material.</p>
       <section id="test-choice">
         <h2>Which charge decay test matches the line?</h2>
-        <p>For example, take a 600 mm path from liner release to the nip. Film covers it in 0.60 seconds at 60 m/min and 0.30 seconds at 120 m/min. A first reading at half a second misses the faster run.</p>
+        <p>For an industrial static control trial, measure the distance from the last charging event to the critical operation. A film travels 600 mm from liner release to the nip in 0.60 seconds at 60 m/min. At 120 m/min, the available time falls to 0.30 seconds.</p>
         <figure class="process-photo">
           <img src="/assets/img/blog/static-refresh/peel-to-nip.svg" alt="A liner peels away 600 mm before a lamination nip. Transit time halves from 0.60 to 0.30 seconds when speed doubles." width="760" height="400" loading="lazy" decoding="async" />
           <figcaption>Illustrative line dimensions. Follow the actual web path around any guides. A bar may reach only part of this span.</figcaption>
         </figure>
-        <p>Check the time axis before comparing two reports. A trace starting at 0.50 seconds leaves the value at 0.30 seconds unknown. A faster test on the blower’s plate cannot fill that gap.</p>
-        <p>Next, identify what held the charge in each test. Two reports can both mention a metal plate and still describe different experiments.</p>
+        <p>If the first laboratory reading occurs 0.50 seconds after separation, the faster web has already reached the nip. A discharge measurement on a metal plate cannot supply that missing film reading.</p>
+        <p>Check which object carries the initial charge. Two procedures may involve a metal plate but measure different properties.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Choosing a charge decay test">
           <table>
             <thead><tr><th scope="col">Question</th><th scope="col">Test to discuss</th><th scope="col">Result to request</th></tr></thead>
@@ -70,7 +70,7 @@ const description = 'Calculate charge relaxation time, compare film and ionizer 
       <section id="bulk-model">
         <h2>How to calculate charge relaxation time</h2>
         <p>Charge relaxation time describes how quickly free charge redistributes inside a uniform ohmic material. After one relaxation time, τ, local free charge density falls to about 37% of its starting value.</p>
-        <p>For the <a href="https://web.mit.edu/6.013_book/www/chapter7/7.7.html" target="_blank" rel="noopener noreferrer">uniform conductor model in MIT’s textbook</a>, use absolute permittivity ε in F/m and bulk conductivity σ in S/m. Both must be uniform and constant, with linear polarization and ohmic conduction.</p>
+        <p>The <a href="https://web.mit.edu/6.013_book/www/chapter7/7.7.html" target="_blank" rel="noopener noreferrer">uniform conductor model in MIT’s textbook</a> needs two material properties. Enter absolute permittivity ε in F/m and bulk conductivity σ in S/m. Both must be uniform and constant, with linear polarization and ohmic conduction.</p>
         <p class="formula">τ = ε / σ &nbsp; · &nbsp; ρ<sub>v</sub>(t) / ρ<sub>v</sub>(0) = e<sup>−t/τ</sup></p>
         <p>The ratio compares the free charge density at one point inside the material with its initial, nonzero value. A <a href="/blog/surface-resistance-vs-surface-voltage">surface resistance reading</a> in ohms cannot supply σ.</p>
         <h3>How long does it take to reach 10%?</h3>
@@ -88,12 +88,12 @@ const description = 'Calculate charge relaxation time, compare film and ionizer 
           <source srcset="/assets/img/blog/charge-relaxation-volume-surface-v1.webp" type="image/webp" />
           <img src="/assets/img/blog/charge-relaxation-volume-surface-v1.jpg" alt="Free charge moves from the interior to the surface of an isolated sphere while total charge Q stays constant." width="1600" height="1000" loading="lazy" decoding="async" />
         </picture>
-        <p><em>Concept illustration. The second sphere shows the long-time limit. The symbols show how charge is distributed.</em></p>
+        <p><em>The symbols in this conceptual illustration represent the charge distribution. The second sphere shows the limiting distribution after a long interval.</em></p>
       </section>
 
       <section id="film-observation">
-        <h2>What to send a materials testing lab</h2>
-        <p>Identify the exposed face, coating, liner, thickness and backing. Give the lab the <a href="/blog/ionizing-bar-line-speed-travel-time">travel time from peel to lamination</a>. Can the method resolve changes that fast? Ask how the lab accounts for the delay before the first reading.</p>
+        <h2>What should the materials lab test?</h2>
+        <p>Specify the exposed face, coating, liner, thickness and backing. Give the laboratory the <a href="/blog/ionizing-bar-line-speed-travel-time">travel time from peel to lamination</a> and confirm that the measurement system can resolve the interval of interest.</p>
         <div class="blog-quote"><p><strong>Sample request</strong> “Our film reaches the laminator in ___ seconds. Please report surface potential at that time and at the first measurable instant after charging. Include the full trace, charging method, polarity, conditioning, humidity, temperature, support and probe distance.”</p></div>
         <p>Ask how well the charging method represents the peel. Researchers in a <a href="https://research.chalmers.se/en/publication/246585" target="_blank" rel="noopener noreferrer">study of polyethylene films with and without alumina</a> measured surface potential after positive corona charging. Models based on polarization and charge transport fit best. Check your coating’s curve before assuming a single exponential decay.</p>
       </section>
@@ -101,6 +101,8 @@ const description = 'Calculate charge relaxation time, compare film and ionizer 
       <section id="ionizer-result">
         <h2>How should you read an ionizing blower report?</h2>
         <p>For a blower, request the fan setting, plate position and decay times for each polarity. Ask for offset voltage at that same position. A plate in the center of the airflow may see different conditions from the film edge.</p>
+        <p>Suppose positive discharge takes 1.2 s and negative discharge takes 1.3 s. The average matches a 1.25 s exposure, but the negative run exceeds it by <strong>0.05 s</strong>.</p>
+        <p>Apply the <a href="/guides/what-is-an-ionizing-air-blower#timing">two-polarity timing check</a> at the intended position. Keep the material relaxation constant separate when you <a href="/products/static-eliminator#chooser">choose between a bar and a blower</a>.</p>
         <p>On a test plate, a drop from 1,000 V to 100 V leaves 10% of the starting voltage. The earlier formula tracks charge density inside a material. Dividing plate decay time by ln(10) cannot establish the film’s bulk relaxation time.</p>
         <p>The same question applies to bars. Shidike lists a one-second rating for its <a href="/products/static-eliminator/st-g-series">ST-G bar</a>. The figure omits starting voltage, test gap and method. Ask for those details before judging whether the bar suits the faster line.</p>
         <figure class="process-photo">
@@ -112,7 +114,7 @@ const description = 'Calculate charge relaxation time, compare film and ionizer 
       <div class="post-cta">
         <h2>Choosing an ionizing bar for film?</h2>
         <p>Share the charged width, line speed, distance from peel to lamination and any surface readings. Mark where a bar could fit on the line drawing.</p>
-        <p><a class="send-cta" href="/products/static-eliminator#bars">Compare Ionizing Bars &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Charge%20Relaxation%20Application%20Review">Discuss your static-control application &rarr;</a></p>
+        <p><a class="send-cta" href="/products/static-eliminator#bars">Compare Ionizing Bars &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Charge%20Relaxation%20Application%20Review#ct-form">Discuss your static-control application &rarr;</a></p>
       </div>
     </div>
   </article>

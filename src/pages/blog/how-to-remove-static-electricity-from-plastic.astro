@@ -21,9 +21,9 @@ const description = 'Find where a molded housing picks up dust. Check the recess
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
     image: base + '/assets/img/blog/molded-plastic-inspection.jpg',
-    author: { '@type': 'Organization', name: 'Shidike', url: base },
+    author: { '@type': 'Organization', name: 'Shidike', url: base + '/about' },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-12-19', dateModified: '2026-12-19', mainEntityOfPage: url
+    datePublished: '2026-12-19', dateModified: '2026-12-23', mainEntityOfPage: url
   })} />
 
   <article class="post">
@@ -33,7 +33,7 @@ const description = 'Find where a molded housing picks up dust. Check the recess
         <div class="post-tags"><span class="blog-tag">Injection Molding</span><span class="blog-tag">Static Control</span><span class="blog-tag">Inspection</span></div>
         <h1>{title}</h1>
         <p class="post-lead">To remove static electricity from plastic after molding, direct ionized air at the charged face once the part leaves the mold. For deep housings, turn the opening toward the airflow. Check again after the last tray lift to see whether charge builds up during separation.</p>
-        <div class="post-info"><span>December 19, 2026</span><span>Shidike Technical Team</span><span>6 min read</span></div>
+        <div class="post-info"><span>December 19, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>5 min read</span></div>
       </div>
     </header>
     <div class="container post-col post-body">
@@ -51,9 +51,10 @@ const description = 'Find where a molded housing picks up dust. Check the recess
         <p>Keep required grounding in place. For a conductive or <a href="/blog/low-charging-vs-dissipative-materials#charge-flow">static dissipative grade</a>, check the material specification and the actual path to ground.</p>
       </section>
       <section class="py-0" id="expose-the-recess">
-        <h2>How can you neutralize static inside a plastic housing?</h2>
-        <p>When you’re deciding how to get rid of static electricity on plastic, start with the hardest spot to reach. To eliminate static electricity inside a recess, check the path from the ionizing blower. The air may reach the back of the housing while the holder blocks the opening.</p>
-        <p>Look for a moment in the cycle when the gripper holds the part clear of the holder. Can you direct ionized air into the opening then? Note how long the part stays in that position. A blower that runs all shift may have only a brief chance to reach the inside.</p>
+        <h2>How to remove static from plastic recesses</h2>
+        <p>Check the deepest recess first. The air may reach the back of a molded housing while the fixture shields its opening. Follow the path from the blower outlet to the corner where new fibers appear.</p>
+        <p>Suppose a housing spends two seconds at the bench. It faces the blower only during the last half-second, as the operator turns it. That gives the recess at most 0.5 seconds of exposure. <a href="/guides/what-is-an-ionizing-air-blower#timing">Compare that interval with both discharge readings</a>.</p>
+        <p>If a gripper holds the part clear of the fixture during transfer, check whether ionized air can reach the opening at that point. Record the orientation and timing for the next operator.</p>
         <picture class="post-figure">
           <source media="(max-width: 600px)" srcset="/assets/img/blog/plastic-fixture-check-mobile.webp" type="image/webp" width="800" height="1460" />
           <source media="(max-width: 600px)" srcset="/assets/img/blog/plastic-fixture-check-mobile.jpg" type="image/jpeg" width="800" height="1460" />
@@ -62,27 +63,27 @@ const description = 'Find where a molded housing picks up dust. Check the recess
         </picture>
         <p><em>Trace the path from the outlet to the inside corner. The arrows illustrate possible airflow. Check each face separately for signs of dust pickup.</em></p>
         <p>NASA’s <a href="https://standards.nasa.gov/sites/default/files/standards/NASA/Baseline/0/nasa-hdbk-873921.pdf#page=38" target="_blank" rel="noopener noreferrer">guidance on air ionizers</a> calls for a clear path for the air. Look at the full cycle with the gripper or the operator’s hand in its usual place. In a side view, check the lip of the housing and any ribs between the outlet and the corner.</p>
-        <p>Next, follow the part to the point where you first see dust. Each time a gripper lets go of the rim or a housing leaves its tray, that <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/" target="_blank" rel="noopener noreferrer">contact and separation</a> can charge the surface. If dust first shows up at unpacking, include that last lift in your test.</p>
+        <p>Next, follow the part to the point where you first see dust. Watch the gripper release the rim and the housing lift from its tray. Either <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/" target="_blank" rel="noopener noreferrer">contact and separation</a> event can charge the surface. If dust first shows up at unpacking, include that last lift in your test.</p>
       </section>
       <section class="py-0" id="comparison">
         <h2>How can you tell whether the change helped?</h2>
         <p>Compare the usual process with a run that exposes the recess before the part enters the holder. Use equal numbers of parts from the same resin lot and mold cavity. Alternate the two methods so both groups include parts from early and late in the shift.</p>
         <p>Keep the grip points, blower setting, total time in the air stream and delay before inspection the same. Leave all required protective controls in service.</p>
-        <p>If the new method takes an extra turn of the wrist, write that down. The part may rub a different pad as it turns. You can still compare the two ways of handling it. It takes a separate test to tell how much the airflow helped.</p>
+        <p>If the operator needs an extra rotation, record any change in contact with the fixture pads. A difference in dust pickup could reflect the handling change as well as the airflow.</p>
         <h3>Count new fibers in the same corner</h3>
-        <p>Give each housing an ID in the photo log. Pick a spot you can find on every part, such as the corner next to a screw boss. Photograph that corner on arrival, just before seating if it’s in view, and after the lift. Use the same lighting and magnification for each shot.</p>
+        <p>Give each housing an ID. Photograph the same corner beside a screw boss on arrival, before seating if visible, and after the lift. Use the same lighting and magnification.</p>
         <p>Count each part with at least one new fiber in that corner. A housing with two new fibers counts once. Score the same size patch on an outer wall in a separate column. That way, an improvement on the outside can’t hide a problem inside.</p>
         <p>Keep an “unclear” column too. If the gripper hid the corner in the first photo, you can’t tell when a fiber got there. Flag that pair and report how many pairs you could score. Adjust the camera view for the next run.</p>
         <h3>Check the field with the part in a repeatable position</h3>
         <p>Return each part to the same inspection position. Keep the nearby metalwork, orientation and <a href="https://www.esda.org/assets/Issue-3-Feb-2014-PDF-v2.pdf#page=4" target="_blank" rel="noopener noreferrer">specified meter distance</a> fixed. Record the sign, value and unit at the same reference point on every part.</p>
-        <p>The <a href="https://doi.org/10.1016/j.elstat.2009.01.053" target="_blank" rel="noopener noreferrer">area a noncontact sensor measures</a> depends on its size and distance from the surface. If that area spans the rim and the recess, label the result as a check of the whole area. A low reading there can’t tell you whether the corner still holds a charge.</p>
+        <p>Check the <a href="https://www.advancedenergy.com/getmedia/2f2655cd-67a9-474c-9858-9bf25c392ab6/en-esd-locating-static-charge-application-note.pdf" target="_blank" rel="noopener noreferrer">area the meter samples</a> at your working distance. If it spans the rim and the recess, record the reading for that whole area. A low reading can mask a charged corner.</p>
         <p>Match each reading to a photo and a step in the cycle. A reading taken as the part leaves the blower tells you little about its state after the next lift. If you can check only once, choose the step where dust causes the problem.</p>
       </section>
       <section class="py-0" id="next-check">
         <h2>What do the inspection results tell you?</h2>
         <p>Suppose you have 20 clear pairs of photos. Housings 2, 7 and 11 arrive with fibers. Five have fibers after the lift. Did just two parts pick up new fibers?</p>
-        <p>Check the IDs. Say 2 and 7 kept their original fibers, 11 came out clean and 4, 8 and 19 each picked up a fiber. Three parts had new fibers, even though the total number of parts with fibers rose by only two. For that run the share with new pickup was 3 ÷ 20 = 15%.</p>
-        <p>Do the same count for the other method. Compare the same corner at the same stage. These figures show how to count the parts. Use your own limits for acceptance and repeat the trial across batches.</p>
+        <p>Compare the part IDs. Housings 2 and 7 kept their original fibers. Housing 11 came out clean. New fibers appeared on 4, 8 and 19. The number of affected parts rose by two, but <strong>three of 20 parts picked up new fibers (15%)</strong>.</p>
+        <p>Repeat the count for the other method. Define acceptance limits for your product and repeat the trial across batches.</p>
         <p>Once you know which parts picked up fibers, go back through their photos. The first image with a new fiber narrows the search.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Where fibers first appear on a molded housing and what to check next">
           <table>
