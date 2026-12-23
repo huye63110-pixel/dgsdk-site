@@ -38,13 +38,33 @@ const description = 'Choose ESD control products for electronics assembly. Check
         Check the mounting as well as the material. A fixture made of conductive material can sit on insulating feet. Verify its path to ground under your ESD plan. If a plastic tray holds static charge, check whether ionized air reaches the part inside each pocket. Specify protective packaging for transfers and check each control at the point of use.
       </p>
       <p>
-        Trace the material from the point where charge develops to the step where it causes trouble. A sheet may pick up charge when a liner peels away, lose some of it under an ionizer and pick up fresh charge at the next roller. Measure at each point before deciding where to intervene.
+        In electronics manufacturing, a part can pass a grounding check while its plastic cover still clings to the gripper.
+        Mark where static electricity is generated. If the cover charges as it lifts, an ionizer offers a way to
+        neutralize static charges on the exposed surface before the next move.
       </p>
 
       <picture>
         <source srcset="/assets/img/guides/esd-products-fan.webp" type="image/webp" />
         <img src="/assets/img/guides/esd-products-fan.jpg" alt="Industrial ionizing fan array over display panel conveyor for ESD control for electronics manufacturing" style="width:100%;max-width:640px;border-radius:8px;margin:24px auto;display:block;" loading="lazy" />
       </picture>
+
+      <h3>How can you tell whether the control works?</h3>
+      <p>
+        When checking static control in industrial environments, include the tray size on the changeover sheet.
+        A bench can pass its morning checks, yet a taller tray can block airflow to the back row.
+        Repeat the check at the back row with that tray in place.
+      </p>
+      <p>
+        Follow one sheet through a liner peel, an ionizer and the next roller. Measure the same face at each step.
+        If you reduce static after the peel but see it rise again after roller contact, mark the second separation on the drawing.
+        To assess the risk of static discharge to a component, also record where the component first comes close to that sheet.
+      </p>
+
+      <p>
+        For a cover that sticks on release, <a href="/blog/triboelectric-charging#transfer-log">compare tray pockets and pickup heads</a>.
+        The <a href="/downloads/pickup-release-trial.csv" download>pickup trial sheet (CSV)</a> keeps failed transfers visible
+        even when the part never reaches the meter.
+      </p>
 
       <h2>Types of Ionizing Anti-Static Equipment</h2>
 

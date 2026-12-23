@@ -161,6 +161,45 @@ const faqItems = [
         For a bench or enclosure, use the <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">measurement worksheet</a> to compare blower test conditions.
       </p>
 
+      <h2 id="compare-bids">How to compare the installed cost of three offers</h2>
+      <p>
+        Suppose two suppliers propose different ways to remove static electricity after a liner peel.
+        One quotes a bar and brackets. The other includes the power unit, a cable to the cabinet and a controller.
+        Give both suppliers the same marked drawing. Ask each to identify who supplies every part from the cabinet to the mounting point.
+      </p>
+      <div class="table-wrap" role="region" tabindex="0" aria-label="What to verify on an ionizing bar quotation">
+        <table>
+          <thead><tr><th scope="col">Quote line</th><th scope="col">Question for the supplier</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Mounting</th><td>Does the bracket fit the existing holes? Show the emitter span and service clearance on the drawing.</td></tr>
+            <tr><th scope="row">Power and signal</th><td>Where does each cable end? Include cable lengths, connectors and the exact signal the line controller will receive.</td></tr>
+            <tr><th scope="row">Shared equipment</th><td>Which items serve both stations? Confirm how many bars each quoted controller can support in this layout.</td></tr>
+            <tr><th scope="row">Handover</th><td>Who supplies the meter, records the trial and checks the first roll at full speed? List any site visit separately.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <strong>Example for a two-station job.</strong> If the stations share one approved controller,
+        count that controller once. Count the bar, brackets and cable run at each station separately.
+        Mark hardware you already own as “site supplied” and confirm compatibility.
+        Leave an unknown cost open until the vendor confirms it. Entering zero would make the incomplete offer look cheaper.
+      </p>
+      <p>
+        Use the <a href="/downloads/ionizing-bar-bid-sheet.csv" download>three-supplier cost and test sheet (CSV)</a>
+        once the bids arrive. Enter one exact model per column, keep the quote reference and use the same
+        currency and delivery terms. Compare the installed totals only for proposals that meet your trial criteria.
+      </p>
+      <h3>What if both bars pass at the lower speed?</h3>
+      <p>
+        The line may spend most of the shift at the lower speed yet lose material during a high-speed order.
+        Keep the same roll, face, gap and inspection area for both runs. Use the
+        <a href="/downloads/coater-two-speeds.csv" download>two-speed coating trial (CSV)</a>
+        to record signed readings and specks per square meter. Write down the
+        <a href="/blog/ionizing-bar-line-speed-travel-time#time-and-performance">time between the treatment and inspection points</a>.
+        If a proposal meets the electrical limit at both speeds but specks remain, check particle pickup after treatment.
+        Ask for that investigation separately from a change in bar length.
+      </p>
+
       <h2>Common questions</h2>
       <div class="faq-list">
         {faqItems.map(item => (
@@ -200,6 +239,8 @@ const faqItems = [
     }
     #quotation { scroll-margin-top: 110px; }
     .mf-body h2 { font-size: 1.42rem; font-weight: 700; color: var(--navy); margin: 32px 0 12px; letter-spacing: -.01em; }
+    #compare-bids { scroll-margin-top: 110px; }
+    .mf-body h3:not(.faq-question) { font-size: 1.13rem; line-height: 1.4; color: var(--navy); margin: 24px 0 10px; }
     .mf-body p { font-size: 16px; line-height: 1.78; color: #3d4a54; margin: 0 0 15px; }
     .mf-body a { color: var(--brand-deep); }
     .mf-list { margin: 0 0 16px; padding-left: 20px; }

@@ -52,12 +52,13 @@ const updated = '2026-12-23';
       <h2>Find the contact point that generates charge</h2>
       <p>
         When a liner peels from a film or a part lifts from a tray, charge can transfer between the two surfaces.
-        Trace the material back from the problem to the last point where it touched and separated from something else.
+        A surface that loses electrons becomes positively charged. The other surface gains electrons. Positive and negative charges on two closely spaced layers can give a small net reading until the layers separate.
+        If you suspect that a missed pick is due to static, measure both surfaces just after separation. Note the sign as well as the size of each reading.
         Note the two materials, which face was exposed and whether either surface has a coating.
         The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/">EOS/ESD Association describes how contact and separation generate charge</a>.
       </p>
       <p>
-        A reading beside a metal guide can have another explanation. A charged web can redistribute electrons in nearby
+        A reading beside a metal guide can have another explanation. A charged object such as a moving web can redistribute electrons in nearby
         metal across an air gap. Check the web path and the guide's documented electrical connection before attributing
         the reading to contact. See <a href="/blog/electrostatic-induction-near-charged-film">how charged film affects a metal roller</a>.
       </p>
@@ -65,7 +66,8 @@ const updated = '2026-12-23';
       <h2 id="bench-grounding">How to prevent static buildup at an electronics bench</h2>
       <p>
         Review the grounding and bonding checks in your site’s ESD plan. Check the records for the operator, work surface and equipment.
-        A grounded mat can drain static charge from a conductive fixture resting on it. An insulating liner under
+        Proper grounding lets electric charge flow away from conductive materials. Check the entire path on the bench.
+        A grounded mat can drain static charge from a metal fixture resting on it. An insulating liner under
         the fixture can break that path. Check the setup with the same feet, spacers and liners used in production.
       </p>
       <p>
@@ -113,7 +115,8 @@ const updated = '2026-12-23';
         The <a href="https://www.esda.org/assets/Documents/Humidity-FAQ-final.pdf">EOS/ESD Association's humidity FAQ</a>
         explains how to monitor humidity when a site includes it in its ESD control plan. If the issue occurs only
         on dry shifts, <a href="/blog/relative-humidity-static-plastic-film#paired-records">compare observations from the same film and station</a>
-        before changing the room conditions.
+        before changing the room conditions. Use the <a href="/assets/img/blog/static-refresh/film-humidity-log.csv" download>two-shift film record (CSV)</a>
+        to compare interruptions over the same length of film.
       </p>
 
       <h2 id="film-checks">How to check static electricity on film before lamination</h2>

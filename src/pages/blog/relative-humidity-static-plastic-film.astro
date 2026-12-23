@@ -56,16 +56,16 @@ const faqItems = [
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Film Processing</span><span class="blog-tag">Environmental Context</span></div>
         <h1>{title}</h1>
         <p class="post-lead">At the unwind, film clings to the next layer during the night shift. The room display still reads 50% relative humidity (RH). Before changing the setpoint, compare humidity and static electricity at the point where the film separates. Record the local temperature as well as the reading on the wall.</p>
-        <div class="post-info"><span>October 18, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>6 min read</span></div>
+        <div class="post-info"><span>October 18, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>8 min read</span></div>
       </div>
     </header>
 
     <div class="container post-col post-body">
       <section id="rh-temperature">
         <h2>How does humidity affect static electricity on plastic film?</h2>
-        <p>As two layers separate, one surface can gain electrons while the other loses them. The two surfaces can carry electrical charges of opposite sign. Record the face you measured and keep the sign of the reading. On some surfaces, moisture helps charge leak away. How much depends on the material.</p>
+        <p>As two layers separate, one surface can gain electrons while the other loses them. Negative and positive charges can remain on the opposing faces. Record the face you measured and keep the sign of the reading. On some surfaces, moisture helps charge leak away. How much depends on the material.</p>
         <p>In a <a href="https://ieeexplore.ieee.org/document/9677354/" target="_blank" rel="noopener noreferrer">study of polymer plates rubbed against aluminum</a>, researchers compared 20%, 40% and 80% RH at 25 °C. PVC held less charge at high humidity. Polypropylene retained charge more readily across those conditions. Test the release coating on your own web.</p>
-        <p><a href="https://forecast.weather.gov/glossary.php?word=HUMIDITY" target="_blank" rel="noopener noreferrer">NOAA's National Weather Service</a> explains that RH depends on both atmospheric moisture and temperature. A matching percentage at different temperatures does not establish matching moisture content. Record RH and air temperature together, with the time and sensor position.</p>
+        <p><a href="https://forecast.weather.gov/glossary.php?word=HUMIDITY" target="_blank" rel="noopener noreferrer">NOAA's National Weather Service</a> explains how relative humidity depends on water vapor and air temperature. Warmer air can show a lower RH even when its water vapor content has barely changed. Record RH and air temperature together, with the time and sensor position.</p>
         <p>A useful first check is to compare local and room sensors at the same time. <a href="https://www.keyence.com/products/static/resources/static-control-resources/how-humidity-affects-static-electricity-and-what-you-can-do-about-it.jsp" target="_blank" rel="noopener noreferrer">KEYENCE’s humidity guide</a> discusses local drying near heated machinery. Pair the local reading with the film face, roll ID, speed and static reading after unwind.</p>
       </section>
 
@@ -108,6 +108,24 @@ const faqItems = [
         </div>
         <p><strong>If cling follows one roll,</strong> compare the exposed surface, liner and roll history with an accepted lot. If it follows one machine across several rolls, check its release point, local airflow and web path.</p>
         <p><strong>If cling follows local drying,</strong> compare matched runs at the same speed, roll diameter and material grade. Record the number of feed interruptions per equal length of film. A change in humidity is worth pursuing when it improves the production result within the approved process window.</p>
+      </section>
+
+      <section id="unwind-comparison">
+        <h2>Why does the film start sticking halfway through a roll?</h2>
+        <p>Suppose the first wraps feed cleanly. By the middle of the roll, the film begins to follow a guide. The room display has barely moved. Start with two photographs or machine drawings, one from early in the run and one from the first affected section. Mark the point where the film leaves the roll on each.</p>
+        <p>As the roll gets smaller, the release point can move. A sensor fixed to the frame may now see the film at a different distance or angle. A nearby metal surface may also be closer to the measured span. Check these dimensions before deciding that charge accumulates as the room dries.</p>
+        <h3>Compare elapsed time as well as distance</h3>
+        <p>Imagine that the film travels 300 mm from the release point to a fixed observation station at the start of the run. Later, the path measures 450 mm. At 90 m/min, the film moves 1.5 m each second. The elapsed times are 0.20 s and 0.30 s. The second reading represents a surface that has spent 50% longer in transit.</p>
+        <p>That calculation tells you how the timing changed. It cannot tell you how much charge the film lost. Check for another roller contact on the longer path and whether either section passed through ionized air. Use the <a href="/blog/ionizing-bar-line-speed-travel-time#web-travel-time">web travel time calculator</a> with the actual path length.</p>
+        <h3>Choose the next comparison from the shift log</h3>
+        <ul>
+          <li><strong>Cling starts at a similar roll diameter on both shifts.</strong> Compare the separation angle, sensor gap and path to the next guide at that diameter. Keep the liner grade and unwind direction together in the record.</li>
+          <li><strong>Cling follows a warm-up period across several roll sizes.</strong> Compare air temperature and RH at the release point with the room readings. A local temperature change may explain the difference between sensors.</li>
+          <li><strong>The reading rises after one guide.</strong> Check matched areas just before and after that contact. Record the backing at each point. A change in meter geometry can make the two values difficult to compare.</li>
+        </ul>
+        <p>Keep the first affected length on the shift report even if the rest of the roll runs well. A whole-roll average can hide a short interval that accounts for most of the rejected film.</p>
+        <h3>What if operators also report static shocks?</h3>
+        <p>Record the location and time of each report and follow the site’s response procedure. A person feeling a shock cannot establish whether sensitive electronics meet their electrostatic discharge limits. Use the measurements specified in the site’s <a href="/guides/esd-control-products">ESD control plan</a>. Keep those results separate from the film feed count.</p>
       </section>
 
       <section id="three-humidity-requirements">

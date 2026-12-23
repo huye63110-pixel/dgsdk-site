@@ -73,9 +73,9 @@ const faqItems = [
 
       <section id="different-problems">
         <h2>When did PCB contamination first appear on the board?</h2>
-        <p>Follow the board from the magazine to the printer, through placement and into reflow. A photo taken only at final inspection gives you the last place someone saw the defect. A retained sample from before printing can tell you whether it was already there.</p>
+        <p>Start with the last photo of a clean pad. Was it taken at the loader, at the printer or after reflow? Find the first photo that shows the mark. The steps between the two photos tell you where to look.</p>
         <p><a href="https://www.teknek.com/media/3fylx54e/mitigating-fod-in-smt-and-pcba_teknek-academy.pdf#page=4">Teknek’s paper on foreign object debris (FOD) in SMT assembly</a> places a board cleaner ahead of the printer. This is a useful position to test for loose debris. After soldering, the assembly’s flux chemistry and reliability requirements determine how to assess any remaining residue.</p>
-        <div class="blog-quote"><p>When requesting a circuit board cleaning machine, include photographs of the same area before and after the suspected process step. Mark the print side, the direction of travel and a fixed reference such as a tooling hole.</p></div>
+        <div class="blog-quote"><p>For a circuit board cleaning machine trial, take two photos of the same spot. Take one before the step you suspect and one after it. Mark the print side and the way the board moves. Use a tooling hole to line up the images.</p></div>
       </section>
 
       <section id="process-selection">
@@ -127,11 +127,11 @@ const faqItems = [
         </div>
         <div class="step-block">
           <div class="step-num">Check 2</div><h3>The board surface and handling path</h3>
-          <p>Inspect for marks, scratches, coating changes and edge damage separately from particle removal. Include representative finishes and the board conditions the line will actually encounter. Check the surface again at the downstream process entry, not only at the cleaner exit.</p>
+          <p>Use boards with the finish and edge shape you run on the line. Check for scratches, edge chips and marks in the coating. Keep a separate dust count. Check the same spot as the board leaves the cleaner and again as it enters the printer.</p>
         </div>
         <div class="step-block">
           <div class="step-num">Check 3</div><h3>Static control, where relevant</h3>
-          <p>For a trial with ionization, record the instrument, position, geometry and operating conditions. Compare the voltage measured on the board with your process limit. An ionizer’s published balance value describes a different measurement.</p>
+          <p>If you use an ionizer, note the meter, test point, gap and line speed. Keep the same backing under the board. Check the board reading against your limit. Ion balance tells you about a test plate.</p>
         </div>
         <div class="step-block">
           <div class="step-num">Check 4</div><h3>Chemical and ionic cleanliness</h3>
@@ -149,16 +149,16 @@ const faqItems = [
           <img src="/assets/img/blog/cleaning-refresh/board-track.svg" width="720" height="340" alt="Three views of one bare PCB. Two fibers at entry disappear at exit. One new fiber follows the upper edge at the printer infeed." loading="lazy" decoding="async" />
           <figcaption>Illustration for the trial sheet. Match the tooling holes and orientation on each image. Record which edge touches the guide before comparing counts.</figcaption>
         </figure>
-        <p>Attach the following details when sharing trial results with the production engineer and equipment supplier.</p>
+        <p>What should you send with the two photos? Give the line engineer and the supplier the same six facts.</p>
         <ol>
-          <li><strong>Board state</strong> — dimensions, thickness, warp, surface finish, coating and whether paste or components are present.</li>
-          <li><strong>Contamination</strong> — observed material, suspected source, affected face and board coordinates, with representative samples or images.</li>
-          <li><strong>Process position</strong> — the preceding and following operations, allowed contact areas and the transfer path after cleaning.</li>
-          <li><strong>Line integration</strong> — conveyor height and direction, edge support, required cycle time and the actual upstream/downstream interface requirements.</li>
-          <li><strong>Acceptance</strong> — separate criteria and methods for particles, surface condition, static and chemical residues, marking each as applicable or not applicable.</li>
-          <li><strong>Trial record</strong> — sample IDs, machine configuration, consumable condition, operating settings and results for each agreed check.</li>
+          <li><strong>Which board?</strong> Give the size, thickness, warp and finish. Note any coating, paste or parts.</li>
+          <li><strong>What did you find?</strong> Mark the face and spot. Keep a sample if you can. Note where you think it came from.</li>
+          <li><strong>Where did you clean it?</strong> Name the steps on each side. Show the parts of the board a roller may touch. Trace the trip to the printer.</li>
+          <li><strong>Will it fit?</strong> Give the belt height, feed direction, edge support and cycle time. List the signals each machine must send or receive.</li>
+          <li><strong>What counts as a pass?</strong> List the test and limit for dust, marks, static and residue. Mark any checks that do not apply.</li>
+          <li><strong>Can the next shift repeat it?</strong> Save the board IDs, machine setup, roller and paper condition, settings and test results.</li>
         </ol>
-        <p>See the <a href="/products/cleaning-machine/smt-cleaner#board-trial">SMT600 board trial example</a> for a way to measure panel intervals at the printer. A particle count cannot establish whether flux or ionic residues meet your assembly specification.</p>
+        <p>See the <a href="/products/cleaning-machine/smt-cleaner#board-trial">SMT600 board trial example</a> for a way to measure panel intervals at the printer. A dust count cannot tell you how much flux or salt is left on the board.</p>
       </section>
 
       <section id="faq">

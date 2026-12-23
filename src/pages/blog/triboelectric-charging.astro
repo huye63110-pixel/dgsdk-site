@@ -33,7 +33,7 @@ const description = 'Trace triboelectric charging from the tray to the pickup pa
         <div class="post-tags"><span class="blog-tag">Assembly</span><span class="blog-tag">Contact Charging</span><span class="blog-tag">Static Control</span></div>
         <h1>{title}</h1>
         <p class="post-lead">A plastic cover rises with the pickup pad after the vacuum release signal. Will an ESD ionizer help? Trace the two moments of separation first. Triboelectric charging can occur when the cover leaves its tray and again when the pickup pad releases it.</p>
-        <div class="post-info"><span>December 21, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>6 min read</span></div>
+        <div class="post-info"><span>December 21, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>9 min read</span></div>
       </div>
     </header>
     <div class="container post-col post-body">
@@ -71,7 +71,7 @@ const description = 'Trace triboelectric charging from the tray to the pickup pa
         <h2>How do you isolate the tray from the pickup pad?</h2>
         <p>Compare the normal transfer with two controlled trials. Substitute only the tray liner in the first trial and only the pickup pad in the second. Use approved materials and keep the receiving fixture unchanged.</p>
         <h3>Define a repeatable result</h3>
-        <p>Define a failed release at a specific point in the machine cycle. For example, count a cover that rises with the pad as the return stroke begins. Record delayed drops separately, even if the part eventually lands in position.</p>
+        <p>Define a failed release at a specific point in the machine cycle. For example, count a cover that rises with the pad as the return stroke begins. Define the normal release deadline before you start. In this example, a cover that drops after that deadline but before the return stroke counts as delayed. Count each attempt once.</p>
         <p>For released parts, measure the field over the same face after a fixed delay. Record the polarity and units. Leave the measurement blank when a part never reaches the instrument.</p>
         <p>Consider two runs of 50 transfers with no delayed drops. The first pad releases 49 covers and the second releases 40. A downstream instrument therefore samples 49 covers in the first run and only 40 in the second.</p>
         <p>Lower readings in the second run can conceal a release failure rate that increased from <strong>1 in 50 to 10 in 50</strong>. The missing measurements may correspond to the most highly charged covers. Report attempted transfers, failed releases and valid measurements together.</p>
@@ -92,6 +92,36 @@ const description = 'Trace triboelectric charging from the tray to the pickup pa
         <p>Use fresh parts from a single production lot. Hold contact time, pickup force, lift speed and environmental conditions constant. Maintain all required static controls. Restore the original liner before comparing pickup pads.</p>
         <p>Repeating the baseline reveals changes during the trial. If failures rise from one in 50 attempts to nine in 50 with the same configuration, inspect the pad for contamination.</p>
         <p>A late liner substitution could coincide with that drift. Repeat the comparison in a different order after checking the pad and the incoming parts.</p>
+      </section>
+      <section class="py-0" id="transfer-log">
+        <h2>How to trace a missed release back to one pocket</h2>
+        <p>Take the second run above. The pad held on to ten covers. The technician sees ten faults in the equipment log, but the quality team sees forty clean parts and a set of acceptable readings. Both reports can be accurate. The next step is to join them by attempt number.</p>
+        <p><a href="/downloads/pickup-release-trial.csv" download><strong>Download the tray and pad comparison sheet (CSV)</strong></a>. Use one row per pocket and pickup head for each run. Duplicate a row when a head serves several pockets. Keep the sequence or event file with the summary so you can go back to a particular attempt.</p>
+        <h3>Do failures stay on one side of the tray?</h3>
+        <p>Here is one possible breakdown of the 50 attempts. In this example each on-time release produced one valid downstream reading. No cover dropped late.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Illustrative breakdown of fifty attempts by tray location">
+          <table>
+            <thead><tr><th scope="col">Tray area</th><th scope="col">Held / attempts</th><th scope="col">Valid readings</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Near the stop</th><td>7 / 10</td><td>3</td></tr>
+              <tr><th scope="row">Other pockets</th><td>3 / 40</td><td>37</td></tr>
+              <tr><th scope="row">Total</th><td>10 / 50</td><td>40</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Seven of the ten failures occurred near the stop. Only three readings came from that area. Even if those three values look good, they tell you nothing about the seven covers that stayed on the pad. Keep “no reading” distinct from a measured zero.</p>
+        <p>The near group failed on 7 of 10 attempts. The other pockets failed on 3 of 40. If the same head always picks from the near group, the tray position and the head still vary together. You need another comparison to distinguish them.</p>
+        <h3>What can a second tray tell you?</h3>
+        <p>Compare two approved trays of the same design. Identify each tray and mark pocket numbers on a copy of its drawing. Keep the pickup sequence unchanged. Use the machine log to identify which head served each pocket.</p>
+        <ul>
+          <li><strong>Only one tray repeats the fault.</strong> Compare the marked pockets with the same locations on the other tray. Check for a raised liner edge, wear or a difference in the seating height.</li>
+          <li><strong>Both trays fail at the same machine position.</strong> Look at the fixture stop, the head assigned to that position and the air path. If an existing approved recipe uses a different head there, compare its logs.</li>
+          <li><strong>The fault follows one head across positions.</strong> Match the vacuum trace and release command to the failed attempts. Check which pad was fitted and when it last changed.</li>
+        </ul>
+        <p>If the machine always pairs one head with one pocket, report that limitation. A single pattern cannot identify the cause. Keep the two results together until the process owner can arrange a controlled comparison.</p>
+        <h3>What belongs in the shift handover?</h3>
+        <p>Give the next operator the tray ID, pocket, head, part lot and first failing cycle. Link one normal cycle and one failing cycle from the same run. Use the same event as time zero in both traces. The start of the return stroke is useful when the fault is a cover rising with the pad.</p>
+        <p>Check that on-time releases, delayed drops and retained covers add up to the attempted transfers. Record valid meter readings separately. If the meter captured fewer results than expected, identify any missed trigger or invalid reading before comparing the electrical data.</p>
       </section>
       <section class="py-0" id="release">
         <h2>Does a better release prove that static caused the sticking?</h2>
@@ -166,6 +196,11 @@ const description = 'Trace triboelectric charging from the tray to the pickup pa
     }
 
     .table-wrap { overflow-x: auto; margin: 0 0 20px; }
+    #transfer-log .table-wrap table { min-width: 100%; font-variant-numeric: tabular-nums; }
+    #transfer-log .table-wrap tbody th { width: 33%; }
+    @media (max-width: 600px) {
+      #transfer-log .table-wrap :is(th,td) { padding: 10px 8px; }
+    }
     .post-body table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
     .post-body th, .post-body td {
       text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top;

@@ -173,6 +173,27 @@ const faqItems = [
       <p>When comparing assembly line ionizer bars, time one part from the moment its charged face comes into view. A carrier can shield the face throughout a long stop. <a href="/guides/what-is-an-ionizing-bar#assembly-line">Trace the lift and transfer</a> to find the first clear position for a bar.</p>
       <p>Suppose a conveyor indexes every two seconds. The part lifts at 1.40 s and reaches the next fixture at 1.80 s. That leaves <strong>at most 0.40 s</strong> for ionization. If the face moves out of range sooner, use the shorter interval.</p>
       <p>Check how well the bar neutralizes static at the actual gap and cycle speed. Compare the center and both edges just before the fixture. If only one edge still sticks, check whether the carrier blocks that edge or the panel runs beyond the active span.</p>
+      <h3 class="selection-step">Where should the first trial go?</h3>
+      <p>Mark two places on a sketch. Put an X where the defect costs you a part. Then follow the material back to the last place where two surfaces separated. A static eliminator can only reach a face while that face is exposed. Start with the open space between those marks.</p>
+      <div class="station-examples">
+        <details>
+          <summary>Film clings at the rewinder</summary>
+          <p>A bar at the unwind may give a good reading there. The web still touches guides, rollers and sometimes a second liner before winding. Follow one strip. Check it after the bar, after the last separating contact and just before rewind. Use the same meter geometry and record the face each time.</p>
+          <p>If the charge rises after a guide, look for a clear span after that guide. If the electrical readings stay low while one edge wrinkles, compare alignment and winding tension across lanes. A <a href="/blog/static-returns-after-ionization#observation-log">paired rewind log</a> helps separate those cases.</p>
+        </details>
+        <details>
+          <summary>Two sheets lift together at a feeder</summary>
+          <p>Watch the leading edge during the air pulse and lift. Can ions reach the gap between the top two sheets before the second one rises? A reading on the top of the stack can miss the two faces that stick together.</p>
+          <p>Repeat the check with a full stack and a nearly empty stack. The top surface can move farther from the bar as the stack drops. If the feeder raises the stack automatically, record the actual height at pickup. Keep the sheet lot, vacuum settings and feed rate fixed. Count double picks and missed picks separately.</p>
+        </details>
+        <details>
+          <summary>One corner of an assembly tray keeps failing</summary>
+          <p>Check the tray with the normal load, lid and parts in place. A side-mounted fan may reach an empty tray but lose the back row behind tall components. Compare the front and rear pockets. A second approved angle can reveal whether the obstruction is responsible.</p>
+          <p>If the blower removes static cling but also shifts a loose part, keep looking at placement. A successful trial has to protect both release and alignment. For electronics, assess the risk of static discharge against the site’s ESD plan separately. A clean pickup says little about the electrical exposure of a component.</p>
+        </details>
+      </div>
+      <h3 class="selection-step">What would justify a second unit?</h3>
+      <p>Look for two distinct charging events. For example, a liner can peel before inspection and a second protective film can separate before packing. Check the exposed face at each point. If the first position meets the agreed limit and charge returns only after the second peel, evaluate that second location on its own. If both positions show the same high reading, check the first unit’s coverage and working gap before adding equipment.</p>
       <h3 class="selection-step">What to include in a selection request</h3>
       <p>Describe the point where static affects production. On a web line, include a sketch of the <a href="/blog/lithium-battery-ionizing-bar-guide#section3">measurement positions before winding</a>. For glass handling, include <a href="/blog/photovoltaic-ionizing-bar-guide#section2">matched inspection images before layup</a>. For a shared bench, mark the <a href="/products/static-eliminator/ionizing-air-blowers#bench-check">pickup points and airflow obstructions</a>.</p>
       <p>Send a drawing or photo showing where charge builds up and where you need it controlled. If you have a test report, include the measurement conditions from the <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">ionizer comparison worksheet</a>.</p>
@@ -239,6 +260,12 @@ const faqItems = [
     .faq-tail h2 { text-align: center; font-size: 1.85rem; letter-spacing: -0.015em; margin: 0 0 8px; }
     .faq-tail h2 + p { text-align: center; color: var(--ink-muted); margin: 0 auto 22px; max-width: 62ch; }
     .faq-tail .selection-step { margin: 1.6em 0 .55em; font-size: 1.18rem; line-height: 1.35; }
+    .station-examples { margin: 1rem 0; border-top: 1px solid var(--hairline); }
+    .station-examples details { border-bottom: 1px solid var(--hairline); }
+    .station-examples summary { color: #084f72; font-weight: 650; padding: 14px 2px; line-height: 1.5; cursor: pointer; }
+    .station-examples summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .station-examples summary:focus-visible { outline: 3px solid #007ca3; outline-offset: 2px; }
+    .faq-tail .station-examples p { margin: 0 0 1em; }
     .faq-tail .send-list { max-width: 46ch; margin: 0 auto 20px; }
     .faq-tail p:has(.send-cta) { text-align: center; }
     .faq-tail h2 ~ h2 { margin-top: 56px; }

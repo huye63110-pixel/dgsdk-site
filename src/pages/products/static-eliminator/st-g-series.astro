@@ -45,7 +45,7 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
         </div>
 
         <div class="product-summary">
-          <h1>ST-G Intelligent Ionizing Bar with Tungsten Alloy Electrodes</h1>
+          <h1>ST-G Intelligent Ionizing Bar <span class="stg-tip-spec">Electrode material · Tungsten alloy</span></h1>
           <p class="product-short-desc">
             The ST-G static eliminator bar alternates positive and negative pulses at each emitter.
             A 24 V DC supply powers the 12 W unit. Its rated pulse output is 6.5 kV and its specified ion balance is ±50 V.
@@ -335,6 +335,11 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
           means on a moving web, and how to verify the bar is still holding balance months later, see
           <a href="/blog/st-g-ionizing-bar-guide">specifying, mounting and verifying the ST-G</a>.
         </p>
+        <p>
+          On a sheet feeder, count double picks and missed picks separately.
+          Use the <a href="/downloads/st-g-feeder-trial.csv" download>two-run feeder record (CSV)</a>
+          to compare the same stack and feed speed before and after one change.
+        </p>
       </section>
 
       <!-- 07 — FAQ + quote -->
@@ -429,6 +434,16 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
   </section>
 
   <style>
+    .product-summary h1 .stg-tip-spec {
+      display: block;
+      margin-top: .55rem;
+      color: #315264;
+      font-size: 1rem;
+      font-weight: 550;
+      line-height: 1.45;
+      letter-spacing: normal;
+    }
+
     .pd-fix-item.st-g-fix-card {
       padding: 0;
       overflow: hidden;
