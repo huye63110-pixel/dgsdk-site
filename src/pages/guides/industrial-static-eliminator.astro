@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import GuideCredit from '../../components/GuideCredit.astro';
 
 const headline = 'How to Choose an Industrial Static Control System';
-const description = 'Compare ionizing bars for moving film with blowers for workbenches. Check coverage, working distance and charge at the next step before choosing a system.';
+const description = 'Choose an industrial static control system for moving film or a workbench. Compare bars and blowers by coverage, working distance and time before pickup.';
 const image = '/assets/img/guides/industrial-dust-removal.jpg';
 
 const faqs = [
@@ -68,14 +68,14 @@ const updated = '2026-12-23';
 
       <h2>Do you need grounding, ionization or particle removal?</h2>
       <p>
-        An <strong>industrial static eliminator</strong> supplies positive and negative air ions.
-        A charged surface attracts ions of the opposite polarity, reducing its charge.
+        An <strong>industrial static eliminator</strong> supplies positive and negative ions.
+        A negatively charged film attracts positive ions. A positively charged patch attracts negative ions.
         On the conveyor shown above, the bars control charge and the cleaner collects particles.
         To decide which function your line needs, identify where the problem first appears.
       </p>
       <p>
-        <strong>A metal fixture carries charge.</strong> Have the site ESD team check its grounding path
-        under the plant’s approved procedure. A conductive fixture can become isolated by an insulating
+        <strong>A metal fixture carries charge.</strong> Ask your electrostatic discharge (ESD) team to verify the fixture’s path to ground
+        using the plant’s approved procedure. A conductive fixture can become isolated by an insulating
         support. Keep personnel and equipment grounding in place. The
         <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/">EOS/ESD Association’s workstation guidance</a>
         explains how grounding and ionization work together.
@@ -112,9 +112,10 @@ const updated = '2026-12-23';
       <h3>Displays and optical film</h3>
       <p>
         When a release liner peels away, inspect the face that will enter the laminating nip.
-        Compare the time from peel to lamination with the measured surface potential over that
-        interval. If the supplier only gives a bulk material property, use this guide to
-        <a href="/blog/charge-relaxation-time-ionizer-decay">charge relaxation time and film decay testing</a>
+        Record how long the film takes to travel from the peel point to the nip.
+        Compare the readings on the same face at both stations, keeping the meter setup consistent.
+        If the supplier only gives a bulk material property, use this guide to
+        <a href="/blog/charge-relaxation-time-ionizer-decay#test-choice">charge relaxation time and film decay testing</a>
         to specify the measurement you need.
       </p>
 
@@ -136,7 +137,7 @@ const updated = '2026-12-23';
       <p>
         A molded housing may turn between ejection and inspection. Mark the face inside the fixture
         as well as the exposed face. If the fixture blocks the path to a recess, evaluate the part
-        at a point in its cycle where the recess faces the airflow.
+        <a href="/blog/how-to-remove-static-electricity-from-plastic#expose-the-recess">when the recess first faces the airflow</a>.
       </p>
 
       <h3>Cleanrooms and coated components</h3>
@@ -151,7 +152,7 @@ const updated = '2026-12-23';
         <strong>Choose a bar for a repeatable path across a known width.</strong> Check the active
         emitter span against the web at its leftmost and rightmost positions. Include the available
         gap, mounting clearance and maximum line speed on the drawing. The
-        <a href="/blog/ionizing-bar-retrofit-planning">bar retrofit checklist</a> covers these dimensions.
+        <a href="/blog/ionizing-bar-retrofit-planning#handover-checklist">bar retrofit checklist</a> covers these dimensions.
       </p>
       <p>
         <strong>Choose a blower when the work occupies an area.</strong> For a single inspection

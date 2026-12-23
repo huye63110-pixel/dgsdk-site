@@ -34,7 +34,7 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
           <h1>STKF Dry Circuit Board Cleaning Machine for Rigid Panels</h1>
           <p class="product-short-desc">
             STKF rollers lift loose dust from both faces of a rigid PCB before lamination or solder mask application.
-            Both faces must tolerate contact. Send the panel thickness, surface finish and a drawing of any areas the rollers must avoid.
+            Check that both faces can touch the rollers. Send the panel thickness and finish. Mark any areas that must stay clear on a drawing.
           </p>
 
           <div class="product-actions">
@@ -45,15 +45,15 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
           <div class="product-highlights">
             <div class="highlight-item">
               <strong class="highlight-label">Magnetic Levitation Drive</strong>
-              <p>Smooth, stable transport designed to keep handling loads off delicate copper foil.</p>
+              <p>The drive moves the panel. The rollers still touch the copper foil.</p>
             </div>
             <div class="highlight-item">
               <strong class="highlight-label">Multi-Layer Support</strong>
-              <p>Check the exposed faces of each panel at the stage where cleaning is required.</p>
+              <p>Check each face before the next layer covers it.</p>
             </div>
             <div class="highlight-item">
               <strong class="highlight-label">Quick-Change Maintenance</strong>
-              <p>Quick-change window structure for adhesive roller and paper roll — fast and easy servicing.</p>
+              <p>A service window gives access to the roller and paper roll.</p>
             </div>
           </div>
         </div>
@@ -62,7 +62,7 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
       <section class="detail-block">
         <h2>What needs to come off the board?</h2>
         <p>
-          <strong>Before layup.</strong> When cleaning PCBs for lamination, mark the bonding face on the panel drawing. Use the
+          <strong>Before layup.</strong> Mark the face that will bond to the next layer. Use the
           <a href="#panel-trial">two-sided inspection sheet</a> to record particle pickup and any
           new marks on each face. Check the bonding face again immediately before layup.
         </p>
@@ -72,9 +72,8 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
           and check the transfer time to the printer.
         </p>
         <p>
-          <strong>After soldering.</strong> The STKF cannot wash off bonded flux. For residue on a populated board,
-          see <a href="/blog/dry-pcb-cleaning-vs-flux-removal#different-problems">how to distinguish dust from flux residue</a>
-          before specifying a cleaning process.
+          <strong>After soldering.</strong> Keep populated PCB assemblies out of the rollers. The STKF lifts loose dust. It cannot clean flux from a solder joint.
+          <a href="/blog/dry-pcb-cleaning-vs-flux-removal#different-problems">Check whether the residue is dust or flux</a> before choosing a process.
         </p>
       </section>
 
@@ -84,8 +83,8 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
           <li>Magnetic levitation drive for board transport</li>
           <li>Upper and lower rollers for contact on both faces</li>
           <li>Adhesive paper collects particles from the cleaning rollers</li>
-          <li>Integrated static control to reduce electrostatic particle attraction</li>
-          <li>Adhesive roller and paper roll with quick-change window structure — easy and fast maintenance</li>
+          <li>Built-in static control helps keep dust from returning</li>
+          <li>Service window for roller and paper changes</li>
           <li>Sample evaluation for multilayer panels and different surface finishes</li>
         </ul>
       </section>
@@ -95,15 +94,15 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
         <div class="advantage-grid">
           <div class="advantage-card blue">
             <h3>Magnetic Levitation</h3>
-            <p>Magnetic levitation transport, specified for delicate PCB substrates and steady line flow.</p>
+            <p>Check that a thin panel stays flat as it enters and leaves the rollers.</p>
           </div>
           <div class="advantage-card yellow">
             <h3>Multi-Layer Ready</h3>
-            <p>Handles complex multi-layer PCB stacks with configurable pass-through processing.</p>
+            <p>Send the stack drawing so we can check the path through the machine.</p>
           </div>
           <div class="advantage-card green">
             <h3>Static Control</h3>
-            <p>Measure surface charge after the rollers and again at the next operation to check for recharging during transfer.</p>
+            <p>Check the charge at the exit and at the next step. Look for a rise during transfer.</p>
           </div>
         </div>
       </section>
@@ -140,35 +139,36 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
         <h2>Application Scenarios</h2>
         <div class="scenario-list">
           <div class="scenario-item">
-            <h3>PCB Surface Preparation Before Solder Mask Application</h3>
-            <p>Inspect the same copper and laminate areas under fixed lighting before and after the cleaning pass. Record the particles left behind and any new marks. Keep the separate surface preparation requirements for the solder mask process in place.</p>
+            <h3>Before solder mask</h3>
+            <p>Photograph the same patch of copper under the same light before and after cleaning. Count the dust left on the patch. Check for new marks. Follow the rest of your solder mask preparation steps.</p>
           </div>
           <div class="scenario-item">
-            <h3>Multi-Layer PCB Handling Between Lamination Stages</h3>
-            <p>Identify which face will be enclosed at the next lamination step. Inspect that face at the cleaner exit and again immediately before layup. If fresh particles appear during transfer, check separators and handling before adding a second pass.</p>
+            <h3>Between layers</h3>
+            <p>Check the face that the next layer will cover. If it leaves the cleaner free of dust but picks up specks before layup, inspect the separator sheets.</p>
           </div>
           <div class="scenario-item">
-            <h3>Thin Copper Foil PCB Surface Cleaning</h3>
-            <p>Send the foil gauge, carrier details and minimum panel thickness. Run a representative sample and look for edge lift, wrinkles and surface marks on both sides. Compare it with an unprocessed panel from the same lot.</p>
+            <h3>Thin copper foil</h3>
+            <p>Send the foil gauge, carrier drawing and minimum panel thickness. Compare a test panel with an unused one from the same lot. Check both faces for lifted edges, wrinkles and marks.</p>
           </div>
         </div>
       </section>
 
       <section class="detail-block">
         <h2>When to Clean Both Faces of a Board</h2>
-        <p>Upper and lower rollers can treat both faces during one trip through the machine. If one face has a sensitive finish, identify the areas where rollers or supports may touch before running a trial. For panels that travel on edge, review the <a href="/products/cleaning-machine/pcb-vertical-cleaner">vertical PCB cleaner</a>. For flexible circuits, compare the <a href="/products/cleaning-machine/fpc-4-axis-cleaner">four-axis FPC cleaner</a> and <a href="/products/cleaning-machine/fpc-8-axis-cleaner">eight-axis FPC cleaner</a>.</p>
+        <p>Upper and lower rollers touch both faces in one pass. For a sensitive finish, mark where each roller and support can touch.</p>
+        <p>For panels that travel on edge, review the <a href="/products/cleaning-machine/pcb-vertical-cleaner">vertical PCB cleaner</a>. For flexible circuits, compare the <a href="/products/cleaning-machine/fpc-4-axis-cleaner">four-axis FPC cleaner</a> and <a href="/products/cleaning-machine/fpc-8-axis-cleaner">eight-axis FPC cleaner</a>.</p>
       </section>
 
       <section class="detail-block" id="panel-trial">
         <h2>What to check on a sample panel</h2>
-        <p>For a two-sided PCB cleaning machine trial, include a flat reference and a representative panel with bow or twist inside your process limits. If one face shows an untouched strip, compare its position with the support and roller path before changing tack.</p>
+        <p>Start with a flat panel. Then run one with a slight bow or twist within your process limits. If a strip stays dusty on one face, mark it on the drawing. Does it line up with a support or a gap in the roller path?</p>
         <ol class="feature-list">
           <li>Use a panel drawing to locate matching inspection areas on both faces. Label each image by face and zone. Keep the lighting, magnification and inspected area fixed.</li>
           <li>After the pass, count particles in the agreed size range and inspect the finish for marks. Record the results for each face separately.</li>
           <li>Inspect again at the next station. If a clean panel picks up fresh dust in transit, check the handling path before changing roller tack.</li>
         </ol>
         <h3>How a lower total can hide a problem on one face</h3>
-        <p>Suppose two equal areas start with 14 particles on the upper face and 2 on the lower face. After one pass, the counts are 3 and 5. The total has fallen from 16 to 8, yet the lower face has gained three counts. Check the image alignment and repeat with a matched panel before attributing the change to the lower roller.</p>
+        <p>Suppose two equal areas start with 14 particles on the upper face and 2 on the lower face. After one pass, the counts are 3 and 5. The total fell from 16 to 8. The lower face gained three particles. Check that the images line up. Repeat with a matched panel before you change the lower roller.</p>
         <p><a href="/downloads/rigid-pcb-face-check.csv" download>Download the two-sided PCB inspection sheet (CSV)</a>. Use one row per face, zone and size range. The <a href="/blog/surface-particle-inspection-report">particle inspection checklist</a> explains how to compare different inspection areas.</p>
         <p>For a <a href="/contact?type=selection&amp;product=STKF%20Series%20PCB%20surface%20cleaner#ct-form">panel review</a>, include board dimensions, thickness, surface finish and any restricted areas. For bare boards entering a solder paste printer, use the <a href="/products/cleaning-machine/smt-cleaner#board-trial">SMT600 pre-print trial</a>.</p>
       </section>

@@ -4,9 +4,9 @@ import GuideCheck from '../../components/GuideCheck.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/st-g-ionizing-bar-guide';
-const title = 'How to Mount and Test an ST-G Ionizing Bar';
-const seoTitle = 'ST-G Ionizing Bar: How to Specify, Mount and Verify';
-const description = 'Specify an ST-G ionizing bar, check the mounting pitch and verify its performance. Learn how ±50 V ion balance differs from charge left on a board or film.';
+const title = 'ST-G Ionizer Bar Voltage Output and Mounting Explained';
+const seoTitle = 'ST-G Ionizer Bar Voltage Output and Mounting Checks';
+const description = 'Read the ST-G ionizer bar voltage output rating and check the mounting gap at a feeder. Distinguish the 6.5 kV pulse rating from ±50 V ion balance.';
 
 const faqItems = [
   {
@@ -83,7 +83,7 @@ const faqItems = [
           <span class="blog-tag">ST-G</span>
           <span class="blog-tag">Selection Guide</span>
         </div>
-        <h1>How to Mount and Test an ST-G Ionizing Bar</h1>
+        <h1>{title}</h1>
         <p class="post-lead">When a feeder picks up two sheets, check where they first separate before ordering a longer ionizing bar. An ST-G above the stack may reach the top surface while the two faces that cling together remain hidden. The first useful dimension is the opening between those sheets.</p>
         <div class="post-info">
           <span>September 1, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>9 min read</span>
@@ -116,9 +116,9 @@ const faqItems = [
 
       <h2>What the ST-G ion balance tells you</h2>
       <p>
-        The ST-G uses pulsed AC. The voltage at each emitter point alternates between positive and negative,
-        producing ions of both polarities by corona discharge. Airflow, guards and the gap to the material
-        affect how many ions reach the surface. See <a href="/guides/what-is-an-ionizing-bar#voltage-ratings">how the 24 V input and 6.5 kV pulse output differ</a>.
+        The ST-G uses pulsed AC. Each emitter alternates polarity and produces positive and negative ions.
+        To reduce static charge on the separating sheets, those ions must reach the gap between them.
+        Check the air path with the guards in place. See <a href="/guides/what-is-an-ionizing-bar#voltage-ratings">how the 24 V input and 6.5 kV pulse output differ</a>.
       </p>
       <p>
         A charged plate monitor lets you check two separate characteristics. <strong>Ion balance</strong>

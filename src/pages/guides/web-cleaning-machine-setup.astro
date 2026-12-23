@@ -5,8 +5,8 @@ import TrialComparison from '../../components/TrialComparison.astro';
 ---
 
 <FieldGuide
-  title="Web Cleaning Machine Setup for Film Lines"
-  headline="Where Should a Web Cleaning Machine Go on a Film Line?"
+  title="Web Handling Checks for Web Cleaning Machine Setup"
+  headline="Web Handling Checks Before Installing a Web Cleaning Machine"
   description="Check web handling before placing a film cleaner. Trace the exposed face, measure edge wander and check whether the active width covers both edges."
   published="2026-12-22" updated="2026-12-23"
   lead="Place the cleaner after the last step that deposits loose particles on the critical face and before that face enters the coating head or laminating nip. First check which side is exposed at the proposed location."
@@ -48,7 +48,7 @@ import TrialComparison from '../../components/TrialComparison.astro';
     matter at the proposed cleaning point.
   </p>
   <ul>
-    <li><strong>Pull along the film.</strong> Mark the rolls that control tension on either side. Record the tension and line speed for each trial. Ask the line builder how the proposed cleaner would affect this span.</li>
+    <li><strong>Pull along the film.</strong> Mark the rolls that define the tension zone on each side of the cleaner. Identify which tension controls act on that span. Record the tension and line speed for each trial. Ask the line builder what changes when the cleaning rollers engage.</li>
     <li><strong>Movement across the line.</strong> Mark the web guiding sensor and the film edge it follows. Check the edge position at the cleaner itself, especially during startup. An edge reading at the unwind may miss movement farther down the line.</li>
   </ul>
   <p>
@@ -131,6 +131,24 @@ import TrialComparison from '../../components/TrialComparison.astro';
   <p>
     If charge rises after the last roller, <a href="/blog/static-returns-after-ionization#three-point-map">map the charge at successive positions</a>.
     Neutralizing the film may reduce fresh attraction. The cleaning system still needs a way to collect loose material.
+  </p>
+  <h3>Does a guide correction move the defect?</h3>
+  <p>
+    A strip of dust near the edge can look the same on two samples even when its source moves.
+    Use a fixed mark on the machine drawing as your zero. Read the edge position from the line record.
+    Take the distance from the edge to the dust band on the matching sample, with both distances measured
+    in the same direction.
+  </p>
+  <p>
+    For example, the left edge is 12 mm from the mark and the band is 6 mm inside the film.
+    The band sits 18 mm from the mark. Later, the edge is at 16 mm and the band is 2 mm inside.
+    The band is still at <strong>18 mm</strong>. Inspect that position on the roller and collector.
+    If the band had stayed 6 mm inside the film, it would have moved with the edge.
+  </p>
+  <p>
+    Match the reading to the piece of film you inspect. If the sensor sits upstream, account for
+    the film travel between the sensor and the head. A guide between them can move the edge again.
+    In that case, use an observation at the head before deciding which component to inspect.
   </p>
   <h3>Technical references and limits</h3>
   <p>

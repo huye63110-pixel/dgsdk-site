@@ -1,4 +1,7 @@
-Station,Run ID,Material,Face,Lane,Speed m/min,Backing and gap,Instrument and units,Signed reading range,Contact since last station,Observed handling fault,Frequency,Photo or record
-A - after bar,,,,,,,,,,,,
-B - after separation,,,,,,,,,,,,
-C - before operation,,,,,,,,,,,,
+Station,Trial role,Run ID,Material,Face,Lane,Speed m/min,Backing and gap,Instrument and units,Signed reading range,Contact since last station,Observed handling fault,Frequency,Photo or record,Lane width mm,Shaft ID,Roll diameter at first fault mm,Tension reading,Tension units,Tension scope (lane or shared shaft ID),Batch and liner condition,Time and reference,Operating state and travel,Probe angle and nearby structures,Instrument mode and verification,Bar configuration and alarms,Air temperature deg C,Relative humidity %,Inspection result,Criterion and comparison limits,Next check
+A - after bar,Affected strip,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+B - after separation,Affected strip,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+C - before rewind,Affected strip,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+A - after bar,Comparison strip,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+B - after separation,Comparison strip,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+C - before rewind,Comparison strip,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

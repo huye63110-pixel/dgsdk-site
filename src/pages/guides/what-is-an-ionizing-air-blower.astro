@@ -34,7 +34,7 @@ import TrialComparison from '../../components/TrialComparison.astro';
     cause a missed pick.
   </p>
   <p>
-    Keep the grounding controls in your ESD plan. The
+    Keep the grounding controls in your electrostatic discharge (ESD) plan. The
     <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/">EOS/ESD Association’s control guidance</a>
     explains where ionization helps with insulating materials.
   </p>
@@ -86,12 +86,32 @@ import TrialComparison from '../../components/TrialComparison.astro';
     at handoff? Check it independently under your site procedure.
   </p>
 
+  <h3>What if pickup timing varies from cycle to cycle?</h3>
+  <p>
+    Take the same example with a different timing record. The lid clears at 0.75 s on each cycle,
+    but the gripper reaches the part at 1.90 s on one cycle and 2.10 s on another.
+    The available times are 1.15 s and 1.35 s. The shorter interval falls below both published
+    discharge times. A single average would hide that cycle.
+  </p>
+  <p>
+    For your own manufacturing process, pair the opening and pickup times from each cycle.
+    Keep the tray number and pocket beside each result. If only the fastest cycles fail,
+    review the time available for neutralizing static. If the same corner fails even on
+    slower cycles, compare airflow at that corner with the center of the tray.
+  </p>
+  <p>
+    <a href="/products/static-eliminator/ionizing-air-blowers#compare-heading">Compare ionizing air blowers</a>
+    for bench, horizontal and overhead mounting. Check the least exposed pocket again
+    with the fixture loaded before committing to a mounting position.
+  </p>
+
   <h2 id="readings">What if the fan runs but the part still clings?</h2>
   <p>
     A charged plate monitor measures how quickly a test plate discharges from each starting polarity.
     A separate offset voltage check tells you how the ion balance affects the plate.
     <a href="https://www.esda.org/store/standards/product/264/ansiesd-stm3-1-2024/">ANSI/ESD STM3.1</a>
     describes the measurement methods. Apply the limits in your own control plan.
+    If a supplier gives you a material decay time, check <a href="/blog/charge-relaxation-time-ionizer-decay#test-choice">which charge decay test the number describes</a> before using it to set the pickup delay.
   </p>
   <div class="table-wrap" role="region" aria-label="Troubleshooting a fan at pickup" tabindex="0">
     <table>

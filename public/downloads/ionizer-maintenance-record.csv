@@ -3,6 +3,10 @@ Event,Asset ID,,Identify the individual unit.
 Event,Model and location,,Include the line and station.
 Event,Work order or event ID,,Use this reference on related attachments.
 Event,Service date,,Use YYYY-MM-DD.
+Event,Service completion time,,Use the same clock and time zone as the test report.
+Setup,Bracket or stand position,,Give the angle or a reference photo ID.
+Setup,Working gap and units,,Record the actual distance to the test position.
+Setup,Fan setting and fixture if applicable,,Include any tray divider or cover.
 Condition,Observation,,Record the actual condition or displayed status.
 Condition,Earlier report ID and date,,Keep previous results separate from this event.
 Work,Instruction and revision,,Reference the approved procedure used.
@@ -10,6 +14,8 @@ Work,Action and changes,,"List actual work, changed parts and settings."
 Work,Performed by,,Enter the technician or team reference.
 Verification,Status,,Distinguish a missing report from a check that was never made.
 Verification,Report ID and date,,Check the asset and configuration against this event.
+Verification,Measurement time,,Check the time the measurement was taken.
+Verification,Test point ID,,Use a separate row set for the center and each obstructed point.
 Verification,Method and setup,,Include the test position and applicable method reference.
 Verification,Reported result and units,,Copy one reported value per row. Duplicate this row for additional results.
 Verification,Applicable acceptance criterion,,Record the source and limit for each result.

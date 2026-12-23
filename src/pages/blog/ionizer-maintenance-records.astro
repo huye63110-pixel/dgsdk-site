@@ -3,9 +3,9 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/ionizer-maintenance-records';
-const title = 'How to Verify an ESD Ionizer After Feeder Maintenance';
-const seoTitle = 'ESD Ionizer Maintenance Record and Test Log (CSV)';
-const description = 'Double picks after service? Use this ESD ionizer maintenance log to match the charged plate monitor report to the feeder and check what changed.';
+const title = 'How to Verify a Benchtop Ionizer or Feeder Bar After Service';
+const seoTitle = 'Benchtop Ionizer and Feeder Bar Maintenance Log';
+const description = 'Verify a benchtop ionizer or feeder bar after service. Use the CSV log to match the test time, outlet angle and working gap to the serviced unit.';
 const faqItems = [
   {
     q: 'Does a completed cleaning entry prove ionizer performance?',
@@ -51,7 +51,7 @@ const faqItems = [
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Ionizer Maintenance Records</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Maintenance Records</span><span class="blog-tag">Verification</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">You clean the feeder bar on Friday morning. By the afternoon, the suction cups are lifting two sheets at a time. Tuesday’s test tells you how the bar performed before service. Look for a report taken after the work on that same feeder.</p>
+        <p class="post-lead">A benchtop ionizer can tilt in its stand during cleaning. A feeder bar can move on its bracket. Before you rely on a test report, check the asset ID, the time of the test and the mounting position. All three should match the setup you put back into service.</p>
         <p class="record-tools">
           <a href="/downloads/ionizer-maintenance-record.csv" download="ionizer-maintenance-record.csv">Download the blank record (CSV)</a>
           <a href="#maintenance-record">Preview the fields</a>
@@ -70,6 +70,7 @@ const faqItems = [
 
       <section id="repeat-feed-fault">
         <h2>Did the feeder pick two sheets or catch a guide?</h2>
+        <p>Suppose you clean the feeder bar on Friday morning. By the afternoon the suction cups are lifting two sheets at a time. Tuesday’s report describes the bar before service. Look for a test taken after Friday’s work on that same feeder.</p>
         <p>Look at the first bad pick after service. Did two sheets leave the pile together? Or did one sheet catch a guide on the way out? Mark the first point where the feed went wrong.</p>
         <p>Compare the same paper grade at the same speed and pile height. If Friday’s second shift changed stock, check whether the fault followed the new stack.</p>
         <figure class="process-photo">
@@ -102,7 +103,9 @@ const faqItems = [
       <section id="asset-and-event">
         <h2>What if the bracket moved?</h2>
         <p>Check the mounting sketch before comparing readings. If the bracket moved on Friday, label Tuesday’s gap and Friday’s gap separately. A change in decay time could reflect the new test distance.</p>
+        <h3>How can you repeat the bench check?</h3>
         <p>For a benchtop ionizer such as the <a href="/products/static-eliminator/st-101a">ST101A</a>, log the outlet angle as well as the gap. A unit can pivot in its stand without moving the foot. Take a side photo with the outlet, tray lip and target in one frame. The next shift can use it to repeat the <a href="/guides/what-is-an-ionizing-air-blower#readings">air path check</a> after service.</p>
+        <p>Suppose the center of a tray still passes the site check, but the far pocket now fails. Compare the marked point on the tray with the earlier photo. Was the outlet at the same angle? Was the same divider in place? Record the speed setting and check both points again under the approved procedure. Keep the two results separate.</p>
         <p>Record the name of the technician, the instruction they followed and what they changed. Include replacement parts and any new settings.</p>
         <p>Keep reports from other bars or earlier setups under their own asset IDs and dates. For interpreting the measurements themselves, use our <a href="/blog/comparing-ionizer-datasheets">ionizer test-condition comparison</a>.</p>
       </section>
