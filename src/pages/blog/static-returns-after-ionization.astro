@@ -87,7 +87,8 @@ const logFields = [
         </figure>
         <h3>Trace both lanes of the slitter rewinder</h3>
         <p>On duplex slitter rewinders, adjacent strips may alternate between upper and lower rewind shafts. <a href="https://convertingquarterly.com/basic-parameters-to-match-best-slitter-to-the-application/" target="_blank" rel="noopener noreferrer">Converting Quarterly illustrates the two web paths</a>. Mark each strip’s position on the master roll. Neighboring strips may touch different rollers on the way to their rewind shafts.</p>
-        <p>Label the operator side and drive side on the threading diagram. Give the finished rolls the same lane IDs as the sketch so you can trace a complaint back to the right shaft. Label both shafts. Which face wraps around the extra idler? Mark where it leaves the roll. On turret slitter rewinders, identify the active shaft and record whether the symptom appeared around a roll change.</p>
+        <p>Mark the operator side, drive side and both shafts on the threading diagram. Use the same lane IDs on the sketch and the finished rolls. That way you can trace a complaint to the right shaft.</p>
+        <p>Which face wraps around the extra idler? Mark where the film leaves it. On turret slitter rewinders, record the active shaft and whether the fault began at a roll change.</p>
         <p>Compare both lanes with the same material type, operating speed and meter setup. Do the readings already differ at the last shared roller? Trace both paths back. If they first differ just past the extra idler, start where the film lifts away.</p>
         <h3>Did the fault follow a change in the slit pattern?</h3>
         <p>Suppose the operator reports a problem in lane 3 on two orders. Different web widths or trim settings can put that lane in two places. Mark the distance from the same machine reference to the sticking edge on each job. If the mark stays beside one guide while the lane number changes, inspect that part of the path first.</p>
@@ -95,7 +96,7 @@ const logFields = [
         <h3>Does the tension reading describe that strip?</h3>
         <p>Compare the two lanes at similar rewind diameters. If the tension control system shows one reading for the whole shaft, log it once for that shaft. The display cannot tell you how much tension each strip carries.</p>
         <p>Mark the lane and roll diameter when the film first sticks. If the meter readings agree but only one strip wrinkles, check the tension in that lane. Look at tracking and the roller cover before changing the bar setting.</p>
-        <p><a href="https://www.simco-ion.com/applications/web-handling-converting">Simco-Ion’s converting examples</a> also describe deliberate electrostatic pinning. Ask the line owner where charge helps hold the film in place. An ionizing bar at that spot could undo the pinning.</p>
+        <p><a href="https://www.simco-ion.com/applications/web-handling-converting">Simco-Ion’s web handling examples</a> also describe deliberate electrostatic pinning. Ask the line owner where charge helps hold the film in place. An ionizing bar at that spot could undo the pinning.</p>
       </section>
 
       <section id="measurement-effects">
@@ -110,7 +111,8 @@ const logFields = [
         <p><em>Mark A after the bar, B after the suspect contact and C just before rewind. Choose approved observation points on your own machine.</em></p>
         <p>A low reading over a roller and a higher one over a free span can reflect different surroundings. Look for two approved positions with comparable backing. Check each face separately.</p>
         <div class="blog-quote"><p><strong>Before blaming the roller,</strong> ask whether both readings came from the same instrument mode and geometry. Keep any differences beside the readings.</p></div>
-        <p>Check the meter manual. Use the method and gap it lists for the mode on the display. Keep the displayed units with every result. ESDA discusses measurements near sensitive items. Set a separate limit for the film process with the line owner.</p>
+        <p>Match the meter mode to the manual. Use the specified gap and record the displayed units with each reading.</p>
+        <p>ESDA discusses measurements near sensitive items. Set a separate limit for the film process with the line owner.</p>
       </section>
 
       <section id="three-point-map">
@@ -136,9 +138,9 @@ const logFields = [
       <section id="repeatable-comparison">
         <h2>How to repeat the test at production speed</h2>
         <div class="step-block"><div class="step-num">Step 1</div><h3>Log the film and bar settings</h3><p>Record the grade, batch, exposed face and liner condition. Check the setup against the bar manual. Document the bar model, settings, maintenance and alarms separately from the film measurements.</p></div>
-        <div class="step-block"><div class="step-num">Step 2</div><h3>Match the meter gap and angle</h3><p>Follow the meter procedure. Sketch where you aimed it. Label the gap, angle and nearby metal. Log line speed and operating state, including start-up or steady running. Record the sign and range of readings for each lane.</p></div>
+        <div class="step-block"><div class="step-num">Step 2</div><h3>Match the meter gap and angle</h3><p>Sketch the meter position, gap, angle and nearby metal. For each lane, log the sign and range, line speed and whether the line was starting up or running steadily.</p></div>
         <div class="step-block"><div class="step-num">Step 3</div><h3>Count sticking events at rewind</h3><p>Ask the line owner how many meters to run and what counts as a fault. Count how often each strip follows a roller past its normal release point. Repeat for the same length after one approved change. Keep all protective controls active.</p></div>
-        <p>Log the plate test and film readings on separate lines. When you <a href="/blog/comparing-ionizer-datasheets">compare ionizer data sheets</a>, check how each supplier tested decay time and ion balance. Neither value sets the limit for your film.</p>
+        <p>Log the plate test and film readings on separate lines. Before you <a href="/blog/comparing-ionizer-datasheets">compare ionizer data sheets</a>, check the test setup. How did each supplier measure decay time and ion balance? Neither value sets the limit for your film.</p>
       </section>
 
       <section id="interpret-the-pattern">
@@ -165,7 +167,8 @@ const logFields = [
 
       <section id="which-station">
         <h2>Move the bar, add a bar or investigate the roller?</h2>
-        <p>Keep the original bar if it controls an upstream defect. If charge and cling both return after the same guide on repeat runs, ask the line engineer to plan a trial with a second bar at an approved mounting point. If the first station needs no charge control, ask the line owner about moving the existing bar instead.</p>
+        <p>Keep the original bar if it controls an upstream defect. Do charge and cling keep returning after the same guide? Ask the line engineer to trial a second bar at an approved mounting point.</p>
+        <p>If the first station needs no charge control, ask the line owner about moving the existing bar instead.</p>
         <p>Measure both lanes in comparable free spans on either side of the suspect idler. If both lanes change together, check the web before the split. Which face touched the roller? Mark it on the sketch with the meter gap and angle.</p>
         <p>For a wide open span, check <a href="/blog/st-g-ionizing-bar-guide">ST-G active coverage and power requirements</a> against the layout. For a fault that appears only when the line speeds up, compare the <a href="/blog/ionizing-bar-line-speed-travel-time">travel time at both speeds</a>. Record how often the strip clings at rewind after each approved change.</p>
       </section>
