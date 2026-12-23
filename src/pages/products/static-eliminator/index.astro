@@ -10,11 +10,11 @@ const shareImage = '/assets/img/static-eliminator/st-g.webp';
 const canonical = base + '/products/static-eliminator';
 const allStaticProducts = [...barProducts, ...blowerProducts];
 const title = 'Industrial Static Eliminators, Ionizing Bars & Blowers';
-const description = 'Compare anti-static ionizers for film and assembly lines. Check ST-G, ST-E and ST-F bars by working width or choose a blower by airflow and distance.';
+const description = 'Choose a static eliminator for film or assembly lines. Compare anti-static ionizers by working width, mounting gap and time before pickup.';
 const faqItems = [
   {
     question: 'What is an anti-static bar?',
-    answer: 'An anti-static bar, also called an ionizing bar, produces positive and negative ions along a row of emitters. On a converting line, a common mounting point is just after the film peels away from a roller, where the newly exposed surface can carry charge.'
+    answer: 'An anti-static bar, also called an ionizing bar, produces positive and negative ions along a row of emitters. These ions help neutralize static charge on the exposed surface. On a film line, check the web just after it leaves the roller and again before winding. If the readings change, check which surfaces the film touched in between.'
   },
   {
     question: 'Should I use a bar or an ionizing air blower on an assembly line?',
@@ -168,7 +168,12 @@ const faqItems = [
   <section class="faq-tail">
     <div class="container">
       <h2 id="model-review">Specifying an industrial static control system</h2>
-      <p>A laminator can need a bar at the liner peel and a blower at the inspection bench. Mark each station separately. For the bar, give the span and maximum speed. For the blower, show the loaded fixture and the time before pickup. If only one station has a problem, start there.</p>
+      <p>A laminator can need a bar at the liner peel and a blower at the inspection bench. If you need to <a href="/guides/industrial-static-eliminator#bar-or-blower">choose between a bar and a blower</a>, start where the fault occurs. For the bar, give the span and maximum speed. For the blower, show the loaded fixture and the time before pickup.</p>
+      <h3 class="selection-step">How much of the cycle can the bar use?</h3>
+      <p>When comparing assembly line ionizer bars, time one part from the moment its charged face comes into view. A carrier can shield the face throughout a long stop. <a href="/guides/what-is-an-ionizing-bar#assembly-line">Trace the lift and transfer</a> to find the first clear position for a bar.</p>
+      <p>Suppose a conveyor indexes every two seconds. The part lifts at 1.40 s and reaches the next fixture at 1.80 s. That leaves <strong>at most 0.40 s</strong> for ionization. If the face moves out of range sooner, use the shorter interval.</p>
+      <p>Check how well the bar neutralizes static at the actual gap and cycle speed. Compare the center and both edges just before the fixture. If only one edge still sticks, check whether the carrier blocks that edge or the panel runs beyond the active span.</p>
+      <h3 class="selection-step">What to include in a selection request</h3>
       <p>Describe the point where static affects production. On a web line, include a sketch of the <a href="/blog/lithium-battery-ionizing-bar-guide#section3">measurement positions before winding</a>. For glass handling, include <a href="/blog/photovoltaic-ionizing-bar-guide#section2">matched inspection images before layup</a>. For a shared bench, mark the <a href="/products/static-eliminator/ionizing-air-blowers#bench-check">pickup points and airflow obstructions</a>.</p>
       <p>Send a drawing or photo showing where charge builds up and where you need it controlled. If you have a test report, include the measurement conditions from the <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">ionizer comparison worksheet</a>.</p>
       <ul class="send-list">
@@ -233,6 +238,7 @@ const faqItems = [
     .faq-tail .container { max-width: 820px; }
     .faq-tail h2 { text-align: center; font-size: 1.85rem; letter-spacing: -0.015em; margin: 0 0 8px; }
     .faq-tail h2 + p { text-align: center; color: var(--ink-muted); margin: 0 auto 22px; max-width: 62ch; }
+    .faq-tail .selection-step { margin: 1.6em 0 .55em; font-size: 1.18rem; line-height: 1.35; }
     .faq-tail .send-list { max-width: 46ch; margin: 0 auto 20px; }
     .faq-tail p:has(.send-cta) { text-align: center; }
     .faq-tail h2 ~ h2 { margin-top: 56px; }

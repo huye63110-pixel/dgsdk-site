@@ -3,9 +3,9 @@ import Layout from '../../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/triboelectric-charging';
-const title = 'Pick-and-Place Triboelectric Charging and ESD Ionizer Timing';
-const seoTitle = 'Triboelectric Charging and ESD Ionizer Timing';
-const description = 'A part sticks during pick-and-place. Check the tray and the pickup pad separately to find when charge builds up and where ionized air can reach the part.';
+const title = 'ESD Control for Electronics Assembly When Parts Stick at Pickup';
+const seoTitle = 'ESD Control for Electronics Assembly at Pick-and-Place';
+const description = 'Trace triboelectric charging from the tray to the pickup pad. Count failed releases and check the ESD ionizer where the part leaves the tray.';
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
@@ -100,6 +100,10 @@ const description = 'A part sticks during pick-and-place. Check the tray and the
         <h3>What should the ESD program verify?</h3>
         <p>For <a href="/guides/esd-control-products">ESD control for electronics assembly</a>, distinguish a handling improvement from protection against electrostatic discharge (ESD). A clean release does not establish that the work area meets the requirements for ESD-sensitive components.</p>
         <p><a href="https://www.esda.org/esd-overview/esd-fundamentals/part-2-principles-of-esd-control/" target="_blank" rel="noopener noreferrer">Air ionization</a> supplies positive and negative ions to neutralize charge on exposed insulating surfaces. Maintain the grounding controls specified for personnel and equipment. Verify ionizer balance and discharge time under the conditions in your ESD program.</p>
+        <h3>Which checks belong to the operator and which to the part?</h3>
+        <p>At a manual loading bench, the site may use wrist straps to ground personnel. A passing strap check tells you about the operator’s grounding path. A plastic tray can still hold charge. See the <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/">EOS/ESD Association guidance on personnel grounding</a>.</p>
+        <p>Keep three results on the trial sheet. Record the grounding check required at the loading bench, the ionizer test at the fixture and the number of failed releases per attempt. Give them the same run ID so the next shift can see which result changed.</p>
+        <p>In the earlier example, the first pad released nine more covers in 50 attempts. If the electrical checks came from a different tray or blower setting, you still cannot assess ESD protection for those runs. Match each result to the setup before deciding which pad to use.</p>
         <p>If the release improves while the field remains unchanged, check pad adhesion and vacuum timing. If the field decreases but failures persist, investigate the mechanical release.</p>
         <p>Confirm any improvement at the expected production speed and humidity. A <a href="/blog/triboelectric-series-plastic-film">triboelectric series</a> can help select material pairs for comparison, but cannot account for pad wear or surface treatments.</p>
       </section>

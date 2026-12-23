@@ -12,6 +12,11 @@ Mounting space and guards,Drawing to follow,,,Housing length and access for serv
 Drawing ID and revision,,,,Bracket drawing and mounting centers
 Test points and conditions,Left / center / right before the nip,,,Instrument and measurement geometry
 Surface reading and acceptance limit,,,,Separate the material reading from the plate test.
+Exposed path after separation (mm),120 illustrative only,,,Confirm how much of the path the bar can reach.
+Time to next contact (s),0.12 at 60 m/min,,,Path time only - specify a trial at maximum speed.
+Air supply if required,,,,Inlet pressure and duty cycle
+Air consumption per bar with units,,,,Confirm station total and number of bars operating together.
+Plate test conditions if applicable,,,,Record polarity endpoints and offset limits separately from film readings.
 Power and controls,,,,Supply and required alarm signals
 Mounting and connection items,Price brackets and 3 m cables separately,,,List included items and options.
 Destination and required date,,,,Confirm scope and delivery terms.

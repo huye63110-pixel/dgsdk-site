@@ -19,8 +19,8 @@ export const posts = [
   {
     slug: 'triboelectric-charging',
     category: 'Static Control',
-    title: 'Pick-and-Place Triboelectric Charging and ESD Ionizer Timing',
-    excerpt: 'A plastic part sticks to the pickup pad. Swap tray rows and pickup heads to trace the fault, then check whether ionized air can reach the part before release.',
+    title: 'ESD Control for Electronics Assembly When Parts Stick at Pickup',
+    excerpt: 'A part sticks to a pickup pad. Trace triboelectric charging at the tray and the pad, then check release failures and ESD protection separately.',
     date: 'December 21, 2026',
     datePublished: '2026-12-21',
     tags: ['Assembly', 'Contact Charging', 'Static Control'],
@@ -129,7 +129,7 @@ export const posts = [
   {
     slug: 'ion-transport-recombination-static-eliminators',
     category: 'Static Control',
-    title: 'How to Test Ionizing Air Blower Coverage Behind a Fixture',
+    title: 'How to Test Ionizing Blower Coverage Behind a Fixture',
     excerpt: 'Does an ionizing blower reach the last pocket of a tray? Compare decay times behind a divider and in the open at the same distance from the outlet.',
     date: 'November 23, 2026',
     datePublished: '2026-11-23',
@@ -283,8 +283,8 @@ export const posts = [
   {
     slug: 'ionizer-maintenance-records',
     category: 'Static Control',
-    title: 'How to Verify an ESD Ionizer After Feeder Maintenance',
-    excerpt: 'Double picks after service? Use this ESD ionizer maintenance log to match the charged plate monitor report to the feeder and check what changed.',
+    title: 'How to Verify a Benchtop Ionizer or Feeder Bar After Service',
+    excerpt: 'Verify a benchtop ionizer or feeder bar after service. Use the CSV log to match the test time, mounting position and working gap to the serviced unit.',
     date: 'October 22, 2026',
     datePublished: '2026-10-22',
     tags: ['Static Control', 'Maintenance Records', 'Verification'],
@@ -372,7 +372,7 @@ export const posts = [
     slug: 'static-returns-after-ionization',
     category: 'Static Control',
     title: 'Why Does Film Cling in Only One Lane of a Slitter Rewinder?',
-    excerpt: 'One lane sticks on a slitter rewinder. Trace both strips from the last shared roller and compare tension and field readings before adjusting the ionizing bar.',
+    excerpt: 'One lane sticks on a slitter rewinder. Compare both strips at the last shared roller and check tension and static before adjusting the ionizing bar.',
     date: 'October 3, 2026',
     datePublished: '2026-10-03',
     tags: ['Static Control', 'Film Handling', 'Troubleshooting'],
@@ -415,7 +415,7 @@ export const posts = [
   {
     slug: 'st-g-ionizing-bar-guide',
     category: 'Static Control',
-    title: 'How to Mount and Test an ST-G Ionizing Bar',
+    title: 'ST-G Ionizer Bar Voltage Output and Mounting Explained',
     excerpt: 'Trace double feeds to the point where sheets separate. Check the ST-G mounting pitch, 24 V supply and ion balance, then count double picks during a trial.',
     date: 'September 1, 2026',
     tags: ['Static Eliminator', 'ST-G', 'Selection Guide'],
@@ -468,7 +468,7 @@ export const guides = [
   {
     href: '/guides/web-cleaning-machine-setup',
     category: 'Web Cleaning',
-    title: 'Web Cleaning Machine Setup',
+    title: 'Web Handling and Cleaning Machine Setup',
     blurb: 'Trace the face to be cleaned, allow for sideways travel and check the usable width with the film running.',
     image: '/assets/img/guides/web-cleaning-film-path',
   },
@@ -496,7 +496,7 @@ export const guides = [
   {
     href: '/guides/esd-control-products',
     category: 'Static Control',
-    title: 'ESD Control Products for Electronics Assembly',
+    title: 'Electronics Static Elimination and ESD Controls',
     blurb: 'Match personnel grounding, work surfaces and ionizers to the parts and fixtures at each assembly step.',
     image: '/assets/img/guides/esd-products-fan',
   },

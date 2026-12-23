@@ -48,7 +48,9 @@ const description = 'An AOI image shows a fiber on a PCB pad. Compare the same p
         <h2>What can particle contamination inspections tell you about a fiber?</h2>
         <p>Save the original image, scale and board ID. Give the fiber an ID. For example, log F17 as a curved fiber across pad 12. <a href="https://www.leica-microsystems.com/en/science-lab/industrial/cleanliness-analysis-for-particulate-contamination">Leica’s microscopy example</a> shows how to sort fibers and reflective particles into separate groups.</p>
         <p>The microscopy chapter in <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nbsspecialpublication533.pdf" target="_blank" rel="noopener noreferrer">NBS Special Publication 533, <em>Characterization of Particles</em></a> describes comparison with known samples. A particle’s size and orientation can obscure identifying features. Two materials can also look alike under the microscope.</p>
-        <p>For a technical cleanliness report, record the inspected area alongside the particle count. Keep the board ID, pad number and image scale with each observation. Start with <a href="/blog/surface-particle-inspection-report">reading a surface particle inspection report</a>. The count alone cannot identify a fiber.</p>
+        <h3>Can you compare the two particle counts?</h3>
+        <p>Suppose two cleanliness inspections cover the same pad area. One inspector counts fibers at least 50 µm long. The other starts at 100 µm. A higher count in the first report could come entirely from the shorter fibers.</p>
+        <p>To compare particulate contamination in this example, check whether both sets of images resolve fibers 100 µm long. If they do, recount fibers at least that long over equal areas. Keep each original count with the board ID, pad number, image scale and length cutoff. Use your own inspection plan for pass or fail. A <a href="/blog/surface-particle-inspection-report">particle count</a> alone cannot identify the fiber.</p>
       </section>
       <section id="analytical-evidence">
         <h2>What do EDS and FTIR add to the inspection?</h2>
@@ -108,7 +110,8 @@ const description = 'An AOI image shows a fiber on a PCB pad. Compare the same p
           <table>
             <thead><tr><th scope="col">Field</th><th scope="col">What to record</th><th scope="col">Your reference</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Observation</th><td>Particle ID, location, stage, image scale and shape description.</td><td>___</td></tr>
+              <tr><th scope="row">Observation</th><td>Board and particle IDs, pad, stage, image scale and shape.</td><td>___</td></tr>
+              <tr><th scope="row">Count basis</th><td>Inspected area, size measure, minimum size counted, units and count for that range.</td><td>___</td></tr>
               <tr><th scope="row">Analysis</th><td>Method, analyzed region, supported finding and uncertainty.</td><td>___</td></tr>
               <tr><th scope="row">Comparison</th><td>Candidate samples and which features matched or differed.</td><td>___</td></tr>
               <tr><th scope="row">Source hypothesis</th><td>Possible route to the surface and remaining alternatives.</td><td>___</td></tr>

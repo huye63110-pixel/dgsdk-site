@@ -61,7 +61,7 @@ const schema = {
     <div class="container products-hero-inner">
       <span class="products-hero-kicker" data-aos="fade-down" data-aos-duration="600">Workstations · Machine integration</span>
       <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">Industrial Ionizing Air Blowers &amp; ESD Ionizer Fans</h1>
-      <p data-aos="fade-up" data-aos-duration="700" data-aos-delay="200">When comparing industrial ionizers for a bench or enclosure, check the air path to the part. Compare blower decay times at the same working distance.</p>
+      <p data-aos="fade-up" data-aos-duration="700" data-aos-delay="200">Compare industrial ionizers for benches and enclosures by airflow path, working distance and the time available before pickup.</p>
     </div>
   </section>
 
@@ -108,11 +108,11 @@ const schema = {
     <div class="headline"><h2 id="installation-heading">Plan the airflow path and installation</h2></div>
     <ol>
       <li><strong>Find where charge builds up.</strong> Watch one full cycle. Does a part stick as it leaves a tray? Does a film cling as the liner peels off? Note the material, surface voltage and time left before the next step.</li>
-      <li><strong>Trace the air path.</strong> Leave guards, trays and tools in their usual places. Look for a clear path from the fan to each point where a part rests.</li>
+      <li><strong>Trace the air path.</strong> To neutralize static electricity on a part before pickup, the ionized air must reach the charged face in time. Keep the guards and tools in place and check the pocket behind the tallest divider.</li>
       <li><strong>Check for side effects.</strong> Watch for light parts that shift in the air stream. Check for changes to dust extraction or cleanroom flow. Leave room to service the inlet and the emitter points.</li>
       <li><strong>Check the mount and power supply.</strong> Allow for the size and weight of the unit. The ST-S200 runs on 24 V DC. The three larger models come in 110 V / 60 Hz or 220 V / 50 Hz versions.</li>
     </ol>
-    <p>For an ESD ionizer fan at a pickup station, record when the part clears its cover and when the gripper closes. <a href="/guides/what-is-an-ionizing-air-blower#timing">Compare exposure time with both discharge readings</a> before you choose the mounting position.</p>
+    <p>For sensitive electronics at a pickup station, verify the fan against your ESD control plan. Record when the part clears its cover and when the gripper closes. <a href="/guides/what-is-an-ionizing-air-blower#timing">Compare exposure time with both discharge readings</a> before you choose the mounting position.</p>
     <h3 id="bench-check">How to test both sides of a shared bench</h3>
     <figure class="bench-plan">
       <svg viewBox="0 0 340 218" role="img" aria-labelledby="bench-title bench-desc">
@@ -151,7 +151,7 @@ const schema = {
     <ul>
       <li><strong>A passes, but both B and C are slow.</strong> Compare the two gaps to the outlet. Check whether the parts at the back stay in the air stream long enough. Try a closer mounting point if the layout allows it.</li>
       <li><strong>B passes, but C is slow.</strong> Look along the top edge of the tray. Does the wall block the part? Try a clear path from above on a test bench. Recheck all three points after the change.</li>
-      <li><strong>All three pass, but parts still stick.</strong> Follow a part to the next step. Check its charge just before and after a peel or lift. A new charge can build up after the part leaves the air stream.</li>
+      <li><strong>All three pass, but parts still stick.</strong> Check the part just before and after a peel or lift. A new charge can build up after the part leaves the air stream. On a molded housing, check <a href="/blog/how-to-remove-static-electricity-from-plastic#expose-the-recess">when air first reaches the recess</a>.</li>
     </ul>
     <p>For example, the <a href="/products/static-eliminator/st-104a#decay-map">ST104A test table</a> shows 2.2 s at 600 mm from the outlet and 3.6 s at 900 mm. Both readings are on the centreline. Moving the test point 300 mm farther back added 1.4 s in that test. For a wide bench, check the <a href="/products/static-eliminator/st-1200#decay-map">ST1200 readings at the centre and edges</a> too.</p>
 
@@ -163,7 +163,7 @@ const schema = {
 
     <h3>When an ionizing bar or a cleaner is the better fit</h3>
     <p>Does every sheet pass the same point on a line? A bar can span the full width there. Compare <a href={`${category}#bars`}>ST-G, ST-E and ST-F ionizing bars</a> by mounting space, line speed and time in reach of the bar.</p>
-    <p>Dust can still sit on a part after the charge drops. If you need to lift and collect loose dust, compare <a href="/products/cleaning-machine">dry surface cleaning machines</a>.</p>
+    <p>Dust can stay on a part after the charge drops. If you need to remove contaminants such as loose fibers from a flat surface, compare <a href="/products/cleaning-machine">dry surface cleaning machines</a> and confirm which faces can touch a roller.</p>
     </section>
   </CatalogLayout>
 

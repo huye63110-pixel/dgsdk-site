@@ -5,13 +5,14 @@ import { EMAIL } from '../data/social.js';
 
 const {
   title,
+  // Keep the product identifier and inquiry fields stable when a search title changes.
+  productName = title.split('|')[0].trim(),
   description = "Industrial static control and surface cleaning equipment by Shidike.",
   image = "/assets/img/header-bg.jpg",
   sku = "",
   category = "Industrial Equipment",
 } = Astro.props;
 
-const productName = title.split('|')[0].trim();
 const _rawHref = Astro.url.href;
 const canonical = Astro.url.pathname === '/' ? _rawHref : _rawHref.replace(/\/$/, '');
 const base = "https://www.dg-sdk.com";
