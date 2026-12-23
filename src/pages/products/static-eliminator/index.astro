@@ -3,6 +3,7 @@ import Layout from '../../../layouts/Layout.astro';
 import CatalogLayout from '../../../components/CatalogLayout.astro';
 import BlowerCatalog from '../../../components/BlowerCatalog.astro';
 import BarCatalog from '../../../components/BarCatalog.astro';
+import WebCoverageCheck from '../../../components/WebCoverageCheck.astro';
 import { barProducts, blowerProducts } from '../../../data/products.js';
 
 const base = 'https://www.dg-sdk.com';
@@ -118,7 +119,7 @@ const faqItems = [
           <h3><a href="#bars">Ionizing bar over a moving web <span aria-hidden="true">↑</span></a></h3>
           <dl>
             <dt>Working width</dt>
-            <dd>Mark the farthest positions of both film edges. Compare that span with the active width of the bar.</dd>
+            <dd>Mark the farthest positions of both film edges. <a href="#bar-coverage">Calculate the width to cover</a> for a fixed or adjustable mount.</dd>
             <dt>Path to the film</dt>
             <dd>Measure the gap to the exposed face after the peel. Check for a roller or guard between the bar and that face.</dd>
             <dt>Time available</dt>
@@ -173,6 +174,11 @@ const faqItems = [
       <p>When comparing assembly line ionizer bars, time one part from the moment its charged face comes into view. A carrier can shield the face throughout a long stop. <a href="/guides/what-is-an-ionizing-bar#assembly-line">Trace the lift and transfer</a> to find the first clear position for a bar.</p>
       <p>Suppose a conveyor indexes every two seconds. The part lifts at 1.40 s and reaches the next fixture at 1.80 s. That leaves <strong>at most 0.40 s</strong> for ionization. If the face moves out of range sooner, use the shorter interval.</p>
       <p>Check how well the bar neutralizes static at the actual gap and cycle speed. Compare the center and both edges just before the fixture. If only one edge still sticks, check whether the carrier blocks that edge or the panel runs beyond the active span.</p>
+      <WebCoverageCheck />
+      <h3 class="selection-step">What if the center passes but the left edge still sticks?</h3>
+      <p>Put the web guide log beside the defect record. Did the fault start when the web moved left? Check the outermost position of that edge against the treatment zone on the supplier’s drawing. If both edges remain within the zone, look for something that blocks the charged face.</p>
+      <p>A frame, guard or sensor bracket can shield one edge from the emitters. Compare the two sides with the machine in its normal operating configuration. Leave guards and protective controls in place. Use approved sensors and ask the machine owner to arrange any access the check requires.</p>
+      <p>One detail can change the choice of equipment. If the edge passes under the bar but picks up charge again at a downstream peel, a wider bar at the first station still leaves the new charge untreated. Follow the <a href="/blog/static-returns-after-ionization#three-point-map">three measurement positions on a film line</a> to find where the readings diverge.</p>
       <h3 class="selection-step">Where should the first trial go?</h3>
       <p>Mark two places on a sketch. Put an X where the defect costs you a part. Then follow the material back to the last place where two surfaces separated. A static eliminator can only reach a face while that face is exposed. Start with the open space between those marks.</p>
       <div class="station-examples">
@@ -194,6 +200,10 @@ const faqItems = [
       </div>
       <h3 class="selection-step">What would justify a second unit?</h3>
       <p>Look for two distinct charging events. For example, a liner can peel before inspection and a second protective film can separate before packing. Check the exposed face at each point. If the first position meets the agreed limit and charge returns only after the second peel, evaluate that second location on its own. If both positions show the same high reading, check the first unit’s coverage and working gap before adding equipment.</p>
+      <h3 class="selection-step">What should the supplier demonstrate?</h3>
+      <p>Pick a job that produces a repeatable fault. For a sheet feeder, agree on the stack height, the sheet finish and the number of lifts. For a winder, agree on the roll diameter, lane and length to inspect. Keep a sample of the rejected material so two people can count the same fault consistently.</p>
+      <p>Ask for a record of the slowest location as well as the easiest one. For example, an operator might report fewer double feeds while a new air setting blows the first sheet out of register. Count misfeeds separately. If the operator has to realign a sheet, log that intervention too.</p>
+      <p>Repeat with the next material grade before specifying the same model on a second line. A new liner, thicker carrier or different tray depth can change which surface the ions reach. Give the supplier both drawings and mark any settings the operator cannot change between jobs.</p>
       <h3 class="selection-step">What to include in a selection request</h3>
       <p>Describe the point where static affects production. On a web line, include a sketch of the <a href="/blog/lithium-battery-ionizing-bar-guide#section3">measurement positions before winding</a>. For glass handling, include <a href="/blog/photovoltaic-ionizing-bar-guide#section2">matched inspection images before layup</a>. For a shared bench, mark the <a href="/products/static-eliminator/ionizing-air-blowers#bench-check">pickup points and airflow obstructions</a>.</p>
       <p>Send a drawing or photo showing where charge builds up and where you need it controlled. If you have a test report, include the measurement conditions from the <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">ionizer comparison worksheet</a>.</p>

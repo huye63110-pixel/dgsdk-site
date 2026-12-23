@@ -129,7 +129,7 @@ const faqItems = [
       <h2 id="quotation">What determines the price of an ionizing bar?</h2>
       <p>To compare ionizing bar prices across suppliers, specify the active length, mounting gap, line speed and quantity. Ask each supplier to itemize the bar, power supply, brackets, cable length, connectors and any compressed-air fittings. Confirm lead time and delivery terms for the same destination.</p>
       <p><strong>Example request.</strong> “We need two bars for a 1,000 mm PET web. The web can move 5 mm either way, the mounting gap is 90 mm and the line runs at 60 m/min. Please confirm the active span and quote the mounting kit and 3 m cables separately.”</p>
-      <p>That web sweeps 1,010 mm across the line. To neutralize static at both edges, ask the manufacturer to confirm coverage at the 90 mm gap. The housing length alone cannot answer that question.</p>
+      <p>That web sweeps 1,010 mm across the line. To neutralize static at both edges, ask the manufacturer to confirm coverage at the 90 mm gap. The housing length alone cannot answer that question. If the web travels farther on one side, <a href="/products/static-eliminator#bar-coverage">compare fixed and adjustable bar positions</a> before requesting a length.</p>
       <h3>Will both bars work at the same station?</h3>
       <p>Put the two proposals beside the line drawing. Mark where the anti-static bar will sit and which face it must reach. An ionizing bar supplies positive and negative ions. A liner still covering the target face at that position can prevent the ions from reaching it.</p>
       <ul class="send-list">
@@ -192,6 +192,23 @@ const faqItems = [
         once the bids arrive. Enter one exact model per column, keep the quote reference and use the same
         currency and delivery terms. Compare the installed totals only for proposals that meet your trial criteria.
       </p>
+      <h3>Can you compare a replacement bar with a complete new system?</h3>
+      <p>Start with what has to work on the day the line restarts. A maintenance team may only need a spare for a known installation. A machine builder may need a complete station with mounting hardware, a controller and a signal the line can read. Send the supplier the scope that fits your job.</p>
+      <div class="table-wrap" role="region" tabindex="0" aria-label="Information needed for different ionizing bar orders">
+        <table class="order-check">
+          <thead><tr><th scope="col">What to attach for each order</th><th scope="col">What to confirm</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><strong>Replacement</strong>Existing model label, connector and bracket drawing</th><td>Which parts can stay, and which settings must be checked again?</td></tr>
+            <tr><th scope="row"><strong>Retrofit</strong>Machine cross section, cable route and spare space in the cabinet</th><td>Can a technician reach the emitters for service after the guards go back on?</td></tr>
+            <tr><th scope="row"><strong>New machine</strong>Web path, speed range and list of control signals</th><td>Who tests the alarms and documents the result before dispatch?</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A photograph of a connector helps identify it. It cannot confirm the pin assignment, supply or signal level. Have the machine builder and supplier compare the electrical drawings for the exact revisions. Ask them to list any adapter, additional supply or interface module in the quotation.</p>
+      <h3>Which costs repeat on the next machine?</h3>
+      <p>Mark each line in the bid sheet as a one-time engineering charge, an item for each machine or an item for each bar. Keep commissioning and travel separate. A spare bar held in the maintenance store belongs in the spares line.</p>
+      <p><strong>Example for three identical machines.</strong> Each machine has two treatment positions. If the approved design uses one controller per machine, the order needs six installed bars and three controllers. Adding one common spare makes seven bars to purchase. The seventh bar needs no installed cable run. Confirm separately whether the spare needs its own mounting kit or connector.</p>
+      <p>Price the first machine and the two repeat machines separately. If only the first includes a commissioning visit, multiplying that first total by three counts two visits you did not request. Keep any required repeat acceptance tests in the scope for each line.</p>
       <h3>What if every bar passes at the lower speed?</h3>
       <p>
         The line may spend most of the shift at the lower speed yet lose material during a high-speed order.
@@ -203,6 +220,9 @@ const faqItems = [
         Ask for that investigation separately from a change in bar length.
       </p>
 
+      <h3>What should come back with a sample test?</h3>
+      <p>Ask the manufacturer to return the sample ID, exact model and setup drawing with the results. Mark which film face went past the bar. Keep the raw readings, meter units and the line speed beside each photograph. Ask how much material ran before the first stable reading.</p>
+      <p>Keep one sample from the original lot for the installation check. If the machine builder and your factory use different meters, agree on a comparison method before the trial. Name the person who can sign off the electrical results and the person who can accept the finished material.</p>
       <h2>Common questions</h2>
       <div class="faq-list">
         {faqItems.map(item => (
@@ -251,6 +271,11 @@ const faqItems = [
     .table-wrap { overflow-x: auto; margin: 0 0 20px; }
     .mf-body table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
     .mf-body th, .mf-body td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+    .order-check tbody th { width: 46%; font-weight: 400; }
+    .order-check tbody strong { display: block; margin-bottom: 4px; color: var(--navy); }
+    @media (max-width: 480px) {
+      .mf-body .order-check :is(th,td) { padding: 10px 7px; }
+    }
     .mf-body thead th { background: #f2f6f9; font-weight: 700; color: var(--navy); }
     .faq-list { display: flex; flex-direction: column; margin-top: 6px; border-top: 1px solid var(--hairline); }
     .faq-item { padding: 15px 4px; border-bottom: 1px solid var(--hairline); }

@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ArticleJumps from '../../components/ArticleJumps.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/triboelectric-charging';
@@ -33,10 +34,16 @@ const description = 'Trace triboelectric charging from the tray to the pickup pa
         <div class="post-tags"><span class="blog-tag">Assembly</span><span class="blog-tag">Contact Charging</span><span class="blog-tag">Static Control</span></div>
         <h1>{title}</h1>
         <p class="post-lead">A plastic cover rises with the pickup pad after the vacuum release signal. Will an ESD ionizer help? Trace the two moments of separation first. Triboelectric charging can occur when the cover leaves its tray and again when the pickup pad releases it.</p>
-        <div class="post-info"><span>December 21, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>9 min read</span></div>
+        <div class="post-info"><span>December 21, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>12 min read</span></div>
       </div>
     </header>
     <div class="container post-col post-body">
+      <ArticleJumps items={[
+        { id: 'comparison', label: 'Tray or pickup pad?' },
+        { id: 'transfer-log', label: 'Break down failed releases' },
+        { id: 'failed-cycle', label: 'Read the timing trace' },
+        { id: 'control-review', label: 'Review the ESD controls' },
+      ]} />
       <picture class="post-figure">
         <source srcset="/assets/img/guides/how-to-prevent-static.webp" type="image/webp" width="900" height="675" />
         <img src="/assets/img/guides/how-to-prevent-static.jpg" alt="A gloved operator handles parts between a tray and a work surface beneath an ionizing air blower." width="900" height="675" fetchpriority="high" decoding="async" />
@@ -123,12 +130,35 @@ const description = 'Trace triboelectric charging from the tray to the pickup pa
         <p>Give the next operator the tray ID, pocket, head, part lot and first failing cycle. Link one normal cycle and one failing cycle from the same run. Use the same event as time zero in both traces. The start of the return stroke is useful when the fault is a cover rising with the pad.</p>
         <p>Check that on-time releases, delayed drops and retained covers add up to the attempted transfers. Record valid meter readings separately. If the meter captured fewer results than expected, identify any missed trigger or invalid reading before comparing the electrical data.</p>
       </section>
+      <section class="py-0" id="failed-cycle">
+        <h2>Which signal changed first on a failed pickup?</h2>
+        <p>Ask the controls engineer for the event trace from one normal cycle and one failed cycle at the same pocket. Use the same head, pad and recipe. A still photograph of a cover on the pad cannot tell you whether the vacuum released late or the cover stayed attached after the vacuum fell.</p>
+        <h3>Read the traces against one machine event</h3>
+        <p>In this example, zero is the command to release the cover. The machine uses a pressure sensor near the head and a separate check for a seated cover. The times below illustrate how to read the log. Use the events and limits from your own machine.</p>
+        <div class="table-wrap" role="region" tabindex="0" aria-label="Example of two pickup cycles measured from the release command">
+          <table>
+            <thead><tr><th scope="col">Recorded event</th><th scope="col">Normal cycle</th><th scope="col">Failed cycle</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Release command</th><td>0 ms</td><td>0 ms</td></tr>
+              <tr><th scope="row">Pressure reaches the agreed release band</th><td>18 ms</td><td>76 ms</td></tr>
+              <tr><th scope="row">Cover seated before return</th><td>34 ms</td><td>No signal</td></tr>
+              <tr><th scope="row">Return starts</th><td>60 ms</td><td>60 ms</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>In the normal cycle, the pressure reached the release band 42 ms before the return. In the failed cycle it reached the band 16 ms after the return began. The two commands look identical, but the pressure responses differ by 58 ms. Give that trace to the technician responsible for the vacuum circuit.</p>
+        <p>Check where the sensor sits. A reading at a shared manifold may describe several heads. If the machine records only the valve command, label the actual release pressure as unknown. A missing seat signal also needs a separate check. Use an approved view of the fixture to confirm whether the cover rose with the head or landed outside the sensor’s field.</p>
+        <h3>Can the log resolve the difference?</h3>
+        <p>Suppose the machine saves a pressure value every 50 ms. The last sample outside the release band is at 50 ms and the first inside it is at 100 ms. With those samples, the crossing could fall on either side of the 60 ms return. You cannot report a crossing at 76 ms from that file.</p>
+        <p>Check the time base of any camera record as well. A camera may start a fresh clock at every trigger. Match a visible machine event to a logged event before comparing timestamps. Keep the source files so another shift can check the alignment.</p>
+      </section>
+
       <section class="py-0" id="release">
         <h2>Does a better release prove that static caused the sticking?</h2>
         <p>No. Changing the pickup pad can alter adhesion, seal geometry and the contact area. Compare the vacuum release command with the measured pressure response. Residual suction can retain the cover even after the controller commands release.</p>
         <p>Airflow can displace a lightweight cover without a significant change in the field reading. Record the release position and the electrical measurement separately. To evaluate an ESD ionizer, <a href="/guides/what-is-an-ionizing-air-blower#timing">time the exposed part of the cycle</a>.</p>
         <h3>What should the ESD program verify?</h3>
-        <p>For <a href="/guides/esd-control-products">ESD control for electronics assembly</a>, distinguish a handling improvement from protection against electrostatic discharge (ESD). A clean release does not establish that the work area meets the requirements for ESD-sensitive components.</p>
+        <p>A clean release tells you the part moved on time. It cannot tell you whether a sensitive component was protected from electrostatic discharge (ESD). Review the measures for <a href="/guides/esd-control-products">ESD control for electronics assembly</a> at the point where the two parts meet.</p>
         <p><a href="https://www.esda.org/esd-overview/esd-fundamentals/part-2-principles-of-esd-control/" target="_blank" rel="noopener noreferrer">Air ionization</a> supplies positive and negative ions to neutralize charge on exposed insulating surfaces. Maintain the grounding controls specified for personnel and equipment. Verify ionizer balance and discharge time under the conditions in your ESD program.</p>
         <h3>Which checks belong to the operator and which to the part?</h3>
         <p>At a manual loading bench, the site may use wrist straps to ground personnel. A passing strap check tells you about the operator’s grounding path. A plastic tray can still hold charge. See the <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/">EOS/ESD Association guidance on personnel grounding</a>.</p>
@@ -137,6 +167,25 @@ const description = 'Trace triboelectric charging from the tray to the pickup pa
         <p>If the release improves while the field remains unchanged, check pad adhesion and vacuum timing. If the field decreases but failures persist, investigate the mechanical release.</p>
         <p>Confirm any improvement at the expected production speed and humidity. A <a href="/blog/triboelectric-series-plastic-film">triboelectric series</a> can help select material pairs for comparison, but cannot account for pad wear or surface treatments.</p>
       </section>
+      <section class="py-0" id="control-review">
+        <h2>What changes when a sensitive component enters the cell?</h2>
+        <p>On some lines, a feeder handles an empty plastic cover before it reaches a populated assembly. The first trial may stop at the feeder. For the ESD review, continue the drawing through placement. Show where the cover comes closest to the exposed component, what supports the board and which surfaces touch first.</p>
+        <h3>Separate the checks at three positions</h3>
+        <ol>
+          <li><strong>At the load point.</strong> Identify the incoming package, tray and liner. Record when the operator opens the package and where the part sits during a pause. Follow the site plan for packaging and personnel grounding throughout the trial.</li>
+          <li><strong>At the pickup head.</strong> Label the pad material, holder and head number. Have the ESD coordinator identify which conductive items require verification. A ground check on a metal holder tells you little about a replaceable insulating pad at its tip.</li>
+          <li><strong>At placement.</strong> Mark the last exposed span before the cover approaches the board. Check whether the gripper or a tall component blocks the air path at that instant. Record where the receiving fixture sits during the electrical check.</li>
+        </ol>
+        <p>Discuss the drawing with the person who owns the ESD control plan. Ask which approved method applies to each item, who performs the check and what result calls for action. A field reading on the cover cannot establish the discharge tolerance of a device on the board.</p>
+        <h3>Can the proposed test see the surface that matters?</h3>
+        <p>A charged plate may fit in front of the fixture while the real cover sits below the rim. Keep the plate result with its distance, orientation and fan setting. Add a separate observation of the loaded fixture. If the site method cannot reach the relevant position, mark that gap in the report and request an approved measurement arrangement.</p>
+        <p>For a bench trial, compare the <a href="/blog/ion-transport-recombination-static-eliminators">open and shielded air paths</a> with the tooling in place. For a moving strip of covers, a <a href="/guides/what-is-an-ionizing-bar#assembly-line">bar across the transfer path</a> may be easier to position. Either option needs a clear path to the charged face before the critical contact.</p>
+        <h3>What happens when the machine retries a pickup?</h3>
+        <p>Keep the part ID and attempt number together. In a separate example, 48 covers leave the station after 50 attempts. Two covers each needed one retry and all 48 ultimately passed the seat check. The machine made 46 successful first attempts and two successful retries.</p>
+        <p>That gives three different results. The station delivered 48 of 48 covers, seated 46 of 48 on the first try and used 50 pickup cycles. Counting only finished covers would hide both interruptions. A part that went through a second contact also has a different handling history. Flag it in any electrical comparison.</p>
+        <p>Ask the quality team how to handle a failed electrical check or an unverified retry under the site procedure. Keep the affected part IDs with the original test record. A later successful transfer cannot reconstruct the conditions of the first attempt.</p>
+      </section>
+
       <div class="post-cta">
         <h2>Where could ionized air reach the part?</h2>
         <p>The underside becomes accessible when the feet clear the tray. The pickup pad continues to shield the upper contact ring until release. Mark both exposure intervals on the machine timing diagram.</p>
@@ -196,10 +245,13 @@ const description = 'Trace triboelectric charging from the tray to the pickup pa
     }
 
     .table-wrap { overflow-x: auto; margin: 0 0 20px; }
+    #failed-cycle .table-wrap table { min-width: 100%; }
+    #failed-cycle .table-wrap tbody th { width: 42%; }
+    #failed-cycle .table-wrap :is(th,td) { font-variant-numeric: tabular-nums; }
     #transfer-log .table-wrap table { min-width: 100%; font-variant-numeric: tabular-nums; }
     #transfer-log .table-wrap tbody th { width: 33%; }
     @media (max-width: 600px) {
-      #transfer-log .table-wrap :is(th,td) { padding: 10px 8px; }
+      #failed-cycle .table-wrap :is(th,td), #transfer-log .table-wrap :is(th,td) { padding: 10px 8px; }
     }
     .post-body table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
     .post-body th, .post-body td {

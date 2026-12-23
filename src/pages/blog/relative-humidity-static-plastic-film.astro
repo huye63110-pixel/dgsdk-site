@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ArticleJumps from '../../components/ArticleJumps.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/relative-humidity-static-plastic-film';
@@ -56,11 +57,17 @@ const faqItems = [
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Film Processing</span><span class="blog-tag">Environmental Context</span></div>
         <h1>{title}</h1>
         <p class="post-lead">At the unwind, film clings to the next layer during the night shift. The room display still reads 50% relative humidity (RH). Before changing the setpoint, compare humidity and static electricity at the point where the film separates. Record the local temperature as well as the reading on the wall.</p>
-        <div class="post-info"><span>October 18, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>8 min read</span></div>
+        <div class="post-info"><span>October 18, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>11 min read</span></div>
       </div>
     </header>
 
     <div class="container post-col post-body">
+      <ArticleJumps items={[
+        { id: 'research-context', label: 'Position the RH sensor' },
+        { id: 'paired-records', label: 'Compare two shifts' },
+        { id: 'matched-lengths', label: 'Check the effect of roll size' },
+        { id: 'field-signs', label: 'Read opposite charge signs' },
+      ]} />
       <section id="rh-temperature">
         <h2>How does humidity affect static electricity on plastic film?</h2>
         <p>As two layers separate, one surface can gain electrons while the other loses them. Negative and positive charges can remain on the opposing faces. Record the face you measured and keep the sign of the reading. On some surfaces, moisture helps charge leak away. How much depends on the material.</p>
@@ -110,6 +117,30 @@ const faqItems = [
         <p><strong>If cling follows local drying,</strong> compare matched runs at the same speed, roll diameter and material grade. Record the number of feed interruptions per equal length of film. A change in humidity is worth pursuing when it improves the production result within the approved process window.</p>
       </section>
 
+      <section id="matched-lengths">
+        <h2>Can a drier shift have more stops even when the film behaves the same?</h2>
+        <p>Yes. One shift may spend most of its time near the core, where the unwind path has changed. The other may run mainly on full rolls. Dividing by the total length corrects for the size of each run. It still mixes those two parts of the job.</p>
+        <p>Here is an illustrative shift log for one film grade. The crew uses two agreed roll-diameter ranges. Each shift inspects 10,000 m in total, at the same nominal speed. The RH figures describe the example and carry no recommendation for a production setting.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Example feed interruptions and length inspected by roll stage">
+          <table>
+            <thead><tr><th scope="col">Roll stage</th><th scope="col">Shift A<br />35% RH</th><th scope="col">Shift B<br />45% RH</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Outer wraps</th><td>2 stops in 2,000 m</td><td>8 stops in 8,000 m</td></tr>
+              <tr><th scope="row">Near the core</th><td>24 stops in 8,000 m</td><td>6 stops in 2,000 m</td></tr>
+              <tr><th scope="row">Total</th><td>26 stops in 10,000 m</td><td>14 stops in 10,000 m</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The totals suggest that the drier shift had a much harder time. It recorded 2.6 stops per 1,000 m against 1.4 on shift B. A crew looking only at those numbers might request a change in room humidity.</p>
+        <h3>Compare one row at a time</h3>
+        <p>On the outer wraps, both shifts recorded <strong>one stop per 1,000 m</strong>. Near the core, both recorded <strong>three stops per 1,000 m</strong>. The drier shift ran four times as much material in the more difficult part of the roll.</p>
+        <p>Imagine giving each crew 5,000 m from each stage. At the observed rates, each would record five stops on the outer wraps and fifteen near the core. The difference between the shift totals disappears when they handle the same mix.</p>
+        <p>That makes roll position the first comparison to repeat. Other runs may still show a humidity effect. If one shift never ran near the core, leave that rate blank and collect a matching run. Entering zero would make an unobserved condition look trouble-free.</p>
+        <h3>How to use a log that contains several roll changes</h3>
+        <p>Make a separate row for each interval with one roll ID, speed and diameter range. Copy the shift sheet rows as needed. At a splice or a change in film grade, close the current row and start another. Save the encoder positions at both ends of the interval.</p>
+        <p>Agree on what counts as one interruption. A single wrap on a guide can trigger a feed alarm, a tension alarm and an operator reset. Keep all three signals in the event file. If the crew had to clear the web only once, log one interruption for that incident.</p>
+      </section>
+
       <section id="unwind-comparison">
         <h2>Why does the film start sticking halfway through a roll?</h2>
         <p>Suppose the first wraps feed cleanly. By the middle of the roll, the film begins to follow a guide. The room display has barely moved. Start with two photographs or machine drawings, one from early in the run and one from the first affected section. Mark the point where the film leaves the roll on each.</p>
@@ -126,6 +157,22 @@ const faqItems = [
         <p>Keep the first affected length on the shift report even if the rest of the roll runs well. A whole-roll average can hide a short interval that accounts for most of the rejected film.</p>
         <h3>What if operators also report static shocks?</h3>
         <p>Record the location and time of each report and follow the site’s response procedure. A person feeling a shock cannot establish whether sensitive electronics meet their electrostatic discharge limits. Use the measurements specified in the site’s <a href="/guides/esd-control-products">ESD control plan</a>. Keep those results separate from the film feed count.</p>
+      </section>
+
+      <section id="field-signs">
+        <h2>What if the average static reading is close to zero?</h2>
+        <p>Go back to the individual readings. Suppose a field meter shows +4 kV/m at the left edge of the web and −4 kV/m at the right. Their signed average is zero. Neither edge gave a zero reading. A whole-width average could hide the lane that clings after slitting.</p>
+        <p>Keep the original signs. On the next roll, return to each marked position with the same instrument mode and backing. Note whether the same edge changes sign, whether the two edges exchange places after threading, or whether the first large reading follows a particular guide.</p>
+        <p>A meter may also display an estimated surface voltage for a specified distance. Keep that number in a separate column from electric field strength. Look at the instrument instructions before comparing measurements from different meters.</p>
+        <h3>Follow the affected strip to the next operation</h3>
+        <p>A slitter operator may report a clean release while a laminator operator sees dust on one edge of the finished roll. Mark the operator side and drive side on the roll record. Note which face is wound out. When the roll reaches the next machine, use those marks to find the same edge again.</p>
+        <p>Compare the strip just before winding and just after the next unwind. Record the storage interval and any change of liner or packaging. If the fault first appears on the second machine, check its release point and the first guide before changing the humidity on the slitter.</p>
+        <h3>Which result would change your next step?</h3>
+        <ul>
+          <li><strong>The field changes but the stop rate stays steady.</strong> Check the applicable electrical limits and inspect the actual contact that caused the stops. Keep the two outcomes separate.</li>
+          <li><strong>The stop rate rises at a stable field reading.</strong> Inspect the failed material for a lifted edge or a change in release. Compare a retained sample with one that ran well.</li>
+          <li><strong>Both change at the same roll stage.</strong> Repeat that interval on another roll. Keep the release geometry, meter position and speed fixed. Compare local RH and temperature at the time of each event.</li>
+        </ul>
       </section>
 
       <section id="three-humidity-requirements">
@@ -213,6 +260,12 @@ const faqItems = [
       background: #f2f6f9; border: 1px solid var(--hairline); border-radius: 8px; padding: 14px;
     }
 
+    #matched-lengths .table-wrap table { min-width: 100%; }
+    #matched-lengths .table-wrap :is(th,td) { font-variant-numeric: tabular-nums; text-wrap: balance; }
+    #matched-lengths .table-wrap tbody th { width: 28%; }
+    @media (max-width: 540px) {
+      #matched-lengths .table-wrap :is(th,td) { padding: 10px 7px; }
+    }
     .table-wrap { overflow-x: auto; margin: 0 0 20px; }
     .post-body table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
     .post-body th, .post-body td {
