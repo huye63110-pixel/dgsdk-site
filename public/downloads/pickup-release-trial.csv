@@ -1,0 +1,5 @@
+Trial,Tray liner,Pickup pad,Run ID,Date and time,Part lot,Tray ID,Pocket or zone,Pickup head,Attempts,Released on time,Dropped late before return,Retained at start of return,Valid downstream readings,Sequence or event file,First failed cycle,Release deadline and units,Vacuum trace ID,Meter record ID and units,Target face and gap,Air setting,Temperature (C),Local RH (%),Ground check ID,Ionizer verification ID,Observations and next check
+Baseline,Current,Current,,,,,,,,,,,,,,,,,,,,,,,
+Tray change,Alternate,Current,,,,,,,,,,,,,,,,,,,,,,,
+Pad change,Current,Alternate,,,,,,,,,,,,,,,,,,,,,,,
+Repeat baseline,Current,Current,,,,,,,,,,,,,,,,,,,,,,,
