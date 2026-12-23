@@ -1,0 +1,131 @@
+---
+import { webCoverage, coverageLabel, centerLabel } from '../lib/webCoverage.mjs';
+
+const fields = [
+  { id: 'film-width', title: 'Film width', value: 1000, min: 0.01 },
+  { id: 'travel-left', title: 'Travel to the left', value: 5, min: 0 },
+  { id: 'travel-right', title: 'Travel to the right', value: 15, min: 0 },
+];
+const [w, l, r] = fields.map(f => f.value);
+const sample = webCoverage(w, l, r)!;
+---
+<section class="coverage" id="bar-coverage" aria-labelledby="coverage-heading">
+  <h3 id="coverage-heading">How much width must the ionizing bar cover?</h3>
+  <p>Look downstream at the proposed bar position. Start with the film centered. Enter the greatest movement in each direction from that position. If the guide log says ±5 mm, enter 5 on both sides.</p>
+  <div class="drawing">
+    <fieldset disabled>
+      <legend>Web dimensions in millimeters</legend>
+      <div class="dimensions">
+        {fields.map(field => (
+          <label for={field.id}>
+            <span>{field.title}</span>
+            <span class="entry">
+              <input type="number" id={field.id} min={field.min} max="999999.99" step="0.01" required
+                inputmode="decimal" value={field.value} aria-describedby="coverage-units coverage-error" />
+              <span aria-hidden="true">mm</span>
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <div class="controls">
+      <span id="coverage-units">Use mm, with up to two decimal places.</span>
+      <button type="button" hidden>Reset example</button>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      <p id="coverage-error" hidden></p>
+      <dl class="results">
+        <div>
+          <dt>With an adjustable mount</dt>
+          <dd><strong data-span>{coverageLabel(sample.span)}</strong>
+            <span data-center>{centerLabel(sample.offset)}</span>
+          </dd>
+        </div>
+        <div>
+          <dt>With a fixed, centered mount</dt>
+          <dd><strong data-fixed>{coverageLabel(sample.fixed)}</strong>
+            <span>On the machine centerline</span>
+          </dd>
+        </div>
+      </dl>
+    </div>
+    <noscript><p>The example above shows a 1,000 mm film moving 5 mm left and 15 mm right. For other dimensions use the formulas below.</p></noscript>
+  </div>
+  <p>These widths describe where the film can travel. Ask the supplier to confirm the <strong>usable coverage at the working gap</strong> and the space needed for the housing, brackets and connections. Verify both edges on the line.</p>
+  <details>
+    <summary>How to check the numbers on your drawing</summary>
+    <p><strong>Adjustable mount.</strong> Add both travel distances to the film width. Move the center of the treatment zone toward the greater travel by half the difference. For the example above, the left edge reaches 505 mm left of center and the right edge reaches 515 mm right. The span is 1,020 mm, centered 5 mm to the right.</p>
+    <p><strong>Fixed mount.</strong> For symmetrical coverage about the machine centerline, use the greater travel on both sides. A 1,000 mm web that moves up to 15 mm to the right needs coverage across 1,030 mm when the mount stays centered.</p>
+    <p>The calculation assumes a constant film width. If you change web widths or run off-center, mark the outermost edge positions for every job against the same machine reference. The widest roll may not reach the farthest edge.</p>
+  </details>
+</section>
+
+<script>
+  import { webCoverage, coverageLabel, centerLabel } from '../lib/webCoverage.mjs';
+  const panel = document.querySelector<HTMLElement>('#bar-coverage');
+  if (panel) {
+    const inputs = Array.from(panel.querySelectorAll('input'));
+    const reset = panel.querySelector('button')!;
+    const error = panel.querySelector<HTMLElement>('#coverage-error')!;
+    const results = panel.querySelector<HTMLElement>('.results')!;
+    const update = () => {
+      const values = inputs.map(input => {
+        const valid = input.validity.valid && Number.isFinite(input.valueAsNumber);
+        input.setAttribute('aria-invalid', String(!valid));
+        return valid ? input.valueAsNumber : NaN;
+      });
+      const [width, left, right] = values;
+      const plan = webCoverage(width, left, right);
+      error.hidden = !!plan;
+      results.hidden = !plan;
+      if (!plan) {
+        error.textContent = 'Enter a width above zero and both travel distances from zero up to 999,999.99 mm. Use up to two decimal places.';
+        return;
+      }
+      error.textContent = '';
+      panel.querySelector('[data-span]')!.textContent = coverageLabel(plan.span);
+      panel.querySelector('[data-fixed]')!.textContent = coverageLabel(plan.fixed);
+      panel.querySelector('[data-center]')!.textContent = centerLabel(plan.offset);
+    };
+    panel.querySelector('fieldset')!.disabled = false;
+    reset.hidden = false;
+    panel.addEventListener('input', update);
+    reset.addEventListener('click', () => {
+      inputs.forEach(input => { input.value = input.defaultValue; });
+      update();
+    });
+    update();
+  }
+</script>
+
+<style>
+  .coverage { margin: 1.75rem 0; scroll-margin-top: 8px; min-width: 0; }
+  h3 { font-size: 1.18rem; margin: 0 0 .55em; line-height: 1.35; }
+  .drawing { border: 1px solid #cddde4; background: white; border-radius: 10px; padding: clamp(14px, 3vw, 23px); margin: 1.1rem 0; }
+  fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .dimensions, .results { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+  label,dt { color: #203b4b; font-size: 15px; font-weight: 620; }
+  label { display: grid; grid-template-rows: 1fr auto; min-width: 0; gap: .45rem; }
+  .entry { display: flex; align-items: center; position: relative; font-weight: 500; }
+  .entry span { position: absolute; right: 12px; color: #526976; font-size: 14px; pointer-events: none; }
+  input { color: #102c3b; font: inherit; font-size: 16px; width: 100%; min-width: 0; min-height: 46px; padding: 9px 42px 9px 11px; border: 1px solid #8ba4b1; border-radius: 5px; }
+  input[aria-invalid=true] { border-color: #a43022; }
+  .controls { display: flex; flex-wrap: wrap; gap: 2px 16px; align-items: center; justify-content: space-between; margin: 7px 0 10px; font-size: 14px; color: #435c69; }
+  button { background: none; border: 0; color: #005d82; font: inherit; font-weight: 650; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; min-height: 38px; padding: 2px 0; }
+  .results { margin: 0; border-top: 1px solid #cfdee5; padding-top: 14px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .results[hidden], #coverage-error[hidden] { display: none; }
+  .results > div + div { border-left: 1px solid #cfdee5; padding-left: 20px; }
+  dd { color:#405866; font-size: 14px; margin: 0; overflow-wrap: anywhere; }
+  dd strong { display: block; margin: 4px 0; font-size: clamp(21px, 3vw, 27px); line-height: 1.3; font-weight: 690; color: #075978; font-variant-numeric: tabular-nums; }
+  #coverage-error { margin: 0; color:#982b19; font-size: 15px; }
+  summary { font-weight: 640; color: #084f72; cursor: pointer; padding: 7px 0; }
+  details p { margin: .6rem 0 0; }
+  :is(input,button,summary):focus-visible { outline: 3px solid #0381ab; outline-offset: 3px; }
+  @media(max-width:650px) {
+    .dimensions,.results { grid-template-columns: minmax(0,1fr); gap: 10px; }
+    .results > div + div { padding: 10px 0 0; border: 0; border-top: 1px solid #dde6ea; }
+    label { grid-template-columns: 1fr minmax(0,52%); align-items: center; }
+  }
+  @media(max-width:370px) { label { grid-template-columns: minmax(0,1fr); gap: 4px; } }
+</style>
