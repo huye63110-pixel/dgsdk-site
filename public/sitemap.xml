@@ -17,17 +17,17 @@
   <url><loc>https://www.dg-sdk.com/privacy</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
 
   <!-- ===== GUIDES (EN) ===== -->
-  <url><loc>https://www.dg-sdk.com/resources</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.dg-sdk.com/guides</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.dg-sdk.com/products/static-eliminator/ionizing-air-blowers</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dg-sdk.com/resources</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dg-sdk.com/guides</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dg-sdk.com/products/static-eliminator/ionizing-air-blowers</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.dg-sdk.com/guides/web-cleaning-machine-setup</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.dg-sdk.com/guides/what-is-an-ionizing-air-blower</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.dg-sdk.com/guides/what-is-an-ionizing-air-blower</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.dg-sdk.com/guides/what-is-web-cleaning</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.dg-sdk.com/guides/what-is-esd</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.dg-sdk.com/guides/how-to-prevent-static</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.dg-sdk.com/guides/esd-control-products</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.dg-sdk.com/guides/industrial-static-eliminator</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.dg-sdk.com/guides/what-is-an-ionizing-bar</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.dg-sdk.com/guides/how-to-prevent-static</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.dg-sdk.com/guides/esd-control-products</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.dg-sdk.com/guides/industrial-static-eliminator</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.dg-sdk.com/guides/what-is-an-ionizing-bar</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url>
     <loc>https://www.dg-sdk.com/guides/ionizing-bar-voltage-output</loc>
     <lastmod>2026-12-23</lastmod>
@@ -84,10 +84,10 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url><loc>https://www.dg-sdk.com/blog</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dg-sdk.com/blog</loc><lastmod>2026-12-24</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url>
     <loc>https://www.dg-sdk.com/blog/st-g-ionizing-bar-guide</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -115,7 +115,7 @@
 
   <url>
     <loc>https://www.dg-sdk.com/products/static-eliminator/st-g-series</loc>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-g.webp</image:loc>
       <image:title>ST-G Series Intelligent Static Elimination Rod | DGSDK Ionizing Bar</image:title>
@@ -238,7 +238,7 @@
 
   <url>
     <loc>https://www.dg-sdk.com/products/cleaning-machine/optical-film-cleaner</loc>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/cleaning-machine/optical.webp</image:loc>
       <image:title>Large Size Optical Film Cleaning Machine | DGSDK Industrial Cleaner</image:title>
@@ -258,7 +258,7 @@
 
   <url>
     <loc>https://www.dg-sdk.com/products/cleaning-machine/pcb-cleaner</loc>
-    <lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+    <lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/cleaning-machine/pcb-cleaner.webp</image:loc>
       <image:title>PCB Surface Cleaning Machine | STKF Series | DGSDK</image:title>
@@ -353,7 +353,7 @@
 
   <!-- AUTOMATION (ZH) -->
 
-  <url><loc>https://www.dg-sdk.com/blog/static-returns-after-ionization</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.dg-sdk.com/blog/static-returns-after-ionization</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url>
     <loc>https://www.dg-sdk.com/blog/cleaning-roller-adhesive-roll-particle-transfer</loc>
     <lastmod>2026-12-23</lastmod>
@@ -376,11 +376,11 @@
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/air-jet-particle-removal-pressure</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/electrostatic-induction-near-charged-film</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/surface-roughness-particle-adhesion</loc>
@@ -388,7 +388,7 @@
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/faraday-cup-net-charge-surface-patterns</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/particle-size-distribution-number-vs-volume</loc>
@@ -404,7 +404,7 @@
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/static-voltage-capacitance</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/dust-collector-airflow-operating-point</loc>
@@ -424,7 +424,7 @@
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/surface-particle-sampling-recovery-blanks</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/low-charging-vs-dissipative-materials</loc>
@@ -436,7 +436,7 @@
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/what-is-corona-treatment</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/dark-field-illumination</loc>
@@ -456,11 +456,11 @@
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/ionic-contamination-pcb-testing</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/triboelectric-charging</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/high-surface-energy-plastics</loc>

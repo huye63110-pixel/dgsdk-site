@@ -25,7 +25,7 @@ export const posts = [
     datePublished: '2026-12-21',
     tags: ['Assembly', 'Contact Charging', 'Static Control'],
     image: '/assets/img/guides/how-to-prevent-static',
-    readTime: '12 min read',
+    readTime: '13 min read',
   },
   {
     slug: 'ionic-contamination-pcb-testing',
@@ -36,7 +36,7 @@ export const posts = [
     datePublished: '2026-12-20',
     tags: ['PCB Manufacturing', 'Residues', 'Quality Control'],
     image: '/assets/img/blog/pcb-ionic-test-map',
-    readTime: '4 min read',
+    readTime: '5 min read',
   },
   {
     slug: 'how-to-measure-static-electricity',
