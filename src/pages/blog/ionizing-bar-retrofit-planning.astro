@@ -52,7 +52,7 @@ const reviewRows = [
     image: base + '/assets/img/blog/line-scenes/ionizing-bar-retrofit-planning.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base + '/about' },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-10-05', dateModified: '2026-12-23', mainEntityOfPage: url
+    datePublished: '2026-10-05', dateModified: '2026-12-24', mainEntityOfPage: url
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -67,7 +67,7 @@ const reviewRows = [
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Ionizing Bars</span><span class="blog-tag">Application Planning</span></div>
         <h1>{title}</h1>
         <p class="post-lead">Position the static eliminator bar just after the peel, facing the exposed film. A crossbeam three rollers upstream may look convenient, but the liner still covers the surface that sticks.</p>
-        <div class="post-info"><span>October 5, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>5 min read</span></div>
+        <div class="post-info"><span>October 5, 2026</span><span>Updated <time datetime="2026-12-24">December 24, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>7 min read</span></div>
       </div>
     </header>
 
@@ -90,6 +90,21 @@ const reviewRows = [
         <p>An ionizing bar supplies positive and negative ions. The exposed film attracts ions of the opposite polarity, which neutralize static electricity. See <a href="/guides/what-is-an-ionizing-bar">how an ionizing bar works</a>.</p>
         <p>Maintain equipment grounding. As the <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-2-principles-of-esd-control/">ESD Association</a> explains, grounding a conductive frame cannot reliably discharge insulating film.</p>
         <p>After another roller contact, use a <a href="/blog/static-returns-after-ionization">three-point check</a> to locate renewed charging.</p>
+
+        <h3>Compare two mounting positions on one drawing</h3>
+        <p>Suppose the liner peels away from a label stock. The stock then wraps around an idler and sticks at the next nip. The machine has room for one bar. Position A sits between the peel and the idler. Position B sits between the idler and the nip.</p>
+        <p>First ask the operator where the stock starts to follow the wrong path. If it wraps around the idler, a bar at B would reach it too late. If the stock leaves the idler cleanly, mark the face that touches the roller. Check which way that face points as the stock approaches the nip.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="How the first visible fault changes the mounting decision">
+          <table>
+            <thead><tr><th scope="col">What you observe</th><th scope="col">What to check next</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Stock follows the liner at the peel</th><td>Review the peel angle and release force first. Both proposed positions lie beyond the fault.</td></tr>
+              <tr><th scope="row">Stock clings to the idler</th><td>Check whether A has an open path to the face that reaches the idler.</td></tr>
+              <tr><th scope="row">Cling starts only at the nip</th><td>Compare readings on either side of the idler. If charge returns as the stock leaves it, include B in the trial.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A layout that looks clear from the drive side can hide an obstruction at the far edge. Add an end view from the proposed bar position. Mark any brackets, hoses or guards that sit between the emitters and the strip that sticks.</p>
       </section>
 
       <section id="material-and-coverage">
@@ -122,7 +137,10 @@ const reviewRows = [
         <h2>How much extra width does web wander require?</h2>
         <p>A 1,200 mm web that drifts 15 mm each way sweeps <strong>1,230 mm</strong>. A housing of that length may leave an edge untreated. Ask for the active span at your proposed gap.</p>
         <p>For asymmetric drift, the <a href="/guides/web-cleaning-machine-setup#width">width calculator for a drifting web</a> gives the midpoint. Confirm coverage with the supplier.</p>
-        <p>On a slitter rewinder, trace each lane separately after the split.</p>
+        <h3>What if the bracket has fixed holes?</h3>
+        <p>Consider another 1,200 mm job. Looking downstream, the web moves 5 mm left and 25 mm right from center. Its left edge can reach 605 mm from the machine centerline and its right edge can reach 625 mm. A mount that slides sideways can cover the 1,230 mm sweep with its center shifted 10 mm right.</p>
+        <p>A fixed, centered mount needs a symmetric span of <strong>1,250 mm</strong> to reach both extremes. Centering a 1,230 mm span would leave the last 10 mm on the right outside it. Use the <a href="/products/static-eliminator#bar-coverage">ionizing bar coverage calculator</a> to compare both arrangements before ordering a bracket.</p>
+        <p>On a slitter rewinder, trace each lane separately after the split. Include the widest trim setting and note whether the outer lane moves when the job changes.</p>
       </section>
 
       <section id="clearance-and-access">
@@ -141,6 +159,7 @@ const reviewRows = [
       <section id="connections-and-interfaces">
         <h2>Can the existing controls read the alarm?</h2>
         <p>Verify the supply, connector, pinout and signal type against the electrical drawing.</p>
+        <p>If the line needs an alarm, ask the controls engineer to trace one event from the bar to the operator display. Record the output state during normal operation, the fault indication and what the display shows if power is lost. If two events look identical to the controller, specify how the operator can tell them apart.</p>
         <p>For the <a href="/products/static-eliminator/st-g-series">ST-G</a>, request wiring instructions for the quoted version and confirm which alarms your controller can read.</p>
       </section>
 
@@ -149,9 +168,14 @@ const reviewRows = [
         <p><a href="https://webstore.iec.ch/en/publication/68397" target="_blank" rel="noopener noreferrer">IEC 61340-4-7:2025</a> covers ionizer tests. Compare airflow and distance in the <a href="/blog/comparing-ionizer-datasheets">ionizer datasheet comparison guide</a>.</p>
         <p>If the line has an electrostatic discharge (ESD) control plan, follow its test procedure. Record plate decay and ion balance separately from film readings. The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-4-training-and-auditing/" target="_blank" rel="noopener noreferrer">ESD Association’s instrumentation guide</a> explains the measurement methods.</p>
         <p>Use approved sensor positions after separation and before the sticking point. Keep the film, line speed, backing and measurement distance constant.</p>
+        <h3>Separate the effect of the bar from a roll change</h3>
+        <p>Run A, then B, then repeat A under the same approved conditions. Use comparable sections of the same stock. Record roll diameter and tension for each section. If the second A run improves as much as B, repeat the comparison in reverse order on a fresh roll. A change in unwind conditions could explain the apparent gain.</p>
+        <p>Keep a short event log. For every stop, note the first point of contact, affected edge and time until good material runs again. Keep a splice delay separate even if it happens during the same shift. Enter zero for a run with no cling stops and leave an unobserved run blank.</p>
+        <h3>Compare lost time over the same distance</h3>
         <p>Count only cling stops. Normalize downtime by the length processed. Consider this example.</p>
         <p>Position A has two stops in 500 m. Position B has four in 1,000 m. Both average four stops per kilometer.</p>
         <p>Recovery takes two minutes at A and 30 seconds at B. The line loses <strong>eight minutes per kilometer at A and two at B</strong>. Repeat on another roll.</p>
+        <p>Here B saves recovery time, but the film sticks just as often. If each stop ruins one label, both runs still lose four labels per kilometer. Agree in advance whether the customer needs fewer rejects, faster restarts or both. Keep the trial open if it meets only one of two required limits.</p>
         <p>At 120 m/min, the web travels 2 m/s and crosses 200 mm in 0.10 seconds. The ion field may cover only part of that span. Verify static neutralization at production speed.</p>
       </section>
 
