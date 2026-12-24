@@ -24,7 +24,7 @@ const description = 'Trace triboelectric charging from the tray to the pickup pa
     image: base + '/assets/img/guides/how-to-prevent-static.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base + '/about' },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-12-21', dateModified: '2026-12-23', mainEntityOfPage: url
+    datePublished: '2026-12-21', dateModified: '2026-12-24', mainEntityOfPage: url
   })} />
 
   <article class="post">
@@ -34,7 +34,7 @@ const description = 'Trace triboelectric charging from the tray to the pickup pa
         <div class="post-tags"><span class="blog-tag">Assembly</span><span class="blog-tag">Contact Charging</span><span class="blog-tag">Static Control</span></div>
         <h1>{title}</h1>
         <p class="post-lead">A plastic cover rises with the pickup pad after the vacuum release signal. Will an ESD ionizer help? Trace the two moments of separation first. Triboelectric charging can occur when the cover leaves its tray and again when the pickup pad releases it.</p>
-        <div class="post-info"><span>December 21, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>12 min read</span></div>
+        <div class="post-info"><span>December 21, 2026</span><span>Updated <time datetime="2026-12-24">December 24, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>13 min read</span></div>
       </div>
     </header>
     <div class="container post-col post-body">
@@ -55,7 +55,7 @@ const description = 'Trace triboelectric charging from the tray to the pickup pa
         <p>Consider a molded cover with four raised feet. Each foot contacts a small area of the tray liner, while a compliant pickup pad forms a wider ring against the upper surface. These contact patterns occupy different faces and separate at different points in the cycle.</p>
         <p>In a <a href="https://www.nature.com/articles/s41598-018-20413-1" target="_blank" rel="noopener noreferrer">laboratory study of polymer and metal surfaces</a>, researchers repeatedly tapped the surfaces together. They recorded distinct electrical signals when the surfaces met and when they separated. A straight lift is worth investigating even when you see no scuff marks.</p>
         <p>In an electron transfer model, differences in the materials’ electron affinities can help explain which surface gains electrons. The surface that gains them takes on a negative charge. The other becomes positive.</p>
-        <p>A field measurement on an insulating part cannot identify which charge carriers moved during contact. For a production trial, identify the interfaces you can change independently.</p>
+        <p>A field measurement on an insulating part cannot identify which charge carriers moved during contact. To trace charge generation on the line, list the pairs of surfaces you can change independently.</p>
       </section>
       <section class="py-0" id="pairs">
         <h2>Which contact creates the static charge?</h2>
@@ -157,26 +157,26 @@ const description = 'Trace triboelectric charging from the tray to the pickup pa
         <h2>Does a better release prove that static caused the sticking?</h2>
         <p>No. Changing the pickup pad can alter adhesion, seal geometry and the contact area. Compare the vacuum release command with the measured pressure response. Residual suction can retain the cover even after the controller commands release.</p>
         <p>Airflow can displace a lightweight cover without a significant change in the field reading. Record the release position and the electrical measurement separately. To evaluate an ESD ionizer, <a href="/guides/what-is-an-ionizing-air-blower#timing">time the exposed part of the cycle</a>.</p>
-        <h3>What should the ESD program verify?</h3>
-        <p>A clean release tells you the part moved on time. It cannot tell you whether a sensitive component was protected from electrostatic discharge (ESD). Review the measures for <a href="/guides/esd-control-products">ESD control for electronics assembly</a> at the point where the two parts meet.</p>
+        <h3>What should your ESD control system verify?</h3>
+        <p>A clean release tells you the part moved on time. When you handle sensitive electronics, check the risk of electrostatic discharge (ESD) separately. Review the measures for <a href="/guides/esd-control-products">ESD control for electronics assembly</a> at the point where the two parts meet.</p>
         <p><a href="https://www.esda.org/esd-overview/esd-fundamentals/part-2-principles-of-esd-control/" target="_blank" rel="noopener noreferrer">Air ionization</a> supplies positive and negative ions to neutralize charge on exposed insulating surfaces. Maintain the grounding controls specified for personnel and equipment. Verify ionizer balance and discharge time under the conditions in your ESD program.</p>
         <h3>Which checks belong to the operator and which to the part?</h3>
-        <p>At a manual loading bench, the site may use wrist straps to ground personnel. A passing strap check tells you about the operator’s grounding path. A plastic tray can still hold charge. See the <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/">EOS/ESD Association guidance on personnel grounding</a>.</p>
+        <p>At a manual loading bench, the site may use wrist straps to ground personnel. A passing strap check tells you about the operator’s grounding path. Check the work surface separately. Even when the site’s grounding systems pass their checks, a plastic tray can still hold charge. See the <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/">EOS/ESD Association guidance on personnel grounding</a>.</p>
         <p>Keep three results on the trial sheet. Record the grounding check required at the loading bench, the ionizer test at the fixture and the number of failed releases per attempt. Give them the same run ID so the next shift can see which result changed.</p>
-        <p>In the earlier example, the first pad released nine more covers in 50 attempts. If the electrical checks came from a different tray or blower setting, you still cannot assess ESD protection for those runs. Match each result to the setup before deciding which pad to use.</p>
+        <p>In the earlier example, the first pad released nine more covers in 50 attempts. Evidence of effective ESD control has to come from the same setup. If the electrical checks used another tray or blower setting, repeat them before deciding which pad to use.</p>
         <p>If the release improves while the field remains unchanged, check pad adhesion and vacuum timing. If the field decreases but failures persist, investigate the mechanical release.</p>
         <p>Confirm any improvement at the expected production speed and humidity. A <a href="/blog/triboelectric-series-plastic-film">triboelectric series</a> can help select material pairs for comparison, but cannot account for pad wear or surface treatments.</p>
       </section>
       <section class="py-0" id="control-review">
-        <h2>What changes when a sensitive component enters the cell?</h2>
-        <p>On some lines, a feeder handles an empty plastic cover before it reaches a populated assembly. The first trial may stop at the feeder. For the ESD review, continue the drawing through placement. Show where the cover comes closest to the exposed component, what supports the board and which surfaces touch first.</p>
+        <h2>What changes when an ESD-sensitive component enters the cell?</h2>
+        <p>A feeder may handle an empty plastic cover long before it meets a populated board. Trace the cover through placement. Mark the boundary of the ESD protected area on the drawing. Show what supports the board and which surfaces touch first.</p>
         <h3>Separate the checks at three positions</h3>
         <ol>
-          <li><strong>At the load point.</strong> Identify the incoming package, tray and liner. Record when the operator opens the package and where the part sits during a pause. Follow the site plan for packaging and personnel grounding throughout the trial.</li>
+          <li><strong>At the load point.</strong> Identify the incoming package, tray and liner. Record when the operator opens the package and where the part sits during a pause. Confirm what provides static protection during that pause. Follow the site plan for packaging and personnel grounding.</li>
           <li><strong>At the pickup head.</strong> Label the pad material, holder and head number. Have the ESD coordinator identify which conductive items require verification. A ground check on a metal holder tells you little about a replaceable insulating pad at its tip.</li>
           <li><strong>At placement.</strong> Mark the last exposed span before the cover approaches the board. Check whether the gripper or a tall component blocks the air path at that instant. Record where the receiving fixture sits during the electrical check.</li>
         </ol>
-        <p>Discuss the drawing with the person who owns the ESD control plan. Ask which approved method applies to each item, who performs the check and what result calls for action. A field reading on the cover cannot establish the discharge tolerance of a device on the board.</p>
+        <p>Discuss the drawing with the person who owns the ESD control plan. Ask which approved method applies to each item, who performs the check and what result calls for action. A field reading on the cover cannot establish the discharge tolerance of an electronic device on the board.</p>
         <h3>Can the proposed test see the surface that matters?</h3>
         <p>A charged plate may fit in front of the fixture while the real cover sits below the rim. Keep the plate result with its distance, orientation and fan setting. Add a separate observation of the loaded fixture. If the site method cannot reach the relevant position, mark that gap in the report and request an approved measurement arrangement.</p>
         <p>For a bench trial, compare the <a href="/blog/ion-transport-recombination-static-eliminators">open and shielded air paths</a> with the tooling in place. For a moving strip of covers, a <a href="/guides/what-is-an-ionizing-bar#assembly-line">bar across the transfer path</a> may be easier to position. Either option needs a clear path to the charged face before the critical contact.</p>

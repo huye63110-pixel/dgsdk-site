@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import GuideCredit from '../../components/GuideCredit.astro';
-const updated = '2026-12-23';
+const updated = '2026-12-24';
 const headline = 'Electronics Static Elimination on Assembly Lines';
 const description = 'Choose ESD control products for electronics assembly. Check the path to ground, identify insulating surfaces and compare bars and blowers at the point of use.';
 ---
@@ -38,7 +38,7 @@ const description = 'Choose ESD control products for electronics assembly. Check
         Check the mounting as well as the material. A fixture made of conductive material can sit on insulating feet. Verify its path to ground under your ESD plan. If a plastic tray holds static charge, check whether ionized air reaches the part inside each pocket. Specify protective packaging for transfers and check each control at the point of use.
       </p>
       <p>
-        In electronics manufacturing, a part can pass a grounding check while its plastic cover still clings to the gripper.
+        In electronics manufacturing, packaging can be the first source of charge. A plastic cover can still cling to the gripper after the metal fixture passes its grounding check.
         Mark where static electricity is generated. If the cover charges as it lifts, an ionizer offers a way to
         neutralize static charges on the exposed surface before the next move.
       </p>
@@ -77,7 +77,10 @@ const description = 'Choose ESD control products for electronics assembly. Check
         Use an ionizing bar when each sheet or length of film crosses the same open span. Check that the active emitter span covers the charged area even when the web wanders to one side.
       </p>
       <p>
-        Pulsed AC and pulsed DC describe how a bar drives its emitters. To compare performance, ask for decay times for both polarities and the offset voltage measured at the proposed distance. Check that the supplier used the same starting and ending voltages for each test.
+        Pulsed AC and pulsed DC describe how a bar drives its emitters. In a pulsed AC corona discharge, the same needle switches polarity to produce positive and negative ions in turn. A negatively charged surface attracts positive ions. A positively charged surface attracts negative ions.
+      </p>
+      <p>
+        When you compare static elimination devices, ask for both decay times and the offset voltage at your mounting distance. Check that the supplier used the same starting and ending voltages for each test.
       </p>
       <p>
         For example, the <a href="/products/static-eliminator/st-g-series">ST-G</a> uses pulsed AC and lists ±50 V ion balance. The pulsed DC <a href="/products/static-eliminator/st-f-series">ST-F</a> lists ±100 V. Neither figure predicts the charge left on moving film.
@@ -157,13 +160,16 @@ const description = 'Choose ESD control products for electronics assembly. Check
 
       <h2>ESD Control Monitoring and Verification</h2>
       <p>
+        What does a claim like “eliminates static electricity” mean for your line? Take a cover that leaves its tray two seconds before placement. If the slower polarity takes three seconds to reach the test limit, check the cover at placement. The plate test alone cannot tell you how much charge remains on the plastic.
+      </p>
+      <p>
         Use a charged plate monitor to record decay in both polarities and offset voltage. Record the distance, air settings and positions using the <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">ionizer comparison worksheet</a>. Use a suitable field meter to check the actual material separately.
       </p>
       <p>
         Save a baseline when the installation is accepted. If results change, check for emitter contamination, blocked airflow and changes to the mount or nearby equipment. Repeat the original measurements after maintenance.
       </p>
       <p>
-        An alarm may detect a discharge fault without detecting a shift in balance at the workpiece. Record the alarm function alongside the measurements your team still needs to make.
+        When a supplier describes a blower as “high performance,” ask how long the slowest point on your tray takes to discharge. An alarm may detect a discharge fault without detecting a shift in balance at the workpiece. Record the alarm function alongside the measurements your team still needs to make.
       </p>
       <p>
         Track personnel grounding separately under your ESD control program. See the <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-2-principles-of-esd-control/">EOS/ESD Association principles of ESD control</a> for the roles of grounding and ionization.

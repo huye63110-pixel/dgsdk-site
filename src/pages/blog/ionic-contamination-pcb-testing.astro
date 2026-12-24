@@ -23,7 +23,7 @@ const description = 'Read a PCB ionic contamination report. Learn what ROSE, ion
     image: base + '/assets/img/blog/pcb-ionic-test-map.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base + '/about' },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-12-20', dateModified: '2026-12-23', mainEntityOfPage: url
+    datePublished: '2026-12-20', dateModified: '2026-12-24', mainEntityOfPage: url
   })} />
 
   <article class="post">
@@ -33,7 +33,7 @@ const description = 'Read a PCB ionic contamination report. Learn what ROSE, ion
         <div class="post-tags"><span class="blog-tag">PCB Manufacturing</span><span class="blog-tag">Residues</span><span class="blog-tag">Quality Control</span></div>
         <h1>{title}</h1>
         <p class="post-lead">Ionic contamination on a printed circuit board comes from residues that release ions when they dissolve. A spotless PCB surface can still carry these residues. Start with the units on the lab report. A salt equivalent, a chloride concentration and an electrical resistance reading each answer a different question.</p>
-        <div class="post-info"><span>December 20, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>4 min read</span></div>
+        <div class="post-info"><span>December 20, 2026</span><span>Updated <time datetime="2026-12-24">December 24, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>5 min read</span></div>
       </div>
     </header>
     <div class="container post-col post-body">
@@ -89,6 +89,9 @@ const description = 'Read a PCB ionic contamination report. Learn what ROSE, ion
           <li><strong>Keep samples in reserve.</strong> If a retest is likely, agree on matched specimens with the lab. Extraction can change the board and deplete the residue you wanted to measure.</li>
         </ul>
         <p>Suppose last month’s report listed chloride below 0.10 µg/cm². This month’s result is 0.05 µg/cm². The earlier value could have been 0.03 or 0.08. The two reports leave the direction of change unresolved.</p>
+        <h3 id="before-coating">What changes if the board gets a conformal coating?</h3>
+        <p>Mark the sampling point on the manufacturing process sheet. To compare two cleaning processes, reserve matched boards from the same soldering lot. Take the ionic samples after cleaning and drying, before coating. Keep a second set for coating trials so extraction leaves those surfaces untouched.</p>
+        <p>In an <a href="https://www.ipc.org/system/files/technical_resource/E40%26S20_03%20-%20Gustavo%20Arredondo_Mike%20Bixenman.pdf" target="_blank" rel="noopener noreferrer">IPC paper on cleaning before conformal coating</a>, the researchers observed adhesion problems on uncleaned assemblies. A chloride result alone cannot establish long-term reliability. Check adhesion and electrical behavior with the flux, coating and exposure conditions used for your product.</p>
       </section>
       <div class="post-cta">
         <h2>What should you check at a dry PCB cleaner?</h2>
