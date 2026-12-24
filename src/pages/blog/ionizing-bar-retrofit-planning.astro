@@ -190,7 +190,7 @@ const reviewRows = [
         </div>
         <h3>Blank handover record</h3>
         <p><a href="/downloads/liner-peel-retrofit.csv" download><strong>Download the retrofit and trial record (CSV)</strong></a>. Enter one position per column.</p>
-        <div class="table-wrap" tabindex="0" role="region" aria-label="Blank ionizing bar retrofit handover record">
+        <div class="table-wrap handover-record" tabindex="0" role="region" aria-label="Blank ionizing bar retrofit handover record">
           <table>
             <thead><tr><th scope="col">Project information</th><th scope="col">Record or document reference</th></tr></thead>
             <tbody>{handoverFields.map(field => <tr><th scope="row">{field}</th><td>______</td></tr>)}</tbody>
@@ -278,6 +278,8 @@ const reviewRows = [
     .send-cta, .send-alt { display: inline-block; font-weight: 700; margin-right: 22px; }
     @media (max-width: 767px) {
       .post-body { padding-left: 16px; padding-right: 16px; }
+      .post-body table:not(:has(tr > :nth-child(3))) tbody th { width: var(--label-width, 37%); }
+      .post-body .handover-record { --label-width: 52%; }
     }
   </style>
 </Layout>
