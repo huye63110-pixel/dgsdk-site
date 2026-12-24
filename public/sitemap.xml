@@ -38,7 +38,7 @@
   <!-- ===== BLOG (EN) ===== -->
   <url>
     <loc>https://www.dg-sdk.com/blog/triboelectric-series-plastic-film</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/comparing-ionizer-datasheets</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -360,7 +360,7 @@
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/ionizing-bar-retrofit-planning</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/film-cleanliness-before-lamination</loc>
