@@ -298,17 +298,20 @@ const faqItems = [
 
   <section class="faq-tail">
     <div class="container">
-      <h2>What to send for an application review</h2>
-      <p>A photo of the defect and a sketch of the material path help identify where to test. Include these details with your enquiry.</p>
+      <h2 id="application-review">What to send for an application review</h2>
+      <p>Start with the material and the defect. If you have a photo or a sketch of the material path, send it to the email address on the contact page.</p>
       <ul class="send-list">
-        <li>The material, its thickness, and a physical sample if a cleaning machine is involved</li>
-        <li>Working width, and whether length is fixed or continuous</li>
-        <li>Line speed</li>
-        <li>Measured surface voltage, or the defect you are seeing</li>
-        <li>Available mounting space, and the conveyor height to match</li>
-        <li>Required PLC, alarm, or machine-control signals</li>
+        <li>Material, thickness and working width</li>
+        <li>Line speed for a continuous web or cycle time for individual sheets and parts</li>
+        <li>Where the defect first appears and any surface voltage readings</li>
+        <li>Mounting space and conveyor height</li>
+        <li>Required alarms, PLC signals or other machine controls</li>
+        <li>For cleaning trials, whether a sample is available</li>
       </ul>
-      <p><a class="send-cta" href="/contact?type=selection&amp;product=Production%20Line">Send your application details &rarr;</a></p>
+      <div class="review-actions">
+        <a class="send-cta" href="/contact?type=selection&amp;product=Production%20Line">Help me choose equipment <span aria-hidden="true">→</span></a>
+        <a class="send-alt" href="/contact">Request a quote <span aria-hidden="true">→</span></a>
+      </div>
 
       <h2>Static control and cleaning questions</h2>
       <div class="faq-list">
@@ -698,7 +701,10 @@ const faqItems = [
     .faq-tail h2 { text-align: center; font-size: 1.85rem; letter-spacing: -0.015em; margin: 0 0 8px; }
     .faq-tail h2 + p { text-align: center; color: var(--ink-muted); margin: 0 auto 22px; max-width: 62ch; }
     .faq-tail .send-list { max-width: 52ch; margin: 0 auto 20px; }
-    .faq-tail p:has(.send-cta) { text-align: center; }
+    .review-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; text-align: center; }
+    @media (max-width: 520px) {
+      .review-actions a { width: 100%; }
+    }
     .faq-tail h2 ~ h2 { margin-top: 56px; }
     .faq-list { display: flex; flex-direction: column; margin-top: 18px; border-top: 1px solid var(--hairline); }
     .faq-item { padding: 16px 4px; border-bottom: 1px solid var(--hairline); }

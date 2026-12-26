@@ -44,7 +44,7 @@
 .home-v12 .hero-value-card p {font-size:13px;line-height:1.45;min-height:0;}
 /* Product browse and selection actions. */
 .home-v12 .equipment-actions {display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
-.home-v12 :is(.equipment-actions a,.section-heading .text-link,.product-copy a:first-of-type,#company .company-link,#services .refined-services-contact a,#contact button[type=submit]) {
+.home-v12 :is(.equipment-actions a,.section-heading .text-link,.product-copy a:first-of-type,#company .company-link,#services .refined-services-contact a,#contact .contact-reference,#contact button[type=submit]) {
   display:inline-flex;align-items:center;justify-content:center;
   width:fit-content;max-width:100%;min-height:44px;color:#0e3347;
   background:#fff;border:1px solid #b6cad4;border-radius:6px;
@@ -55,7 +55,7 @@
   background:#48c5f1;border-color:#48c5f1;color:#092231!important;
 }
 .home-v12 #services .refined-services-contact a span {color:inherit;}
-.home-v12 :is(.equipment-actions a,.section-heading .text-link,.product-copy a:first-of-type,#company .company-link,#services .refined-services-contact a,#contact button[type=submit]):hover {
+.home-v12 :is(.equipment-actions a,.section-heading .text-link,.product-copy a:first-of-type,#company .company-link,#services .refined-services-contact a,#contact .contact-reference,#contact button[type=submit]):hover {
   background:#d7f3fe; border-color:#31b6df;color:#0c384c;
 }
 .home-v12 #products {padding-top:clamp(35px,4vw,60px);}
@@ -147,7 +147,7 @@
 #main .home-v12 #contact {background:#e5f3f8; padding-block:var(--space);}
 .home-v12 #contact .contact-inner {gap:6%;align-items:start;}
 .home-v12 #contact .contact-inner > div > p {font-size:16px;line-height:1.6;}
-.home-v12 #contact .contact-reference {font-size:14px;color:#006a99;text-decoration:underline;text-underline-offset:4px;}
+.home-v12 #contact .contact-reference {text-align:center;text-decoration:none;}
 .home-v12 #contact label,.home-v12 #contact #form-status {font-size:14px;}
 .home-v12 #contact :is(input,textarea) {font:inherit;font-size:16px;padding:12px;border-radius:6px;}
 @media(max-width:1060px) {

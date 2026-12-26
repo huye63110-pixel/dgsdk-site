@@ -394,20 +394,30 @@ const lineQuestions = [
 </section>
 
 
-<section class="contact-section" id="contact"><div class="container contact-inner"><div><span class="eyebrow">Let’s discuss your application</span><h2>Find the Right Starting Point<br>for Your Production Line.</h2><p>Share your material, available space and the problem you want to address.</p><a class="contact-reference" href="/contact">Contact details on our website ↗</a></div><form id="inquiry-form" action="https://formspree.io/f/mvzlpdwy" method="POST">
-        <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <input type="hidden" name="_subject" value="Homepage enquiry — dg-sdk.com" />
-        <input type="hidden" name="source" value="homepage" />
-        <div class="form-row">
-          <label>Your name<input name="name" placeholder="Full name" required /></label>
-          <label>Work email<input name="email" type="email" placeholder="you@company.com" required /></label>
-        </div>
-        <label>What would you like to solve?<textarea name="message" rows="3" placeholder="Material, width, line speed and the issue you see…" required></textarea></label>
-        <div class="form-bottom">
-          <p id="form-status" role="status" aria-live="polite"></p>
-          <button type="submit" class="button blue-button">Discuss My Application <span aria-hidden="true">↗</span></button>
-        </div>
-      </form></div></section>
+<section class="contact-section" id="contact" aria-labelledby="contact-heading">
+  <div class="container contact-inner">
+    <div>
+      <span class="eyebrow">Equipment selection</span>
+      <h2 id="contact-heading">Which equipment fits your line?</h2>
+      <p>Tell us what material you run, how fast it moves and where the problem first appears. Include the space available for mounting.</p>
+      <a class="contact-reference" href="/contact">Know the model? Request a quote <span aria-hidden="true">↗</span></a>
+    </div>
+    <form id="inquiry-form" action="https://formspree.io/f/mvzlpdwy" method="POST">
+      <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <input type="hidden" name="_subject" value="Homepage enquiry — dg-sdk.com" />
+      <input type="hidden" name="source" value="homepage" />
+      <div class="form-row">
+        <label>Your name<input name="name" placeholder="Full name" required /></label>
+        <label>Work email<input name="email" type="email" placeholder="you@company.com" required /></label>
+      </div>
+      <label>What would you like to solve?<textarea name="message" rows="3" placeholder="Material, width, line speed and the issue you see…" required></textarea></label>
+      <div class="form-bottom">
+        <p id="form-status" role="status" aria-live="polite"></p>
+        <button type="submit" class="button blue-button">Discuss My Application <span aria-hidden="true">↗</span></button>
+      </div>
+    </form>
+  </div>
+</section>
 
     <dialog id="image-dialog" aria-labelledby="image-caption">
       <button type="button" id="image-close" aria-label="Close image">×</button>
