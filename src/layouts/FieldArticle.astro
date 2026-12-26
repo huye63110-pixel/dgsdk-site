@@ -6,7 +6,8 @@ interface Props {
   seoTitle: string;
   description: string;
   breadcrumb: string;
-  lead: string;
+  lead: string | string[];
+  dateModified?: string;
 }
 
 const { seoTitle, description, breadcrumb, lead } = Astro.props;
@@ -15,6 +16,10 @@ const path = Astro.url.pathname.replace(/\/$/, '');
 const post = posts.find(item => '/blog/' + item.slug === path);
 if (!post) throw new Error('Missing blog listing for ' + path);
 const { title, image, datePublished, date, readTime, tags } = post;
+const modified = Astro.props.dateModified || datePublished;
+const modifiedLabel = new Date(modified + 'T00:00:00Z').toLocaleDateString('en-US', {
+  month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+});
 const url = base + path;
 const publisher = {
   '@type': 'Organization', name: 'Shidike', url: base,
@@ -34,7 +39,7 @@ const publisher = {
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
     image: base + image + '.jpg', author: publisher, publisher, datePublished,
-    dateModified: datePublished, mainEntityOfPage: url, inLanguage: 'en',
+    dateModified: modified, mainEntityOfPage: url, inLanguage: 'en',
   })} />
 
   <article class="post field-article">
@@ -43,9 +48,10 @@ const publisher = {
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>{breadcrumb}</div>
         <div class="post-tags">{tags.map(tag => <span class="blog-tag">{tag}</span>)}</div>
         <h1>{title}</h1>
-        <p class="post-lead">{lead}</p>
+        {(Array.isArray(lead) ? lead : [lead]).map(line => <p class="post-lead">{line}</p>)}
         <div class="post-info">
           <time datetime={datePublished}>{date}</time>
+          {modified !== datePublished && <span>Updated <time datetime={modified}>{modifiedLabel}</time></span>}
           <span>By <a href="/about" rel="author">Shidike Technical Team</a></span>
           <span>{readTime}</span>
         </div>
@@ -79,16 +85,5 @@ const publisher = {
 
   @media (max-width: 640px) {
     .field-article :global(.post-cta p:last-child a) { width: 100%; justify-content: center; }
-
-    /* Keep row and column headings with each value, even on narrow phones. */
-    .field-article :global(.post-body .table-wrap table:has(tr > :nth-child(3))) { min-width: 0; }
-    .field-article :global(.table-wrap :is(table, tbody, tr, th, td)) { display: block; width: 100%; }
-    .field-article :global(thead) {
-      position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden;
-    }
-    .field-article :global(tbody td[data-column]::before) {
-      content: attr(data-column);
-      display: block; margin-bottom: 3px; color: #065b7e; font-size: 13px; font-weight: 600;
-    }
   }
 </style>

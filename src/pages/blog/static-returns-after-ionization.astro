@@ -52,7 +52,7 @@ const logFields = [
     image: base + '/assets/img/blog/line-scenes/static-returns-after-ionization.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base + '/about' },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-10-03', dateModified: '2026-12-24', mainEntityOfPage: url
+    datePublished: '2026-10-03', dateModified: '2026-12-26', mainEntityOfPage: url
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -67,7 +67,7 @@ const logFields = [
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Film Handling</span><span class="blog-tag">Troubleshooting</span></div>
         <h1>{title}</h1>
         <p class="post-lead">When one lane of a slitter rewinder sticks and the adjacent lane winds normally, trace the two paths from their last shared roller. Film can pick up static charge at an additional idler after it leaves the ionizing bar. Compare the lanes immediately before and after that contact.</p>
-        <div class="post-info"><span>October 3, 2026</span><span>Updated <time datetime="2026-12-24">December 24, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>8 min read</span></div>
+        <div class="post-info"><span>October 3, 2026</span><span>Updated <time datetime="2026-12-26">December 26, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>8 min read</span></div>
       </div>
     </header>
 
@@ -99,9 +99,19 @@ const logFields = [
         <h3>Did the fault follow a change in the slit pattern?</h3>
         <p>A change in web widths can put lane 4 where lane 3 ran yesterday. Measure both paths from the same fixed edge. When you slit and rewind at high speeds, check where each strip ran during the fault. If both touched the same guide, start there.</p>
         <p>When comparing slitter rewinder machines, mark the last contact on each drawing. On a <a href="https://parkinsontechnologies.com/products/dusenbery/core-cutters/center-surface-slitter-rewinder" target="_blank" rel="noopener noreferrer">center-surface winder</a>, note whether the roll touches the surface drum or runs with a gap. If the jobs use different slitting methods, record that change too. A raised cut edge and a charged strip can both catch during unwinding.</p>
-        <h3>Does the tension reading describe that strip?</h3>
-        <p>Compare the two lanes at similar rewind diameters. If the tension control system shows one reading for the whole shaft, log it once for that shaft. The display cannot tell you how much tension each strip carries.</p>
-        <p>Mark the lane and roll diameter when the film first sticks. If the meter readings agree but only one strip wrinkles, check the tension in that lane. Look at tracking and the roller cover before changing the bar setting.</p>
+        <h3>Would the same setting work for paper, film or foil?</h3>
+        <p>Use a separate log for each material. The face that carries charge can change with the construction of the web.</p>
+        <ul>
+          <li><strong>Paper.</strong> Compare loose fibers along the fresh cut with the center of the strip.</li>
+          <li><strong>Film.</strong> Mark which face lifts from the last idler. Check that face on both lanes.</li>
+          <li><strong>Laminated foil.</strong> Is the probe facing bare metal or a plastic layer? The plastic can hold charge even when the metal has a path to ground.</li>
+        </ul>
+        <p>Does the defect follow the cut edge while the field readings stay the same? Check <a href="/guides/what-is-web-cleaning#cut-position">where the dust first appears</a> before moving the bar.</p>
+        <h3>Does the web tension reading describe one strip or the whole shaft?</h3>
+        <p>Compare the two lanes at similar rewind diameters. If the display gives one value for the whole shaft, record it once in the <a href="#observation-log">test log</a>. Write the shaft ID in the tension scope column. Leave individual lane readings marked “not measured” unless the machine measures them separately.</p>
+        <p>Suppose two strips carry a total of 40 N of tension. Each could carry 20 N. One could also carry 15 N and the other 25 N. You cannot tell which split applies from the total.</p>
+        <p>A thicker strip builds a larger roll over the same length of film. With <a href="https://parkinsontechnologies.com/blog/differential-vs-locked-core-rewinding" target="_blank" rel="noopener noreferrer">differential winding</a>, two rolls can turn at different speeds on the same shaft. Note the winding method and both roll diameters when the film first sticks.</p>
+        <p>If the field readings agree but only one strip wrinkles, check web tension in that lane. Look at tracking and the roller cover before changing the bar setting.</p>
         <p><a href="https://www.simco-ion.com/applications/web-handling-converting">Simco-Ion’s web handling examples</a> show how a pinning bar uses charge to hold the film in place. Check for pinning on your line. An ionizing bar there could undo it.</p>
       </section>
 
@@ -127,9 +137,9 @@ const logFields = [
           <table>
             <thead><tr><th scope="col">Point</th><th scope="col">Where to look</th><th scope="col">What to check</th></tr></thead>
             <tbody>
-              <tr><th scope="row">A: after the bar</th><td>Between the bar and the next roller.</td><td>Do the two lanes already give different readings?</td></tr>
-              <tr><th scope="row">B: after separation</th><td>Just after the strip leaves the extra idler.</td><td>Does the reading change at the same point on repeated runs?</td></tr>
-              <tr><th scope="row">C: before rewind</th><td>At the last approved position before rewind.</td><td>Does the reading change when the sticking starts?</td></tr>
+              <tr><th scope="row">A: after the bar</th><td data-column="Where to look">Between the bar and the next roller.</td><td data-column="What to check">Do the two lanes already give different readings?</td></tr>
+              <tr><th scope="row">B: after separation</th><td data-column="Where to look">Just after the strip leaves the extra idler.</td><td data-column="What to check">Does the reading change at the same point on repeated runs?</td></tr>
+              <tr><th scope="row">C: before rewind</th><td data-column="Where to look">At the last approved position before rewind.</td><td data-column="What to check">Does the reading change when the sticking starts?</td></tr>
             </tbody>
           </table>
         </div>
@@ -154,10 +164,10 @@ const logFields = [
           <table>
             <thead><tr><th scope="col">Observed pattern</th><th scope="col">Useful next check</th><th scope="col">Avoid this conclusion</th></tr></thead>
             <tbody>
-              <tr><th scope="row">A already misses its criterion</th><td>Check the meter setup, bar condition and settings at A.</td><td>The next roller explains the entire problem.</td></tr>
-              <tr><th scope="row">A passes but B repeatedly exceeds its limit</th><td>Trace what the film touches between A and B. Keep the meter gap and backing comparable.</td><td>One pair of readings proves the roller caused new charge.</td></tr>
-              <tr><th scope="row">The problem starts between B and C</th><td>Mark each contact after B. Recheck where the film first sticks.</td><td>An earlier passing point represents the whole remaining line.</td></tr>
-              <tr><th scope="row">The symptom persists despite acceptable readings</th><td>Count sticking events and look for a mechanical cause or a surface deposit.</td><td>The meter alone explains why the film sticks.</td></tr>
+              <tr><th scope="row">A already misses its criterion</th><td data-column="Useful next check">Check the meter setup, bar condition and settings at A.</td><td data-column="Avoid this conclusion">The next roller explains the entire problem.</td></tr>
+              <tr><th scope="row">A passes but B repeatedly exceeds its limit</th><td data-column="Useful next check">Trace what the film touches between A and B. Keep the meter gap and backing comparable.</td><td data-column="Avoid this conclusion">One pair of readings proves the roller caused new charge.</td></tr>
+              <tr><th scope="row">The problem starts between B and C</th><td data-column="Useful next check">Mark each contact after B. Recheck where the film first sticks.</td><td data-column="Avoid this conclusion">An earlier passing point represents the whole remaining line.</td></tr>
+              <tr><th scope="row">The symptom persists despite acceptable readings</th><td data-column="Useful next check">Count sticking events and look for a mechanical cause or a surface deposit.</td><td data-column="Avoid this conclusion">The meter alone explains why the film sticks.</td></tr>
             </tbody>
           </table>
         </div>
@@ -190,7 +200,7 @@ const logFields = [
         <div class="table-wrap" tabindex="0" role="region" aria-label="Blank recurring static observation log">
           <table>
             <thead><tr><th scope="col">Record</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead>
-            <tbody>{logFields.map(field => <tr><th scope="row">{field}</th><td>______</td><td>______</td><td>______</td></tr>)}</tbody>
+            <tbody>{logFields.map(field => <tr><th scope="row">{field}</th><td data-column="A">______</td><td data-column="B">______</td><td data-column="C">______</td></tr>)}</tbody>
           </table>
         </div>
         <p>For the next shift, state where the strip stuck, what might explain it and which check to repeat. Include the lane ID and the roll diameter at the first fault.</p>
@@ -274,6 +284,10 @@ const logFields = [
     }
     .post-cta h2 { margin-top: 0; font-size: 1.25rem; }
     .send-cta, .send-alt { display: inline-block; font-weight: 700; margin-right: 22px; }
+    @media (max-width: 640px) {
+      #observation-log .table-wrap tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      #observation-log .table-wrap tbody th { grid-column: 1 / -1; }
+    }
     @media (max-width: 767px) {
       .post-body { padding-left: 16px; padding-right: 16px; }
     }

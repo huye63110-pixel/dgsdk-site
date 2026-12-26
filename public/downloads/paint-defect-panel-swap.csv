@@ -1,0 +1,9 @@
+Pair,Panel ID,Guide condition,Booth side,Inspection zone,Run ID,Date,Substrate lot,Coating batch,Prep and spray setup reference,Inspection area (cm2),Lighting and magnification,Fish eyes while wet,Fish eyes after cure,Raised specks after cure,Pinholes after cure,Wet photo ID,Cured photo ID,Observed pattern,Next check
+1,A1,As used,Left,Guide edge,,,,,,,,,,,,,,,
+1,A1,As used,Left,Center,,,,,,,,,,,,,,,
+1,B1,Cleaned,Right,Guide edge,,,,,,,,,,,,,,,
+1,B1,Cleaned,Right,Center,,,,,,,,,,,,,,,
+2,A2,As used,Right,Guide edge,,,,,,,,,,,,,,,
+2,A2,As used,Right,Center,,,,,,,,,,,,,,,
+2,B2,Cleaned,Left,Guide edge,,,,,,,,,,,,,,,
+2,B2,Cleaned,Left,Center,,,,,,,,,,,,,,,

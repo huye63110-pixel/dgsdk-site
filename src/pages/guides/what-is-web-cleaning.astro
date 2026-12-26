@@ -3,11 +3,11 @@ import Layout from '../../layouts/Layout.astro';
 import GuideCredit from '../../components/GuideCredit.astro';
 import WebCleaningCheck from '../../components/WebCleaningCheck.astro';
 
-const title = 'Web Cleaning System Guide for Film and Paper | Shidike';
-const headline = 'How to Choose a Web Cleaning System for Film and Paper';
-const description = 'Choose a web cleaning system for film, foil or paper. Compare contact and non-contact methods and use the trial sheet to check particle removal and marks.';
+const title = 'Web Cleaning Systems for Film & Corrugated Board | Shidike';
+const headline = 'Choosing a Web Cleaning System for Film, Paper or Corrugated Cardboard';
+const description = 'Compare web cleaning methods for film, foil and paper. On a corrugated line, check where fibers appear before choosing a web or sheet cleaner.';
 const canonical = 'https://www.dg-sdk.com/guides/what-is-web-cleaning';
-const updated = '2026-12-23';
+const updated = '2026-12-26';
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -44,6 +44,7 @@ const structuredData = {
       <nav class="guide-jumps" aria-label="Web cleaning guide sections">
         <a href="#methods">Compare web cleaners</a>
         <a href="#cut-position">Place the cleaner</a>
+        <a href="#corrugated">Corrugated board</a>
         <a href="#integration">Trace dust on the line</a>
         <a href="#validation">Get the trial sheet</a>
       </nav>
@@ -93,6 +94,15 @@ const structuredData = {
       <h3>What changes between a paper and a film trial?</h3>
       <p>For smooth film or foil with light, loose dust, try a roller on an approved face. Inspect for marks and coating transfer. If thin film follows the roller, check <a href="/blog/cleaning-roller-adhesive-roll-particle-transfer#tack-and-contamination">tack, film release and static pickup</a> in separate tests.</p>
       <p>Paper that sheds fibers can load a collection roll quickly. Record how much web passes between roll changes and compare that interval with your planned stops. If the roll loads too quickly, test extraction for the bulk debris before deciding whether a finishing roller adds value.</p>
+      <h3 id="corrugated">Industrial web cleaning for corrugated cardboard</h3>
+      <p>Where do the loose fibers first appear? A liner unwinds as a continuous paper web. The corrugator bonds liners to fluted paper, trims and slits the board, then cuts it into sheets. The <a href="https://www.fefco.org/technical-information/production-process/more-about-production-process">FEFCO production guide</a> shows how the material changes at each station.</p>
+      <ul>
+        <li><strong>On the incoming liner.</strong> Compare the same print face before and after unwinding. If it already carries loose fibers, test web cleaning at a supported span before the next operation.</li>
+        <li><strong>Along a freshly cut edge.</strong> Compare the edge with the middle of the board on either side of the cutter. If fibers first appear there, review trim extraction and the cut itself. An upstream cleaner cannot collect dust created later.</li>
+        <li><strong>On sheets at the printer.</strong> Check the stack, feeder and leading edge. Ask for a sheet trial with the actual flute, board thickness and warp. Check print quality, feeding and any change in thickness as well as the dust count.</li>
+      </ul>
+      <p>A result on a smooth paper web cannot establish that a roller is suitable for finished corrugated board. Confirm clearance and the permitted contact pressure with the board and equipment suppliers before a trial.</p>
+
       <h3>Web tension matters even with non-contact cleaning</h3>
       <p>Head clearance must remain controlled while the material moves. Record the operating tension, unsupported spans, support rollers, and proposed web path when requesting a recommendation. Verify stable transport and clearance at the intended line speed during the cleaning trial.</p>
 
@@ -179,6 +189,7 @@ const structuredData = {
 </Layout>
 
 <style>
+  .category-info-block [id] { scroll-margin-top: 120px; }
   .guide-jumps { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 28px; }
   .category-info-block nav.guide-jumps a {
     display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -190,5 +201,6 @@ const structuredData = {
   @media (max-width: 600px) {
     .guide-jumps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .category-info-block nav.guide-jumps a { padding: 9px; }
+    .guide-jumps a:last-child { grid-column: 1 / -1; }
   }
 </style>

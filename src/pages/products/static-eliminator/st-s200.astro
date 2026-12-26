@@ -84,7 +84,9 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
         <p class="pd-lede">A corona discharge at the tungsten-alloy tips produces positive and negative ions. An axial fan carries the ions toward the workpiece. The rated emitter voltage is ±5,000 V.</p>
         <p>The 128 × 53.5 × 180 mm unit weighs 400 g. Allow room for the stainless steel U-bracket and both plastic thumb screws. The housing is flame-retardant plastic.</p>
         <p>The discharge structure is a decoupled barrel type, so there is no direct electrical contact at the emitter. Fan speed is adjustable across three settings, which is the practical control you have over the trade between decay time, airflow and noise.</p>
-        <p>The ST-S200 lists a coverage area of 450 × 450 mm. Its ≤1.5 s decay rating applies at one point, 150 mm in front of the outlet. The area figure gives no test distance or time limit. If static electricity causes a missed pick in one corner, measure there as well as at the center. Keep the tray and enclosure in their working positions.</p>
+        <h3 id="decay-check">Can the static blower meet a one-second pickup window?</h3>
+        <p>The ST-S200 lists a coverage area of 450 × 450 mm. Its decay rating of ≤1.5 s applies at one point, 150 mm in front of the outlet. That rating alone cannot confirm a one-second requirement at the back of a loaded tray.</p>
+        <p>For example, if a cover opens at 0.4 s and the gripper arrives at 1.4 s, the exposed face has at most one second in the airflow. At the intended fan speed, compare <a href="/guides/what-is-an-ionizing-air-blower#readings">positive and negative decay times and ion balance</a> at the center and the recessed position. Use the same test endpoints. Then verify the part itself before pickup.</p>
         <ul class="feature-list">
           <li>Compact body, straightforward to mount — including inside equipment where a bench unit will not fit</li>
           <li>Low power draw: 12 W fan plus 5 W ion generator</li>
@@ -141,7 +143,7 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
 
       <section class="detail-block pd-section">
         <h2>Where It Goes</h2>
-        <p class="pd-lede">The ST-S200 neutralizes an area rather than a line, sized for one operator position or the inside of a machine.</p>
+        <p class="pd-lede">The ST-S200 is an anti-static blower sized for one operator position or the inside of a machine.</p>
         <div class="scenario-list">
           <div class="scenario-item">
             <h3>One operator position</h3>
