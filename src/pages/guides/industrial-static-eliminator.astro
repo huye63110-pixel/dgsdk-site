@@ -20,7 +20,7 @@ const faqs = [
     answer: 'Follow the maintenance instructions for the model. Record emitter condition, offset voltage and decay time at each inspection. If results drift as deposits build up, review the service interval and repeat the same measurements after maintenance.'
   }
 ];
-const updated = '2026-12-24';
+const updated = '2026-12-26';
 ---
 
 <Layout title={`${headline} | Shidike`} description={description} image={image}>
@@ -90,7 +90,7 @@ const updated = '2026-12-24';
       <p>
         <strong>An insulating surface stays charged.</strong> A continuous web of polymer film can stay
         charged as it passes over a grounded roller. Check the exposed face just after separation and again where the next
-        operation takes place. If you need to neutralize static before the next roller, check how long
+        operation takes place. To neutralize charges before the next roller, check how long
         the exposed face stays in reach of the ionizer at production speed.
       </p>
       <p>
@@ -249,6 +249,19 @@ const updated = '2026-12-24';
         cleaning and again at lamination. If particles return only between those points, inspect
         the intervening rollers and air exposure. A lower field reading alone cannot confirm
         that the surface meets its cleanliness requirement.
+      </p>
+
+      <h3 id="service-comparison">How will you track performance over the long term?</h3>
+      <p>
+        Mark the center and both edges of the working width on the installation drawing.
+        Compare three sets of readings at those positions. Use the original clean setup,
+        the last check before service and the first check after service. Keep the plate
+        distance, orientation and airflow settings the same each time.
+      </p>
+      <p>
+        Suppose decay time returns to its original value at the center but stays high at one edge.
+        Check the bracket position and look for a new guard between the bar and that edge.
+        An average across the width can hide the one position that still misses the limit.
       </p>
 
       <h2>Frequently asked questions</h2>

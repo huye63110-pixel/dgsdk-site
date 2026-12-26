@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ArticleJumps from '../../components/ArticleJumps.astro';
+import ReleaseCountCheck from '../../components/ReleaseCountCheck.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/triboelectric-charging';
@@ -24,7 +25,7 @@ const description = 'Trace triboelectric charging from the tray to the pickup pa
     image: base + '/assets/img/guides/how-to-prevent-static.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base + '/about' },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-12-21', dateModified: '2026-12-24', mainEntityOfPage: url
+    datePublished: '2026-12-21', dateModified: '2026-12-26', mainEntityOfPage: url
   })} />
 
   <article class="post">
@@ -34,14 +35,16 @@ const description = 'Trace triboelectric charging from the tray to the pickup pa
         <div class="post-tags"><span class="blog-tag">Assembly</span><span class="blog-tag">Contact Charging</span><span class="blog-tag">Static Control</span></div>
         <h1>{title}</h1>
         <p class="post-lead">A plastic cover rises with the pickup pad after the vacuum release signal. Will an ESD ionizer help? Trace the two moments of separation first. Triboelectric charging can occur when the cover leaves its tray and again when the pickup pad releases it.</p>
-        <div class="post-info"><span>December 21, 2026</span><span>Updated <time datetime="2026-12-24">December 24, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>13 min read</span></div>
+        <div class="post-info"><span>December 21, 2026</span><span>Updated <time datetime="2026-12-26">December 26, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>13 min read</span></div>
       </div>
     </header>
     <div class="container post-col post-body">
       <ArticleJumps items={[
         { id: 'comparison', label: 'Tray or pickup pad?' },
         { id: 'transfer-log', label: 'Break down failed releases' },
+        { id: 'release-check', label: 'Check your transfer counts' },
         { id: 'failed-cycle', label: 'Read the timing trace' },
+        { id: 'release', label: 'Test the cause of sticking' },
         { id: 'control-review', label: 'Review the ESD controls' },
       ]} />
       <picture class="post-figure">
@@ -128,7 +131,8 @@ const description = 'Trace triboelectric charging from the tray to the pickup pa
         <p>If the machine always pairs one head with one pocket, report that limitation. A single pattern cannot identify the cause. Keep the two results together until the process owner can arrange a controlled comparison.</p>
         <h3>What belongs in the shift handover?</h3>
         <p>Give the next operator the tray ID, pocket, head, part lot and first failing cycle. Link one normal cycle and one failing cycle from the same run. Use the same event as time zero in both traces. The start of the return stroke is useful when the fault is a cover rising with the pad.</p>
-        <p>Check that on-time releases, delayed drops and retained covers add up to the attempted transfers. Record valid meter readings separately. If the meter captured fewer results than expected, identify any missed trigger or invalid reading before comparing the electrical data.</p>
+        <ReleaseCountCheck />
+        <p>Compare the 50 attempts above with the <a href="/guides/esd-control-products#pickup-trial">100-attempt trial in the ESD guide</a>. In the second example, 97 covers drop and the meter records 91 valid readings. Even if it missed all four late drops, at least two on-time drops also lack a reading. Check the trigger and meter records for those cycles before changing the ionizer settings.</p>
       </section>
       <section class="py-0" id="failed-cycle">
         <h2>Which signal changed first on a failed pickup?</h2>

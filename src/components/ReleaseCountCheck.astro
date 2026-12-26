@@ -1,0 +1,92 @@
+---
+import { releaseCounts, releaseExamples } from '../lib/releaseCounts.mjs';
+
+const labels = ['Attempts', 'Released on time', 'Dropped late before return', 'Retained at start of return', 'Valid downstream readings'];
+const sample = releaseCounts(releaseExamples[0]);
+---
+<div id="release-check">
+  <h3>How many dropped parts have no valid reading?</h3>
+  <p>Copy the five counts from one row of the trial sheet. Use one outcome per attempt and at most one valid reading per dropped cover. A measured zero still counts. Check retries in a separate row.</p>
+  <div class="tally">
+    <fieldset disabled>
+      <legend>Transfer counts for one run</legend>
+      {labels.map((label, i) => (
+        <label>
+          <span>{label}</span>
+          <input type="text" inputmode="numeric" autocomplete="off" pattern="[0-9]+" required
+            value={releaseExamples[0][i]} aria-describedby="release-error" />
+        </label>
+      ))}
+    </fieldset>
+    <div class="examples" hidden>
+      <button type="button">Reset to 50 attempts</button>
+      <button type="button">Try 100 attempts</button>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      <p id="release-error" hidden></p>
+      <dl>
+        <div><dt>Missed the release deadline</dt><dd data-late>{sample.missedDeadline} of {sample.attempts} attempts</dd></div>
+        <div><dt>No valid reading after release</dt><dd data-missing>{sample.unmeasuredDrops} of {sample.dropped} drops</dd></div>
+        <div><dt>Minimum on-time drops without a reading</dt><dd data-minimum>{sample.minUnmeasuredOnTime}</dd></div>
+      </dl>
+    </div>
+    <noscript><p>These are the counts for the tray example. To check your own run, subtract valid readings from total drops. Then subtract late drops from that difference, stopping at zero, to find the minimum missed on-time count.</p></noscript>
+  </div>
+</div>
+
+<script>
+  import { releaseCounts, releaseExamples } from '../lib/releaseCounts.mjs';
+
+  const panel = document.getElementById('release-check');
+  if (panel) {
+    const inputs = Array.from(panel.querySelectorAll('input'));
+    const error = panel.querySelector<HTMLElement>('#release-error')!;
+    const results = panel.querySelector('dl')!;
+    const update = () => {
+      const counts = releaseCounts(inputs.map(input => input.value.trim()));
+      inputs.forEach((input, i) => input.setAttribute('aria-invalid', String(counts.invalid?.[i] ?? false)));
+      results.hidden = Boolean(counts.error);
+      error.hidden = !counts.error;
+      error.textContent = counts.error ?? '';
+      if (counts.error) return;
+      results.querySelector('[data-late]')!.textContent =
+        `${counts.missedDeadline} of ${counts.attempts} ${counts.attempts === 1 ? 'attempt' : 'attempts'}`;
+      results.querySelector('[data-missing]')!.textContent = counts.dropped
+        ? `${counts.unmeasuredDrops} of ${counts.dropped} ${counts.dropped === 1 ? 'drop' : 'drops'}` : 'No drops';
+      results.querySelector('[data-minimum]')!.textContent = String(counts.minUnmeasuredOnTime);
+    };
+    panel.addEventListener('input', update);
+    panel.querySelectorAll('button').forEach((button, example) => {
+      button.addEventListener('click', () => {
+        inputs.forEach((input, i) => { input.value = releaseExamples[example][i]; });
+        update();
+      });
+    });
+    panel.querySelector('fieldset')!.disabled = false;
+    panel.querySelector<HTMLElement>('.examples')!.hidden = false;
+    update();
+  }
+</script>
+
+<style>
+  #release-check { scroll-margin-top: 110px; margin-block: 24px; }
+  #release-check [hidden] { display: none; }
+  .tally { background: #f2f7f9; border: 1px solid #cedee6; border-radius: 9px; padding: clamp(14px, 3vw, 24px); color: #1e3d4e; }
+  fieldset { border: 0; min-width: 0; margin: 0; padding: 0; }
+  legend { float: none; padding: 0; margin: 0 0 10px; width: 100%; font-weight: 650; font-size: 17px; line-height: 1.35; }
+  label, dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(80px, 30%); gap: 12px; align-items: center; padding: 5px 0; margin: 0; }
+  label, dt, dd { font-size: 15px; font-weight: 530; line-height: 1.4; overflow-wrap: anywhere; }
+  input { width: 100%; min-width: 0; min-height: 44px; padding: 6px 10px; text-align: right; border: 1px solid #879fab; border-radius: 5px; font-size: 16px; color: #132f40; background: white; }
+  input[aria-invalid="true"] { border-color: #9e301b; }
+  .examples { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 4px; }
+  button { background: transparent; color: #055978; border: 0; padding: 0; min-height: 44px; cursor: pointer; font-size: 15px; font-weight: 620; text-decoration: underline; text-underline-offset: 4px; }
+  :is(input,button):focus-visible { outline: 3px solid #02769e; outline-offset: 2px; }
+  dl, #release-error { border-top: 1px solid #bdd0da; padding: 12px 0 0; margin: 8px 0 0; }
+  #release-error { color: #922918; font-size: 16px; }
+  dd { margin: 0; font-weight: 680; color: #075978; text-align: right; font-variant-numeric: tabular-nums; }
+  @media (max-width: 540px) {
+    dl > div { grid-template-columns: minmax(0,1fr); gap: 2px; }
+    dd { text-align: left; font-size: 17px; }
+  }
+  @media print { .examples { display: none; } .tally { break-inside: avoid; } }
+</style>
