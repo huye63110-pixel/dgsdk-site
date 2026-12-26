@@ -64,11 +64,63 @@ import Layout from '../layouts/Layout.astro';
 // STILL MISSING, the owner does not have it: factory floor area. Not estimated.
 
 const base = 'https://www.dg-sdk.com';
+
+// Each question has one next step. Keep process diagnosis separate from model selection.
+const lineQuestions = [
+  {
+    image: 'dust-returns',
+    caption: 'Dust particles returning to a charged material surface',
+    question: 'Does Static Electricity Attract Dust After Cleaning?',
+    check: 'Charged film can attract fresh dust. If the web leaves the cleaner spotless but arrives dusty at the coater, check for new charge and particles at the next roller.',
+    href: '/guides/what-is-web-cleaning#validation',
+    action: 'Test web cleaning performance'
+  },
+  {
+    image: 'film-jam',
+    caption: 'Plastic film sticking and wrinkling around production rollers',
+    question: 'Why Does Film Stick on a Slitter Rewinder?',
+    check: 'A strip can pick up charge as it leaves a guide roller. Compare it with a strip that runs freely. If both readings stay low, check tension and alignment.',
+    href: '/blog/static-returns-after-ionization#three-point-map',
+    action: 'Check static on each strip'
+  },
+  {
+    image: 'operator-shock',
+    caption: 'Operator receiving a static discharge from plastic film',
+    question: 'Why Do Operators Get Static Shocks?',
+    check: 'If powered equipment gives a shock, stop using it and follow your electrical safety procedure. For known static, trace the last contact before the shock.',
+    href: '/guides/how-to-prevent-static#static-shock',
+    action: 'Review static shock prevention'
+  },
+  {
+    image: 'component-failure',
+    caption: 'Electronic components being assembled on a PCB production line',
+    question: 'How Can ESD Damage PCB Components?',
+    check: 'A charged component can discharge when a pin touches a tool. Check the operator and tool grounds, then check whether ionized air reaches the parts inside the tray.',
+    href: '/products/static-eliminator/ionizing-air-blowers#bench-check',
+    action: 'Check ionizer coverage'
+  },
+  {
+    image: 'stack-misregister',
+    caption: 'Charged sheets forming a misaligned stack',
+    question: 'Why Does a Printing Press Feed Two Sheets at Once?',
+    check: 'Static can pull the second sheet up with the first. Compare double feeds at two pile heights. If charge stays low, check sheet curl and feeder settings.',
+    href: '/applications#printing',
+    action: 'Check the sheet feeder'
+  },
+  {
+    image: 'surface-voltage-measurement',
+    caption: 'Surface voltage measurement on moving film',
+    question: 'How Do You Test an Ionizing Bar on Moving Film?',
+    check: 'Measure the same face before and after the bar at a fixed meter distance. Repeat at both edges at production speed. Check ion balance and decay time separately.',
+    href: '/guides/what-is-an-ionizing-bar#moving-film-check',
+    action: 'Follow the ionizing bar test'
+  }
+];
 ---
 
 <Layout
   title="Static Control Equipment & Surface Cleaning | Shidike"
-  description="Shidike makes ionizing bars, air blowers and dry cleaning machines for PCBs, sheets and film. Compare models by material and line speed."
+  description="Shidike manufactures ionizing bars, ionizing air blowers and dry surface cleaning machines for film, sheets and PCBs. Choose by material and line speed."
   image="/assets/home/st-g-infeed-v13.webp"
   canonical={base + '/'}
   legacyCss={false}
@@ -85,7 +137,7 @@ const base = 'https://www.dg-sdk.com';
     <div class="hero-copy">
       <p class="eyebrow hero-kicker">Manufactured in Dongguan, China</p>
       <h1 id="hero-title">Static Control Equipment<span class="hero-second-line"> &amp; Surface Cleaning</span></h1>
-      <p>Shidike ionizing bars and air blowers control static. Our dry cleaning machines remove loose particles from boards, sheets and film.</p>
+      <p>Shidike makes ionizing bars for moving film, air blowers for assembly benches and dry surface cleaners for webs, sheets and PCBs.</p>
       <div class="hero-actions">
         <a class="button hero-inquiry" href="#contact">Discuss Your Application <span aria-hidden="true">↗</span></a>
         <a class="button hero-catalog" href="#products">View Products <span aria-hidden="true">→</span></a>
@@ -134,46 +186,107 @@ const base = 'https://www.dg-sdk.com';
   <div class="section-heading">
     <div><span class="eyebrow">Our equipment</span><h2>Featured Products</h2></div>
     <div class="equipment-actions">
-      <a class="text-link" href="/products/static-eliminator">Explore product range <span>→</span></a>
-      <a class="hero-value-cta" href="#contact">Find your equipment <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="/products/static-eliminator">Static eliminators <span aria-hidden="true">→</span></a>
+      <a class="text-link" href="/products/cleaning-machine">Cleaning machines <span aria-hidden="true">→</span></a>
+      <a class="hero-value-cta" href="#contact">Help me choose <span aria-hidden="true">↗</span></a>
     </div>
   </div>
   <div class="product-grid">
-<article class="product-card"><a class="product-image bar-image" href="/products/static-eliminator/st-g-series"><span class="product-tag">Pulsed AC</span><img src="/assets/home/core-bars.webp" alt="ST-G intelligent ionizing bar" width="1130" height="213" loading="lazy"></a><div class="product-copy"><h3>Ionizing Bars</h3><p>ST-G pulsed AC bars with integrated high-voltage generation and a 24 V DC input.</p><a href="/products/static-eliminator/st-g-series">View Details <span>↗</span></a></div></article>
-<article class="product-card"><a class="product-image" href="/products/static-eliminator/ionizing-air-blowers"><span class="product-tag">Workstation ionization</span><img src="/assets/home/blower.webp" alt="ST-S200 desktop ionizing air blower" width="1200" height="900" loading="lazy"></a><div class="product-copy"><h3>Ionizing Air Blowers</h3><p>Local ionization for component handling and assembly.</p><a href="/products/static-eliminator/ionizing-air-blowers">View Details <span>↗</span></a></div></article>
-<article class="product-card"><a class="product-image" href="/products/cleaning-machine/contact-cleaning-machine"><span class="product-tag">Surface cleaning</span><img src="/assets/home/core-cleaning.webp" alt="Shidike contact cleaning machine" width="729" height="838" loading="lazy"></a><div class="product-copy"><h3>Cleaning Machines</h3><p>Dry-contact cleaning for film, sheets and sensitive surfaces.</p><a href="/products/cleaning-machine/contact-cleaning-machine">View Details <span>↗</span></a> <a href="/products/cleaning-machine">Browse all cleaning machines <span>↗</span></a></div></article>
+    <article class="product-card">
+      <a class="product-image bar-image" href="/products/static-eliminator/st-g-series">
+        <span class="product-tag">Pulsed AC</span>
+        <img src="/assets/home/core-bars.webp" alt="ST-G intelligent ionizing bar" width="1130" height="213" loading="lazy">
+      </a>
+      <div class="product-copy">
+        <h3>Ionizing Bars</h3>
+        <p>ST-G pulsed AC bars use a 24 V DC input and generate high voltage inside the bar.</p>
+        <a href="/products/static-eliminator/st-g-series">View ST-G ionizing bars <span aria-hidden="true">↗</span></a>
+        <a href="/products/static-eliminator#bars">Compare ionizing bar models <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="product-card">
+      <a class="product-image" href="/products/static-eliminator/ionizing-air-blowers">
+        <span class="product-tag">Workstation ionization</span>
+        <img src="/assets/home/blower.webp" alt="ST-S200 desktop ionizing air blower" width="1200" height="900" loading="lazy">
+      </a>
+      <div class="product-copy">
+        <h3>Ionizing Air Blowers</h3>
+        <p>Compare air coverage and mounting space for workbenches, trays and enclosures.</p>
+        <a href="/products/static-eliminator/ionizing-air-blowers">Compare ionizing air blowers <span aria-hidden="true">↗</span></a>
+        <a href="/guides/what-is-an-ionizing-air-blower#readings">Check coverage inside a tray <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="product-card">
+      <a class="product-image" href="/products/cleaning-machine/contact-cleaning-machine">
+        <span class="product-tag">Surface cleaning</span>
+        <img src="/assets/home/core-cleaning.webp" alt="Shidike contact cleaning machine" width="729" height="838" loading="lazy">
+      </a>
+      <div class="product-copy">
+        <h3>Cleaning Machines</h3>
+        <p>Contact web cleaners lift loose particles from moving film. Sheet cleaners support individual panels.</p>
+        <a href="/products/cleaning-machine/contact-cleaning-machine">View contact web cleaners <span aria-hidden="true">↗</span></a>
+        <a href="/products/cleaning-machine">Browse all cleaning machines <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
 </div></section>
 
-<section class="problems-section" id="problems"><div class="container section"><div class="section-heading"><div><span class="eyebrow">Start with your challenge</span><h2>Common Static Control &amp; Web Cleaning Problems</h2></div><p>Find the step where the problem starts. Choose a check you can repeat on your line.</p></div><div class="problem-grid" role="region" aria-label="Production line problems" tabindex="0"><article class="problem-card"><button type="button" data-open-image="/assets/home/dust-returns.webp" data-image-caption="Dust particles returning to a charged material surface" aria-label="Enlarge Dust Returns After Cleaning image"><img src="/assets/home/dust-returns.webp" alt="Dust particles returning to a charged material surface" loading="lazy"></button><div><h3>Why Does Dust Return After Film Cleaning?</h3><p>Inspect the film at the cleaner exit and again at the next roller. New dust between those points can mean fresh charge or a dirty guide.</p><a href="/guides/what-is-web-cleaning">Web Cleaning &amp; Dust Removal <span aria-hidden="true">→</span></a></div></article><article class="problem-card"><button type="button" data-open-image="/assets/home/film-jam.webp" data-image-caption="Plastic film sticking and wrinkling around production rollers" aria-label="Enlarge Film Sticks or Misfeeds image"><img src="/assets/home/film-jam.webp" alt="Plastic film sticking and wrinkling around production rollers" loading="lazy"></button><div><h3>Can Static Make Plastic Film Stick?</h3><p>Measure the film just after it leaves the roller. If the line still jams when charge is low, check tension and alignment.</p><a href="/products/static-eliminator#bars">Anti Static Bars for Film Lines <span aria-hidden="true">→</span></a></div></article><article class="problem-card"><button type="button" data-open-image="/assets/home/operator-shock.webp" data-image-caption="Operator receiving a static discharge from plastic film" aria-label="Enlarge Operators Feel Static Shocks image"><img src="/assets/home/operator-shock.webp" alt="Operator receiving a static discharge from plastic film" loading="lazy"></button><div><h3>Why Do Operators Get Static Shocks?</h3><p>If powered equipment gives a shock, stop using it and follow your electrical safety procedure. For known static, trace the last contact before the shock.</p><a href="/guides/how-to-prevent-static#static-shock">Static Shock Prevention Guide <span aria-hidden="true">→</span></a></div></article><article class="problem-card"><button type="button" data-open-image="/assets/home/component-failure.webp" data-image-caption="Electronic components being assembled on a PCB production line" aria-label="Enlarge ESD During Assembly image"><img src="/assets/home/component-failure.webp" alt="Electronic components being assembled on a PCB production line" loading="lazy"></button><div><h3>How Can ESD Damage PCB Components?</h3><p>A chip can discharge as a pin touches a tool. Trace the path from its packaging to the pickup head. Check the operator and tool grounds.</p><a href="/products/static-eliminator/ionizing-air-blowers">ESD Ionizers &amp; Air Blowers <span aria-hidden="true">→</span></a></div></article><article class="problem-card"><button type="button" data-open-image="/assets/home/stack-misregister.webp" data-image-caption="Charged sheets forming a misaligned stack" aria-label="Enlarge Stacks Lose Alignment image"><img src="/assets/home/stack-misregister.webp" alt="Charged sheets forming a misaligned stack" loading="lazy"></button><div><h3>Can Static Disrupt Sheet Stacking?</h3><p>Check the first two sheets as they separate. Record double picks with a full stack and again when the stack is nearly empty.</p><a href="/products/static-eliminator#bars">Ionizing Bars for Sheet Handling <span aria-hidden="true">→</span></a></div></article><article class="problem-card"><button type="button" data-open-image="/assets/home/surface-voltage-measurement.webp" data-image-caption="Surface voltage meter measuring static charge on moving film" aria-label="Enlarge Uncertain Treatment Results image"><img src="/assets/home/surface-voltage-measurement.webp" alt="Surface voltage meter measuring static charge on moving film" loading="lazy"></button><div><h3>How Do You Check Static Neutralization?</h3><p>Measure the same face before and after the bar. Keep the meter gap steady. Check ion balance and decay time separately.</p><a href="/guides/what-is-an-ionizing-bar#moving-film-check">How to Test an Ionizing Bar <span aria-hidden="true">→</span></a></div></article></div><p class="problem-scroll-hint">Swipe to explore all six issues <span aria-hidden="true">→</span></p></div></section>
+<section class="problems-section" id="problems">
+  <div class="container section">
+    <div class="section-heading">
+      <div><span class="eyebrow">Start with your challenge</span><h2>Common Static Control &amp; Web Cleaning Problems</h2></div>
+      <p>Find the step where the problem starts. Choose a check you can repeat on your line.</p>
+    </div>
+    <div class="problem-grid">
+      {lineQuestions.map(({ image, caption, question, check, href, action }) => (
+        <article class="problem-card">
+          <button type="button" data-open-image={`/assets/home/${image}.webp`} data-image-caption={caption} aria-label={`Enlarge image — ${caption}`}>
+            <img src={`/assets/home/${image}.webp`} alt={caption} loading="lazy">
+          </button>
+          <div>
+            <h3>{question}</h3>
+            <p>{check}</p>
+            <a href={href}>{action} <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
 
 <section class="section container applications-section" id="applications">
-  <div class="section-heading"><div><span class="eyebrow">Equipment in context</span><h2>Applications &amp; Production Processes</h2></div><p>Start with your material and see where static control and cleaning fit.</p></div>
+  <div class="section-heading">
+    <div><span class="eyebrow">Equipment in context</span><h2>Applications &amp; Production Processes</h2></div>
+    <a class="text-link" href="/applications">All production applications <span aria-hidden="true">→</span></a>
+  </div>
   <div class="applications-row" role="region" aria-label="Production applications" tabindex="0">
     <article class="application-tile" aria-labelledby="application-tile-1">
       <button type="button" class="application-tile-image" data-open-image="/assets/home/roll-to-roll-line.webp" data-image-caption="Roll-to-roll film production" aria-label="Enlarge Roll-to-roll film production"><img src="/assets/home/roll-to-roll-line.webp" alt="Roll-to-roll film production" width="960" height="540" loading="lazy"><span>Roll-to-roll film production <b>↗</b></span></button>
       <div class="application-tile-copy">
         <div class="application-tile-heading"><span class="application-tile-index" aria-hidden="true">01</span><h3 id="application-tile-1">Film &amp; Converting</h3></div>
-        <p>Follow the film from unwind to rewind. Size the bar for the full width and check both edges at production speed.</p>
-        <p class="application-tile-process">Unwind · Infeed · Rewind</p>
-        <a class="application-tile-link" href="#contact">Discuss Your Application <span aria-hidden="true">↗</span></a>
+        <p>Film clings at rewind or picks up dust before coating. Check both edges at line speed to see where the problem starts.</p>
+        <p class="application-tile-process">Slitting · Coating · Lamination</p>
+        <a class="application-tile-link" href="/applications#film">Check film cling and dust <span aria-hidden="true">→</span></a>
       </div>
     </article>
     <article class="application-tile" aria-labelledby="application-tile-2">
       <button type="button" class="application-tile-image" data-open-image="/assets/home/smt-electronics.webp" data-image-caption="Electronics and SMT assembly workstation" aria-label="Enlarge Electronics and SMT assembly workstation"><img src="/assets/home/smt-electronics.webp" alt="Electronics and SMT assembly workstation" width="960" height="540" loading="lazy"><span>Electronics and SMT assembly workstation <b>↗</b></span></button>
       <div class="application-tile-copy">
         <div class="application-tile-heading"><span class="application-tile-index" aria-hidden="true">02</span><h3 id="application-tile-2">Electronics &amp; SMT</h3></div>
-        <p>Check grounding first. For trays and insulating parts, see whether ions can reach each pocket before pickup.</p>
-        <p class="application-tile-process">Handling · Placement · Assembly</p>
-        <a class="application-tile-link" href="#contact">Discuss Your Application <span aria-hidden="true">↗</span></a>
+        <p>Fibers on a bare board and charge on a parts tray call for different checks. Trace each one before solder paste printing or pickup.</p>
+        <p class="application-tile-process">Board loading · Printing · Placement</p>
+        <a class="application-tile-link" href="/applications#smt">Check the SMT line <span aria-hidden="true">→</span></a>
       </div>
     </article>
     <article class="application-tile" aria-labelledby="application-tile-3">
       <button type="button" class="application-tile-image" data-open-image="/assets/home/pcb-fpc-ccl.webp" data-image-caption="PCB, FPC and display cleaning applications" aria-label="Enlarge PCB, FPC and display cleaning applications"><img src="/assets/home/pcb-fpc-ccl.webp" alt="PCB, FPC and display cleaning applications" width="960" height="540" loading="lazy"><span>PCB, FPC and display cleaning applications <b>↗</b></span></button>
       <div class="application-tile-copy">
         <div class="application-tile-heading"><span class="application-tile-index" aria-hidden="true">03</span><h3 id="application-tile-3">PCB, FPC &amp; Display</h3></div>
-        <p>Test a sample of your board, flexible circuit or display panel. Inspect both faces for particles and contact marks.</p>
-        <p class="application-tile-process">Cleaning · Transfer · Charge checks</p>
-        <a class="application-tile-link" href="#contact">Discuss Your Application <span aria-hidden="true">↗</span></a>
+        <p>Check how the line supports a rigid board or flexible circuit. For optical film, inspect a cleaned sheet for roller marks.</p>
+        <p class="application-tile-process">Panel handling · Cleaning · Inspection</p>
+        <div class="panel-links">
+          <a class="application-tile-link" href="/applications#pcb">PCB &amp; FPC <span aria-hidden="true">→</span></a>
+          <a class="application-tile-link" href="/applications#optical">Optical film <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </article>
   </div>
@@ -237,7 +350,7 @@ const base = 'https://www.dg-sdk.com';
       <div class="company-introduction">
         <p class="company-eyebrow">Our company</p>
         <h2 id="company-heading">About Shidike</h2>
-        <p>Shidike designs and builds static control and surface cleaning equipment in Dongguan, China. Our team makes ionizing bars, air blowers and dry cleaning machines for production lines.</p>
+        <p>Shidike is a static control equipment manufacturer in Dongguan, China. Our team also builds dry surface cleaning machines for continuous film, cut sheets and printed circuit boards.</p>
         <p class="company-history">Our team draws on more than 20 years of experience in static control and industrial cleaning, including work at our predecessor companies.</p>
         <p>We design, assemble and test the equipment in-house. You can discuss mounting space, custom dimensions and machine controls directly with the people who build it.</p>
         <div class="company-milestones">
@@ -281,20 +394,30 @@ const base = 'https://www.dg-sdk.com';
 </section>
 
 
-<section class="contact-section" id="contact"><div class="container contact-inner"><div><span class="eyebrow">Let’s discuss your application</span><h2>Find the Right Starting Point<br>for Your Production Line.</h2><p>Share your material, available space and the problem you want to address.</p><a class="contact-reference" href="/contact">Contact details on our website ↗</a></div><form id="inquiry-form" action="https://formspree.io/f/mvzlpdwy" method="POST">
-        <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <input type="hidden" name="_subject" value="Homepage enquiry — dg-sdk.com" />
-        <input type="hidden" name="source" value="homepage" />
-        <div class="form-row">
-          <label>Your name<input name="name" placeholder="Full name" required /></label>
-          <label>Work email<input name="email" type="email" placeholder="you@company.com" required /></label>
-        </div>
-        <label>What would you like to solve?<textarea name="message" rows="3" placeholder="Material, width, line speed and the issue you see…" required></textarea></label>
-        <div class="form-bottom">
-          <p id="form-status" role="status" aria-live="polite"></p>
-          <button type="submit" class="button blue-button">Discuss My Application <span aria-hidden="true">↗</span></button>
-        </div>
-      </form></div></section>
+<section class="contact-section" id="contact" aria-labelledby="contact-heading">
+  <div class="container contact-inner">
+    <div>
+      <span class="eyebrow">Equipment selection</span>
+      <h2 id="contact-heading">Which equipment fits your line?</h2>
+      <p>Tell us what material you run, how fast it moves and where the problem first appears. Include the space available for mounting.</p>
+      <a class="contact-reference" href="/contact">Know the model? Request a quote <span aria-hidden="true">↗</span></a>
+    </div>
+    <form id="inquiry-form" action="https://formspree.io/f/mvzlpdwy" method="POST">
+      <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <input type="hidden" name="_subject" value="Homepage enquiry — dg-sdk.com" />
+      <input type="hidden" name="source" value="homepage" />
+      <div class="form-row">
+        <label>Your name<input name="name" placeholder="Full name" required /></label>
+        <label>Work email<input name="email" type="email" placeholder="you@company.com" required /></label>
+      </div>
+      <label>What would you like to solve?<textarea name="message" rows="3" placeholder="Material, width, line speed and the issue you see…" required></textarea></label>
+      <div class="form-bottom">
+        <p id="form-status" role="status" aria-live="polite"></p>
+        <button type="submit" class="button blue-button">Discuss My Application <span aria-hidden="true">↗</span></button>
+      </div>
+    </form>
+  </div>
+</section>
 
     <dialog id="image-dialog" aria-labelledby="image-caption">
       <button type="button" id="image-close" aria-label="Close image">×</button>
