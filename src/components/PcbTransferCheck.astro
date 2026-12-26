@@ -1,0 +1,84 @@
+---
+import { pcbSamples, pcbTransfer } from '../lib/pcbTransfer.mjs';
+
+const stations = ['Before cleaning', 'Cleaner exit', 'Printer infeed'];
+const spans = ['Through the cleaner', 'From exit to printer', 'From inlet to printer'];
+const sample = pcbTransfer(pcbSamples[0]);
+---
+<div id="printer-counts">
+  <h3>How much of the improvement reaches the printer?</h3>
+  <p>Follow one marked area on the same board face. Copy one column from the trial sheet, such as Zone A. Count particles in a single size range. If a station missed that area, mark it N/A on the sheet and wait for a complete run.</p>
+  <div class="comparison">
+    <fieldset disabled>
+      <legend>Particle counts for one zone</legend>
+      {stations.map((station, i) => (
+        <label>
+          <span>{station}</span>
+          <input type="text" inputmode="numeric" pattern="[0-9]+" required autocomplete="off"
+            value={pcbSamples[0][i]} aria-describedby="particle-error" />
+        </label>
+      ))}
+    </fieldset>
+    <div class="examples" hidden>
+      <button type="button">Reset sample counts</button>
+      <button type="button">Use the fiber example above</button>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      <p id="particle-error" hidden></p>
+      <dl>
+        {spans.map((span, i) => <div><dt>{span}</dt><dd>{sample.labels[i]}</dd></div>)}
+      </dl>
+    </div>
+    <noscript><p>To repeat the calculation by hand, subtract the earlier count from the later one for each pair of stations. A negative result means fewer particles.</p></noscript>
+  </div>
+</div>
+
+<script>
+  import { pcbSamples, pcbTransfer } from '../lib/pcbTransfer.mjs';
+
+  const panel = document.getElementById('printer-counts');
+  if (panel) {
+    const inputs = Array.from(panel.querySelectorAll('input'));
+    const error = panel.querySelector<HTMLElement>('#particle-error')!;
+    const results = panel.querySelector('dl')!;
+    const update = () => {
+      const counts = pcbTransfer(inputs.map(input => input.value.trim()));
+      inputs.forEach((input, i) => input.setAttribute('aria-invalid', String(counts.invalid?.[i] ?? false)));
+      results.hidden = Boolean(counts.error);
+      error.hidden = !counts.error;
+      error.textContent = counts.error ?? '';
+      results.querySelectorAll('dd').forEach((el, i) => { el.textContent = counts.labels?.[i] ?? ''; });
+    };
+    panel.addEventListener('input', update);
+    panel.querySelectorAll('button').forEach((button, sample) => {
+      button.addEventListener('click', () => {
+        inputs.forEach((input, i) => { input.value = pcbSamples[sample][i]; });
+        update();
+      });
+    });
+    panel.querySelector('fieldset')!.disabled = false;
+    panel.querySelector<HTMLElement>('.examples')!.hidden = false;
+    update();
+  }
+</script>
+
+<style>
+  #printer-counts { margin-block: 24px; scroll-margin-top: 110px; }
+  #printer-counts [hidden] { display: none; }
+  .comparison { color: #1e3d4e; background: #f2f7f9; border: 1px solid #cedee6; border-radius: 9px; padding: clamp(14px, 3vw, 24px); }
+  fieldset { border: 0; min-width: 0; padding: 0; margin: 0; }
+  legend { float: none; width: 100%; margin: 0 0 10px; padding: 0; font-weight: 650; font-size: 17px; line-height: 1.35; }
+  label, dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(84px, 32%); gap: 12px; align-items: center; padding: 5px 0; margin: 0; }
+  label, dt, dd { font-size: 15px; line-height: 1.4; font-weight: 530; overflow-wrap: anywhere; }
+  input { width: 100%; min-width: 0; min-height: 44px; padding: 6px 10px; text-align: right; border: 1px solid #879fab; border-radius: 5px; font-size: 16px; color: #132f40; background: white; }
+  input[aria-invalid="true"] { border-color: #9e301b; }
+  .examples { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 4px; }
+  button { background: transparent; border: 0; color: #055978; padding: 0; min-height: 44px; cursor: pointer; font-size: 15px; font-weight: 620; text-decoration: underline; text-underline-offset: 4px; }
+  :is(input, button):focus-visible { outline: 3px solid #02769e; outline-offset: 2px; }
+  dl, #particle-error { border-top: 1px solid #bdd0da; padding: 12px 0 0; margin: 8px 0 0; }
+  #particle-error { color: #922918; font-size: 16px; }
+  dd { margin: 0; text-align: right; font-weight: 680; color: #075978; font-variant-numeric: tabular-nums; }
+  dl div:last-child { border-top: 1px solid #cedee6; margin-top: 6px; padding-top: 12px; }
+  dl div:last-child dt { font-weight: 700; }
+  @media print { .examples { display: none; } .comparison { break-inside: avoid; } }
+</style>

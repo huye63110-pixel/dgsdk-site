@@ -485,7 +485,10 @@
   <url>
     <loc>https://www.dg-sdk.com/blog/dry-pcb-cleaning-vs-flux-removal</loc>
     <image:image>
-      <image:loc>https://www.dg-sdk.com/assets/img/cleaning-machine/smt-cleaner.webp</image:loc>
+      <image:loc>https://www.dg-sdk.com/assets/img/cleaning-machine/smt-cleaner.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/line-scenes/particle-contamination-inspections-identity-source.jpg</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/blog/cleaning-refresh/board-track.svg</image:loc>

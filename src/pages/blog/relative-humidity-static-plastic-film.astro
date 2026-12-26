@@ -6,7 +6,7 @@ const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/relative-humidity-static-plastic-film';
 const title = 'Humidity and Static Charge on Plastic Film at Unwind';
 const seoTitle = 'Humidity and Static Charge on Plastic Film at Unwind';
-const description = 'Read relative humidity with air temperature when investigating static on plastic film. Separate ambient observations, equipment limits and process acceptance.';
+const description = 'Film still clings at 50% RH? Compare humidity and static charge at film separation. Use a two-shift log to check roll size, sensor position and feed stops.';
 const faqItems = [
   {
     q: 'How can I check static protection in low humidity?',
@@ -18,11 +18,11 @@ const faqItems = [
   },
   {
     q: 'Does higher humidity prove static control is adequate?',
-    a: 'No. Compare the electrical readings and production outcomes with the requirements for your process.'
+    a: 'No. Check the field on the film and count the stops. Compare both with the limits for your job.'
   },
   {
     q: 'Is an ionizer humidity range a process target?',
-    a: 'No. Separate equipment operating conditions, test conditions and the requirements used to accept your film process.'
+    a: 'No. That range applies to the device. Set the film trial limits with the line owner.'
   }
 ];
 ---
@@ -56,7 +56,7 @@ const faqItems = [
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Humidity and Static on Film</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Film Processing</span><span class="blog-tag">Environmental Context</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">At the unwind, film clings to the next layer during the night shift. The room display still reads 50% relative humidity (RH). Before changing the setpoint, compare humidity and static electricity at the point where the film separates. Record the local temperature as well as the reading on the wall.</p>
+        <p class="post-lead">Higher humidity helps some films lose charge. The next wrap can still stick at 50% relative humidity (RH). Check humidity and static electricity where the layers separate. Compare the same film at the same speed and roll diameter before changing the room setting.</p>
         <div class="post-info"><span>October 18, 2026</span><span>Updated <time datetime="2026-12-26">December 26, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>11 min read</span></div>
       </div>
     </header>
@@ -66,11 +66,15 @@ const faqItems = [
         { id: 'research-context', label: 'Position the RH sensor' },
         { id: 'paired-records', label: 'Compare two shifts' },
         { id: 'matched-lengths', label: 'Check the effect of roll size' },
+        { id: 'unwind-comparison', label: 'Trace a mid-roll change' },
         { id: 'field-signs', label: 'Read opposite charge signs' },
+        { id: 'humidity-control-guidance', label: 'Check a 50% RH reading' },
       ]} />
       <section id="rh-temperature">
         <h2>How does humidity affect static electricity on plastic film?</h2>
-        <p>As two layers separate, one surface can gain electrons while the other loses them. Negative and positive charges can remain on the opposing faces. Record the face you measured and keep the sign of the reading. On some surfaces, moisture helps charge leak away. How much depends on the material.</p>
+        <p>When two layers peel apart, opposite electrical charges can remain on the film and the liner. Moisture helps charge leak away on some surfaces. How much it helps depends on the material and its coating. Keep the sign of the meter reading and note which face you measured.</p>
+        <p>Suppose the liner turns back toward the film as the roll shrinks. The meter can now see both faces. Their fields can partly cancel, lowering the reading even if humidity stays the same.</p>
+        <p>Compare photos of both paths at the probe. Repeat the check at the same roll diameter and liner angle.</p>
         <p>In a <a href="https://ieeexplore.ieee.org/document/9677354/" target="_blank" rel="noopener noreferrer">study of polymer plates rubbed against aluminum</a>, researchers compared 20%, 40% and 80% RH at 25 °C. PVC held less charge at high humidity. Polypropylene retained charge more readily across those conditions. Test the release coating on your own web.</p>
         <p><a href="https://forecast.weather.gov/glossary.php?word=HUMIDITY" target="_blank" rel="noopener noreferrer">NOAA's National Weather Service</a> explains how relative humidity depends on water vapor and air temperature. Warmer air can show a lower RH even when its water vapor content has barely changed. Record RH and air temperature together, with the time and sensor position.</p>
         <p>A useful first check is to compare local and room sensors at the same time. <a href="https://www.keyence.com/products/static/resources/static-control-resources/how-humidity-affects-static-electricity-and-what-you-can-do-about-it.jsp" target="_blank" rel="noopener noreferrer">KEYENCE’s humidity guide</a> discusses local drying near heated machinery. Pair the local reading with the film face, roll ID, speed and static reading after unwind. See <a href="/blog/why-is-static-electricity-worse-in-the-winter#warming">how winter air at 80% RH can drop to about 30% RH indoors</a>.</p>
@@ -85,13 +89,14 @@ const faqItems = [
         <p>Mark a fixed point near the exposed span. Keep the sensor out of a direct air jet unless you are testing that jet. Mark each sensor position on a photo of the line. A reading from the far wall can remain useful as a room reference.</p>
         <h3>Do both sensors agree in the same air?</h3>
         <p>In industrial settings, the wall display and the portable sensor often have different response times. When the site procedure permits, compare the two in the same air before interpreting a difference across the room. Allow each instrument to stabilize according to its instructions.</p>
-        <p>Suppose the portable unit reads 46% RH beside a wall sensor showing 50%. At the unwind it reads 44% while the wall display stays at 50%. The portable unit registered a change of two percentage points between positions. The six-point difference between the displays includes a discrepancy you already observed side by side. Check calibration and repeat the comparison.</p>
+        <p>Suppose the portable sensor reads 46% RH next to a wall display showing 50%. At the unwind it reads 44%. The wall display still shows 50%.</p>
+        <p>The portable sensor registered a drop of two percentage points. Four of the six points between the displays were already there when the sensors sat side by side. Check calibration and repeat the comparison.</p>
         <h3>Check the units on a published humidity curve</h3>
         <p><a href="https://arxiv.org/pdf/2206.04345" target="_blank" rel="noopener noreferrer">Xu and Grosshans' 2022 author manuscript</a> describes PMMA particles moving through a duct. Their charge-to-mass ratio rose and then fell as <strong>absolute humidity</strong> increased. The curve cannot predict a moving film’s response to relative humidity.</p>
       </section>
 
       <section id="paired-records">
-        <h2>Matching RH does not make two observations equivalent</h2>
+        <h2>How to compare static electricity and humidity across shifts</h2>
         <picture class="post-figure">
           <source media="(max-width: 600px)" srcset="/assets/img/blog/humidity-static-context-v1-mobile.webp" type="image/webp" width="800" height="1400" />
           <source media="(max-width: 600px)" srcset="/assets/img/blog/humidity-static-context-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
@@ -100,38 +105,39 @@ const faqItems = [
         </picture>
         <p><em>Pair the air readings with the roll and the instrument setup before comparing two shifts.</em></p>
         <p><a class="process-download" href="/assets/img/blog/static-refresh/film-humidity-log.csv" download><strong>Download the two-shift comparison sheet (CSV)</strong></a></p>
-        <p>Enter the machine and room observations in the same row. To compare unequal production runs, divide the number of feed interruptions by the inspected length in metres, then multiply by 1,000.</p>
+        <p>Enter the machine and room readings in the same row. When the two shifts run different lengths, compare their stop rates.</p>
+        <p><strong>Stops per 1,000 m = feed interruptions × 1,000 ÷ meters inspected.</strong></p>
         <p>Suppose the day shift records four interruptions over 4,000 m. The night shift records three over 1,500 m. The night shift had fewer stops, but its rate was <strong>two interruptions per 1,000 m</strong>, twice the daytime rate. Compare more runs before attributing the difference to humidity.</p>
         <p>Before comparing shift logs, look for these three common differences.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Illustrative comparisons of humidity, material context and electrical observations">
           <table>
             <thead><tr><th scope="col">Illustrative record pair</th><th scope="col">What it establishes</th><th scope="col">What it does not establish</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Same RH at different air temperatures.</th><td>Only the RH percentages match.</td><td>Equal atmospheric moisture or a common electrical state.</td></tr>
-              <tr><th scope="row">Same RH and temperature with different film faces or stages of contact.</th><td>The recorded air conditions match. The contact conditions differ.</td><td>That humidity caused an observed difference.</td></tr>
-              <tr><th scope="row">Same RH and temperature with different meter modes or geometry.</th><td>The electrical records were taken with different setups.</td><td>A like-for-like comparison of the electrical results.</td></tr>
+              <tr><th scope="row">Same RH at different air temperatures.</th><td data-column="What it establishes">Only the RH percentages match.</td><td data-column="What it does not establish">Equal atmospheric moisture or a common electrical state.</td></tr>
+              <tr><th scope="row">Same RH and temperature with different film faces or stages of contact.</th><td data-column="What it establishes">The recorded air conditions match. The contact conditions differ.</td><td data-column="What it does not establish">That humidity caused an observed difference.</td></tr>
+              <tr><th scope="row">Same RH and temperature with different meter modes or geometry.</th><td data-column="What it establishes">The electrical records were taken with different setups.</td><td data-column="What it does not establish">A like-for-like comparison of the electrical results.</td></tr>
             </tbody>
           </table>
         </div>
         <p><strong>If cling follows one roll,</strong> compare the exposed surface, liner and roll history with an accepted lot. If it follows one machine across several rolls, check its release point, local airflow and web path.</p>
-        <p><strong>If cling follows local drying,</strong> compare matched runs at the same speed, roll diameter and material grade. Record the number of feed interruptions per equal length of film. A change in humidity is worth pursuing when it improves the production result within the approved process window.</p>
+        <p><strong>If cling follows local drying,</strong> compare matched runs at the same speed, roll diameter and material grade. Record the number of feed interruptions per equal length of film. Did the change cut the stop rate while the line stayed within its approved limits?</p>
       </section>
 
       <section id="matched-lengths">
         <h2>Can a drier shift have more stops even when the film behaves the same?</h2>
-        <p>Yes. One shift may spend most of its time near the core, where the unwind path has changed. The other may run mainly on full rolls. Dividing by the total length corrects for the size of each run. It still mixes those two parts of the job.</p>
-        <p>Here is an illustrative shift log for one film grade. The crew uses two agreed roll-diameter ranges. Each shift inspects 10,000 m in total, at the same nominal speed. The RH figures describe the example and carry no recommendation for a production setting.</p>
+        <p>Yes. A crew that runs mostly near the core can have more stops than one that runs mostly full rolls. A single rate for the whole shift hides that difference.</p>
+        <p>Here is an illustrative shift log for one film grade. The crew uses two agreed roll-diameter ranges. Each shift inspects 10,000 m in total, at the same nominal speed. These RH values are examples. Use your own approved settings.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Example feed interruptions and length inspected by roll stage">
           <table>
-            <thead><tr><th scope="col">Roll stage</th><th scope="col">Shift A<br />35% RH</th><th scope="col">Shift B<br />45% RH</th></tr></thead>
+            <thead><tr><th scope="col">Roll stage</th><th scope="col">Shift A · 35% RH</th><th scope="col">Shift B · 45% RH</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Outer wraps</th><td>2 stops in 2,000 m</td><td>8 stops in 8,000 m</td></tr>
-              <tr><th scope="row">Near the core</th><td>24 stops in 8,000 m</td><td>6 stops in 2,000 m</td></tr>
-              <tr><th scope="row">Total</th><td>26 stops in 10,000 m</td><td>14 stops in 10,000 m</td></tr>
+              <tr><th scope="row">Outer wraps</th><td data-column="Shift A · 35% RH">2 stops in 2,000 m</td><td data-column="Shift B · 45% RH">8 stops in 8,000 m</td></tr>
+              <tr><th scope="row">Near the core</th><td data-column="Shift A · 35% RH">24 stops in 8,000 m</td><td data-column="Shift B · 45% RH">6 stops in 2,000 m</td></tr>
+              <tr><th scope="row">Total</th><td data-column="Shift A · 35% RH">26 stops in 10,000 m</td><td data-column="Shift B · 45% RH">14 stops in 10,000 m</td></tr>
             </tbody>
           </table>
         </div>
-        <p>The totals suggest that the drier shift had a much harder time. It recorded 2.6 stops per 1,000 m against 1.4 on shift B. A crew looking only at those numbers might request a change in room humidity.</p>
+        <p>Shift A had 2.6 stops per 1,000 m. Shift B had 1.4. Before adjusting humidity, check how much film each crew ran near the core.</p>
         <h3>Compare one row at a time</h3>
         <p>On the outer wraps, both shifts recorded <strong>one stop per 1,000 m</strong>. Near the core, both recorded <strong>three stops per 1,000 m</strong>. The drier shift ran four times as much material in the more difficult part of the roll.</p>
         <p>Imagine giving each crew 5,000 m from each stage. At the observed rates, each would record five stops on the outer wraps and fifteen near the core. The difference between the shift totals disappears when they handle the same mix.</p>
@@ -143,10 +149,12 @@ const faqItems = [
 
       <section id="unwind-comparison">
         <h2>Why does the film start sticking halfway through a roll?</h2>
-        <p>Suppose the first wraps feed cleanly. By the middle of the roll, the film begins to follow a guide. The room display has barely moved. Start with two photographs or machine drawings, one from early in the run and one from the first affected section. Mark the point where the film leaves the roll on each.</p>
+        <p>The first wraps feed cleanly. Halfway through the roll, the film starts following a guide. The room display has barely moved.</p>
+        <p>Compare a photo or drawing from the start of the run with one from the first affected section. Mark where the film leaves the roll in each view.</p>
         <p>As the roll gets smaller, the release point can move. A sensor fixed to the frame may now see the film at a different distance or angle. A nearby metal surface may also be closer to the measured span. Check these dimensions before deciding that charge accumulates as the room dries.</p>
         <h3>Compare elapsed time as well as distance</h3>
-        <p>Imagine that the film travels 300 mm from the release point to a fixed observation station at the start of the run. Later, the path measures 450 mm. At 90 m/min, the film moves 1.5 m each second. The elapsed times are 0.20 s and 0.30 s. The second reading represents a surface that has spent 50% longer in transit.</p>
+        <p>At 90 m/min, the film moves 1.5 m each second. Suppose the path from the release point to the probe grows from 300 mm to 450 mm.</p>
+        <p>The transit time grows from 0.20 s to 0.30 s. The film has spent 50% longer on the way to the probe.</p>
         <p>That calculation tells you how the timing changed. It cannot tell you how much charge the film lost. Check for another roller contact on the longer path and whether either section passed through ionized air. Use the <a href="/blog/ionizing-bar-line-speed-travel-time#web-travel-time">web travel time calculator</a> with the actual path length.</p>
         <h3>Choose the next comparison from the shift log</h3>
         <ul>
@@ -161,11 +169,11 @@ const faqItems = [
 
       <section id="field-signs">
         <h2>What if the average static reading is close to zero?</h2>
-        <p>Go back to the individual readings. Suppose a field meter shows +4 kV/m at the left edge of the web and −4 kV/m at the right. Their signed average is zero. Neither edge gave a zero reading. A whole-width average could hide the lane that clings after slitting.</p>
-        <p>Keep the original signs. On the next roll, return to each marked position with the same instrument mode and backing. Note whether the same edge changes sign, whether the two edges exchange places after threading, or whether the first large reading follows a particular guide.</p>
+        <p>Check each edge. A field of +4 kV/m on the left and −4 kV/m on the right averages to zero. Both edges still show a field. The average can hide the lane that clings after slitting.</p>
+        <p>Keep the signs. On the next roll, match the meter mode, position and backing. Did the same edge change sign or did the edges swap sides during threading? Mark the first guide where the field rises.</p>
         <p>A meter may also display an estimated surface voltage for a specified distance. Keep that number in a separate column from electric field strength. Look at the instrument instructions before comparing measurements from different meters.</p>
         <h3>Follow the affected strip to the next operation</h3>
-        <p>A slitter operator may report a clean release while a laminator operator sees dust on one edge of the finished roll. Mark the operator side and drive side on the roll record. Note which face is wound out. When the roll reaches the next machine, use those marks to find the same edge again.</p>
+        <p>Film can release cleanly at the slitter and pick up dust at the laminator. Label the operator side, drive side and outward face on the roll record. Use those marks to find the same edge on the next machine.</p>
         <p>Compare the strip just before winding and just after the next unwind. Record the storage interval and any change of liner or packaging. If the fault first appears on the second machine, check its release point and the first guide before changing the humidity on the slitter.</p>
         <h3>Which result would change your next step?</h3>
         <ul>
@@ -179,9 +187,9 @@ const faqItems = [
         <h2>Separate operating limits, test conditions and acceptance</h2>
         <p>A humidity figure can serve three different purposes.</p>
         <ul>
-          <li><strong>Equipment operating conditions</strong> describe the environment in which the manufacturer permits a device to operate.</li>
-          <li><strong>Test conditions</strong> describe the environment used for a specified measurement.</li>
-          <li><strong>Process acceptance criteria</strong> define what the responsible process owner requires for the application.</li>
+          <li><strong>Equipment limits.</strong> Can this ionizer run at the local temperature and humidity?</li>
+          <li><strong>Test conditions.</strong> What did the lab record when it measured the sample?</li>
+          <li><strong>Process acceptance criteria.</strong> Which field readings and feed rates will the line owner accept?</li>
         </ul>
         <figure class="process-photo">
           <img src="/assets/home/roll-to-roll-line.webp" alt="A web handling line with exposed film spans on either side of an enclosed process station." width="960" height="540" loading="lazy" decoding="async" />
@@ -192,12 +200,12 @@ const faqItems = [
 
       <section id="humidity-control-guidance">
         <h2>Is 50% RH enough to control static?</h2>
-        <p>A 50% room reading alone cannot establish control at the unwind. The <a href="https://www.esda.org/assets/Documents/e280ccf3ff/Humidity-FAQ-final.pdf" target="_blank" rel="noopener noreferrer">EOS/ESD Association's Humidity FAQ</a> explains why the ANSI/ESD S20.20 framework it discusses can work without humidity control.</p>
+        <p>No single room reading proves that the film will feed cleanly. The <a href="https://www.esda.org/assets/Documents/e280ccf3ff/Humidity-FAQ-final.pdf" target="_blank" rel="noopener noreferrer">EOS/ESD Association's Humidity FAQ</a> covers ANSI/ESD S20.20. It explains how an ESD program can work without a humidity setpoint.</p>
         <p>If one shift reports more cling at the same room humidity, compare the roll IDs, time since unwrapping, speed and liner release point. <a href="/guides/how-to-prevent-static#film-checks">Repeat the film check</a> at the same span. A change that appears only after a guide calls for a <a href="/blog/static-returns-after-ionization#three-point-map">position-by-position check</a> before changing room conditions.</p>
         <h3>How can you verify low humidity static protection?</h3>
         <p>Pick a dry shift within the approved operating range. Keep all required controls active. Log the humidity level at the machine, the temperature and the roll diameter. Match those observations to a run with the same film and speed on a more humid shift.</p>
-        <p>Compare the field reading just after separation with the number of feed interruptions per 1,000 metres. If the reading falls and the film still sticks, ask the film supplier to check blocking between layers. A room humidity target alone cannot decide which roll to release.</p>
-        <p>If the site specifies humidity limits, record excursions and follow the approved response. Keep those limits separate from the static and feeding criteria for the job.</p>
+        <p>Compare the field reading just after separation with the number of feed interruptions per 1,000 meters. If the reading falls and the film still sticks, ask the film supplier to check blocking between layers. A room humidity target alone cannot decide which roll to release.</p>
+        <p>If humidity falls outside your site limits, log the event and follow the site procedure. Keep those limits separate from the static and feeding criteria for the job.</p>
         <p>For the electrical terms, see our guide to <a href="/blog/surface-resistance-vs-surface-voltage">film resistance and static voltage</a>. If readings change between line positions, the <a href="/blog/static-returns-after-ionization">static-return article</a> addresses that separate investigation.</p>
       </section>
 

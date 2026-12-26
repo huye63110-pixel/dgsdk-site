@@ -67,13 +67,15 @@ const logFields = [
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Film Handling</span><span class="blog-tag">Troubleshooting</span></div>
         <h1>{title}</h1>
         <p class="post-lead">When one lane of a slitter rewinder sticks and the adjacent lane winds normally, trace the two paths from their last shared roller. Film can pick up static charge at an additional idler after it leaves the ionizing bar. Compare the lanes immediately before and after that contact.</p>
-        <div class="post-info"><span>October 3, 2026</span><span>Updated <time datetime="2026-12-26">December 26, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>8 min read</span></div>
+        <div class="post-info"><span>October 3, 2026</span><span>Updated <time datetime="2026-12-26">December 26, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>10 min read</span></div>
       </div>
     </header>
 
     <div class="container post-col post-body">
       <ArticleJumps items={[
         { id: 'why-charge-can-return', label: 'Trace the two film paths' },
+        { id: 'acceptance-run', label: 'Compare two trial runs' },
+        { id: 'paper-film-foil', label: 'Compare paper, film and foil' },
         { id: 'three-point-map', label: 'Mark the meter positions' },
         { id: 'which-station', label: 'Assess a second ionizing bar' },
         { id: 'observation-log', label: 'Get the test log' },
@@ -97,14 +99,16 @@ const logFields = [
         <p>Which face wraps around the extra idler? Mark where the film leaves it. On turret slitter rewinders, record the active shaft and whether the fault began at a roll change.</p>
         <p>Match the material type, operating speed and meter setup. If the two readings already differ at the last shared roller, look upstream. If they diverge just past the extra idler, check where the film lifts away.</p>
         <h3>Did the fault follow a change in the slit pattern?</h3>
-        <p>A change in web widths can put lane 4 where lane 3 ran yesterday. Measure both paths from the same fixed edge. When you slit and rewind at high speeds, check where each strip ran during the fault. If both touched the same guide, start there.</p>
+        <p>On a slitting rewinding machine, a width change can put lane 4 where lane 3 ran yesterday. Mark the distance from the same fixed edge on both job drawings. When you slit and rewind at high speeds, check where each strip ran during the fault. If both touched the same guide, start there.</p>
         <p>When comparing slitter rewinder machines, mark the last contact on each drawing. On a <a href="https://parkinsontechnologies.com/products/dusenbery/core-cutters/center-surface-slitter-rewinder" target="_blank" rel="noopener noreferrer">center-surface winder</a>, note whether the roll touches the surface drum or runs with a gap. If the jobs use different slitting methods, record that change too. A raised cut edge and a charged strip can both catch during unwinding.</p>
         <h3 id="acceptance-run">What if a trial roll slits cleanly at the factory but sticks at your plant?</h3>
         <p>For newly manufactured slitter rewinders, ask the machine builder to record both film paths during the factory acceptance test. Save the slit pattern and mark the last roller each strip touches after the ionizing bar.</p>
-        <p>At your plant, match the film lot, line speed and rewind diameter. Did the lower strip pass over an extra guide after installation? If so, compare the field readings before and after that guide at approved measurement points.</p>
+        <p>At your plant, match the film lot, line speed and rewind diameter. Did the lower strip pass over an extra guide after installation? Use the approved test points on each side of that guide. Does the field rise as the film leaves it?</p>
         <p><a class="process-download" href="/downloads/slitter-acceptance-check.csv" download>Compare the factory and production runs (CSV)</a></p>
-        <h3>Would the same setting work for paper, film or foil?</h3>
-        <p>Use a separate log for each material. The face that carries charge can change with the construction of the web.</p>
+        <h3 id="paper-film-foil">Would the same setting work for paper, film or foil?</h3>
+        <p>On a winder for paper, a short crease near the core can point to layers slipping over each other. <a href="https://www.valmet.com/insights/articles/up-and-running/performance/AvoidWindingDefects/">Valmet describes these crepe wrinkles</a> in paper rolls. If the crease stays in the sheet as you unwind it, mark its distance from the core.</p>
+        <p>Does the film stick to a guide and then lie flat? Check the field at release before changing the winding tension.</p>
+        <p>Use a separate log for each material. Photograph the edge and the center at the same roll diameter. What do you see when the layers part?</p>
         <ul>
           <li><strong>Paper.</strong> Compare loose fibers along the fresh cut with the center of the strip.</li>
           <li><strong>Film.</strong> Mark which face lifts from the last idler. Check that face on both lanes.</li>
