@@ -30,10 +30,10 @@ const description = 'Read a PCB ionic contamination report. Learn what ROSE, ion
     <header class="post-head">
       <div class="container post-col">
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>PCB Ionic Contamination</div>
-        <div class="post-tags"><span class="blog-tag">PCB Manufacturing</span><span class="blog-tag">Residues</span><span class="blog-tag">Quality Control</span></div>
+        <div class="post-tags"><span class="blog-tag">PCB Manufacturing</span> <span class="blog-tag">Residues</span> <span class="blog-tag">Quality Control</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">Ionic contamination on a printed circuit board comes from residues that release ions when they dissolve. A spotless PCB surface can still carry these residues. Start with the units on the lab report. A salt equivalent, a chloride concentration and an electrical resistance reading each answer a different question.</p>
-        <div class="post-info"><span>December 20, 2026</span><span>Updated <time datetime="2026-12-26">December 26, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>5 min read</span></div>
+        <p class="post-lead">Read the name of the result before the number. A lab can report both chloride and salt equivalent in µg/cm². Only the chloride result tells you how much chloride the lab recovered. Even a spotless printed circuit board can carry ionic contamination.</p>
+        <div class="post-info"><span>December 20, 2026</span><span>Updated <time datetime="2026-12-26">December 26, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a>, manufacturer of dry PCB cleaners</span><span>5 min read</span></div>
       </div>
     </header>
     <div class="container post-col post-body">
@@ -46,21 +46,21 @@ const description = 'Read a PCB ionic contamination report. Learn what ROSE, ion
       <p><em>Choose a method by the question you need to answer. The probe, peaks and comb pattern are schematic.</em></p>
       <section class="py-0" id="risk">
         <h2>Why can a clean-looking board develop leakage?</h2>
-        <p>A thin layer of moisture can dissolve residues between neighboring conductors. With voltage across the gap, the liquid can carry current. The UK National Physical Laboratory describes this combination of <a href="https://www.npl.co.uk/products-services/electronics-reliability/condensation-testing-of-electronic-assemblies" target="_blank" rel="noopener noreferrer">contamination, moisture and electrical bias</a>.</p>
+        <p>A thin layer of moisture can dissolve residues between neighboring conductors. Some residues release ions into that layer. With voltage across the gap, the liquid can carry current. The UK National Physical Laboratory describes this combination of <a href="https://www.npl.co.uk/products-services/electronics-reliability/condensation-testing-of-electronic-assemblies" target="_blank" rel="noopener noreferrer">contamination, moisture and electrical bias</a>.</p>
         <p>With moisture and a DC bias, metal ions can move through the liquid and deposit at the opposite electrode. In this form of <a href="https://www.electronics.org/system/files/technical_resource/E8%26S14_02.pdf#page=1" target="_blank" rel="noopener noreferrer">electrochemical migration</a>, branching metal deposits can bridge the gap. A chloride result by itself cannot confirm dendritic growth on a failed board.</p>
         <p>To separate the effects of PCB fabrication and assembly, reserve boards from the same lot for ionic contamination testing. Sample one group after the final fabrication rinse. Let the second group go through assembly. Label the last step for each group and ask the lab to use the same method and area convention.</p>
         <p>If the reading rises after assembly, flux residue is one possible source. Check the handling and wash records too. A result for the finished board alone cannot tell you which step contributed the ions.</p>
       </section>
       <section class="py-0" id="choose-a-test">
         <h2>Which PCB cleanliness test answers your question?</h2>
-        <p>An ionic cleanliness report can answer several different questions. Are you comparing two lots, looking for chloride or investigating an electrical failure? Choose the test that measures what you need.</p>
+        <p>Ask for a PCB ionic cleanliness test when you need to track a change in residue or identify a particular ion. If the board fails only in humid conditions, also check its electrical behavior.</p>
         <h3>ROSE for a change in the process</h3>
-        <p>Resistivity of solvent extract (ROSE) gives a bulk indication of the ionic material that the solvent picked up. The instrument measures how well the extract conducts electricity. A report in µg NaCl equivalent/cm² expresses the amount of sodium chloride that would give an equivalent response per unit area.</p>
+        <p>Resistivity of solvent extract (ROSE) gives a bulk indication of the ionic material the solvent picked up. The instrument measures how well the extract conducts electricity. How much sodium chloride would give the same response? The lab reports that amount per unit area in µg NaCl equivalent/cm².</p>
         <p>Different ionic residues can give the same ROSE test result. <a href="https://www.electronics.org/sites/default/files/test_methods_docs/2-3_2-3-25d.pdf" target="_blank" rel="noopener noreferrer">IPC-TM-650 method 2.3.25D</a> describes this as a process control tool. Compare the trend with your established baseline using the same extraction method and equipment. The result alone cannot predict service life or identify a salt.</p>
         <h3>Ion chromatography for a named residue</h3>
-        <p>Request ion chromatography (IC) if you need to know how much chloride, sulfate or another specified ion the lab recovered. Ask which ions the analysis covers. If the lab extracted the whole assembly in one container, a reported chloride level cannot tell you which connector carried it.</p>
+        <p>Ion chromatography (IC) separates ions. Ask which ones the lab measures, such as chloride or sulfate. A single extract from the whole assembly cannot tell you which connector carried the chloride. For that question, agree on separate sampling areas before extraction.</p>
         <h3>Surface insulation resistance for electrical behavior</h3>
-        <p>Surface insulation resistance (SIR) testing follows resistance between conductors under defined conditions. For a humidity-related complaint, ask how closely the test pattern, conductor spacing and process chemistry represent your PCB design and assembly process. <a href="https://www.npl.co.uk/products-services/electronics-reliability/surface-insulation-resistance" target="_blank" rel="noopener noreferrer">NPL describes using representative test coupons</a> and tracking changes over time.</p>
+        <p>Surface insulation resistance (SIR) testing tracks resistance between conductors under defined conditions. Compare the test pattern and conductor spacing with your board layout. Did the test sample go through the same flux and wash steps? <a href="https://www.npl.co.uk/products-services/electronics-reliability/surface-insulation-resistance" target="_blank" rel="noopener noreferrer">NPL describes using representative test coupons</a> and tracking changes over time.</p>
       </section>
       <section class="py-0" id="chloride-example">
         <h2>How do you check the chloride result on a report?</h2>
