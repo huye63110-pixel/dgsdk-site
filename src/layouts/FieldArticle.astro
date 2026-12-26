@@ -66,11 +66,18 @@ const publisher = {
   .field-article :global(.post-cta) { margin-top: 36px; }
   .field-article :global(.post-cta p:last-child) { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
   .field-article :global(.post-cta .post-figure) { margin: 0 0 20px; }
-  .field-article :global(.post-figure img) { height: auto; }
+  /* Override the shared auto width so picture dimensions reserve space before download. */
+  .field-article :global(.post-body .post-figure img[width][height]) {
+    width: 100% !important;
+    height: auto;
+  }
 
   /* Let tall mobile diagrams use the reading column, including their labels. */
   @media (max-width: 600px) {
     .field-article :global(.post-body section .post-figure img) { max-height: none; }
+  }
+
+  @media (max-width: 640px) {
     .field-article :global(.post-cta p:last-child a) { width: 100%; justify-content: center; }
 
     /* Keep row and column headings with each value, even on narrow phones. */
