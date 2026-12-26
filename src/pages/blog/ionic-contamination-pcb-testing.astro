@@ -32,7 +32,7 @@ const description = 'Read a PCB ionic contamination report. Learn what ROSE, ion
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>PCB Ionic Contamination</div>
         <div class="post-tags"><span class="blog-tag">PCB Manufacturing</span> <span class="blog-tag">Residues</span> <span class="blog-tag">Quality Control</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">Read the name of the result before the number. A lab can report both chloride and salt equivalent in µg/cm². Only the chloride result tells you how much chloride the lab recovered. Even a spotless printed circuit board can carry ionic contamination.</p>
+        <p class="post-lead">A printed circuit board can look spotless and still carry ionic contamination. If your drawing sets a chloride limit, look for chloride on the lab report. A ROSE test gives a salt equivalent. Both results can appear in µg/cm², but only the chloride measurement tells you how much chloride the lab recovered.</p>
         <div class="post-info"><span>December 20, 2026</span><span>Updated <time datetime="2026-12-26">December 26, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a>, manufacturer of dry PCB cleaners</span><span>5 min read</span></div>
       </div>
     </header>
@@ -53,14 +53,15 @@ const description = 'Read a PCB ionic contamination report. Learn what ROSE, ion
       </section>
       <section class="py-0" id="choose-a-test">
         <h2>Which PCB cleanliness test answers your question?</h2>
-        <p>Ask for a PCB ionic cleanliness test when you need to track a change in residue or identify a particular ion. If the board fails only in humid conditions, also check its electrical behavior.</p>
+        <p>Choose a PCB ionic cleanliness test based on the decision you face. Use ROSE to track a process change or ion chromatography to measure a specific ion. If a board fails only in humid conditions, also check its electrical behavior.</p>
         <h3>ROSE for a change in the process</h3>
         <p>Resistivity of solvent extract (ROSE) gives a bulk indication of the ionic material the solvent picked up. The instrument measures how well the extract conducts electricity. How much sodium chloride would give the same response? The lab reports that amount per unit area in µg NaCl equivalent/cm².</p>
         <p>Different ionic residues can give the same ROSE test result. <a href="https://www.electronics.org/sites/default/files/test_methods_docs/2-3_2-3-25d.pdf" target="_blank" rel="noopener noreferrer">IPC-TM-650 method 2.3.25D</a> describes this as a process control tool. Compare the trend with your established baseline using the same extraction method and equipment. The result alone cannot predict service life or identify a salt.</p>
         <h3>Ion chromatography for a named residue</h3>
         <p>Ion chromatography (IC) separates ions. Ask which ones the lab measures, such as chloride or sulfate. A single extract from the whole assembly cannot tell you which connector carried the chloride. For that question, agree on separate sampling areas before extraction.</p>
         <h3>Surface insulation resistance for electrical behavior</h3>
-        <p>Surface insulation resistance (SIR) testing tracks resistance between conductors under defined conditions. Compare the test pattern and conductor spacing with your board layout. Did the test sample go through the same flux and wash steps? <a href="https://www.npl.co.uk/products-services/electronics-reliability/surface-insulation-resistance" target="_blank" rel="noopener noreferrer">NPL describes using representative test coupons</a> and tracking changes over time.</p>
+        <p>Surface insulation resistance (SIR) testing tracks resistance between conductors under defined conditions. <a href="https://www.npl.co.uk/products-services/electronics-reliability/surface-insulation-resistance" target="_blank" rel="noopener noreferrer">NPL describes using representative test coupons</a> and tracking changes over time.</p>
+        <p>How closely did the test coupon match your assembly process? Compare its conductor spacing with the gap where the board failed. Check the flux, solder paste and wash steps against the production record. If the lab washed the coupon but your line skips that step, flag the difference before applying the result to your boards.</p>
       </section>
       <section class="py-0" id="chloride-example">
         <h2>How do you check the chloride result on a report?</h2>
