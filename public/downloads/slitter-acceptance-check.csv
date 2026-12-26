@@ -1,0 +1,17 @@
+Check,Factory trial,Production trial,How to compare
+Run ID and drawing revision,,,Mark both film paths and use the run ID from the lane readings.
+"Film grade, lot and liner",,,Use material from the same lot when available. Note any substitution.
+Slit widths and lane IDs (mm),,,Identify each lane from the same edge on both drawings.
+Rewind shaft and exposed face,,,Identify which face passed the bar and which touched the guide.
+Line speed (m/min),,,Record actual steady speed for each run.
+Tension target and measured value with units,,,Record the lane or shared shaft ID. Mark an unmeasured value as unknown.
+Rewind diameter at comparison (mm),,,Compare the same stage of the roll build.
+Last roller after the bar - affected lane,,,Enter the roller ID or none. Mark any extra contact.
+Last roller after the bar - comparison lane,,,Use the same convention on both drawings.
+"Ionizer model, settings and working gap (mm)",,,Note the mounting position and any alarms.
+"Meter, units, gap and backing",,,Use approved measurement points. Flag differences in geometry.
+Field before the changed contact,,,"Record sign, range and units or write not measured."
+Field after the changed contact,,,Use the same face. Enter not applicable if there is no matching contact.
+Length observed (m),,,Use comparable lengths on the two runs.
+Sticking events per lane,,,Define an event before the run. Record zero only if observed.
+Decision and next check,,,List the first difference and one change for the next approved trial.
