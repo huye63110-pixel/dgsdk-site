@@ -119,44 +119,48 @@ const updated = '2026-12-26';
       </p>
 
       <h2>Ionizing Bar vs. Other Static Control Methods</h2>
-      <div class="spec-table-wrap" style="margin:24px 0;">
-        <table class="spec-table">
-          <tr style="background:#f5c400;color:#111;">
-            <th style="text-align:left;padding:10px 14px;">Method</th>
-            <th style="text-align:left;padding:10px 14px;">Coverage</th>
-            <th style="text-align:left;padding:10px 14px;">Works on Insulators</th>
-            <th style="text-align:left;padding:10px 14px;">Best Application</th>
-          </tr>
-          <tr>
-            <td><strong>Ionizing Bar</strong></td>
-            <td>Linear / wide strip</td>
-            <td>✅ Yes</td>
-            <td>Conveyor lines, film, panels</td>
-          </tr>
-          <tr>
-            <td><a href="/products/static-eliminator/ionizing-air-blowers">Ionizing Blower / Fan</a></td>
-            <td>Point / area</td>
-            <td>✅ Yes</td>
-            <td>Workbench, component handling</td>
-          </tr>
-          <tr>
-            <td>Grounding (ESD strap)</td>
-            <td>Person / conductor</td>
-            <td>❌ Conductors only</td>
-            <td>Personnel grounding for ESD control</td>
-          </tr>
-          <tr>
-            <td>Conductive flooring</td>
-            <td>Area</td>
-            <td>❌ Conductors only</td>
-            <td>Personnel grounding with compatible footwear</td>
-          </tr>
-          <tr>
-            <td>Anti-static coating</td>
-            <td>Surface</td>
-            <td>✅ Yes</td>
-            <td>Packaging, films (temporary)</td>
-          </tr>
+      <div class="spec-table-wrap guide-table" style="margin:24px 0;" role="region" aria-label="Static control methods" tabindex="0">
+        <table class="spec-table guide-comparison">
+          <thead>
+            <tr>
+              <th scope="col">Method</th>
+              <th scope="col">Coverage</th>
+              <th scope="col">Effect on insulators</th>
+              <th scope="col">Typical use</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Ionizing bar</th>
+              <td data-column="Coverage">Strip across a moving surface</td>
+              <td data-column="Effect on insulators">Ions reach an exposed face.</td>
+              <td data-column="Typical use">Film, panels and sheets on conveyors</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="/products/static-eliminator/ionizing-air-blowers">Ionizing blower or fan</a></th>
+              <td data-column="Coverage">Area in the airflow</td>
+              <td data-column="Effect on insulators">Air carries ions to the part.</td>
+              <td data-column="Typical use">Benches, trays and component handling</td>
+            </tr>
+            <tr>
+              <th scope="row">Grounding with an ESD wrist strap</th>
+              <td data-column="Coverage">Person wearing the strap</td>
+              <td data-column="Effect on insulators">Charge can remain on a plastic part.</td>
+              <td data-column="Typical use">Seated handling of ESD-sensitive parts</td>
+            </tr>
+            <tr>
+              <th scope="row">Conductive flooring</th>
+              <td data-column="Coverage">People wearing compatible footwear</td>
+              <td data-column="Effect on insulators">Charge can remain on material in a cart.</td>
+              <td data-column="Typical use">Personnel grounding in a verified footwear and floor system</td>
+            </tr>
+            <tr>
+              <th scope="row">Anti-static coating</th>
+              <td data-column="Coverage">Treated surface</td>
+              <td data-column="Effect on insulators">Depends on the coating and how long it lasts.</td>
+              <td data-column="Typical use">Compatible packaging and films</td>
+            </tr>
+          </tbody>
         </table>
       </div>
       <p>
