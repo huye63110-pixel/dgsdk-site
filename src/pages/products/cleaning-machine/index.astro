@@ -25,7 +25,7 @@ type Cleaner = {
 const groups: { id: string; label: string; heading: string; intro: string; machines: Cleaner[] }[] = [
   {
     id: 'sheet', label: 'PCB & sheet', heading: 'PCB and sheet cleaners',
-    intro: 'Choose dry PCB cleaning equipment for loose particles on bare boards and panels. These machines cannot remove flux residues after soldering.',
+    intro: 'Choose a dry circuit board cleaning machine for loose particles on bare boards. Check the support rails, board thickness and clearance on both faces. Flux after soldering needs a separate process.',
     machines: boards
   },
   {
@@ -60,8 +60,8 @@ const methods = [
     setup: 'Brushes loosen debris for extraction. The STMT750 has a 750 mm cleaning width, integrated static control, a 0–45 m/min speed range and a separate Toray-cartridge collector. Check where the specified adhesive rollers contact the panel.'
   }
 ];
-const title = 'Dry PCB Cleaning Equipment, FPC & Film Cleaners';
-const description = 'Choose dry PCB cleaning equipment for bare boards before printing or lamination. Compare FPC and film cleaners by contact method, material thickness and speed.';
+const title = 'Circuit Board Cleaning Machine & Web Cleaner Options';
+const description = 'Choose a circuit board cleaning machine for bare PCBs before printing or lamination. Compare dry cleaning equipment for boards, FPC and film.';
 const faqItems = [
   {
     question: 'Can a dry PCB cleaner remove flux after soldering?',
@@ -150,10 +150,9 @@ const faqItems = [
   >
     <div class="container products-hero-inner">
       <span class="products-hero-kicker" data-aos="fade-down" data-aos-duration="600">Dry surface cleaning</span>
-      <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">Dry PCB Cleaning Equipment, FPC and Film Cleaners</h1>
+      <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">Choose a Circuit Board Cleaning Machine or Film Cleaner</h1>
       <p data-aos="fade-up" data-aos-duration="700" data-aos-delay="200">
-        Remove loose dust and fibers from printed circuit boards, flexible circuits and film before printing, coating or lamination.
-        Choose a cleaner by the faces that can take contact and how the material moves through your line.
+        Compare dry PCB cleaning equipment for bare boards, flexible circuits and film. Match the cleaner to the way the material travels, the face you need to clean and the contact that surface can tolerate.
       </p>
     </div>
   </section>
@@ -216,6 +215,7 @@ const faqItems = [
                 <dd><a href="/products/cleaning-machine/non-contact-cleaning-machine">STMT750 brush and vacuum machine</a> · Check dust collection and test contact on the actual finish.</dd>
               </div>
             </dl>
+            <p><strong>Compare two machines on the same panel.</strong> Mark equal inspection areas near a rail and at the center. Photograph each area before cleaning and at the printer infeed. Use the same lighting, image scale and <a href="/blog/feret-diameter-particle-images">particle size rule</a>. Check for new surface marks even if the dust count falls.</p>
             <p><strong>After reflow?</strong> Check <a href="/blog/dry-pcb-cleaning-vs-flux-removal#process-selection">whether the residue is flux or loose debris</a>. If you need a flux remover, ask the assembly team which chemicals the board and its components can tolerate.</p>
           </details>
         )}

@@ -96,13 +96,13 @@ export const posts = [
   {
     slug: 'fisheye-paint-defect',
     category: 'Surface Cleaning',
-    title: 'How to Trace a Fisheye Paint Defect on a Coating Line',
+    title: 'What Causes Fish Eyes in Paint on a Coating Line?',
     excerpt: 'Do the craters follow the guide edge or stay on one side of the spray booth? Swap two test panels to narrow the search before changing the cleaning process.',
     date: 'December 19, 2026',
     datePublished: '2026-12-19',
     tags: ['Liquid Coatings', 'Surface Cleaning', 'Inspection'],
     image: '/assets/img/blog/fisheye-paint-cross-sections',
-    readTime: '3 min read',
+    readTime: '5 min read',
   },
   {
     slug: 'how-to-remove-static-electricity-from-plastic',
@@ -533,7 +533,7 @@ export const guides = [
   {
     href: '/guides/how-to-prevent-static',
     category: 'Static Control',
-    title: 'Static Electricity Control for Benches and Film Lines',
+    title: 'How to Prevent Static Electricity in Manufacturing',
     blurb: 'Trace charge from a liner peel to the next roller. At a bench, check the ground path and see whether air reaches the part.',
     image: '/assets/img/guides/how-to-prevent-static',
   },
@@ -562,7 +562,7 @@ export const guides = [
     href: '/guides/what-is-web-cleaning',
     category: 'Web Cleaning',
     title: 'Choosing a Web Cleaning System',
-    blurb: 'Compare contact and non-contact cleaning for paper and film. Track particles and surface marks through a trial.',
+    blurb: 'Compare contact and non-contact options for paper and film. Trace fiber pickup from a liner roll to cut corrugated sheets.',
     image: '/assets/img/cleaning-machine/roll-chip-cleaner',
   },
 ];

@@ -485,6 +485,79 @@ body[data-design="editorial"] :is(.table-wrap, .esd-table-wrap, .spec-table-wrap
   padding: 12px 15px;
   border-bottom: 1px solid var(--ed-line);
 }
+/* Stack only article tables that carry a label in each data cell. */
+@media (max-width: 640px) {
+  body[data-design="editorial"] article.post .post-body .table-wrap table:has(td[data-column]) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  body[data-design="editorial"] article.post .post-body .table-wrap table:has(td[data-column]) :is(tbody, tr, th, td) {
+    display: block;
+    width: 100%;
+  }
+  body[data-design="editorial"] article.post .post-body .table-wrap table:has(td[data-column]) thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  body[data-design="editorial"] article.post .table-wrap td[data-column]::before {
+    content: attr(data-column);
+    display: block;
+    margin-bottom: 3px;
+    color: #065b7e;
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
+/* Show each guide entry with its own labels on narrow screens. */
+@media (max-width: 640px) {
+  body[data-design="editorial"] #main .guide-table {
+    padding: 0 !important;
+    border: 1px solid var(--ed-line);
+    border-radius: 8px;
+  }
+  body[data-design="editorial"] #main .guide-comparison,
+  body[data-design="editorial"] #main .guide-comparison :is(caption, tbody, tr, th[scope="row"]) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  body[data-design="editorial"] #main .guide-comparison thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  body[data-design="editorial"] #main .guide-comparison th[scope="row"] {
+    padding: 10px 14px !important;
+    color: var(--ed-ink);
+    background: var(--ed-wash);
+    font-size: 15px;
+  }
+  body[data-design="editorial"] #main .guide-comparison td[data-column] {
+    display: grid;
+    grid-template-columns: minmax(88px, 35%) minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    padding: 10px 14px !important;
+    width: 100%;
+    line-height: 1.45;
+    font-size: 14px;
+    text-align: left;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  body[data-design="editorial"] #main .guide-comparison td[data-column]::before {
+    content: attr(data-column);
+    color: #065b7e;
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
 /* A row label is part of the light table body, even when the legacy spec table styles all th cells as dark headers. */
 body[data-design="editorial"] .spec-table tbody th[scope="row"] {
   background: var(--ed-wash);

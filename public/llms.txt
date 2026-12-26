@@ -47,7 +47,7 @@ backlight panel, LCM module and roll material.
 - [What Is an Ionizing Bar](https://www.dg-sdk.com/guides/what-is-an-ionizing-bar): How corona discharge neutralises a charged surface, and when to use a bar.
 - [Ionizing Bar Voltage Output](https://www.dg-sdk.com/guides/ionizing-bar-voltage-output): Compare 24 V input, 6.5 kV pulse output and plate offset on the ST-G, ST-E and ST-F.
 - [What Is ESD](https://www.dg-sdk.com/guides/what-is-esd): Electrostatic discharge explained.
-- [Static Electricity Control for Benches and Film Lines](https://www.dg-sdk.com/guides/how-to-prevent-static): Trace charge from a liner peel to the next roller. At a bench, check the ground path and see whether air reaches the part.
+- [How to Prevent Static Electricity in Manufacturing](https://www.dg-sdk.com/guides/how-to-prevent-static): Trace charge from a liner peel to the next roller. At a bench, check the ground path and see whether air reaches the part.
 - [Industrial Static Control Systems](https://www.dg-sdk.com/guides/industrial-static-eliminator): Check the ground path, locate the source of charge and compare the positions available for a bar or blower.
 - [ESD Control Products for Electronics Assembly](https://www.dg-sdk.com/guides/esd-control-products): Match personnel grounding, work surfaces and ionizers to the parts and fixtures at each assembly step.
 - [How an Ionizing Air Blower Works](https://www.dg-sdk.com/guides/what-is-an-ionizing-air-blower): Check the time before pickup against discharge times for both polarities. Repeat the test at a position behind a fixture.
@@ -65,7 +65,7 @@ backlight panel, LCM module and roll material.
 - [Pick-and-Place Triboelectric Charging and ESD Ionizer Timing](https://www.dg-sdk.com/blog/triboelectric-charging): Check the tray, pickup pad and vacuum release timing separately. Verify that ionized air reaches the part before the next transfer.
 - [How to Read a PCB Ionic Contamination Report](https://www.dg-sdk.com/blog/ionic-contamination-pcb-testing): Compare ROSE, ion chromatography and SIR reports and check which lots can be compared.
 - [How to Use a Static Field Meter on Moving Film](https://www.dg-sdk.com/blog/how-to-measure-static-electricity): Reverse the scan order across a moving film and compare the logging interval with the width of a suspected peak.
-- [How to Trace a Fisheye Paint Defect on a Coating Line](https://www.dg-sdk.com/blog/fisheye-paint-defect): Distinguish craters from raised specks and pinholes. Swap test panels to check guide contact and spray position.
+- [What Causes Fish Eyes in Paint on a Coating Line?](https://www.dg-sdk.com/blog/fisheye-paint-defect): Distinguish craters from raised specks and pinholes. Swap test panels to check guide contact and spray position.
 - [How to Remove Static Electricity from Plastic After Molding](https://www.dg-sdk.com/blog/how-to-remove-static-electricity-from-plastic): Check whether ionized air reaches the recess and whether handling brings charge back.
 - [Dark Field Illumination for Checking Dust After Cleaning](https://www.dg-sdk.com/blog/dark-field-illumination): Compare bright and dark field images of the same patch of optical film before and after a cleaning trial.
 - [What Is Corona Treatment, and Why Does Dust Still Stick?](https://www.dg-sdk.com/blog/what-is-corona-treatment): Separate wetting tests from electric field readings and particle counts on plastic film before printing.

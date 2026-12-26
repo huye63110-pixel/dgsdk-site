@@ -2,17 +2,30 @@
 import Layout from '../../layouts/Layout.astro';
 import GuideCredit from '../../components/GuideCredit.astro';
 
-const headline = 'Static Electricity Control for Benches and Film Lines';
-const description = 'Plan static electricity control at a bench or on a film line. Check grounding and use a worksheet to track charge from liner removal to lamination.';
+const headline = 'How to Prevent Static Electricity in Manufacturing';
+const description = 'Prevent static shocks at an ESD bench and trace charge on plastic film. Learn when grounding works, where to use ionization and how to verify both.';
 const image = '/assets/img/guides/how-to-prevent-static.jpg';
-const updated = '2026-12-24';
+const updated = '2026-12-26';
+const clip = '/assets/video/static-after-separation';
+const video = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: 'Static charge after film separation',
+  description: 'A silent animation shows a film peel, dust attracted to a charged surface and an ionizing bar treating a moving sheet.',
+  thumbnailUrl: 'https://www.dg-sdk.com' + clip + '.jpg',
+  contentUrl: 'https://www.dg-sdk.com' + clip + '.mp4',
+  uploadDate: '2026-12-26',
+  duration: 'PT20S',
+  inLanguage: 'en',
+};
 ---
 
-<Layout title="Static Electricity Control on Production Lines | Shidike" description={description} image={image}>
+<Layout title="How to Prevent Static Electricity in Manufacturing | Shidike" description={description} image={image}>
   <link slot="head" rel="preload" as="image" type="image/jpeg" href="/assets/img/static-eliminator/bg-2.jpg" fetchpriority="high" />
   <link slot="head" rel="stylesheet" href="/css/equipment-hero.css" />
   <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.dg-sdk.com"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.dg-sdk.com/guides"}, {"@type": "ListItem", "position": 3, "name": headline, "item": "https://www.dg-sdk.com/guides/how-to-prevent-static"}]})} />
   <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context": "https://schema.org", "@type": "Article", "headline": headline, "description": description, "url": "https://www.dg-sdk.com/guides/how-to-prevent-static", "image": `https://www.dg-sdk.com${image}`, "datePublished": "2026-05-26", "dateModified": updated, "author": {"@type": "Organization", "name": "Shidike", "url": "https://www.dg-sdk.com/about"}, "publisher": {"@type": "Organization", "name": "Shidike", "legalName": "Dongguan Shidike Intelligent Equipment Co., Ltd."}, "mainEntityOfPage": "https://www.dg-sdk.com/guides/how-to-prevent-static", "inLanguage": "en"})} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(video)} />
   <section
     class="products-hero equipment-hero"
     style="background: linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.18)), url('/assets/img/static-eliminator/bg-2.jpg') center/cover no-repeat; background-attachment: fixed;">
@@ -20,7 +33,7 @@ const updated = '2026-12-24';
       <span class="products-hero-kicker" data-aos="fade-down" data-aos-duration="600">Static Control Guide</span>
       <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">{headline}</h1>
       <p>
-        Start a static electricity control check where two surfaces separate. Follow the charged face to the next operation. At a bench, verify the ground path. On a film line, check which face an ionizer can reach after the peel.
+        To prevent static electricity from building up, limit unnecessary contact and peeling. Ground conductors and use ionized air on insulators that must stay in the process. Check the result where the part sticks or picks up dust.
       </p>
     </div>
   </section>
@@ -29,19 +42,25 @@ const updated = '2026-12-24';
     <div class="container" style="max-width:900px;">
       <GuideCredit {updated} />
 
-      <h2 id="static-control">What is static control on a production line?</h2>
+      <h2 id="static-control">What can you ground, and what still holds charge?</h2>
       <p>
-        Static control means limiting how much charge a process creates and giving remaining charge
-        a way to dissipate before it can cause a problem. Identify the surface that carries the charge
-        and the moment it matters. A part can release cleanly from a tray and recharge on a gripper
-        a second later.
+        A metal fixture can dissipate static charge through a good ground connection. A plastic tray on that same fixture can still hold charge. To choose the right static electricity control, start with the symptom.
+      </p>
+      <ul>
+        <li><strong>A person feels a shock.</strong> Start with <a href="#static-shock">the task and the equipment involved</a>.</li>
+        <li><strong>A part sticks in a tray.</strong> Check the <a href="#bench-grounding">bench setup</a> and measure the tray and part just after pickup.</li>
+        <li><strong>Dust returns after a liner peel.</strong> Follow the same face of the film through <a href="#film-checks">three measurement points</a>.</li>
+      </ul>
+
+      <h2 id="static-shock">How to avoid getting shocked by static electricity at work</h2>
+      <p>
+        If someone feels a shock from powered equipment, stop using it and follow your site's electrical safety procedure. Never repeat the contact to test it. Have a qualified person <a href="https://www.hse.gov.uk/ELECTRICITY/electricequip.htm">check the equipment for a fault</a>.
       </p>
       <p>
-        To reduce static at pickup, check both surfaces. A plastic tray can stay charged on a grounded workbench. If parts cling as you lift them out, compare readings on the tray and each part before contact and after separation.
+        For a known static problem, note what happened just before contact. Did the operator walk across a new floor, rise from a seat or pull film from a tray? To avoid static shock, identify the pair of materials involved. Then check the approved personnel grounding system for that task.
       </p>
       <p>
-        At an <a href="#bench-grounding">electronics bench</a>, start with the ground path.
-        On a <a href="#film-checks">film line</a>, compare readings after the peel, after ionization and at the laminator.
+        Near flammable vapors or combustible dust, a spark can ignite a mixture. Follow the site's hazard controls and use equipment approved for the area. Check the <a href="https://www.ccohs.ca/oshanswers/chemicals/static-electricity.html">CCOHS guidance on static ignition</a> with your safety team.
       </p>
 
       <picture>
@@ -49,45 +68,50 @@ const updated = '2026-12-24';
         <img src={image} alt="Operator at an electronics workbench with an ionizing blower overhead" style="width:100%;max-width:640px;border-radius:8px;margin:24px auto;display:block;" loading="lazy" />
       </picture>
 
-      <h2>Find the contact point that generates charge</h2>
+      <h2>Where does the charge come from?</h2>
       <p>
-        When a liner peels from a film or a part lifts from a tray, charge can transfer between the two surfaces.
-        A surface that loses electrons becomes positively charged. The other surface gains electrons. Positive and negative charges on two closely spaced layers can give a small net reading until the layers separate.
-        If you suspect that a missed pick is due to static, measure both surfaces just after separation. Note the sign as well as the size of each reading.
-        Note the two materials, which face was exposed and whether either surface has a coating.
-        The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/">EOS/ESD Association describes how contact and separation generate charge</a>.
+        When a liner peels away, electrons can transfer between the two surfaces. One face gains electrons and the other loses them. While the layers are close together, their fields can partly cancel. A meter can then show a small reading until the layers separate.
       </p>
       <p>
-        A reading beside a metal guide can have another explanation. A charged object such as a moving web can redistribute electrons in nearby
-        metal across an air gap. Check the web path and the guide's documented electrical connection before attributing
-        the reading to contact. See <a href="/blog/electrostatic-induction-near-charged-film">how charged film affects a metal roller</a>.
+        After the peel, take a reading on each face. Write down the plus or minus sign, the two materials and any coating. Learn how the EOS/ESD Association explains charging by <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/">contact and separation</a>.
       </p>
-
-      <h2 id="bench-grounding">How to prevent static buildup at an electronics bench</h2>
+      <figure class="static-demo">
+        <video controls playsinline preload="none" poster={clip + '.jpg'} width="1152" height="648" aria-label={video.name} aria-describedby="static-caption">
+          <source src={clip + '.mp4'} type="video/mp4" />
+          <track kind="captions" src={clip + '.en.vtt'} srclang="en" label="English" default />
+          <a href={clip + '.mp4'}>Watch the 20-second animation</a>
+        </video>
+        <figcaption id="static-caption">From film peel to ionization · 20 seconds · Silent animation. Particle sizes and timing are illustrative.</figcaption>
+        <details>
+          <summary>Read the video description</summary>
+          <p>Two film layers separate. Dust collects on a charged surface. A sheet passes under an ionizing bar, and the charge symbols fade as ions reach the exposed face.</p>
+          <p>The sheet can attract less fresh dust and still need cleaning to remove particles already on it.</p>
+        </details>
+      </figure>
       <p>
-        Review the grounding and bonding checks in your site’s ESD plan. Check the records for the operator, work surface and equipment.
-        Proper grounding lets electric charge flow away from conductive materials. Check the entire path on the bench.
-        A grounded mat can drain static charge from a metal fixture resting on it. An insulating liner under
-        the fixture can break that path. Check the setup with the same feet, spacers and liners used in production.
-      </p>
-      <p>
-        For seated handling of sensitive electronics, verify the wrist strap system under the site's electrostatic
-        discharge (ESD) procedure. For a mobile operator, check whether the site has qualified the footwear and flooring
-        together for that task. An ionizing fan cannot replace personnel grounding.
-        The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/">EOS/ESD Association's grounding guidance</a>
-        covers both workstation and personnel controls.
+        A reading can also change as you move closer to a metal roller. The electric field from the film can shift electrons inside the metal even across an air gap. See <a href="/blog/electrostatic-induction-near-charged-film">how charged film affects a metal roller</a>.
       </p>
 
-      <h2>Use ionization where an insulating surface must remain</h2>
+      <h2 id="bench-grounding">How do you prevent static buildup at an electronics bench?</h2>
+      <p>
+        Verify the ground path with the actual setup. A metal fixture may make good contact with a grounded mat during a bench test. Slip an insulating liner under its feet and you can break that path. Leave the production feet, spacers and liners in place when you check.
+      </p>
+      <p>
+        Follow the site's electrostatic discharge (ESD) plan. Check the work surface, equipment and operator records. For seated handling of sensitive parts, verify the wrist strap system as worn. For a mobile task, confirm that the site has tested the footwear and floor together.
+      </p>
+      <p>
+        An ionizing fan cannot replace personnel grounding. See how the <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/">EOS/ESD Association connects people and workstations to a common ground</a>.
+      </p>
+
+      <h2>When does an insulator need ionization?</h2>
       <p>
         Grounding a roller alone cannot drain charge trapped on an insulating film. If the film must stay in the process,
-        air ions can help neutralize static on the exposed face. Identify the next step where the charge matters
-        and check whether another contact or peel occurs before the material gets there.
+        air ions can help neutralize static on the exposed face. Where does the film stick or pick up dust? Trace the path back from there to the last contact or peel.
       </p>
       <p>
         <strong>Moving web or sheet.</strong> Evaluate an <a href="/products/static-eliminator#bars">ionizing bar</a>
         across the charged width after separation. Mark any guards or rollers between the emitters and the film.
-        Compare the centre and both edges at normal line speed.
+        Compare the center and both edges at normal line speed.
       </p>
       <p>
         <strong>Bench or fixture.</strong> Compare <a href="/products/static-eliminator/ionizing-air-blowers#compare">ionizing air blowers</a>
@@ -96,65 +120,84 @@ const updated = '2026-12-24';
         To <a href="/blog/how-to-remove-static-electricity-from-plastic">remove static from molded plastic parts</a>, check that ionized air reaches each recess and test again after handling.
       </p>
 
-      <h2>Choose materials that reduce charging during handling</h2>
+      <h3>How much time is there before the next contact?</h3>
       <p>
-        Remove unnecessary plastic packaging from the work area. If a supplier offers an anti-static tray,
-        ask for a test with your part. Measure the charge left on each surface after separation. A resistance result describes how readily charge
-        can move. A separate contact test addresses how much charge the pair generates.
-        Compare <a href="/blog/low-charging-vs-dissipative-materials">low-charging and dissipative materials</a>
-        before approving a replacement.
+        Say the film travels 600 mm from a peel point to the next roller at 30 m/min. That is 500 mm each second, so the trip takes 1.2 seconds. Double the line speed and it takes 0.6 seconds. Only part of that trip may be within reach of the ions.
+      </p>
+      <p>
+        Check the film at production speed. A decay time measured on a stationary test plate cannot tell you how much charge remains on that moving film.
+      </p>
+
+      <h2>Which materials help prevent static electricity?</h2>
+      <p>
+        Remove plastic packaging you can do without. If a supplier offers an anti-static tray, try it with your part. Lift the part and check both surfaces. Does the new tray leave less charge on the part?
+      </p>
+      <p>
+        A resistance test tells you how easily charge can move. It cannot predict how much charge the tray and part will generate together. Ask the supplier for both results. See the difference between <a href="/blog/low-charging-vs-dissipative-materials">low-charging and dissipative materials</a>.
       </p>
 
       <h2>Does higher humidity prevent static electricity?</h2>
       <p>
-        Humidity can affect charging and how quickly charge dissipates. There is no single humidity target for every
-        material and process. Record relative humidity and air temperature together at the work area. Stay within the
-        approved limits for the material, equipment and room.
+        Higher humidity can help some surfaces lose charge faster. How much it helps depends on the material. Log relative humidity and air temperature where the film runs. Check the approved limits for your material, equipment and room before you adjust either setting.
       </p>
       <p>
-        The <a href="https://www.esda.org/assets/Documents/Humidity-FAQ-final.pdf">EOS/ESD Association's humidity FAQ</a>
-        explains how to monitor humidity when a site includes it in its ESD control plan. If the issue occurs only
-        on dry shifts, <a href="/blog/relative-humidity-static-plastic-film#paired-records">compare observations from the same film and station</a>
-        before changing the room conditions. Use the <a href="/assets/img/blog/static-refresh/film-humidity-log.csv" download>two-shift film record (CSV)</a>
-        to compare interruptions over the same length of film.
+        If only the dry shift has trouble, <a href="/blog/relative-humidity-static-plastic-film#paired-records">compare the same film at the same station</a>. Use the <a href="/assets/img/blog/static-refresh/film-humidity-log.csv" download>two-shift film record (CSV)</a> to count interruptions over equal lengths of film.
+      </p>
+      <p>
+        For cold mornings, start with the <a href="/blog/why-is-static-electricity-worse-in-the-winter#first-shift">first-shift winter checklist</a>. If your ESD plan relies on humidity, check the EOS/ESD Association <a href="https://www.esda.org/assets/Documents/Humidity-FAQ-final.pdf">humidity monitoring guidance</a>.
       </p>
 
-      <h2 id="film-checks">How to check static electricity on film before lamination</h2>
+      <h2 id="film-checks">How do you check static electricity before lamination?</h2>
       <p>
-        Consider a film line where dust returns before lamination. Mark three positions on the drawing and use the same
-        material, web speed and inspection method for each trial.
-        Download the <a href="/downloads/film-resistance-and-voltage.csv" download>film measurement sheet (CSV)</a>
-        and fill in the “Line” rows. Use a separate copy for each run and position.
+        Suppose you find specks under a clear laminate. Mark three points on the line drawing. Keep the film, line speed, lighting and inspection method the same for each trial.
       </p>
       <p>
-        <strong>After liner removal.</strong> Record the static reading on the exposed face. Include the instrument,
-        mode, units, probe angle and gap. Keep the probe position consistent at that station on each run.
-        A change in support or distance can complicate <a href="/blog/static-voltage-capacitance#application-boundary">comparisons of film voltage readings</a>.
+        Download the <a href="/downloads/film-resistance-and-voltage.csv" download>film measurement sheet (CSV)</a> and fill in the “Line” rows. Use a separate copy for each run and point.
+      </p>
+      <h3>1. After liner removal</h3>
+      <p>
+        Measure the exposed face. Log the instrument, mode, units, probe angle and gap. Keep the probe in the same position for each run. A change in support or distance can affect <a href="/blog/static-voltage-capacitance#application-boundary">film voltage readings</a>.
+      </p>
+      <h3>2. After the ionizing bar</h3>
+      <p>
+        Use a field meter to check the center and both edges of the same face. Did all three readings fall, or did one edge stay high?
       </p>
       <p>
-        <strong>After ionization.</strong> Check the same face across the web. Keep the material readings separate
-        from the ionizer's offset voltage and decay tests. The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-4-training-and-auditing/">EOS/ESD Association's instrument guidance</a>
-        explains how field meters and charged plate monitors serve different purposes.
+        Use a charged plate monitor to check the bar’s offset voltage and decay time. Keep those results separate from the film readings. See <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-4-training-and-auditing/">how the two instruments differ</a>.
+      </p>
+      <h3>3. At the laminator</h3>
+      <p>
+        Record the field at a fixed, approved station upstream of the nip. Keep guards in place and stay clear of moving rollers. Inspect the surface for dust, then count trapped specks per square meter of finished laminate. Use the same lighting each time.
       </p>
       <p>
-        <strong>At the laminator.</strong> Record the reading again and inspect the surface for particles under the same
-        lighting. If charge returns, look for another contact point during transfer. If charge meets the process limit
-        but particles remain, investigate the particle source and <a href="/guides/what-is-web-cleaning">how the line removes dust</a>.
-        To track product quality, count trapped specks per square meter of finished laminate under the same inspection conditions.
-        For film that passes a dyne test but still picks up dust, see
-        <a href="/blog/what-is-corona-treatment#film-tests">how to check wetting and static on corona-treated film</a>.
-      </p>
-
-      <h2>Request a static control recommendation</h2>
-      <p>
-        If the exposed surface still holds charge, <a href="/guides/industrial-static-eliminator#bar-or-blower">compare an ionizing bar with a blower</a> for that station.
-        Send a marked drawing, the material and exposed face, working width, line speed or cycle time, available
-        mounting distance and measurements at the affected step. Include the acceptance criteria your process requires.
-      </p>
-      <p>
-        <a href="/contact?type=selection&amp;product=Industrial%20Static%20Control#ct-form">Ask Shidike for selection help</a>
+        <strong>Does a good dyne test rule out static?</strong> No. A dyne test checks wetting. A film can pass and still attract dust. See <a href="/blog/what-is-corona-treatment#film-tests">how to check both on corona-treated film</a>.
       </p>
 
+      <h3>Why does dust come back after ionization?</h3>
+      <p>
+        The web may pick up a fresh charge at a roller. It may also carry dust that the bar cannot remove. Your three readings help tell the two cases apart.
+      </p>
+      <ul>
+        <li><strong>Low after the bar, high at the laminator.</strong> Look for contact with a roller between the two stations.</li>
+        <li><strong>One edge stays high.</strong> Check the layout for a guard that blocks ions from reaching that edge. Leave guards in place.</li>
+        <li><strong>Low at both stations, with specks left on the film.</strong> Look upstream for loose particles and review the <a href="/guides/what-is-web-cleaning">web cleaning process</a>.</li>
+      </ul>
+      <p>
+        For the next trial, change one factor at a time. Compare the same length of film at the same speed. Did the number of trapped specks fall as well as the field reading?
+      </p>
+      <p>
+        For an equipment trial, <a href="/guides/industrial-static-eliminator#bar-or-blower">compare a bar with a blower</a>. Send the film type, exposed face, width, speed and available gap with your readings.
+        <a href="/contact?type=selection&amp;product=Industrial%20Static%20Control#ct-form">Ask Shidike about your setup</a>.
+      </p>
     </div>
   </section>
+  <style>
+    h2[id] { scroll-margin-top: 120px; }
+    .static-demo { margin: 24px auto 28px; max-width: 720px; }
+    .static-demo video { display: block; width: 100%; height: auto; border-radius: 8px; background: #0d202b; }
+    .static-demo video::cue { font-size: clamp(13px, 2vw, 19px); background-color: rgba(7, 22, 32, .84); color: white; }
+    .static-demo figcaption { margin-top: 10px; line-height: 1.5; font-size: .92rem; color: var(--ed-muted, #4c606c); }
+    .static-demo summary { padding: 12px 0; cursor: pointer; color: var(--brand-deep); font-weight: 600; }
+    .static-demo details { border-bottom: 1px solid var(--hairline); }
+  </style>
 </Layout>

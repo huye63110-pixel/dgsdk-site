@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import GuideCredit from '../../components/GuideCredit.astro';
 
-const updated = '2026-12-14';
+const updated = '2026-12-26';
 
 const canonical = 'https://www.dg-sdk.com/guides/what-is-esd';
 const headline = 'What Is ESD? Electrostatic Discharge Explained';
@@ -69,7 +69,7 @@ const faqs = [
       <GuideCredit {updated} />
       <nav class="esd-toc" aria-label="On this page">
         <strong>On this page</strong>
-        <div><a href="#causes">Causes</a><a href="#voltage">Voltage and sensitivity</a><a href="#models">HBM vs. CDM</a><a href="#damage">Types of damage</a><a href="#industries">Handling examples</a><a href="#prevention">ESD controls</a><a href="#standards">Standards</a><a href="#products">Products</a><a href="#faq">FAQ</a></div>
+        <div><a href="#causes">Causes</a><a href="#voltage">Voltage and sensitivity</a><a href="#models">HBM vs. CDM</a><a href="#damage">Types of damage</a><a href="#industries">Handling examples</a><a href="#prevention">ESD controls</a><a href="#failed-check">Failed checks</a><a href="#standards">Standards</a><a href="#products">Products</a><a href="#faq">FAQ</a></div>
       </nav>
       <p>
         <strong>Static electricity is an imbalance of charge. ESD is the moment charge moves rapidly.</strong>
@@ -104,15 +104,19 @@ const faqs = [
         <p class="esd-source">The <a href="https://www.ti.com/lit/an/ssya008/ssya008.pdf">Texas Instruments ESD application note (PDF)</a> explains why people can miss a discharge strong enough to damage electronics.</p>
       </div>
 
+      <h3>What does “ESD device” mean on a drawing?</h3>
+      <p>Look at the part number and the note beside it. An <strong>ESD-sensitive device</strong> is a part you need to protect during handling. An <strong>ESD protection device</strong>, such as a transient voltage suppressor (TVS) diode near a connector, limits a voltage spike on a circuit.</p>
+      <p>For example, a board may have a protection diode at its USB port. That diode cannot protect a loose chip while the feeder transfers it to the board. For the circuit function, see <a href="https://toshiba.semicon-storage.com/us/semiconductor/knowledge/faq/diode_tvs-diodes/what-is-an-esd-protection-diode.html">Toshiba’s explanation of ESD protection diodes</a>.</p>
+
       <h2 id="models">HBM vs. CDM in component testing</h2>
       <p>Ask which object carries the charge before contact. The Human Body Model and Charged Device Model represent different starting conditions.</p>
-      <div class="esd-table-wrap" role="region" aria-label="HBM and CDM comparison" tabindex="0">
-        <table>
+      <div class="esd-table-wrap guide-table" role="region" aria-label="HBM and CDM comparison" tabindex="0">
+        <table class="guide-comparison">
           <caption>Two different discharge paths</caption>
           <thead><tr><th scope="col">Model</th><th scope="col">What it represents</th><th scope="col">Component test standard</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Human Body Model (HBM)</th><td>A charged person discharging through a component.</td><td>ANSI/ESDA/JEDEC JS-001</td></tr>
-            <tr><th scope="row">Charged Device Model (CDM)</th><td>A charged component discharging through a pin to a conductive contact.</td><td>ANSI/ESDA/JEDEC JS-002</td></tr>
+            <tr><th scope="row">Human Body Model (HBM)</th><td data-column="What it represents">A charged person discharging through a component.</td><td data-column="Component test standard">ANSI/ESDA/JEDEC JS-001</td></tr>
+            <tr><th scope="row">Charged Device Model (CDM)</th><td data-column="What it represents">A charged component discharging through a pin to a conductive contact.</td><td data-column="Component test standard">ANSI/ESDA/JEDEC JS-002</td></tr>
           </tbody>
         </table>
       </div>
@@ -137,7 +141,7 @@ const faqs = [
       <ol class="esd-prevention">
         <li><strong>People and conductive equipment.</strong> Use the personnel grounding system specified for the task. At a seated rework station, verify the wrist strap system as worn and check the ground connections of the work surface and fixture.</li>
         <li><strong>Essential insulators.</strong> Remove unnecessary plastics. If an insulating liner must stay, first consider routing the peeled material away from exposed chips. Where charge still poses a risk, evaluate ionization at the separation point. A ground wire on the frame cannot drain charge from the insulating film.</li>
-        <li><strong>Parts in transit.</strong> Use suitable low-charging packaging with conductive or dissipative properties inside the EPA. When sensitive parts leave the EPA, use packaging that also shields them from external discharges.</li>
+        <li><strong>Parts in transit.</strong> Use suitable low-charging packaging with conductive or dissipative properties inside the EPA. When sensitive parts leave the EPA, check that the <a href="/blog/what-is-an-anti-static-bag#shielding">packaging also shields them from external discharges</a>.</li>
       </ol>
       <p class="esd-source">The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/">EOS/ESD Association guide to basic controls</a> covers personnel grounding, ionization and protective packaging.</p>
       <h3>How to check a feeder after a change</h3>
@@ -148,6 +152,14 @@ const faqs = [
       <p><a href="https://www.esda.org/store/search/product/314/ansiesd-s20-20-2021?l=en_US">ANSI/ESD S20.20-2021</a> and <a href="https://webstore.iec.ch/en/publication/74748">IEC 61340-5-1:2024</a> address ESD control programs for electronic parts and assemblies. Follow the edition your organization or customer requires. Document the control limits, staff training, checks and actions to take when a check fails.</p>
       <p>For ionizers, <a href="https://webstore.iec.ch/en/publication/68397">IEC 61340-4-7:2025</a> describes tests for decay time and offset voltage (ion balance). Decay time tells you how quickly a charged test plate loses charge. Offset voltage tells you the voltage at which the plate settles under ionization. Record both at the intended working position.</p>
       <p>Then check the actual process. For instance, a feeder guide could block airflow between a blower and a carrier pocket. A good result in front of the blower says little about the sheltered pocket. <a href="/guides/what-is-an-ionizing-air-blower#readings">Check the airflow path at the tray</a>. Use the <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">ionizer comparison worksheet</a> to record distance, airflow settings and test conditions.</p>
+
+      <h3 id="failed-check">What should electrostatic discharge procedures cover after a failed check?</h3>
+      <p>Suppose a wrist strap passes at the start of a shift and fails at the break. The failed check tells you to investigate. It cannot identify when contact was lost or prove that a chip took a discharge.</p>
+      <ol class="esd-prevention">
+        <li><strong>Protect exposed parts.</strong> Follow the site's response plan for the station. Record the failed control, time, operator task and last passing check.</li>
+        <li><strong>Trace the work.</strong> Identify the lots handled in that interval and when parts were outside their shielding. Use the site's quality procedure to decide which lots need review.</li>
+        <li><strong>Verify the correction.</strong> Retest the complete grounding system as worn. Keep the result and the decision on affected lots with the incident record. A passing retest describes the setup now.</li>
+      </ol>
 
       <h2 id="products">When should you consider an ionizing bar or blower?</h2>
       <p>When selecting <a href="/products/static-eliminator">static control equipment</a>, start with the width of the surface and the time available before the next contact.</p>
@@ -180,7 +192,7 @@ const faqs = [
   .esd-guide { padding-bottom: 60px; }
   .esd-guide .container { padding-top: 32px; }
   .esd-guide h2[id] { scroll-margin-top: 130px; margin-top: 44px; }
-  .esd-guide h3 { margin-top: 24px; }
+  .esd-guide h3 { margin-top: 24px; scroll-margin-top: 130px; }
   .esd-guide p, .esd-guide li { line-height: 1.8; }
   .esd-guide li { margin-bottom: 12px; }
   .esd-guide a { color: #075e87; text-underline-offset: 3px; }
