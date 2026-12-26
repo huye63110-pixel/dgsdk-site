@@ -24,8 +24,8 @@ type Cleaner = {
 };
 const groups: { id: string; label: string; heading: string; intro: string; machines: Cleaner[] }[] = [
   {
-    id: 'sheet', label: 'PCB & sheet', heading: 'PCB and sheet cleaners',
-    intro: 'Choose a dry circuit board cleaning machine for loose particles on bare boards. Check the support rails, board thickness and clearance on both faces. Flux after soldering needs a separate process.',
+    id: 'sheet', label: 'PCB & sheet', heading: 'Which circuit board cleaning machine fits your line?',
+    intro: 'For bare boards and cut sheets, check the support rails, panel thickness and clearance on both faces. A dry cleaner lifts loose particles before printing or lamination.',
     machines: boards
   },
   {
@@ -60,11 +60,11 @@ const methods = [
     setup: 'Brushes loosen debris for extraction. The STMT750 has a 750 mm cleaning width, integrated static control, a 0–45 m/min speed range and a separate Toray-cartridge collector. Check where the specified adhesive rollers contact the panel.'
   }
 ];
-const title = 'Circuit Board Cleaning Machine & Web Cleaner Options';
-const description = 'Choose a circuit board cleaning machine for bare PCBs before printing or lamination. Compare dry cleaning equipment for boards, FPC and film.';
+const title = 'Dry PCB Cleaning Equipment & Film Cleaners';
+const description = 'Compare dry PCB cleaning equipment for bare boards, FPC and film. Choose a circuit board cleaning machine by panel thickness, clearance and line speed.';
 const faqItems = [
   {
-    question: 'Can a dry PCB cleaner remove flux after soldering?',
+    question: 'Can a dry PCB cleaner remove flux residues after soldering?',
     answer: 'No. Dry rollers collect loose dust and fibers. Keep freshly printed solder paste and populated boards out of the roller path. If you need to clean flux after reflow, ask the flux supplier which process suits your assembly. For example, a spray-in-air wash for water-soluble flux also needs compatible rinsing and drying steps.'
   },
   {
@@ -150,9 +150,9 @@ const faqItems = [
   >
     <div class="container products-hero-inner">
       <span class="products-hero-kicker" data-aos="fade-down" data-aos-duration="600">Dry surface cleaning</span>
-      <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">Choose a Circuit Board Cleaning Machine or Film Cleaner</h1>
+      <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">Dry PCB Cleaning Equipment and Film Cleaners</h1>
       <p data-aos="fade-up" data-aos-duration="700" data-aos-delay="200">
-        Compare dry PCB cleaning equipment for bare boards, flexible circuits and film. Match the cleaner to the way the material travels, the face you need to clean and the contact that surface can tolerate.
+        Start with how the material moves. A rigid board rides on rails, a flexible circuit may need a carrier and a continuous film runs under tension. Check which surfaces can touch a roller.
       </p>
     </div>
   </section>

@@ -2,8 +2,8 @@
 import Layout from '../../layouts/Layout.astro';
 import GuideCredit from '../../components/GuideCredit.astro';
 
-const headline = 'How to Prevent Static Electricity in Manufacturing';
-const description = 'Prevent static shocks at an ESD bench and trace charge on plastic film. Learn when grounding works, where to use ionization and how to verify both.';
+const headline = 'Static Electricity Control at the Bench and on Film Lines';
+const description = 'Choose static electricity control for an ESD bench or film line. Trace shocks and dust pickup, check the ground path and test an ionizer after a peel.';
 const image = '/assets/img/guides/how-to-prevent-static.jpg';
 const updated = '2026-12-26';
 const clip = '/assets/video/static-after-separation';
@@ -20,7 +20,7 @@ const video = {
 };
 ---
 
-<Layout title="How to Prevent Static Electricity in Manufacturing | Shidike" description={description} image={image}>
+<Layout title="Static Electricity Control for Benches and Film | Shidike" description={description} image={image}>
   <link slot="head" rel="preload" as="image" type="image/jpeg" href="/assets/img/static-eliminator/bg-2.jpg" fetchpriority="high" />
   <link slot="head" rel="stylesheet" href="/css/equipment-hero.css" />
   <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.dg-sdk.com"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.dg-sdk.com/guides"}, {"@type": "ListItem", "position": 3, "name": headline, "item": "https://www.dg-sdk.com/guides/how-to-prevent-static"}]})} />
@@ -42,9 +42,9 @@ const video = {
     <div class="container" style="max-width:900px;">
       <GuideCredit {updated} />
 
-      <h2 id="static-control">What can you ground, and what still holds charge?</h2>
+      <h2 id="static-control">How to prevent static electricity from disrupting production</h2>
       <p>
-        A metal fixture can dissipate static charge through a good ground connection. A plastic tray on that same fixture can still hold charge. To choose the right static electricity control, start with the symptom.
+        First ask what you can ground and what still holds charge. A metal fixture can dissipate static through a good ground connection. A plastic tray on that same fixture can stay charged. To reduce static, start with the symptom.
       </p>
       <ul>
         <li><strong>A person feels a shock.</strong> Start with <a href="#static-shock">the task and the equipment involved</a>.</li>
@@ -70,7 +70,10 @@ const video = {
 
       <h2>Where does the charge come from?</h2>
       <p>
-        When a liner peels away, electrons can transfer between the two surfaces. One face gains electrons and the other loses them. While the layers are close together, their fields can partly cancel. A meter can then show a small reading until the layers separate.
+        As a liner peels away, electrons can move from one face to the other. The face that loses electrons becomes positively charged. The face that gains electrons becomes negatively charged.
+      </p>
+      <p>
+        Why did the meter read so little before the peel? The fields from nearby positive and negative charges can partly cancel. Once the layers separate, the meter can show a much stronger field. A low reading alone cannot tell you how much electric charge each layer carries.
       </p>
       <p>
         After the peel, take a reading on each face. Write down the plus or minus sign, the two materials and any coating. Learn how the EOS/ESD Association explains charging by <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/">contact and separation</a>.
@@ -94,7 +97,10 @@ const video = {
 
       <h2 id="bench-grounding">How do you prevent static buildup at an electronics bench?</h2>
       <p>
-        Verify the ground path with the actual setup. A metal fixture may make good contact with a grounded mat during a bench test. Slip an insulating liner under its feet and you can break that path. Leave the production feet, spacers and liners in place when you check.
+        Check grounding and bonding with the bench set up for production. Bonding connects conductive items so they share a common potential. Proper grounding gives charge a path from those items to ground.
+      </p>
+      <p>
+        A metal fixture may make good contact with a grounded mat during a bench test. An insulating liner under its feet can break that path. Leave the production feet, spacers and liners in place when you check.
       </p>
       <p>
         Follow the site's electrostatic discharge (ESD) plan. Check the work surface, equipment and operator records. For seated handling of sensitive parts, verify the wrist strap system as worn. For a mobile task, confirm that the site has tested the footwear and floor together.
@@ -183,7 +189,7 @@ const video = {
         <li><strong>Low at both stations, with specks left on the film.</strong> Look upstream for loose particles and review the <a href="/guides/what-is-web-cleaning">web cleaning process</a>.</li>
       </ul>
       <p>
-        For the next trial, change one factor at a time. Compare the same length of film at the same speed. Did the number of trapped specks fall as well as the field reading?
+        Did product quality improve? Compare the number of trapped specks per square meter with the field readings for each run. If only the readings fell, check how much dust arrived on the film. Change one factor at a time and compare equal lengths at the same speed.
       </p>
       <p>
         For an equipment trial, <a href="/guides/industrial-static-eliminator#bar-or-blower">compare a bar with a blower</a>. Send the film type, exposed face, width, speed and available gap with your readings.
