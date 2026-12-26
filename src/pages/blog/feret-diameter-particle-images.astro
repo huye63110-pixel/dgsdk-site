@@ -1,0 +1,79 @@
+---
+import FieldArticle from '../../layouts/FieldArticle.astro';
+---
+
+<FieldArticle
+  seoTitle={"Feret Diameter for PCB Particle Inspection"}
+  description={"A flake can cross a size limit in one image measurement and pass in another. Compare Feret settings in ImageJ before counting particles on a bare PCB."}
+  breadcrumb={"Feret Diameter"}
+  lead={"Feret diameter is the gap between two parallel lines that just touch opposite sides of a particle in an image. Turn the lines and a flake’s span can change from 125 µm to 35 µm. At a 100 µm cutoff, it counts by maximum Feret diameter but falls short by minimum width."}
+>
+  <picture class="post-figure">
+    <source media="(max-width: 600px)" srcset="/assets/img/blog/feret-calipers-mobile.webp" type="image/webp" width="800" height="450" />
+    <source media="(max-width: 600px)" srcset="/assets/img/blog/feret-calipers-mobile.jpg" type="image/jpeg" width="800" height="450" />
+    <source srcset="/assets/img/blog/feret-calipers.webp" type="image/webp" />
+    <img src="/assets/img/blog/feret-calipers.jpg" alt="Parallel lines touch opposite tips of a thin, irregular flake. A perpendicular arrow spans the maximum distance between them." width="1440" height="810" fetchpriority="high" decoding="async" />
+  </picture>
+  <p><em>Imagine closing the jaws of a caliper on a flat image of the flake. Measure straight across the gap, even when the outline has a notch.</em></p>
+  <section class="py-0" id="maximum-and-minimum">
+    <h2>What is the difference between maximum and minimum Feret diameter?</h2>
+    <p>Turn the calipers around the outline a little at a time. At each angle, close them until they touch the shape on both sides. The widest gap you find is the maximum. The smallest gap that still fits the whole shape is the minimum.</p>
+    <p>Try this with a coin lying flat. Its round outline gives the same width at every angle. Now try a thin sliver of copper. The jaws can sit close together along its long sides or far apart at its tips.</p>
+    <p>For the maximum, draw a straight line between the two points farthest apart on the outline. This helps with a common puzzle about bent fibers. A fiber curled into a U can span a short gap yet trace a long path. If you need its length along the bend, trace that path separately.</p>
+    <p>The camera angle matters too. Turn a photo on your desk and the longest span stays the same. Turn the flake onto its edge before you take the photo and the camera may see a different outline.</p>
+  </section>
+  <section class="py-0" id="rectangle">
+    <h2>How can one flake measure both 125 µm and 73 µm?</h2>
+    <p>One measurement spans the longest diagonal. The other gives the diameter of a circle covering the same area. The <a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.260-255.pdf#page=5" target="_blank" rel="noopener noreferrer">NIST guide to irregular reference particles</a> defines both quantities and reports them separately.</p>
+    <p>Suppose a flake looks like a perfect rectangle, 120 µm long and 35 µm wide. Ignore pixel rounding for this example.</p>
+    <picture class="post-figure">
+      <source media="(max-width: 600px)" srcset="/assets/img/blog/feret-rectangle-mobile.webp" type="image/webp" width="800" height="1250" />
+      <source media="(max-width: 600px)" srcset="/assets/img/blog/feret-rectangle-mobile.jpg" type="image/jpeg" width="800" height="1250" />
+      <source srcset="/assets/img/blog/feret-rectangle.webp" type="image/webp" />
+      <img src="/assets/img/blog/feret-rectangle.jpg" alt="A 120 by 35 micrometre rectangle has a 125 micrometre diagonal. Its equal-area circle is 73.1 micrometres across." width="1440" height="870" loading="lazy" decoding="async" />
+    </picture>
+    <p><em>The rectangle and circle are drawn to the same scale. The circle preserves the area and loses the long corners.</em></p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Calculations for the same hypothetical flake at a 100 micrometre cutoff">
+      <table>
+        <thead><tr><th scope="col">Size rule</th><th scope="col">Calculation</th><th scope="col">At least 100 µm?</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Maximum Feret</th><td data-column="Calculation">√(120² + 35²) = 125 µm</td><td data-column="At least 100 µm?">Yes</td></tr>
+          <tr><th scope="row">Minimum Feret</th><td data-column="Calculation">The short side measures 35 µm</td><td data-column="At least 100 µm?">No</td></tr>
+          <tr><th scope="row">Equal-area circle</th><td data-column="Calculation">Area = 120 × 35 = 4,200 µm². Diameter = 2√(4,200 ÷ π) ≈ 73.1 µm</td><td data-column="At least 100 µm?">No</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>At this example cutoff, only the maximum Feret measurement puts the flake in the count. If one lab uses the first row before cleaning and another uses the last row afterward, an unchanged flake drops out of the tally.</p>
+    <p>Would both labs count the same flake if it stayed in place? Send the other lab a marked image with one long flake and one round spot. If you agree on the spot but disagree on the flake, compare the size rules.</p>
+  </section>
+  <section class="py-0" id="imagej">
+    <h2>How do you measure Feret diameter in ImageJ?</h2>
+    <p>In ImageJ, select <strong>Feret's diameter</strong> and apply your length cutoff to the <strong>Feret</strong> column in the results. The <a href="https://imagej.net/ij/docs/guide/146-30.html" target="_blank" rel="noopener noreferrer">ImageJ Analyze menu guide</a> explains why the order matters. The Size box in Analyze Particles filters by <strong>area</strong>. A length in µm and an area in µm² need separate rules.</p>
+    <h3>Keep the flake in the analysis</h3>
+    <ol>
+      <li>Choose Analyze → Set Scale. Use a known length at the same magnification. For example, if 200 pixels span 100 µm, each pixel spans 0.5 µm. Check that the results use the units you expect.</li>
+      <li>Make a mask, an image that shows which pixels belong to the debris. Compare it with the original. Look closely at gaps between flakes. A few extra pixels can join two short flakes into one long object.</li>
+      <li>In Analyze → Set Measurements, select Area and Feret’s diameter. Run Analyze Particles on the mask. For the first pass, keep the full size range. Ask ImageJ to display both the results and the outlines.</li>
+    </ol>
+    <p>A circle 100 µm across covers about 7,854 µm². Using that area as the lower filter would discard the 4,200 µm² flake before you could check its diagonal.</p>
+    <h3>Count from the correct column</h3>
+    <p>For a maximum span of at least 100 µm, count each row where <strong>Feret</strong> reaches or exceeds 100 µm. A value of exactly 100 µm counts here. If your contract says “greater than 100 µm,” the same value falls outside the count. Apply the rule before you round the results for display.</p>
+    <p>The <a href="https://imagej.net/ij/developer/api/ij/ij/gui/Roi.html" target="_blank" rel="noopener noreferrer">ImageJ measurement reference</a> lists <strong>MinFeret</strong> as the minimum width. Save the labeled outlines so you can match each row to a real object.</p>
+    <p>What if the flake vanishes from the report? Run the same saved mask through both sets of settings. If its row is missing, check the area filter and the rule for objects that touch the frame edge. If the row is there, compare its two Feret values with the cutoff.</p>
+  </section>
+  <section class="py-0" id="panel-comparison">
+    <h2>Which size belongs in a PCB cleaning trial?</h2>
+    <p>Choose the measure that answers the question on the drawing. If you need to flag debris that spans a given distance, use maximum Feret. To find the share of the board covered by debris, divide the total area of the marked pixels by the area you inspected.</p>
+    <p>For a possible bridge between two copper traces, keep the image. A long sliver can lie parallel to the gap or run across it. Both can have the same maximum span. You still need to see where the ends lie and find out whether the sliver conducts electricity.</p>
+    <p>Write the rule in terms that another inspector can repeat. For example, “On the top face, count each object with maximum Feret ≥ 100 µm in the marked window. Flag objects that touch the border for review.” Include the scale, the original image and the outlines in the <a href="/blog/surface-particle-inspection-report">particle inspection report</a>.</p>
+  </section>
+  <div class="post-cta">
+    <h2>Planning a bare-board cleaning trial?</h2>
+    <p>Mark the inspection window on each face and share one annotated image showing a borderline particle. Use the <a href="/downloads/rigid-pcb-face-check.csv" download>two-sided PCB inspection sheet</a> to keep the counts separate.</p>
+    <picture class="post-figure">
+      <source srcset="/assets/img/applications/pcb-fpc-ccl.webp" type="image/webp" />
+      <img src="/assets/img/applications/pcb-fpc-ccl.jpg" width="960" height="540" alt="Flat panels on the conveyor of a dry panel cleaner." loading="lazy" decoding="async" />
+    </picture>
+    <p><a class="send-cta" href="/products/cleaning-machine/pcb-cleaner#panel-trial">Review a sample panel &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=STKF%20Series%20PCB%20surface%20cleaner#ct-form">Discuss a board trial &rarr;</a></p>
+  </div>
+</FieldArticle>

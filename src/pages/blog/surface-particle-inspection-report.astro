@@ -37,7 +37,7 @@ const faqItems = [
     image: base + '/assets/img/blog/line-scenes/surface-particle-inspection-report.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-10-09', dateModified: '2026-12-17', mainEntityOfPage: url
+    datePublished: '2026-10-09', dateModified: '2026-12-26', mainEntityOfPage: url
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -52,7 +52,7 @@ const faqItems = [
         <div class="post-tags"><span class="blog-tag">Surface Cleaning</span><span class="blog-tag">Particle Inspection</span><span class="blog-tag">Report Reading</span></div>
         <h1>{title}</h1>
         <p class="post-lead">A 50 µm limit can turn one fiber into a dispute between the inspection lab and the laminator operator. Suppose the lab reports 40 µm and the camera reports 100 µm. Both can describe the same outline if one system measures area and the other measures length.</p>
-        <div class="post-info"><span>October 9, 2026</span><span>Updated December 17, 2026</span><span>Shidike Technical Team</span><span>5 min read</span></div>
+        <div class="post-info"><span>October 9, 2026</span><span>Updated <time datetime="2026-12-26">December 26, 2026</time></span><span>Shidike Technical Team</span><span>5 min read</span></div>
       </div>
     </header>
 
@@ -92,7 +92,7 @@ const faqItems = [
         <h2>How can the same fiber measure 40 µm and 100 µm?</h2>
         <p>Imagine a flat, elliptical fiber 100 µm long and 16 µm wide. Its maximum Feret diameter is the longest distance across its outline, here 100 µm. A circle just 40 µm across covers the same area.</p>
         <p>An area-equivalent diameter describes a circle having the measured object's area. <a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1200-22.pdf" target="_blank" rel="noopener noreferrer">NIST's particle-image analysis study</a> uses this calculation for nanoparticle micrographs on textiles. The calculation preserves projected area while discarding shape.</p>
-        <p>The <a href="https://imagej.net/ij/docs/guide/146-30.html" target="_blank" rel="noopener noreferrer">ImageJ 1.46r guide</a> describes Feret diameter as a maximum caliper dimension. Its Analyze Particles Size filter uses area. Spatial calibration connects image pixels with physical units.</p>
+        <p>The <a href="https://imagej.net/ij/docs/guide/146-30.html" target="_blank" rel="noopener noreferrer">ImageJ 1.46r guide</a> describes Feret diameter as a maximum caliper dimension. Its Analyze Particles Size filter uses area. Spatial calibration connects image pixels with physical units. The <a href="/blog/feret-diameter-particle-images#imagej">ImageJ procedure for counting by Feret diameter</a> shows how to keep long, narrow flakes in the count.</p>
         <figure class="process-photo">
           <img src="/assets/img/blog/inspection-refresh/fiber.svg" width="660" height="314" alt="An ellipse 100 micrometres long and 16 micrometres wide has the same area as a circle 40 micrometres across." loading="lazy" decoding="async" />
           <figcaption>Idealized example. For an ellipse the equal-area diameter is the square root of length times width. Here √(100 × 16) = 40 µm.</figcaption>

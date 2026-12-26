@@ -1,0 +1,71 @@
+---
+import FieldArticle from '../../layouts/FieldArticle.astro';
+---
+
+<FieldArticle
+  seoTitle={"Anti-Static Bags and Shielding at an ESD Bench"}
+  description={"When can you open an anti-static bag at an ESD bench? Check discharge shielding, unpacking conditions and whether the bag is suitable for a return."}
+  breadcrumb={"Anti-Static Bags"}
+  lead={"An anti-static bag helps limit charge buildup as electronic components slide against the bag. If the part is sensitive to electrostatic discharge (ESD) and will travel outside a protected area, check that the complete package also provides discharge shielding. Keep it closed until the protected bench is ready."}
+>
+  <picture class="post-figure">
+    <source media="(max-width: 600px)" srcset="/assets/img/blog/anti-static-bag-properties-mobile.webp" type="image/webp" width="800" height="450" />
+    <source media="(max-width: 600px)" srcset="/assets/img/blog/anti-static-bag-properties-mobile.jpg" type="image/jpeg" width="800" height="450" />
+    <source srcset="/assets/img/blog/anti-static-bag-properties.webp" type="image/webp" />
+    <img src="/assets/img/blog/anti-static-bag-properties.jpg" alt="A circuit board inside a closed bag, with separate labels for low charging during contact and shielding around the device." width="1440" height="810" fetchpriority="high" decoding="async" />
+  </picture>
+  <p><em>A static shielding bag can also limit charge buildup. Check the packaging specification for both properties.</em></p>
+  <section class="py-0" id="properties">
+    <h2>How does an anti-static bag protect electronics?</h2>
+    <p>A circuit board can acquire static charges during insertion, then encounter a discharge when someone touches the outside of the package. A dissipative bag provides a path for charge to move. How much discharge energy reaches the board inside? That requires a separate measurement.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Three packaging properties and the evidence to request">
+      <table>
+        <thead><tr><th scope="col">Property</th><th scope="col">What it does</th><th scope="col">What to check</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Low charging</th><td data-column="What it does">Limits charge generated when the device and packaging touch and separate.</td><td data-column="What to check">Which layer contacts the device? What evidence covers that contact?</td></tr>
+          <tr><th scope="row">Dissipative or conductive material</th><td data-column="What it does">Allows charge to flow along an available path.</td><td data-column="What to check">Which surface or material did the supplier test for resistance?</td></tr>
+          <tr><th scope="row">Discharge shielding</th><td data-column="What it does">Limits the energy that reaches the contents during a discharge to the outside.</td><td data-column="What to check">Which package construction and closure does the shielding test cover?</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A resistance reading alone leaves the first and third questions open. If a supplier calls the metal layer a Faraday cage, ask for discharge test results with the specified closure.</p>
+    <p>Check the report against your bag size and part number. The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/" target="_blank" rel="noopener noreferrer">EOS/ESD Association’s packaging guidance</a> explains why these properties work together. For the distinction between sliding contact and charge flow, see <a href="/blog/low-charging-vs-dissipative-materials#charge-flow">low-charging and dissipative materials</a>.</p>
+  </section>
+  <section class="py-0" id="shielding">
+    <h2>When does the package need discharge shielding?</h2>
+    <p>Trace the full route of the sensitive part. Inside an ESD protected area (EPA), the association calls for low-charging packaging with dissipative or conductive properties. Outside that area, the packaging system also needs discharge shielding.</p>
+    <p>Picture two assembly benches in the same building. Both benches are protected, but a public corridor runs between them. The trip across that corridor is the reason to check shielding. Ask which part of the approved package provides it. That could be the closed bag or an outer protective container.</p>
+    <p>Color can help a team sort familiar stock. A pink tint, a metallic finish or the word “anti-static” on a listing cannot establish how a particular package performed. Match the part number to the approved specification. <a href="https://webstore.iec.ch/en/publication/64718" target="_blank" rel="noopener noreferrer">IEC 61340-5-3</a> covers packaging properties and references the tests used to evaluate them.</p>
+  </section>
+  <section class="py-0" id="opening">
+    <h2>Where should you open the bag?</h2>
+    <p>Open the protective package at the designated ESD workstation, after completing the personnel and work surface checks in your site’s procedure. Leave the board enclosed while you clear space and prepare any fixture it will touch.</p>
+    <picture class="post-figure">
+      <source media="(max-width: 600px)" srcset="/assets/img/blog/esd-bag-handoff-mobile.webp" type="image/webp" width="800" height="1470" />
+      <source media="(max-width: 600px)" srcset="/assets/img/blog/esd-bag-handoff-mobile.jpg" type="image/jpeg" width="800" height="1470" />
+      <source srcset="/assets/img/blog/esd-bag-handoff.webp" type="image/webp" />
+      <img src="/assets/img/blog/esd-bag-handoff.jpg" alt="A closed package arrives at receiving, a board rests on a protected work surface, and the protective package closes again for transport." width="1440" height="845" loading="lazy" decoding="async" />
+    </picture>
+    <p><em>The return journey counts too. A board going back for inspection may cross the same unprotected corridor a second time.</em></p>
+    <h3>If the package arrives damaged</h3>
+    <p>Record the package ID and the condition of the closure. Hold the item for the receiving team’s review. A torn bag tells you the enclosure may have failed. It cannot tell you whether the board suffered an electrical fault.</p>
+    <p>One example comes from <a href="https://standards.nasa.gov/sites/default/files/standards/JSC/Baseline/0/JSC-66552BASELINE.pdf#page=32" target="_blank" rel="noopener noreferrer">NASA Johnson Space Center’s receiving procedure</a>. It assigns inner-package opening to grounded personnel at a protected station and addresses damaged packaging separately. Your facility’s acceptance rules govern the shipment in front of you.</p>
+    <h3>If the bench is ready</h3>
+    <p>Move the board to the approved ESD work surface or holder. Avoid using the outside of the bag as a temporary mat. The package specification says little about whether that loose bag provides a verified path to the workstation ground.</p>
+  </section>
+  <section class="py-0" id="return">
+    <h2>Can you reuse the bag for a return?</h2>
+    <p>Check the reuse policy for that exact bag and the closure you can make now. For example, cutting a sealed bag short may leave too little material to close it as specified. If the approved closure cannot be restored, use a qualified replacement.</p>
+    <p>When a replacement runs short, check the approved packaging list before reaching for an ordinary plastic pouch. A bag that fits the board may lack evidence for low charging or shielding. Keep the board within the protected process until a suitable package is available.</p>
+  </section>
+  <div class="post-cta">
+    <h2>Does the unpacking bench need ionization?</h2>
+    <p>Look at what stays near the exposed board. If an essential insulating tray holds charge, an ionizing blower may help neutralize the exposed tray surface. Keep the <a href="/guides/what-is-esd#prevention">workstation grounding and packaging controls</a> in place.</p>
+    <p>For a bench review, show where the board first leaves the bag, which side of the tray faces it and whether a fixture blocks the air path.</p>
+    <picture class="post-figure">
+      <source srcset="/assets/img/static-eliminator/st-101a.webp" type="image/webp" />
+      <img src="/assets/img/static-eliminator/st-101a.jpg" width="1136" height="855" alt="Shidike ST-101A benchtop ionizing blower with its front grille facing the work area." loading="lazy" decoding="async" />
+    </picture>
+    <p><a class="send-cta" href="/products/static-eliminator/ionizing-air-blowers#bench-check">Check blower coverage &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Ionizing%20Air%20Blowers#ct-form">Discuss an ESD bench &rarr;</a></p>
+  </div>
+</FieldArticle>
