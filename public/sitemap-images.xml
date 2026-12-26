@@ -300,6 +300,18 @@
 
   <!-- ========== Blog / Tutorial Pages ========== -->
   <url>
+    <loc>https://www.dg-sdk.com/blog/what-is-electrostatic-attraction</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/charged-comb-paper.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/dust-attraction-polarity.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-f.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.dg-sdk.com/blog/laser-diffraction-particle-size-measurement</loc>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/blog/diffraction-angle.jpg</image:loc>

@@ -1,0 +1,92 @@
+---
+import FieldArticle from '../../layouts/FieldArticle.astro';
+---
+
+<FieldArticle
+  seoTitle="Electrostatic Attraction of Dust on Plastic Film"
+  description="Why does freshly cleaned film pick up neutral dust? Follow a particle through polarization and check where dust returns before testing an ionizing bar."
+  breadcrumb="Electrostatic Attraction"
+  lead="Electrostatic attraction is the force that pulls oppositely charged objects together. It can also draw a neutral particle toward a charged surface. A comb lifting paper and a freshly cleaned film collecting dust illustrate this second effect."
+>
+  <picture class="post-figure">
+    <source media="(max-width: 600px)" srcset="/assets/img/blog/charged-comb-paper-mobile.webp" type="image/webp" width="800" height="450" />
+    <source media="(max-width: 600px)" srcset="/assets/img/blog/charged-comb-paper-mobile.jpg" type="image/jpeg" width="800" height="450" />
+    <source srcset="/assets/img/blog/charged-comb-paper.webp" type="image/webp" />
+    <img src="/assets/img/blog/charged-comb-paper.jpg" alt="Tiny scraps of tissue paper cling to the tips of a blue plastic comb above a workbench." width="1440" height="810" fetchpriority="high" decoding="async" />
+  </picture>
+  <p><em>The paper moves before it touches the comb, even though its net charge is zero. AI-generated illustration.</em></p>
+  <section class="py-0" id="force">
+    <h2>Electrostatic attraction definition and examples</h2>
+    <p>Imagine two small beads suspended from separate threads. A positively charged bead and a negatively charged bead swing toward each other. If both have the same charge sign, they move apart.</p>
+    <p>For two fixed point charges, the strength of the force varies with the inverse square of their separation. This relationship is part of <a href="https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_%28OpenStax%29/University_Physics_II_-_Thermodynamics_Electricity_and_Magnetism_%28OpenStax%29/05%3A_Electric_Charges_and_Fields/5.04%3A_Coulomb%27s_Law" target="_blank" rel="noopener noreferrer">Coulomb’s law</a>.</p>
+    <p>Suppose the attractive force between two point charges is 36 micronewtons at a distance of 2 mm. What would a force sensor read at 4 mm? The distance doubles, so the force drops to 36 ÷ 4, or 9 micronewtons.</p>
+    <p>At 6 mm the distance has tripled relative to the original 2 mm. Divide the original 36 by nine to get 4 micronewtons. Doubling the distance again from 4 mm would instead put the sensor at 8 mm, where the force is 2.25 micronewtons.</p>
+    <p>That example assumes fixed charges and an unchanged surrounding medium. With a comb, several teeth contribute to the electric field at the paper. Moving the comb changes the distance from each tooth to the paper by a different amount.</p>
+    <p>The same issue comes up on a film line. Charge can spread over a broad sheet or gather in patches. If you double the gap between a speck and the sheet, you cannot assume the pull will fall to a quarter. You need to know how the field changes near that speck.</p>
+  </section>
+  <section class="py-0" id="neutral-particle">
+    <h2>How can dust with zero net charge move?</h2>
+    <p>An electrically neutral grain contains equal amounts of positive and negative charge. Their distribution within the grain determines how it responds to a nearby charged surface. Consider an insulating particle next to a positively charged patch of film.</p>
+    <p>The spot pulls the grain’s electrons a little closer. They can shift within atoms or molecules even though they cannot travel freely through the grain. The side facing the film becomes slightly negative. The far side becomes slightly positive.</p>
+    <p>Physicists call this shift <a href="https://labs.phys.utk.edu/mbreinig/phys222core/modules/m1/polarization.html" target="_blank" rel="noopener noreferrer">polarization</a>. No electrons have to cross the gap from the film to the dust. That is why a bit of paper can lift toward a comb before the two touch.</p>
+    <picture class="post-figure">
+      <source media="(max-width: 600px)" srcset="/assets/img/blog/dust-attraction-polarity-mobile.webp" type="image/webp" width="800" height="1480" />
+      <source media="(max-width: 600px)" srcset="/assets/img/blog/dust-attraction-polarity-mobile.jpg" type="image/jpeg" width="800" height="1480" />
+      <source srcset="/assets/img/blog/dust-attraction-polarity.webp" type="image/webp" />
+      <img src="/assets/img/blog/dust-attraction-polarity.jpg" alt="A neutral particle presents its negative side to a positive patch and its positive side to a negative patch. Both arrows point toward the film." width="1440" height="852" loading="lazy" decoding="async" />
+    </picture>
+    <p><em>Both grains have zero net charge. The drawing exaggerates the shift so you can see which side faces the film.</em></p>
+    <h3>Why don’t the two forces cancel?</h3>
+    <p>The film pulls on the near side of the grain and pushes on the far side. Are those two forces equal? That depends on the strength of the electric field at each side.</p>
+    <p>Imagine a simple model with one small negative charge at the near edge and an equal positive charge at the far edge. Suppose the pull toward the film is five units and the push away is four. The two forces leave one unit of pull toward the film. The numbers are just for illustration.</p>
+    <p>In a perfectly uniform field, each side feels the same field strength. The pull and push on that pair would cancel. The model shows why the <a href="https://galileoandeinstein.phys.virginia.edu/Elec_Mag/2022_Lectures/EM_26_Multipoles.html" target="_blank" rel="noopener noreferrer">field gradient</a> matters. Here it means how much the field strength changes over the width of the grain.</p>
+    <p><a href="/blog/how-to-measure-static-electricity#instrument">A field meter</a> measures the electric field at its sensor. Estimating the force on a neutral particle also requires the local field gradient and the particle’s response to that field.</p>
+    <p>Consider two positions on a film web where a probe records the same field strength. Near one position, the field changes rapidly with distance. Near the other, it remains almost constant.</p>
+    <p>Identical readings at the probe can therefore correspond to different forces on identical neutral grains. Record the probe distance and the position of nearby rollers before comparing measurements from two stations.</p>
+    <h3>What if the film changes polarity?</h3>
+    <p>Switch the patch from positive to negative. Now the film pushes electrons toward the back of the grain. The near side becomes positive. If the field is still stronger on that side, the grain still feels a pull toward the film.</p>
+    <p>Compare that with a single charged bead. A positive bead feels a push away from a positive patch and a pull toward a negative one. The neutral grain can move toward either patch. That is one reason a dusty patch alone tells you so little about the sign of the charge.</p>
+    <p>A speck on a finished sheet can have several histories. It may have survived the cleaning pass, drifted in with the air or moved toward a charged patch. Its final position alone cannot establish which mechanism brought it there.</p>
+    <p>One useful distinction is between arrival and retention. A particle can arrive on an air current and then adhere to the surface. A charge measurement taken after contact tells you little about the forces acting on that particle while it was still airborne.</p>
+  </section>
+  <section class="py-0" id="fresh-pickup">
+    <h2>Is the film picking up fresh dust after cleaning?</h2>
+    <p>Suppose you see five specks on a clear sheet just before lamination. Your colleague saw five at the cleaner exit. You might think the cleaner left all five in place. A pair of photos can tell you much more than those two counts.</p>
+    <p><strong>Find the same patch twice.</strong> On a trial sheet, choose a small window you can locate from two edges. For example, place its nearest corner 30 mm from the left edge and 50 mm from the leading edge. Sketch the face and leading edge to avoid marking the film.</p>
+    <p>Take one photo at the cleaner exit and another after the usual trip to the laminator. Use the same light, focus, scale and minimum size for both counts. Include a strip of film around the window. That extra strip will help you check whether a speck moved across the border.</p>
+    <p><strong>Match individual particles across images.</strong> Line up the two images. Number the specks in the first photo. In the second, look for each one by its shape and position. If two look much the same, flag the match as uncertain. Here is one possible result.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Example comparison of two inspections of one marked area">
+      <table>
+        <thead><tr><th scope="col">Example observation</th><th scope="col">What it tells you</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Both images show five specks</th><td data-column="What it tells you">The total stayed constant. Check individual locations before concluding that nothing changed.</td></tr>
+          <tr><th scope="row">Three marks match in shape and position</th><td data-column="What it tells you">Examine those sites for a persistent deposit or a <a href="/blog/surface-roughness-particle-adhesion#local-contacts">surface feature</a>.</td></tr>
+          <tr><th scope="row">The other two appear in new locations</th><td data-column="What it tells you">Inspect a wider area for movement. The marks may be new arrivals or particles that shifted during transfer.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>In this example, three particles match, two have disappeared from their original positions and two appear elsewhere. The total count remains unchanged.</p>
+    <p>Check the area surrounding the inspection window for particles with matching shapes. A particle that crosses the boundary appears new within the window even if it never left the sheet.</p>
+    <p>A new mark looks like a short thread. Zoom in on the first image. Is there a faint line in the same place?</p>
+    <p>A small change in how the light hits the thread may have made it easier to see. Check the two original photos at the same scale before you add it to the count.</p>
+    <p><strong>Separate travel time from waiting time.</strong> Add a third photo when the sheet arrives at the waiting rack. If the two new marks are already there, look along the transfer route. If they first appear after the wait, focus on the rack and the air around it. Time each step.</p>
+    <p>To isolate the waiting period, place two matched trial sheets side by side. Leave one exposed and suspend a clean cover above the other without touching the film.</p>
+    <p>Photograph both sheets at the beginning and end of the same interval. Reverse the covered and exposed positions on the next pair to check for differences between rack locations.</p>
+    <p>Keep exposure times equal. Six new marks after ten minutes may seem worse than three after two minutes, but the first sheet had five times the exposure. Comparing identical intervals avoids assuming a constant deposition rate.</p>
+    <p>If the exposed sheet repeatedly collects more dust, investigate how the rack protects the film during storage. The cover can influence both airflow and the surrounding electric field, so the comparison alone cannot isolate electrostatic attraction.</p>
+  </section>
+  <div class="post-cta" id="ionization-trial">
+    <h2>When should you test an ionizing bar?</h2>
+    <p>Consider an ionization trial if fresh deposits repeatedly appear in a region with a strong electric field. <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/" target="_blank" rel="noopener noreferrer">Air ions of the opposite sign</a> can help neutralize charge on the film. A particle already touching the surface may remain after the field drops.</p>
+    <p>Compare matched runs at the same web speed, sampling position and exposure time. Record the field and the number of new particles separately. A reduction in the measured field answers a different question from a reduction in deposits.</p>
+    <p>For example, if the field decreases and the number of new particles remains unchanged, examine <a href="/blog/film-cleanliness-before-lamination#section-traceability">the transfer path</a> for airborne debris. If deposits decrease but the original marks persist, inspect the cleaning step for particles that never left the surface.</p>
+    <picture class="post-figure">
+      <source srcset="/assets/img/static-eliminator/st-f.webp" type="image/webp" width="1200" height="900" />
+      <img src="/assets/img/static-eliminator/st-f.jpg" alt="Shidike ST-F ionizing bar with a row of emitter housings along its lower edge." width="1180" height="885" loading="lazy" decoding="async" />
+    </picture>
+    <p><em>The <a href="/products/static-eliminator/st-f-series">ST-F ionizing bar</a> addresses charge on the passing material. Check particle removal separately at the cleaner exit.</em></p>
+    <p>Compare the normal production setup with the bar in use. Keep the probe at a fixed distance from the same point on each sheet. A change in probe position can obscure the effect you are trying to measure.</p>
+    <p>If the field magnitude and the number of new deposits both decrease, repeat the trial on another roll. Include the roll ID, exposure time, measurement position and paired photographs with the results.</p>
+    <p><a class="send-cta" href="/guides/what-is-an-ionizing-bar#moving-film-check">Check a bar on moving film &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Film%20Static%20Control#ct-form">Discuss dust pickup &rarr;</a></p>
+  </div>
+</FieldArticle>

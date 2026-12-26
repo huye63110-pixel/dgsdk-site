@@ -57,6 +57,7 @@ backlight panel, LCM module and roll material.
 - [Battery production](https://www.dg-sdk.com/blog/lithium-battery-ionizing-bar-guide): Compare electrode edges and measure separator film before winding.
 - [Photovoltaic glass](https://www.dg-sdk.com/blog/photovoltaic-ionizing-bar-guide): Compare matched images after washing and before layup.
 - [Optical film dust removal](https://www.dg-sdk.com/blog/optical-film-cleaner-tutorial): Nine steps to evaluate contact cleaning on coated sheets.
+- [What Is Electrostatic Attraction? Why Neutral Dust Moves](https://www.dg-sdk.com/blog/what-is-electrostatic-attraction): Five specks leave the cleaner. Five reach the laminator. Match the marks in two photos to see which ones stayed and where fresh dust appeared.
 - [Laser Diffraction Particle Size Measurement of Dust](https://www.dg-sdk.com/blog/laser-diffraction-particle-size-measurement): A dust collector and a cleaned circuit board tell different stories. Trace a sample to its source before comparing Dv10, Dv50 and Dv90.
 - [What Is an Anti-Static Bag and When Do You Need Shielding?](https://www.dg-sdk.com/blog/what-is-an-anti-static-bag): Two ESD benches share a corridor. Check which properties the bag needs along the route and when you can safely open it.
 - [What Is Feret Diameter and Which Size Should You Count?](https://www.dg-sdk.com/blog/feret-diameter-particle-images): One thin flake can pass an area filter and still exceed a length limit. Compare three size rules and set up a count in ImageJ.

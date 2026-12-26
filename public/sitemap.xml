@@ -17,8 +17,8 @@
   <url><loc>https://www.dg-sdk.com/privacy</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
 
   <!-- ===== GUIDES (EN) ===== -->
-  <url><loc>https://www.dg-sdk.com/resources</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.dg-sdk.com/guides</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dg-sdk.com/resources</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dg-sdk.com/guides</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.dg-sdk.com/products/static-eliminator/ionizing-air-blowers</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.dg-sdk.com/guides/web-cleaning-machine-setup</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.dg-sdk.com/guides/what-is-an-ionizing-air-blower</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -84,7 +84,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url><loc>https://www.dg-sdk.com/blog</loc><lastmod>2026-12-26</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dg-sdk.com/blog</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url>
     <loc>https://www.dg-sdk.com/blog/st-g-ionizing-bar-guide</loc>
     <lastmod>2026-12-26</lastmod>
@@ -384,7 +384,7 @@
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/surface-roughness-particle-adhesion</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/faraday-cup-net-charge-surface-patterns</loc>
@@ -465,6 +465,10 @@
   <url>
     <loc>https://www.dg-sdk.com/blog/high-surface-energy-plastics</loc>
     <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://www.dg-sdk.com/blog/what-is-electrostatic-attraction</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/laser-diffraction-particle-size-measurement</loc>
