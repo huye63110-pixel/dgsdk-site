@@ -1,0 +1,86 @@
+---
+import FieldArticle from '../../layouts/FieldArticle.astro';
+---
+
+<FieldArticle
+  seoTitle={"Laser Diffraction Sizing of Dust in PCB Cleaning"}
+  description={"Did the lab size dust caught by the cleaner or dust left on the PCB? Read Dv10, Dv50 and Dv90 and check the sampling method before comparing trials."}
+  breadcrumb={"Laser Diffraction"}
+  lead={"Laser diffraction particle size measurement uses scattered light to estimate the mix of sizes in a sample. Before you use the results to judge a board cleaner, read the label on the sample jar. Did the lab test dust the machine caught or dust left on the board?"}
+>
+  <picture class="post-figure">
+    <source media="(max-width: 600px)" srcset="/assets/img/blog/diffraction-angle-mobile.webp" type="image/webp" width="800" height="450" />
+    <source media="(max-width: 600px)" srcset="/assets/img/blog/diffraction-angle-mobile.jpg" type="image/jpeg" width="800" height="450" />
+    <source srcset="/assets/img/blog/diffraction-angle.webp" type="image/webp" />
+    <img src="/assets/img/blog/diffraction-angle.jpg" alt="Under comparable conditions a smaller particle spreads light over wider angles than a larger particle. Both patterns reach a detector." width="1440" height="810" fetchpriority="high" decoding="async" />
+  </picture>
+  <p><em>The rays illustrate the angular spread of scattered light. A real detector sees the combined pattern from many particles.</em></p>
+  <section class="py-0" id="scattering">
+    <h2>How does laser diffraction measure particle size?</h2>
+    <p>A laser beam passes through particles dispersed in a liquid or an air stream. Detectors record scattered light intensity at different angles. Larger particles tend to concentrate the scattered light at smaller angles, while finer particles produce a broader angular pattern.</p>
+    <p>In laser diffraction particle size analysis, software calculates the distribution of spherical particles that would reproduce the measured scattering pattern. The <a href="https://www.iso.org/standard/13320" target="_blank" rel="noopener noreferrer">public scope of ISO 13320</a> explains why the results can differ from those of other methods, especially for particles with odd shapes.</p>
+    <p>Particle shape matters when a customer specifies a maximum fiber length. Consider a thin fiber caught between two copper traces. Microscopy lets you measure its end-to-end span. Laser diffraction combines the light scattered by that fiber with signals from the rest of the dust. The curve cannot identify a specific fiber or its length.</p>
+    <p>If your concern is a fiber crossing the gap, save the image before you collect dust for the lab. Once that fiber goes into a jar, you lose its position on the board. If you want to know how the mix of dust sizes changes from lot to lot, the lab curves can help.</p>
+  </section>
+  <section class="py-0" id="percentiles">
+    <h2>What do Dv10, Dv50 and Dv90 mean?</h2>
+    <p>Check the method before comparing two reports. <a href="https://www.malvernpanalytical.com/en/learn/knowledge-center/application-notes/an230209-dls-method-development-zetasizer" target="_blank" rel="noopener noreferrer">Dynamic light scattering (DLS)</a> tracks fluctuations in light intensity as particles move in a fluid. It estimates a hydrodynamic diameter from that motion.</p>
+    <p>A DLS average and a laser diffraction volume median describe different properties. If the lab changes methods between trials, have it run a retained sample by both methods before interpreting the difference.</p>
+    <p>Start at the fine end of the size range. Add up the volume in each size band as you move toward the coarse end. The diameters where you reach 10%, 50% and 90% of the total are Dv10, Dv50 and Dv90. The <strong>v</strong> stands for volume. Dv50 is the volume median.</p>
+    <picture class="post-figure">
+      <source media="(max-width: 600px)" srcset="/assets/img/blog/diffraction-percentiles-mobile.webp" type="image/webp" width="800" height="996" />
+      <source media="(max-width: 600px)" srcset="/assets/img/blog/diffraction-percentiles-mobile.jpg" type="image/jpeg" width="800" height="996" />
+      <source srcset="/assets/img/blog/diffraction-percentiles.webp" type="image/webp" />
+      <img src="/assets/img/blog/diffraction-percentiles.jpg" alt="An illustrative cumulative volume curve reaches 10% at 8 micrometres, 50% at 20 micrometres and 90% at 60 micrometres." width="1440" height="895" loading="lazy" decoding="async" />
+    </picture>
+    <p><em>Hypothetical data. Start at a percentage on the left, move across to the curve, then down to the diameter axis.</em></p>
+    <p>In this example, Dv10 is 8 µm, Dv50 is 20 µm and Dv90 is 60 µm. Follow the curve to read the share of volume at any given size.</p>
+    <p><strong>How much dust lies between 8 and 60 µm?</strong> Subtract the lower reading from the upper one. In the graph, 90% − 10% gives <strong>80% of the particle volume</strong> in that band. The last 10% lies above 60 µm. A Dv90 of 60 µm still leaves room for larger pieces.</p>
+    <p><strong>How many particles exceed 60 µm?</strong> The curve alone cannot tell you. Picture one sphere 80 µm across. It holds the same volume as eight spheres 40 µm across. Swap the large sphere for eight small ones. The count above 60 µm falls to zero.</p>
+    <p>See <a href="/blog/particle-size-distribution-number-vs-volume#sphere-example">number and volume distributions</a> for a worked example.</p>
+    <p><strong>Can two samples have the same median and different coarse ends?</strong> Consider two other particle size distributions. Both have a Dv50 of 25 µm. Sample A has a Dv90 of 60 µm. Sample B reaches that same 90% mark at 95 µm.</p>
+    <p>How much dust exceeds 75 µm? Read up from that size to each curve, then across to the volume scale. If A reads 95% and B reads 83%, the shares above 75 µm are 5% and 17%. You need the full curves to find those shares.</p>
+    <p>Before you compare those shares, check that each test covered the particle size range of interest. Ask the lab for the table of values if the curves are too close to read by eye.</p>
+  </section>
+  <section class="py-0" id="sample-origin">
+    <h2>Which sample can answer the cleaning question?</h2>
+    <p>To decide how to measure particle size on a cleaning line, first say what you want to learn. A collector sample can tell you about debris the machine picked up. A customer who asks how many specks remain on each panel needs a surface count.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="What to infer from three sample locations in a board cleaning trial">
+      <table>
+        <thead><tr><th scope="col">Sample</th><th scope="col">What you can investigate</th><th scope="col">What to record</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Collector dust</th><td data-column="What you can investigate">The sizes of debris reaching the collector over a run.</td><td data-column="What to record">Which lots ran, collection interval and any carryover from earlier work.</td></tr>
+          <tr><th scope="row">Material recovered from the cleaned board</th><td data-column="What you can investigate">The size distribution of the fraction the lab could recover and disperse.</td><td data-column="What to record">Panel face, area, collection method, recovery evidence and background checks.</td></tr>
+          <tr><th scope="row">Images of the panel itself</th><td data-column="What you can investigate">Locations and counts of visible objects under a defined inspection rule.</td><td data-column="What to record">Matched windows, lighting, size threshold and those areas the camera cannot resolve.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Imagine two jars labeled “after cleaning.” Jar A holds a shift’s worth of collector dust. Jar B holds dust from the top face of the last board. Those jars describe different material over different periods. A change in their medians tells you little about what the cleaner removed from that board.</p>
+    <p>Give the lab two labels it can keep with the plots. For example, “Lot 42, collector, boards 1–20” and “Lot 42, board 20, top face, marked area after cleaning.”</p>
+    <p>Ask the lab to flag any sample too small to give a clear signal. Pooling several boards may yield enough dust, but it also hides any one board with an unusual result.</p>
+    <p>There is a second trap even when both jars come from the same place. Each volume curve ends at 100%. It describes how the sample splits across sizes.</p>
+    <p>Two curves can lie on top of each other even if one board held twice as much dust as the other. To check how much stayed behind, agree on a separate measure per unit of board area.</p>
+  </section>
+  <section class="py-0" id="method">
+    <h2>What could move the curve between two tests?</h2>
+    <p>A shift in the curve can start at the lab bench. Check how the lab prepared each sample and which settings it used to turn the light pattern into a size estimate. Chapter 6 of the <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication960-1.pdf#page=101" target="_blank" rel="noopener noreferrer">NIST particle sizing guide</a> covers both steps.</p>
+    <h3>Did the lab disperse the sample differently?</h3>
+    <p>A clump of dust can scatter light as one larger object. The second test may show smaller sizes if the lab broke up more clumps. Ask what the team wanted to measure. A clump as it reached the collector and the grains that made up that clump are both valid subjects for a test.</p>
+    <p>Compare the liquid or air used to disperse the dust, how the lab mixed it and how long that step took. If one sample stood for much longer, ask the lab to repeat the test with the same timing. Change one detail at a time so you can trace any shift.</p>
+    <p>Look for <strong>obscuration</strong> on the report. It shows how much of the direct beam the dust blocks. With too little dust, the signal can be weak. With too much, light can scatter off several particles on its way to a detector. Check the range the lab has verified for this material and instrument.</p>
+    <h3>Did the optical model change?</h3>
+    <p>If the software uses Mie theory, ask for the refractive index and light absorption values it used for the dust. Also check the refractive index of the liquid in a wet test. These numbers help the model predict how much light will reach each detector.</p>
+    <p>Board dust may contain resin, fibers and mineral grains. One set of values may fit some of that mix better than the rest.</p>
+    <p>Ask the lab to run the same light data through the model again with a second plausible set. Does the difference above 75 µm still hold? If the two samples switch places, explain that sensitivity before you rank the trials.</p>
+    <p>Finally, check what the lab repeated. Three scans of one jar tell you how well that reading repeats. To see whether the shift holds across boards, collect fresh samples from matched areas on several panels. Keep the <a href="/blog/surface-particle-sampling-recovery-blanks#sampling-recovery">surface recovery results</a> with the sizing reports.</p>
+  </section>
+  <div class="post-cta">
+    <h2>Comparing two board cleaning trials?</h2>
+    <p>Send a marked panel image and the sample label for each curve. Point out the size band you care about and where you found the debris. We can then plan which surfaces to inspect before and after the cleaning pass.</p>
+    <picture class="post-figure">
+      <source srcset="/assets/img/cleaning-machine/vacuum-brush-cleaner.webp" type="image/webp" />
+      <img src="/assets/img/cleaning-machine/vacuum-brush-cleaner.jpg" width="1311" height="756" alt="A brush cleaning conveyor next to its separate dust collector." loading="lazy" decoding="async" />
+    </picture>
+    <p><a class="send-cta" href="/products/cleaning-machine/non-contact-cleaning-machine">Explore brush and vacuum cleaning &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Brush%20and%20Vacuum%20Cleaning%20Machine%20(STMT750)#ct-form">Discuss a sample trial &rarr;</a></p>
+  </div>
+</FieldArticle>

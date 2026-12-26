@@ -300,6 +300,51 @@
 
   <!-- ========== Blog / Tutorial Pages ========== -->
   <url>
+    <loc>https://www.dg-sdk.com/blog/laser-diffraction-particle-size-measurement</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/diffraction-angle.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/diffraction-percentiles.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/cleaning-machine/vacuum-brush-cleaner.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.dg-sdk.com/blog/what-is-an-anti-static-bag</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/anti-static-bag-properties.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/esd-bag-handoff.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-101a.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.dg-sdk.com/blog/feret-diameter-particle-images</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/feret-calipers.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/feret-rectangle.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/applications/pcb-fpc-ccl.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.dg-sdk.com/blog/why-is-static-electricity-worse-in-the-winter</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/about/about-workshop-1.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/winter-air-warming.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.dg-sdk.com/blog/high-surface-energy-plastics</loc>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/blog/tape-bonding-surfaces.jpg</image:loc>

@@ -1,0 +1,67 @@
+---
+import FieldArticle from '../../layouts/FieldArticle.astro';
+---
+
+<FieldArticle
+  seoTitle={"Why Winter Static Makes Parts Stick on the Line"}
+  description={"Why do parts cling at the start of a winter shift? Compare temperature and relative humidity at the workstation, then check where the parts pick up charge."}
+  breadcrumb={"Winter Static"}
+  lead={"Static electricity often feels worse in winter because charge can stay on you longer in dry air. Cold outdoor air often carries little water vapor. Heating it lowers its relative humidity. When you reach for a metal door handle, you may still carry charge from several steps."}
+>
+  <picture class="post-figure">
+    <source srcset="/assets/img/about/about-workshop-1.webp" type="image/webp" width="1400" height="840" />
+    <img src="/assets/img/about/about-workshop-1.jpg" alt="A row of production machines beside exterior windows in a Shidike workshop." width="1400" height="840" fetchpriority="high" decoding="async" />
+  </picture>
+  <p><em>When parts cling, check the air at the bench where you lift them from the tray.</em></p>
+  <section class="py-0" id="winter-shocks">
+    <h2>Is there more static electricity in winter?</h2>
+    <p>Each time your shoes leave the floor, the two surfaces can exchange electric charge. When the soles gain electrons, negative charges accumulate there. Losing electrons leaves the soles positively charged.</p>
+    <p>Why do static charges linger longer in winter? A thin layer of moisture helps charge leak away on some surfaces. When those surfaces dry out, more charge can remain between steps, even if each step transfers the same amount as in summer.</p>
+    <p>You and the handle can now be at different voltages. As your finger gets close, a spark can jump the gap. That brief flow of charge is the static shock you feel.</p>
+    <p>This also helps explain why a sweater crackles as you pull it off. <a href="https://www.pa.uky.edu/~straley/THE/heat/static.htm" target="_blank" rel="noopener noreferrer">The University of Kentucky explains the link between dry surfaces and winter static</a>. Even in the same room, people wearing rubber-soled shoes and leather shoes may notice different results on the same carpet.</p>
+  </section>
+  <section class="py-0" id="warming">
+    <h2>How can it be 80% humid outside and only 30% inside?</h2>
+    <p>Relative humidity (RH) tells you how close the air is to saturation at its current temperature. A heater can lower that percentage without removing a drop of water.</p>
+    <p>Take outdoor air at 5 °C (41 °F) and 80% RH. Warm it to 20 °C (68 °F). Keep the pressure steady and let no air or moisture in or out. The same air now reads about 30% RH.</p>
+    <picture class="post-figure">
+      <source media="(max-width: 600px)" srcset="/assets/img/blog/winter-air-warming-mobile.webp" type="image/webp" width="800" height="1300" />
+      <source media="(max-width: 600px)" srcset="/assets/img/blog/winter-air-warming-mobile.jpg" type="image/jpeg" width="800" height="1300" />
+      <source srcset="/assets/img/blog/winter-air-warming.webp" type="image/webp" />
+      <img src="/assets/img/blog/winter-air-warming.jpg" alt="Air at 5 degrees Celsius and 80 percent relative humidity warms to 20 degrees and about 30 percent relative humidity with the same water vapor pressure." width="1440" height="850" loading="lazy" decoding="async" />
+    </picture>
+    <p><em>The green bar shows the actual water vapor pressure. The full bar shows the pressure at saturation. Only the second value rises in this example.</em></p>
+    <p>You can check the numbers with the <a href="https://www.weather.gov/media/epz/mesonet/CWOP-WMO8.pdf#page=119" target="_blank" rel="noopener noreferrer">World Meteorological Organization’s vapor pressure equations</a>. At 5 °C, saturation vapor pressure is about 8.717 hectopascals (hPa). At 80% RH, the actual vapor pressure is 0.80 × 8.717, or about 6.97 hPa.</p>
+    <p>At 20 °C, saturation vapor pressure rises to about 23.33 hPa. Divide 6.97 by 23.33 and multiply by 100 to get <strong>29.9% RH</strong>. In a real room, people add moisture and fresh air mixes with the air inside.</p>
+    <p>For a clue to how much moisture comes in from outside, check the <a href="https://wxguys.ssec.wisc.edu/2022/01/24/home-dry-in-cold-weather/" target="_blank" rel="noopener noreferrer">dew point</a>. It gives the temperature at which the air would reach saturation as it cools at steady pressure. In our example, the dew point stays the same.</p>
+  </section>
+  <section class="py-0" id="first-shift">
+    <h2>What should you check if parts cling on the first shift?</h2>
+    <p>Pick one step, such as lifting a cover from its tray. Count how many covers cling at startup. Check the air at the bench at the same time. Repeat both checks once the line has settled.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Blank winter startup record for the same workstation at two times">
+      <table>
+        <thead><tr><th scope="col">Record</th><th scope="col">First transfer</th><th scope="col">Steady operation</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Time and lot</th><td data-column="First transfer">___</td><td data-column="Steady operation">___</td></tr>
+          <tr><th scope="row">Outside dew point</th><td data-column="First transfer">___ °C</td><td data-column="Steady operation">___ °C</td></tr>
+          <tr><th scope="row">Bench air</th><td data-column="First transfer">___ °C / ___ % RH</td><td data-column="Steady operation">___ °C / ___ % RH</td></tr>
+          <tr><th scope="row">Parts that cling / parts checked</th><td data-column="First transfer">___ / ___</td><td data-column="Steady operation">___ / ___</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Several benches change together</h3>
+    <p>Suppose 4 of 20 covers stick at startup and 5 of 100 stick later. The count rose by one, yet the share fell from <strong>20% to 5%</strong>. Did the air at each bench change too? Check the heating schedule and any change of lot. Repeat on another shift.</p>
+    <h3>Only one tray or station has trouble</h3>
+    <p>If the air readings match at nearby benches, follow the tray. Do parts cling to the liner or to the gripper as it lets go? Try a second approved tray with parts from the same lot at that bench.</p>
+  </section>
+  <section class="py-0" id="humidity-target">
+    <h2>Will a humidifier solve the static problem?</h2>
+    <p>More moisture can help some surfaces shed charge, but humidity alone cannot prevent static buildup on every plastic. The calculated 30% describes one air sample. To investigate a production problem, compare the humidity at the release point with the limits in your process plan.</p>
+    <p>At an electronics bench, follow your site’s <a href="/guides/how-to-prevent-static#bench-grounding">grounding and static control procedures</a>. The <a href="https://www.esda.org/assets/Documents/Humidity-FAQ-final.pdf" target="_blank" rel="noopener noreferrer">EOS/ESD Association’s humidity guidance</a> explains what to check when the air falls outside your plan’s range. Keep required controls in place year-round.</p>
+  </section>
+  <div class="post-cta">
+    <h2>Still seeing cling at one workstation?</h2>
+    <p>Which face of the part is open to the air as it leaves the tray? How long before it touches the next surface? Use those details and your two sets of counts to plan a trial with an ionizing air blower.</p>
+    <p><a class="send-cta" href="/products/static-eliminator/ionizing-air-blowers#bench-check">Check the bench layout &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Ionizing%20Air%20Blowers#ct-form">Discuss a workstation &rarr;</a></p>
+  </div>
+</FieldArticle>
