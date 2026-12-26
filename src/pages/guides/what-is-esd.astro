@@ -2,15 +2,15 @@
 import Layout from '../../layouts/Layout.astro';
 import GuideCredit from '../../components/GuideCredit.astro';
 
-const updated = '2026-12-26';
+const updated = '2026-12-27';
 
 const canonical = 'https://www.dg-sdk.com/guides/what-is-esd';
-const headline = 'What Is ESD? Electrostatic Discharge Explained';
-const description = 'ESD is a rapid transfer of static charge. See how a chip can discharge during assembly, how HBM and CDM differ and which ESD controls to verify.';
+const headline = 'What Is ESD? How to Prevent ESD Damage to Chips';
+const description = 'Can a chip suffer ESD damage when no one feels a shock? Follow a part through a feeder to see where electrostatic discharge can occur and what to check.';
 const image = '/assets/img/guides/what-is-esd.webp';
 const faqs = [
   {
-    question: 'What does ESD stand for in electronics?',
+    question: 'How do engineers define ESD in electronics?',
     answer: 'ESD stands for electrostatic discharge. It happens when static charge moves rapidly between objects at different electrical potentials, for example when a charged chip touches a conductive test contact.',
   },
   {
@@ -54,7 +54,7 @@ const faqs = [
     class="products-hero equipment-hero esd-hero"
     style="background: linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.18)), url('/assets/img/static-eliminator/bg-2.jpg') center/cover no-repeat; background-attachment: fixed;">
     <div class="container products-hero-inner">
-      <span class="products-hero-kicker" data-aos="fade-down" data-aos-duration="600">ESD Knowledge Guide</span>
+      <span class="products-hero-kicker" data-aos="fade-down" data-aos-duration="600">Electrostatic discharge definition</span>
       <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">{headline}</h1>
       <p>
         ESD stands for electrostatic discharge. It is a rapid transfer of static charge between objects at different electrical potentials.
@@ -94,7 +94,7 @@ const faqs = [
         <li>A component leaves a carrier pocket or slides out of a tube.</li>
         <li>A protective liner peels from a display panel.</li>
       </ul>
-      <p>A charged object can also redistribute electrons in nearby metal without touching it. That redistribution alone leaves the total charge on isolated metal unchanged. A conductive contact can then allow charge to flow. See <a href="/blog/electrostatic-induction-near-charged-film">electrostatic induction near a moving film</a>.</p>
+      <p>A strip of cover tape can carry an electrostatic charge past a chip without touching it. Its <strong>electrostatic field</strong> can move electrons within the chip’s metal leads. That redistribution alone leaves the total charge on an isolated conductor unchanged. If a lead then touches a grounded contact, charge can flow. See <a href="/blog/electrostatic-induction-near-charged-film">how electrostatic induction works near moving film</a>.</p>
       <p class="esd-source">The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/">EOS/ESD Association introduction to ESD</a> describes charging, induction and discharge paths.</p>
 
       <h2 id="voltage">What voltage can damage a component?</h2>
@@ -104,7 +104,7 @@ const faqs = [
         <p class="esd-source">The <a href="https://www.ti.com/lit/an/ssya008/ssya008.pdf">Texas Instruments ESD application note (PDF)</a> explains why people can miss a discharge strong enough to damage electronics.</p>
       </div>
 
-      <h3>What does “ESD device” mean on a drawing?</h3>
+      <h3>What is an ESD device on a circuit drawing?</h3>
       <p>Look at the part number and the note beside it. An <strong>ESD-sensitive device</strong> is a part you need to protect during handling. An <strong>ESD protection device</strong>, such as a transient voltage suppressor (TVS) diode near a connector, limits a voltage spike on a circuit.</p>
       <p>For example, a board may have a protection diode at its USB port. That diode cannot protect a loose chip while the feeder transfers it to the board. For the circuit function, see <a href="https://toshiba.semicon-storage.com/us/semiconductor/knowledge/faq/diode_tvs-diodes/what-is-an-esd-protection-diode.html">Toshiba’s explanation of ESD protection diodes</a>.</p>
 
@@ -122,6 +122,13 @@ const faqs = [
       </div>
       <p>The feeder example resembles CDM because the chip carries the charge. During manual rework, a charged person touching a device lead represents the other path. The two tests produce different current pulses. Record the ratings separately and request any missing result from the supplier.</p>
       <p class="esd-source">See the <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-5-device-sensitivity-and-testing/">EOS/ESD Association guide to device sensitivity and testing</a> for the test methods and classifications.</p>
+      <h3>How do you read a chip’s ESD electrical test results?</h3>
+      <p>Suppose a replacement chip comes in a different package. The purchasing file lists an HBM rating for both packages, but the CDM result belongs only to the original one. Which number goes on the feeder review?</p>
+      <ul>
+        <li><strong>Match the part.</strong> Copy the full part number, package code and test method from the supplier’s report. A shared family name can hide a package change.</li>
+        <li><strong>Keep the missing result open.</strong> Ask the supplier for the CDM classification of the replacement package. There is no conversion from an HBM rating to a CDM rating.</li>
+        <li><strong>Check the process separately.</strong> Mark the first conductive contact on the feeder drawing. If a different lead now touches first, include that contact in the process review even if the component ratings match.</li>
+      </ul>
 
       <h2 id="damage">How can ESD damage a chip?</h2>
       <p>A discharge can damage junctions, insulating layers or metal connections inside a chip. The device might stop working altogether or fail a single electrical specification, such as a leakage current limit.</p>
@@ -134,10 +141,10 @@ const faqs = [
         <li><strong>Automated placement.</strong> Follow a part from the carrier pocket to the placement head. If a cover tape peels away near exposed parts, check where the charged tape travels after separation.</li>
         <li><strong>Test and rework.</strong> A probe or socket pin can provide a discharge path. Check the fixture and tool grounding along with the operator’s grounding system.</li>
       </ul>
-      <p>What if dust sticks to a display after the liner comes off? Static attraction can draw particles to the surface even if no discharge passes through the circuitry. Check surface cleanliness and electrical performance separately.</p>
+      <p>What if dust sticks to a display after the liner comes off? A charged surface can <a href="/blog/what-is-electrostatic-attraction#neutral-particle">attract neutral particles</a> even if no discharge passes through the circuitry. Check surface cleanliness and electrical performance separately.</p>
 
-      <h2 id="prevention">Which ESD controls protect the assembly?</h2>
-      <p>Identify the most sensitive component and mark where it leaves protective packaging. For each step in the ESD protected area (EPA), match the control to the object that can hold charge.</p>
+      <h2 id="prevention">Which ESD control fits each step of assembly?</h2>
+      <p>Identify the most sensitive component and mark where it leaves protective packaging. For each step in the ESD protected area (EPA), match the control to the object that can hold charge. For example, a tray marked “ESD safe” may sit on an insulating spacer. Check the tray and its path to ground in the installed position.</p>
       <ol class="esd-prevention">
         <li><strong>People and conductive equipment.</strong> Use the personnel grounding system specified for the task. At a seated rework station, verify the wrist strap system as worn and check the ground connections of the work surface and fixture.</li>
         <li><strong>Essential insulators.</strong> Remove unnecessary plastics. If an insulating liner must stay, first consider routing the peeled material away from exposed chips. Where charge still poses a risk, evaluate ionization at the separation point. A ground wire on the frame cannot drain charge from the insulating film.</li>
@@ -146,7 +153,12 @@ const faqs = [
       <p class="esd-source">The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/">EOS/ESD Association guide to basic controls</a> covers personnel grounding, ionization and protective packaging.</p>
       <h3>How to check a feeder after a change</h3>
       <p>Suppose a new carrier tape changes the peel point. Compare electric field readings before and after the change at the same feeder speed, probe distance and orientation. Use fixed sensors at the peel point and just before pickup where the equipment allows. A low reading after pickup could mean that charge already flowed through a contact.</p>
-      <p>Use the <a href="/guides/how-to-prevent-static">static prevention guide</a> to plan the measurements and decide where grounding or ionization can help.</p>
+      <div class="esd-callout">
+        <strong>What if only one feeder lane changes?</strong>
+        <p>Imagine that two lanes use the same part and tape lot. Only lane B shows a higher field reading near pickup after a reel change. Photograph the peeled tape path on both lanes. Does lane B carry the waste strip back over the open pockets?</p>
+        <p>Have the setup team verify the routing against the approved drawing. Repeat the check with the same sensor geometry. If the reading follows the tape path, you have located a likely field source. To investigate a suspected discharge, keep the lane, reel, time and test results together. The field reading alone cannot show whether current went through a pin.</p>
+      </div>
+      <p>Use the <a href="/guides/how-to-prevent-static#bench-grounding">static prevention guide</a> to plan the measurements and decide where grounding or ionization can help.</p>
 
       <h2 id="standards">ESD standards and routine verification</h2>
       <p><a href="https://www.esda.org/store/search/product/314/ansiesd-s20-20-2021?l=en_US">ANSI/ESD S20.20-2021</a> and <a href="https://webstore.iec.ch/en/publication/74748">IEC 61340-5-1:2024</a> address ESD control programs for electronic parts and assemblies. Follow the edition your organization or customer requires. Document the control limits, staff training, checks and actions to take when a check fails.</p>

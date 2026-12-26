@@ -5,11 +5,11 @@ import TrialComparison from '../../components/TrialComparison.astro';
 ---
 
 <FieldGuide
-  title="How an Ionizing Air Blower Works and When to Use One"
-  headline="How Does an Ionizing Air Blower Work?"
-  description="How does an ionizing air blower reduce static charge? Compare both discharge times with the time a part spends in the airflow before pickup."
-  published="2026-12-22" updated="2026-12-24"
-  lead="An ionizing air blower uses a fan to carry positive and negative ions to a charged surface. On a parts tray, the crucial question is how long those ions can reach the plastic before the gripper arrives."
+  title="What Does an Ionizer Fan Do? Ionizing Air Blower Guide"
+  headline="What Does an Ionizer Fan Do at a Workbench?"
+  description="An ionizing air blower reduces charge on exposed parts. Check why plastic still sticks in a tray and compare fan discharge times with the time before pickup."
+  published="2026-12-22" updated="2026-12-27"
+  lead="An ionizing air blower carries positive and negative ions to a charged part. That can help a plastic housing release from a tray, but only if the ions reach the sticking face before pickup."
   heroAlt="A benchtop ionizing blower facing a gray tray of connectors with a tall divider at one end"
   caption="The end divider changes the path from the blower to the last connector. Check the part at pickup height."
   sections={[
@@ -21,17 +21,22 @@ import TrialComparison from '../../components/TrialComparison.astro';
   product={{ href: '/products/static-eliminator/ionizing-air-blowers#compare', label: 'Compare four blowers by mounting position' }}
   worksheet={{ href: '/downloads/ionizing-blower-bench-check.csv', label: 'Bench check sheet (CSV)' }}
 >
-  <h2 id="principle">What does an ionizer fan do that a normal fan cannot?</h2>
+  <h2 id="principle">What is an ionizer in a fan?</h2>
   <p>
-    A plastic housing can pick up static charge as it separates from a molded pocket. A grounded fixture can drain
-    charge from a conductive tool, but charge can stay on the insulating housing. An ordinary fan moves air.
-    An ionizing blower also produces charged molecules in the air around its emitter points.
+    The ionizer is the part that creates ions at the emitter points. The fan moves the air that carries them.
+    An ordinary fan can move just as much air while leaving a plastic housing charged.
+    A grounded fixture can drain charge from a conductive tool, but charge can stay on the insulating housing.
   </p>
   <p>
     The fan delivers those ions to the work area. A negatively charged patch attracts positive ions.
     A positively charged patch attracts negative ions. As charge falls, the attraction that holds a light
     housing against its tray can weaken. A tight pocket, a vacuum leak or a mechanical snag can still
     cause a missed pick.
+  </p>
+  <p>
+    <strong>Is it an air cleaner?</strong> Industrial air ionizers for static control are tested at the workpiece.
+    If the charge drops but a speck stays on the housing, the blower may be doing its job.
+    It has no collector for that speck. Indoor air filtration is a separate task.
   </p>
   <p>
     Keep the grounding controls in your electrostatic discharge (ESD) plan. The
@@ -117,10 +122,10 @@ import TrialComparison from '../../components/TrialComparison.astro';
     <table>
       <thead><tr><th scope="col">Observation</th><th scope="col">Next check</th></tr></thead>
       <tbody>
-        <tr><th scope="row">The center clears quickly. One row sticks.</th><td>Compare an open and a screened position at the same distance. Keep the tray and extraction in place. Use the <a href="/blog/ion-transport-recombination-static-eliminators#blower-placement">fixture test</a> to isolate the obstruction.</td></tr>
-        <tr><th scope="row">Both polarities slow down everywhere.</th><td>Compare the distance, speed setting and inlet clearance with the last verified setup. Use the manufacturer’s service procedure and <a href="/blog/ionizer-maintenance-records#maintenance-record">record the retest</a>.</td></tr>
-        <tr><th scope="row">Plate results meet limits. The part sticks after lifting.</th><td>Check for fresh contact and separation at the pickup pad. Compare tray rows and pickup heads in a <a href="/blog/triboelectric-charging">pick-and-place fault check</a>.</td></tr>
-        <tr><th scope="row">Charge drops. Specks remain.</th><td>Inspect the surface under consistent lighting. An ionizer has no dust collector. Determine how to lift and collect the particles before increasing airflow.</td></tr>
+        <tr><th scope="row">The center clears quickly. One row sticks.</th><td data-column="Next check">Compare an open and a screened position at the same distance. Keep the tray and extraction in place. Use the <a href="/blog/ion-transport-recombination-static-eliminators#blower-placement">fixture test</a> to isolate the obstruction.</td></tr>
+        <tr><th scope="row">Both polarities slow down everywhere.</th><td data-column="Next check">Compare the distance, speed setting and inlet clearance with the last verified setup. Use the manufacturer’s service procedure and <a href="/blog/ionizer-maintenance-records#maintenance-record">record the retest</a>.</td></tr>
+        <tr><th scope="row">Plate results meet limits. The part sticks after lifting.</th><td data-column="Next check">Check for fresh contact and separation at the pickup pad. Compare tray rows and pickup heads in a <a href="/blog/triboelectric-charging">pick-and-place fault check</a>.</td></tr>
+        <tr><th scope="row">Charge drops. Specks remain.</th><td data-column="Next check">Inspect the surface under consistent lighting. An ionizer has no dust collector. Determine how to lift and collect the particles before increasing airflow.</td></tr>
       </tbody>
     </table>
   </div>

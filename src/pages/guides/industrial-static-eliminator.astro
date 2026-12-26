@@ -20,7 +20,7 @@ const faqs = [
     answer: 'Follow the maintenance instructions for the model. Record emitter condition, offset voltage and decay time at each inspection. If results drift as deposits build up, review the service interval and repeat the same measurements after maintenance.'
   }
 ];
-const updated = '2026-12-26';
+const updated = '2026-12-27';
 ---
 
 <Layout title={`${headline} | Shidike`} description={description} image={image}>
@@ -90,7 +90,7 @@ const updated = '2026-12-26';
       <p>
         <strong>An insulating surface stays charged.</strong> A continuous web of polymer film can stay
         charged as it passes over a grounded roller. Check the exposed face just after separation and again where the next
-        operation takes place. To neutralize charges before the next roller, check how long
+        operation takes place. To neutralize static before the next roller, check how long
         the exposed face stays in reach of the ionizer at production speed.
       </p>
       <p>
@@ -175,9 +175,15 @@ const updated = '2026-12-26';
       </p>
       <h3>What if the same panel needs both checks?</h3>
       <p>
-        At the peel station, divide the exposed run by line speed. At inspection, time the interval
-        between opening the fixture and lifting the part. A panel that waits under a closed cover
-        may get very little exposure to the fan. Use the
+        <strong>At the peel station, check distance and speed.</strong> Suppose a panel moves at 30 m/min
+        (500 mm/s) and the next roller covers the exposed face after 100 mm. The panel takes
+        100 ÷ 500 = <strong>0.20 seconds</strong> to get there. If ions reach only part of that span,
+        the time available to neutralize static is shorter. Check the face again at the transfer.
+      </p>
+      <p>
+        <strong>At inspection, time the fixture.</strong> Start when the cover clears the part and stop
+        when the gripper lifts it. A panel that waits under a closed cover may get very little
+        exposure to the fan. Use the
         <a href="/guides/what-is-an-ionizing-air-blower#timing">blower timing check</a>
         to compare that interval with both discharge readings at the pickup position.
       </p>

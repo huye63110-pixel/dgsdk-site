@@ -2,8 +2,8 @@
 import Layout from '../../layouts/Layout.astro';
 import GuideCredit from '../../components/GuideCredit.astro';
 
-const description = 'Learn how an ionizing bar works, where to mount it after a film peel and how to distinguish input voltage, emitter output and ion balance.';
-const updated = '2026-12-26';
+const description = 'See how an ionizing bar works. Find where to mount a static neutralizing bar after a film peel, check both edges and read the voltage ratings.';
+const updated = '2026-12-27';
 ---
 
 <Layout title="What Is an Ionizing Bar? Placement & Voltage | Shidike"
@@ -17,7 +17,7 @@ const updated = '2026-12-26';
       <span class="products-hero-kicker" data-aos="fade-down" data-aos-duration="600">Static Elimination Guide</span>
       <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">What Is an Ionizing Bar and Where Should It Go?</h1>
       <p>
-        An ionizing bar releases positive and negative air ions along a row of emitters. It neutralizes static on film, sheets and parts without touching them. Place it where the charged face is exposed after the last peel or transfer.
+        An ionizing bar releases positive and negative ions to reduce static electricity on film, sheets and parts without touching them. Place the bar where the charged face first comes into view after a peel or transfer.
       </p>
     </div>
   </section>
@@ -59,6 +59,10 @@ const updated = '2026-12-26';
       <h2>How Does an Ionizing Bar Work?</h2>
       <p>
         A high voltage at the tips of the <a href="#electrodes">emitter needles</a> ionizes the surrounding air. This process is called <strong>corona discharge</strong>. A positively charged surface attracts negative ions, while a negatively charged surface attracts positive ions.
+      </p>
+      <p>
+        Static charges can differ across a single sheet. A low reading at the center tells you little about static neutralization at a curled edge.
+        If the sheet carries sensitive components, check the <a href="/guides/what-is-esd#prevention">electrostatic discharge controls</a> too. A sheet can release cleanly while a metal tool nearby still lacks a path to ground.
       </p>
       <h3 id="voltage-ratings">What is the voltage output of an ionizing bar?</h3>
       <p>
@@ -172,12 +176,12 @@ const updated = '2026-12-26';
       <ul>
         <li><strong>Display panel manufacturing</strong> — neutralize polarizer film and glass panels before lamination to reduce electrostatic particle attraction</li>
         <li><strong>PCB and SMT lines</strong> — reduce charge from laminates, flexible substrates, and component reels before printing and placement</li>
-        <li><strong>Packaging and printing</strong> — reduce static-related film cling, misfeeds and label misalignment</li>
+        <li><strong>Printing packaging film</strong> — check for cling or misfeeds after unwind and for label misalignment after the liner peels away</li>
         <li><strong>Optical film processing</strong> — reduce charge from diffusion films and prism sheets before inspection</li>
         <li><strong>Semiconductor wafer handling</strong> — support ESD control around bare die during back-end processes</li>
       </ul>
 
-      <h3 id="assembly-line">Where should an ionizing bar go on an assembly line?</h3>
+      <h3 id="assembly-line">Where should a static neutralizing bar go on an assembly line?</h3>
       <p>On an indexing conveyor, follow a single carrier through the dwell and transfer. A bar over the dwell point has little effect on a face hidden against the carrier. If that face separates only as the gripper lifts, evaluate the next exposed span and record how long the part spends there.</p>
       <p>
         Suppose a plastic panel sticks to a fixture after a protective liner peels away. If the peel creates the charge, evaluate a bar across the exposed panel <strong>after the peel and before the fixture</strong>. A bar upstream of the peel would miss the charge created there.
@@ -201,7 +205,7 @@ const updated = '2026-12-26';
         <li><strong>Width.</strong> Mark the outermost position of each edge. For parts that stay in one place, also consider a <a href="/products/static-eliminator/ionizing-air-blowers">blower</a>.</li>
         <li><strong>Exposure time.</strong> Faster film spends less time under the bar. The <a href="/blog/ionizing-bar-line-speed-travel-time#web-travel-time">calculated travel time to the next roller</a> can include time outside the ion stream.</li>
         <li><strong>Working distance.</strong> Measure the gap from the emitters to the film. Mark any guard, roller or frame that blocks the path. Performance can vary across the rated 30–1000&nbsp;mm range of the three Shidike models below.</li>
-        <li><strong>Airflow.</strong> Run the trial with normal extraction and cooling. Fans and moving film can carry ions away from the target.</li>
+        <li><strong>Airflow.</strong> Run the trial with normal extraction and cooling. Fans and moving film can carry ions away from the target. If the trial uses compressed air, record air consumption at the tested pressure for each bar. A pressure reading alone cannot tell you the demand on the plant supply.</li>
         <li><strong>Service access.</strong> Can a technician reach the emitters safely after isolation? Dust and oil mist can shorten the interval between inspections.</li>
       </ol>
 
@@ -218,7 +222,7 @@ const updated = '2026-12-26';
         <img width="900" height="675" src="/assets/img/guides/ionizing-bar-film.jpg" alt="A strip of clear film passes under a Shidike ST-G ionizing bar on a belt conveyor" style="width:100%;max-width:640px;border-radius:8px;margin:24px auto;display:block;" loading="lazy" />
       </picture>
 
-      <h3 id="moving-film-check">How to check an ionizing bar on moving film</h3>
+      <h3 id="moving-film-check">Does the bar remove static across the full film width?</h3>
       <p>
         If film sticks at the laminator, check three points at production speed. Use a non-contact field meter at safe, fixed stations before the bar, just after it and at the laminator infeed. Leave guards in place.
       </p>
@@ -238,7 +242,7 @@ const updated = '2026-12-26';
         Contamination on emitter pins can reduce ion output. Have qualified personnel isolate the equipment and verify safe access before cleaning. Follow the model manual and site procedures. For U.S. electrical work practices, see <a href="https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333">OSHA 1910.333</a>.
       </p>
       <p>
-        Use the specified cleaning method, then repeat the performance check under the same conditions. Keep <a href="/blog/ionizer-maintenance-records">before-and-after readings</a> to help set the next inspection date.
+        Use the specified cleaning method, then repeat the performance check under the same conditions. Over the long term, compare <a href="/blog/ionizer-maintenance-records">before-and-after readings</a> at the same positions. If one edge stays high after service, check web tracking and the mounting gap there before shortening the cleaning interval.
       </p>
 
       <h2 id="bar-models">Compare Shidike ionizer bars</h2>
