@@ -25,7 +25,7 @@ type Cleaner = {
 const groups: { id: string; label: string; heading: string; intro: string; machines: Cleaner[] }[] = [
   {
     id: 'sheet', label: 'PCB & sheet', heading: 'PCB and sheet cleaners',
-    intro: 'Choose PCB cleaning equipment for the next operation. A bare board entering a paste printer needs a timed handoff. A rigid panel entering lamination needs a clean, unmarked bonding face.',
+    intro: 'Choose dry PCB cleaning equipment for loose particles on bare boards and panels. These machines cannot remove flux residues after soldering.',
     machines: boards
   },
   {
@@ -65,7 +65,7 @@ const description = 'Choose dry PCB cleaning equipment for bare boards before pr
 const faqItems = [
   {
     question: 'Can a dry PCB cleaner remove flux after soldering?',
-    answer: 'Dry rollers collect loose particles such as dust and fibers on bare boards. Flux residue after soldering requires a separate cleaning process selected for the flux, assembly and cleanliness requirement. Keep freshly printed solder paste and populated boards out of the roller path.'
+    answer: 'No. Dry rollers collect loose dust and fibers. Keep freshly printed solder paste and populated boards out of the roller path. If you need to clean flux after reflow, ask the flux supplier which process suits your assembly. For example, a spray-in-air wash for water-soluble flux also needs compatible rinsing and drying steps.'
   },
   {
     question: 'Which dimensions should I check for a PCB cleaning machine?',
@@ -216,7 +216,7 @@ const faqItems = [
                 <dd><a href="/products/cleaning-machine/non-contact-cleaning-machine">STMT750 brush and vacuum machine</a> · Check dust collection and test contact on the actual finish.</dd>
               </div>
             </dl>
-            <p>For residue after reflow, check <a href="/blog/dry-pcb-cleaning-vs-flux-removal">whether the residue is flux</a> before selecting a dry cleaner.</p>
+            <p><strong>After reflow?</strong> Check <a href="/blog/dry-pcb-cleaning-vs-flux-removal#process-selection">whether the residue is flux or loose debris</a>. If you need a flux remover, ask the assembly team which chemicals the board and its components can tolerate.</p>
           </details>
         )}
 
