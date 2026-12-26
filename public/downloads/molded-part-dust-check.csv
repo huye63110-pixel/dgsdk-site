@@ -1,0 +1,17 @@
+Check,Usual setup,Exposed recess,Recording guidance
+Run ID and date,,,Use separate IDs for each matched pair of runs.
+Part and resin lot,,,Use parts from the same lot.
+Mold cavity and recess,,,Mark the same inside corner on a drawing or reference photo.
+Part orientation,,,Record which tray wall or fixture lip blocks the opening.
+Blower and fan setting,,,Keep the blower setting fixed for the comparison.
+Outlet distance (mm),,,Measure to the marked recess.
+Cycle time (s),,,Run both groups at the normal cycle time.
+Time exposed to airflow (s),,,Count only the time the air path to the recess is open.
+Other handling changes,,,Record any extra contact with gloves or fixture pads.
+Inspection method,,,Use the same lighting and viewing angle for both groups.
+Dust criterion,,,Define the size and number of particles that make one part fail.
+Parts checked,,,Use the same number of parts for both runs and follow them through transfer.
+Parts with dust after ejection,,,Count each affected part once at this station.
+Parts with dust after transfer,,,Inspect the same area on the same parts and count again.
+Photo or sample IDs,,,Identify the stage and orientation for each photo.
+Decision and next check,,,Repeat with fresh parts if handling or exposure time changed.

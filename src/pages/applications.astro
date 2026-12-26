@@ -4,18 +4,21 @@ import Layout from '../layouts/Layout.astro';
 const base = 'https://www.dg-sdk.com';
 const canonical = base + '/applications';
 
-const description = 'Trace film cling, sheet double feeds and dust on bare PCBs. Compare static control and dry surface cleaning options for six production processes.';
+const pageTitle = 'Static Control & Surface Cleaning Applications';
+const description = 'Trace film cling, double feeds and dust on parts or PCBs. Compare ionizing bars, air blowers and surface cleaners by process. Download six trial records.';
 
 // Use the same stable fragment for the jump links, homepage and industry list.
 const industries = [
   {
     id: 'film',
     label: 'Film converting',
+    symptom: 'Film clings at rewind',
     title: 'Roll-to-Roll Film & Web Converting',
     image: '/assets/img/homepage/static-costs/film-jam',
     alt: 'Plastic film wrinkling as it leaves a roller',
     problem: 'Why does film cling at rewind or collect dust before coating?',
-    answer: 'On a slitter rewinder, compare the charge on two strips after the last roller and again at rewind. If loose particles remain where charge is low, test a web cleaner before coating or lamination. Record web width, speed, tension and which face can touch a roller.',
+    answer: 'On a slitter rewinder, compare charge on a sticking strip and a free one after the last guide roller and again at rewind. If only one strip gains charge, trace its roller contacts. If dust remains at low charge, test a web cleaner before coating or lamination.',
+    record: { name: 'Rewind log', file: 'static-at-rewind.csv' },
     routes: [
       { label: 'Cling', text: 'Check the ionizing bar', href: '/guides/what-is-an-ionizing-bar#moving-film-check' },
       { label: 'Dust', text: 'Check contact web cleaner fit', href: '/products/cleaning-machine/contact-cleaning-machine#web-cleaning-system' }
@@ -25,25 +28,29 @@ const industries = [
   {
     id: 'printing',
     label: 'Printing & packaging',
+    symptom: 'Sheets or bags stick',
     title: 'Packaging, Printing & Labeling',
     image: '/assets/img/homepage/static-costs/stack-misregister',
     alt: 'A stack of white sheets between guides on a press feeder',
-    problem: 'Is the press picking up two sheets or delivering a crooked pile?',
-    answer: 'Watch where the first error occurs. Check charge as sheets separate at the feeder and as they land at delivery, keeping press speed constant. If the feeder runs cleanly, focus on the delivery end. Low readings at both points call for a mechanical feed check.',
+    problem: 'Does the press pick up two sheets, or does a bag fail to open?',
+    answer: 'For double feeds, check where the top sheet first lifts away. If it travels alone but lands crooked, inspect the delivery pile. On a bagger, check the inside face before the fold hides it. If charge stays low, check the opening mechanism and timing.',
+    record: { name: 'Sheet feeder trial', file: 'st-g-feeder-trial.csv' },
     routes: [
       { label: 'Feeder', text: 'Check sheet separation', href: '/blog/st-g-ionizing-bar-guide' },
-      { label: 'Press', text: 'Compare ionizing bars', href: '/products/static-eliminator#bars' }
+      { label: 'Film', text: 'Compare ionizing bars', href: '/products/static-eliminator#bars' }
     ],
     inquiry: 'Printing and packaging static control'
   },
   {
     id: 'plastics',
     label: 'Plastics & textiles',
+    symptom: 'Dust in molded parts',
     title: 'Injection Molding, Textiles & Nonwovens',
     image: '/assets/img/blog/molded-plastic-inspection',
     alt: 'Illustration of a white fiber inside a molded plastic housing',
     problem: 'Why does dust settle inside a molded part before packing?',
-    answer: 'Inspect the same recess after ejection and after the tray transfer. If the tray wall shields the part, compare ionized airflow from above and from the side. For a moving nonwoven web, check both edges and the center after roller separation.',
+    answer: 'Inspect the same recess after ejection and after transfer. A tray wall can block ionized air. Compare dust pickup on equal batches with the opening shielded and exposed. On a moving nonwoven web, compare both edges and the center after roller separation.',
+    record: { name: 'Molded part check', file: 'molded-part-dust-check.csv' },
     routes: [
       { label: 'Parts', text: 'Compare ionizing air blowers', href: '/products/static-eliminator/ionizing-air-blowers#compare' },
       { label: 'Webs', text: 'Check bar coverage', href: '/products/static-eliminator#bar-coverage' }
@@ -53,11 +60,13 @@ const industries = [
   {
     id: 'smt',
     label: 'SMT assembly',
+    symptom: 'Fibers on solder pads',
     title: 'SMT & Electronics Assembly',
     image: '/assets/img/applications/smt-electronics',
     alt: 'Technician handling electronics at an assembly workstation',
     problem: 'Where do fibers reach the PCB before solder paste printing?',
     answer: 'Inspect the same pad area at loading and at the printer inlet. If fibers appear after a transfer, check that station first. For loose debris, test an inline PCB cleaner before printing. If components cling to their tray, check ionizer coverage at pickup.',
+    record: { name: 'Bare PCB trial', file: 'bare-pcb-cleaning-trial-record.pdf' },
     routes: [
       { label: 'Boards', text: 'Review the SMT600 cleaner', href: '/products/cleaning-machine/smt-cleaner' },
       { label: 'Trays', text: 'Test ionizer coverage', href: '/products/static-eliminator/ionizing-air-blowers#bench-check' }
@@ -67,11 +76,13 @@ const industries = [
   {
     id: 'pcb',
     label: 'PCB & FPC',
+    symptom: 'Thin panels lift',
     title: 'PCB, FPC & Copper-Clad Laminate (CCL)',
     image: '/assets/img/applications/pcb-fpc-ccl',
     alt: 'Panel cleaning machine with a conveyor supporting rigid boards',
     problem: 'Will a PCB cleaning machine also handle flexible circuits?',
     answer: 'A rigid panel can bridge a conveyor gap. A thin FPC may follow the roller. Check support, release and thickness with the carrier in place. Inspect both faces for particles and marks. Dry rollers pick up loose debris. Cured adhesive or flux requires a separate process.',
+    record: { name: 'PCB face check', file: 'rigid-pcb-face-check.csv' },
     routes: [
       { label: 'Rigid', text: 'Review the STKF PCB cleaner', href: '/products/cleaning-machine/pcb-cleaner' },
       { label: 'Flexible', text: 'Compare FPC cleaners', href: '/products/cleaning-machine#fpc-selection' }
@@ -81,13 +92,15 @@ const industries = [
   {
     id: 'optical',
     label: 'Optical film',
+    symptom: 'Streaks after peeling',
     title: 'Displays, Optical Film & Polarizers',
     image: '/assets/img/applications/display-optical-film',
     alt: 'A sheet entering a cleaning machine on a green conveyor',
     problem: 'Did a streak appear during liner removal or sheet cleaning?',
-    answer: 'Keep one sample with its liner on. Peel two more and clean only one. Compare the exposed faces under the same light and at the same angle. If both show the line, check the original finish and the peel step before changing roller pressure.',
+    answer: 'Keep one sheet as received. If the coating allows it, peel two matched sheets and clean only one. Compare the exposed faces under the same light and angle. A streak on both sheets points to the original finish or handling. A streak on one calls for a repeat trial.',
+    record: { name: 'Optical film trial', file: 'optical-film-comparison.csv' },
     routes: [
-      { label: 'Trial', text: 'Prepare optical film samples', href: '/blog/coated-optical-film-cleaning-trial-samples' },
+      { label: 'Trial', text: 'Prepare optical film samples', href: '/blog/coated-optical-film-cleaning-trial-samples#sample-allocation' },
       { label: 'Sheets', text: 'Check STFK sheet widths', href: '/products/cleaning-machine/optical-film-cleaner' }
     ],
     inquiry: 'Optical film and polarizer sheet cleaning'
@@ -96,7 +109,7 @@ const industries = [
 
 const supportBlocks = [
   {
-    label: 'Static Control',
+    label: 'Industrial Static Control',
     icon: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="19" width="36" height="7" rx="1"/><path d="M13 26v5M21 26v5M27 26v5M35 26v5"/><path d="M17 38h14M20 42h8"/><path d="M24 6v9"/></svg>`,
     title: 'Reduce charge on exposed surfaces',
     action: 'Compare static eliminators',
@@ -125,7 +138,7 @@ const faqItems = [
   {
     question: 'Do I need an ionizing bar, a web cleaner or both?',
     answer: 'An ionizing bar neutralizes charge on an exposed face. A web cleaner removes loose particles from moving film or paper. If the web clings but meets your particle limit, check charge and tension first. If you have both problems, compare readings and samples after each step and again at the next roller.',
-    more: { href: '/guides/what-is-web-cleaning#integration', text: 'Plan a web cleaning station' }
+    more: { href: '/guides/what-is-web-cleaning#integration', text: 'Plan a web cleaning system for paper or film' }
   },
   {
     question: 'How do I remove static from plastic film on a slitter rewinder?',
@@ -133,13 +146,18 @@ const faqItems = [
     more: { href: '/blog/static-returns-after-ionization#three-point-map', text: 'Map charge across the slit web' }
   },
   {
+    question: 'Why do plastic bags stick shut on a packaging line?',
+    answer: 'Film can pick up charge as it unwinds. Once the film folds, a bar above the bag may only reach the outside. Identify which face will form the inside of the bag. Check that face before folding and again where the bag opens. Keep the film lot, speed and opener settings fixed. Count failed openings over the same number of cycles in each run.',
+    more: { href: '/guides/industrial-static-eliminator#bar-or-blower', text: 'Compare a bar with an ionizing air blower' }
+  },
+  {
     question: 'Why does dust return after an ionizing bar?',
     answer: 'Check the surface just downstream of the bar and again where the defect appears. A later roller or liner peel can generate fresh charge. If the readings stay low, inspect the path between those points for shedding rollers, airborne dust or a contaminated air supply.',
     more: { href: '/blog/film-cleanliness-before-lamination#film-trial', text: 'Trace fibers before lamination' }
   },
   {
-    question: 'Why does a plastic housing still attract dust on a grounded fixture?',
-    answer: 'Charge on an insulating wall can remain even when the metal fixture is grounded. Check the same inside corner before and after transfer. If the lip of the housing blocks the airflow, test a position that exposes the recess and compare fresh parts.',
+    question: 'How do I remove static from a plastic housing on a grounded fixture?',
+    answer: 'Direct ionized air into the opening while the recess is exposed. A grounded metal fixture can still hold a charged plastic housing. Keep the fixture grounded and compare the same corner on fresh parts before and after transfer. Check whether the housing lip blocks the air.',
     more: { href: '/blog/how-to-remove-static-electricity-from-plastic#expose-the-recess', text: 'Check static inside a molded part' }
   },
   {
@@ -169,7 +187,7 @@ const faqItems = [
 ---
 
 <Layout
-  title="Static Control &amp; Surface Cleaning by Industry | Shidike"
+  title={pageTitle + ' | Shidike'}
   description={description}
   canonical={canonical}
 >
@@ -184,7 +202,7 @@ const faqItems = [
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Static Control and Surface Cleaning Applications by Industry',
+    name: pageTitle,
     url: canonical,
     description,
     mainEntity: {
@@ -212,10 +230,10 @@ const faqItems = [
     style="background: linear-gradient(rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.2)), url('/assets/img/static-eliminator/banner-bg2.webp') center/cover no-repeat;">
     <div class="applications-hero-overlay"></div>
     <div class="container applications-hero-content">
-      <span class="applications-hero-kicker" data-aos="fade-down" data-aos-duration="600">Applications</span>
-      <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">Static Control and Surface Cleaning by Industry</h1>
+      <span class="applications-hero-kicker" data-aos="fade-down" data-aos-duration="600">By industry</span>
+      <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">{pageTitle}</h1>
       <p>
-        When film sticks at rewind or fibers appear on a bare PCB, check the material one station upstream. A change in charge or particle count can narrow down the cause.
+        If film sticks, check the charge where the layers separate. If dust remains, compare particle counts one station upstream. Each process below includes a trial record for your line.
       </p>
     </div>
   </section>
@@ -223,11 +241,13 @@ const faqItems = [
   <section class="applications-grid-section">
     <div class="container">
       <div class="applications-section-heading text-center" id="processes" tabindex="-1">
-        <span class="applications-section-label">Application Areas</span>
-        <h2 id="process-title">Find your production process</h2>
+        <h2 id="process-title">Where does the problem start?</h2>
         <nav class="process-nav" aria-labelledby="process-title">
           {industries.map(item => (
-            <a href={`#${item.id}`}>{item.label}<span aria-hidden="true">↓</span></a>
+            <a href={`#${item.id}`}>
+              <span>{item.label}<small>{item.symptom}</small></span>
+              <span aria-hidden="true">↓</span>
+            </a>
           ))}
         </nav>
       </div>
@@ -245,6 +265,12 @@ const faqItems = [
               <h3 id={`${item.id}-title`}>{item.title}</h3>
               <p class="app-problem">{item.problem}</p>
               <p class="app-answer">{item.answer}</p>
+              <a class="trial-record" href={`/downloads/${item.record.file}`} download>
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/>
+                </svg>
+                {item.record.name} ({item.record.file.split('.').pop()?.toUpperCase()})
+              </a>
               <div class="process-links">
                 {item.routes.map(route => (
                   <a href={route.href}>
@@ -489,7 +515,7 @@ const faqItems = [
 
     .process-nav {
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
       margin-top: 20px;
     }
@@ -511,9 +537,27 @@ const faqItems = [
       border-radius: 6px;
       text-wrap: balance;
     }
-    .process-nav a { color: var(--ink); }
-    .process-nav span, .process-links a > :last-child { font-size: 18px; color: #006e9d; }
-    .process-links { display: grid; gap: 7px; margin-top: auto; }
+    .process-nav a { color: var(--ink); text-align: left; padding: 12px 16px; font-size: 16px; }
+    .process-nav small { display: block; color: #4b6270; font-size: 14px; font-weight: 400; margin-top: 3px; }
+    .process-nav [aria-hidden], .process-links a > :last-child { font-size: 18px; color: #006e9d; }
+    .application-card-body .app-answer { margin-bottom: 4px; }
+    .trial-record {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: 7px;
+      color: #005f85;
+      margin: auto 0 6px;
+      min-height: 44px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.4;
+      text-underline-offset: .2em;
+      text-decoration: underline;
+    }
+    .trial-record svg { flex: none; }
+    .trial-record:is(:hover,:focus-visible) { color: #103651; text-decoration-thickness: 2px; }
+    .process-links { display: grid; gap: 7px; }
     .process-links a {
       display: grid;
       grid-template-columns: 56px 1fr auto;
@@ -539,12 +583,10 @@ const faqItems = [
     @media (min-width: 761px) {
       .application-card-body h3 { min-height: 2.4em; text-wrap: balance; }
     }
-    @media (max-width: 1190px) {
-      .process-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-    @media (max-width: 650px) {
+    @media (max-width: 760px) {
       .process-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .process-nav a { font-size: 13px; padding: 8px 10px; }
+      .process-nav a { font-size: 14px; padding: 10px; gap: 4px; }
+      .process-nav small { font-size: 13px; }
     }
     @media (max-width: 374px) {
       .process-links a { grid-template-columns: 1fr auto; gap: 2px; }

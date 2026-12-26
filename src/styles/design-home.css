@@ -110,10 +110,11 @@
 .home-v12 #applications .application-tile-index {font-size:13px;}
 .home-v12 #applications .application-tile-link,
 .home-v12 #problems .problem-card a {min-height:44px;line-height:1.4;}
-.home-v12 #applications .panel-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
-.home-v12 #applications .panel-links a {gap:6px;}
+/* Keep the three pairs aligned when a process name wraps to two lines. */
+.home-v12 #applications .panel-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(58px,auto);gap:8px;}
+.home-v12 #applications .panel-links a {gap:6px;text-wrap:balance;}
 @media (min-width:801px) and (max-width:1030px), (max-width:374px) {
-  .home-v12 #applications .panel-links {grid-template-columns:1fr;}
+  .home-v12 #applications .panel-links {grid-template-columns:1fr;grid-auto-rows:auto;}
 }
 /* Application support is a continuous process, with one action at the end. */
 #main .home-v12 #services {background:#0e2633;color:#fff;border:0;}
