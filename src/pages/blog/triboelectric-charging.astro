@@ -5,7 +5,7 @@ import ReleaseCountCheck from '../../components/ReleaseCountCheck.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/triboelectric-charging';
-const title = 'ESD Control for Electronics Assembly When Parts Stick at Pickup';
+const title = 'ESD Control for Electronics Assembly When Parts Stick';
 const seoTitle = 'ESD Control for Electronics Assembly at Pick-and-Place';
 const description = 'Trace triboelectric charging from the tray to the pickup pad. Count failed releases and check the ESD ionizer where the part leaves the tray.';
 ---
@@ -32,10 +32,10 @@ const description = 'Trace triboelectric charging from the tray to the pickup pa
     <header class="post-head">
       <div class="container post-col">
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Triboelectric Charging</div>
-        <div class="post-tags"><span class="blog-tag">Assembly</span><span class="blog-tag">Contact Charging</span><span class="blog-tag">Static Control</span></div>
+        <div class="post-tags"><span class="blog-tag">Assembly</span> <span class="blog-tag">Contact Charging</span> <span class="blog-tag">Static Control</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">A plastic cover rises with the pickup pad after the vacuum release signal. Will an ESD ionizer help? Trace the two moments of separation first. Triboelectric charging can occur when the cover leaves its tray and again when the pickup pad releases it.</p>
-        <div class="post-info"><span>December 21, 2026</span><span>Updated <time datetime="2026-12-26">December 26, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>13 min read</span></div>
+        <p class="post-lead">If a plastic cover rides back on the pickup pad, check the vacuum trace first. Did suction fall before the head returned? If it did, compare the tray liner and the pad one at a time. An ESD ionizer can help only where ions reach the charged face in time.</p>
+        <div class="post-info"><span>December 21, 2026</span><span>Updated <time datetime="2026-12-26">December 26, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a>, manufacturer of ionizing bars and blowers</span><span>13 min read</span></div>
       </div>
     </header>
     <div class="container post-col post-body">
@@ -54,11 +54,11 @@ const description = 'Trace triboelectric charging from the tray to the pickup pa
       <p><em>A manual transfer makes the contact points easy to see. Trace what touches the underside of the part and what lets go of the top.</em></p>
       <section class="py-0" id="touch-and-release">
         <h2>How can a simple touch leave a triboelectric charge?</h2>
-        <p>Contact electrification begins with charge transfer between two surfaces. Once the materials separate, they can retain opposite electrical charges. On insulating plastic, the charge can persist close to the original contact area.</p>
+        <p>Triboelectric charging can occur when the cover lifts out of its tray and again when the pickup pad lets go. During contact electrification, two surfaces exchange charge. As they separate, they can retain opposite electrical charges. On insulating plastic, charge can persist close to the original contact area.</p>
         <p>Consider a molded cover with four raised feet. Each foot contacts a small area of the tray liner, while a compliant pickup pad forms a wider ring against the upper surface. These contact patterns occupy different faces and separate at different points in the cycle.</p>
         <p>In a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5802787/" target="_blank" rel="noopener noreferrer">laboratory study of polymer and metal surfaces</a>, researchers repeatedly tapped the surfaces together. They recorded distinct electrical signals when the surfaces met and when they separated. A straight lift is worth investigating even when you see no scuff marks.</p>
         <p>In an electron transfer model, differences in the materials’ electron affinities can help explain which surface gains electrons. The surface that gains them takes on a negative charge. The other becomes positive.</p>
-        <p>A field measurement on an insulating part cannot identify which charge carriers moved during contact. To trace charge generation on the line, list the pairs of surfaces you can change independently.</p>
+        <p>A field reading on an insulating part cannot tell you which charge carriers moved. To trace the source on your line, list the surfaces you can change one at a time.</p>
       </section>
       <section class="py-0" id="pairs">
         <h2>Which contact creates the static charge?</h2>
@@ -136,7 +136,7 @@ const description = 'Trace triboelectric charging from the tray to the pickup pa
       </section>
       <section class="py-0" id="failed-cycle">
         <h2>Which signal changed first on a failed pickup?</h2>
-        <p>Ask the controls engineer for the event trace from one normal cycle and one failed cycle at the same pocket. Use the same head, pad and recipe. A still photograph of a cover on the pad cannot tell you whether the vacuum released late or the cover stayed attached after the vacuum fell.</p>
+        <p>Ask the controls engineer for two traces from the same pocket. Compare a normal cycle with a failure using the same head, pad and recipe. A photo shows the stuck cover. The trace tells you whether suction fell in time.</p>
         <h3>Read the traces against one machine event</h3>
         <p>In this example, zero is the command to release the cover. The machine uses a pressure sensor near the head and a separate check for a seated cover. The times below illustrate how to read the log. Use the events and limits from your own machine.</p>
         <div class="table-wrap" role="region" tabindex="0" aria-label="Example of two pickup cycles measured from the release command">
@@ -166,7 +166,7 @@ const description = 'Trace triboelectric charging from the tray to the pickup pa
         <p><a href="https://www.esda.org/esd-overview/esd-fundamentals/part-2-principles-of-esd-control/" target="_blank" rel="noopener noreferrer">Air ionization</a> supplies positive and negative ions to neutralize charge on exposed insulating surfaces. Maintain the grounding controls specified for personnel and equipment. Verify ionizer balance and discharge time under the conditions in your ESD program.</p>
         <h3>Which checks belong to the operator and which to the part?</h3>
         <p>At a manual loading bench, the site may use wrist straps to ground personnel. A passing strap check tells you about the operator’s grounding path. Check the work surface separately. Even when the site’s grounding systems pass their checks, a plastic tray can still hold charge. See the <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/">EOS/ESD Association guidance on personnel grounding</a>.</p>
-        <p>Keep three results on the trial sheet. Record the grounding check required at the loading bench, the ionizer test at the fixture and the number of failed releases per attempt. Give them the same run ID so the next shift can see which result changed.</p>
+        <p>Enter the loading bench ground check and the fixture ionizer test under the same run ID. Add the number of failed releases and total attempts. The next shift can then check which result changed.</p>
         <p>In the earlier example, the first pad released nine more covers in 50 attempts. Evidence of effective ESD control has to come from the same setup. If the electrical checks used another tray or blower setting, repeat them before deciding which pad to use.</p>
         <p>If the release improves while the field remains unchanged, check pad adhesion and vacuum timing. If the field decreases but failures persist, investigate the mechanical release.</p>
         <p>Confirm any improvement at the expected production speed and humidity. A <a href="/blog/triboelectric-series-plastic-film">triboelectric series</a> can help select material pairs for comparison, but cannot account for pad wear or surface treatments.</p>
@@ -182,7 +182,7 @@ const description = 'Trace triboelectric charging from the tray to the pickup pa
         </ol>
         <p>Discuss the drawing with the person who owns the ESD control plan. Ask which approved method applies to each item, who performs the check and what result calls for action. A field reading on the cover cannot establish the discharge tolerance of an electronic device on the board.</p>
         <h3>Can the proposed test see the surface that matters?</h3>
-        <p>A charged plate may fit in front of the fixture while the real cover sits below the rim. Keep the plate result with its distance, orientation and fan setting. Add a separate observation of the loaded fixture. If the site method cannot reach the relevant position, mark that gap in the report and request an approved measurement arrangement.</p>
+        <p>A charged plate may fit in front of the fixture while the real cover sits below the rim. Log the plate result, distance, orientation and fan setting. Record what happens in the loaded fixture separately. Mark any position you cannot check and ask the ESD team for an approved way to measure it.</p>
         <p>For a bench trial, compare the <a href="/blog/ion-transport-recombination-static-eliminators">open and shielded air paths</a> with the tooling in place. For a moving strip of covers, a <a href="/guides/what-is-an-ionizing-bar#assembly-line">bar across the transfer path</a> may be easier to position. Either option needs a clear path to the charged face before the critical contact.</p>
         <h3>What happens when the machine retries a pickup?</h3>
         <p>Keep the part ID and attempt number together. In a separate example, 48 covers leave the station after 50 attempts. Two covers each needed one retry and all 48 ultimately passed the seat check. The machine made 46 successful first attempts and two successful retries.</p>
@@ -192,8 +192,8 @@ const description = 'Trace triboelectric charging from the tray to the pickup pa
 
       <div class="post-cta">
         <h2>Where could ionized air reach the part?</h2>
-        <p>The underside becomes accessible when the feet clear the tray. The pickup pad continues to shield the upper contact ring until release. Mark both exposure intervals on the machine timing diagram.</p>
-        <p>Suppose the cover clears the tray at 80 ms and reaches the receiving fixture at 230 ms. The underside has at most <strong>150 ms</strong> of exposure during transfer. Ionized air reaching the upper ring only after separation may limit subsequent dust attraction, but it arrives too late to correct a failed release.</p>
+        <p>When planning electronics static elimination at a pickup station, mark two intervals on the machine timing diagram. The underside opens to the air when the feet clear the tray. The pad still shields the upper contact ring until release.</p>
+        <p>Suppose the cover clears the tray at 80 ms and reaches the fixture at 230 ms. The underside has at most <strong>150 ms</strong> of exposure. Ionized air that reaches the upper ring only after separation may reduce dust pickup later. It arrives too late to free a stuck cover.</p>
         <p><a class="send-cta" href="/products/static-eliminator/ionizing-air-blowers#installation">Check blower access &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Ionizing%20Air%20Blowers#ct-form">Review a transfer sequence &rarr;</a></p>
       </div>
     </div>

@@ -19,7 +19,7 @@ export const posts = [
   {
     slug: 'triboelectric-charging',
     category: 'Static Control',
-    title: 'ESD Control for Electronics Assembly When Parts Stick at Pickup',
+    title: 'ESD Control for Electronics Assembly When Parts Stick',
     excerpt: 'A part sticks to a pickup pad. Trace triboelectric charging at the tray and the pad, then check release failures and ESD protection separately.',
     date: 'December 21, 2026',
     datePublished: '2026-12-21',
