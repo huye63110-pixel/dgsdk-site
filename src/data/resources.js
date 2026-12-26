@@ -533,7 +533,7 @@ export const guides = [
   {
     href: '/guides/how-to-prevent-static',
     category: 'Static Control',
-    title: 'How to Prevent Static Electricity in Manufacturing',
+    title: 'Static Electricity Control at the Bench and on Film Lines',
     blurb: 'Trace charge from a liner peel to the next roller. At a bench, check the ground path and see whether air reaches the part.',
     image: '/assets/img/guides/how-to-prevent-static',
   },
