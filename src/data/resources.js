@@ -6,6 +6,17 @@
 // The first three guides represent our main equipment families in the menu.
 export const posts = [
   {
+    slug: 'what-is-electrostatic-attraction',
+    category: 'Static Control',
+    title: 'What Is Electrostatic Attraction? Why Neutral Dust Moves',
+    excerpt: 'Five specks leave the cleaner. Five reach the laminator. Match the marks in two photos to see which ones stayed and where fresh dust appeared.',
+    date: 'December 27, 2026',
+    datePublished: '2026-12-27',
+    tags: ['Electrostatics', 'Dust Pickup', 'Film Handling'],
+    image: '/assets/img/blog/charged-comb-paper',
+    readTime: '8 min read',
+  },
+  {
     slug: 'laser-diffraction-particle-size-measurement',
     category: 'Surface Cleaning',
     title: 'Laser Diffraction Particle Size Measurement of Dust',
