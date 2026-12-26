@@ -3,16 +3,16 @@ import FieldArticle from '../../layouts/FieldArticle.astro';
 ---
 
 <FieldArticle
-  seoTitle="What Causes Fish Eyes in Paint? A Two-Panel Test"
-  description="Oil and silicone can cause fish eyes in paint. Swap two test panels to trace craters to a guide, a spray booth position or a shared step."
+  seoTitle="Fisheye Paint Defect or Dust? A Two-Panel Test"
+  description="Is the mark a crater or a raised speck? Compare two panels per run to trace fish eyes in paint to a guide or spray booth position. Includes a test log."
   breadcrumb="Fisheyes in Paint"
-  dateModified="2026-12-26"
+  dateModified="2026-12-27"
   lead={[
-    "Fish eyes in paint form when the wet coating pulls away from a spot. A trace of oil or silicone on the panel or in the spray air can leave a round crater.",
-    "Swap the positions of two test panels. If the craters move with a panel, check what touched it. If they stay on one side of the booth, start with the spray equipment.",
+    "Fish eyes in paint form when the wet coating pulls away from a spot. A trace of oil or silicone on the panel or in the compressed air can leave a small crater.",
+    "Run two panels side by side, then repeat with a fresh pair. Swap which side gets the panel from the cleaned guide. Do the craters follow the guide or stay on one side of the booth?",
   ]}
 >
-  <picture class="post-figure">
+  <picture class="post-figure" id="paint-sections">
     <source media="(max-width: 600px)" srcset="/assets/img/blog/fisheye-paint-cross-sections-mobile.webp" type="image/webp" width="800" height="1480" />
     <source media="(max-width: 600px)" srcset="/assets/img/blog/fisheye-paint-cross-sections-mobile.jpg" type="image/jpeg" width="800" height="1480" />
     <source srcset="/assets/img/blog/fisheye-paint-cross-sections.webp" type="image/webp" />
@@ -20,19 +20,23 @@ import FieldArticle from '../../layouts/FieldArticle.astro';
   </picture>
   <p><em>A speck can sit in the middle of a crater. Look at the rim as well as the center with a magnifier.</em></p>
   <section class="py-0" id="recognize-the-mark">
-    <h2>Is it a fisheye paint defect, a speck or a pinhole?</h2>
-    <p>Shine light across a test panel at a low angle. Photograph the same spot just after spraying and again after the coating cures. If you only see the mark in the second photo, check what happened during drying before you blame surface prep.</p>
+    <h2>What does a fish eye paint defect look like?</h2>
+    <p>The clue to a fisheye paint defect is the rim. A dark dot alone could also be a speck or a pinhole.</p>
+    <p>View the paint surface in low-angle light at the approved inspection station. Photograph the affected area just after spraying and again after the coating cures. If the mark only appears in the second photo, investigate the drying step too.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Paint defects and observations to confirm">
       <table>
         <thead><tr><th scope="col">Mark</th><th scope="col">What to look for</th><th scope="col">What to check next</th></tr></thead>
         <tbody>
           <tr><th scope="row">Fisheye (fish eye)</th><td data-column="What to look for">The paint draws back. A thin or bare spot forms in the center.</td><td data-column="What to check next">Trace what touched the panel and the wet paint.</td></tr>
-          <tr><th scope="row">Dirt speck</th><td data-column="What to look for">Paint rises over a solid speck or fiber.</td><td data-column="What to check next">Compare its shape with loose debris seen before painting.</td></tr>
+          <tr><th scope="row">Dirt speck or nib</th><td data-column="What to look for">The paint film rises over a solid speck or fiber.</td><td data-column="What to check next">Compare its shape with loose debris seen before painting.</td></tr>
           <tr><th scope="row">Pinhole</th><td data-column="What to look for">A narrow hole runs into the film.</td><td data-column="What to check next">If holes form as the paint dries, ask the supplier to check film thickness and drying conditions.</td></tr>
         </tbody>
       </table>
     </div>
     <p>Compare your photos with the examples in the <a href="https://industrial.sherwin-williams.com/content/dam/pcg/sherwin-williams/general-industrial/emeai/gb/en-gb/pdfs/troubleshootings/liquid-coatings-troubleshooting-guide-sherwin.pdf" target="_blank" rel="noopener noreferrer">Sherwin-Williams guide to liquid coating defects</a>.</p>
+    <h3>What if the inspection report says “bittiness”?</h3>
+    <p>A bittiness paint defect shows up as small raised bits in the finish. Look for a solid peak under magnification. Compare the spot with a photo taken before the coat is applied. If the bare panel looks clear, check the paint, mixing tools and booth for <a href="https://www.ppg.com/en-GB/automotive-refinish/dirt-inclusions" target="_blank" rel="noopener noreferrer">sources of dirt</a>.</p>
+    <p>If the whole patch has a rippled texture, compare it with <a href="https://www.ppg.com/en-US/refinish/orange-peel" target="_blank" rel="noopener noreferrer">orange peel</a>. If the undercoat shows through a smooth film, check hiding power and film thickness. Coating inspectors call this <a href="https://www.gardco.com/en-GB/resources/knowledge-library/paint-defects-and-solutions" target="_blank" rel="noopener noreferrer">grinning</a>. Neither pattern belongs in the crater count.</p>
   </section>
   <section class="py-0" id="contamination-paths">
     <h2>How does oil or silicone reach the paint?</h2>
@@ -47,15 +51,15 @@ import FieldArticle from '../../layouts/FieldArticle.astro';
     <p>Suppose a row of craters appears near the guide edge of every panel on the left side of the booth. The guide and the booth both fit the pattern. Use one pair of panels for the first run and a fresh pair to check the result.</p>
     <ol>
       <li><strong>Match the panels.</strong> Use the same lot, finish, prep and wait time. Mark the guide edge on a sketch.</li>
-      <li><strong>Change one contact.</strong> Pass A along the usual guide. Pass B along a matching guide cleaned under your shop procedure. Keep the same grip and angle.</li>
-      <li><strong>Swap sides.</strong> Spray A on the left and B on the right. In the next run, put A on the right and B on the left. Keep the paint, settings and panel orientation the same.</li>
+      <li><strong>First pair.</strong> Pass A1 along the usual guide and B1 along a matching guide cleaned under your shop procedure. Keep the same grip and angle. Spray A1 on the left and B1 on the right.</li>
+      <li><strong>Fresh pair, opposite sides.</strong> Send A2 along the usual guide and B2 along the cleaned guide. Spray B2 on the left and A2 on the right. Keep the paint, settings and panel orientation the same.</li>
       <li><strong>Count craters.</strong> Check equal areas along the edge and at the center. Log raised specks separately.</li>
     </ol>
-    <h3>Did the craters move when the panels changed sides?</h3>
-    <p>Assume A had more craters on the first run. In the second run, look for one of three patterns.</p>
+    <h3>Did the craters follow the guide?</h3>
+    <p>Suppose A1 had more craters than B1. Check the same area on the second pair.</p>
     <ul>
-      <li><strong>More craters on A again, now on the right.</strong> The defect followed the guide contact. Inspect the usual guide and its cleaning history.</li>
-      <li><strong>More craters on the left, now on B.</strong> Check the spray equipment and air supply on that side of the booth.</li>
+      <li><strong>More on A2, now on the right.</strong> The pattern followed the usual guide. Inspect its contact face and cleaning history.</li>
+      <li><strong>More on B2, still on the left.</strong> Check the spray equipment and air supply on that side of the booth.</li>
       <li><strong>Similar counts on both sides.</strong> Repeat the swap. If the pattern stays unclear, review shared steps such as panel prep and paint supply.</li>
     </ul>
     <p>Keep a marked sample. The swap can point to a source, but it cannot tell you whether a residue is silicone or oil. For that, <a href="/blog/particle-contamination-inspections-identity-source#analytical-evidence">compare the residue with a sample from the suspect source</a>.</p>
@@ -70,7 +74,8 @@ import FieldArticle from '../../layouts/FieldArticle.astro';
   </section>
   <section class="py-0" id="rework">
     <h2>How do you prevent fish eyes on the next run?</h2>
-    <p>Once you can repeat the pattern, change one thing at a time. If the mark follows the panel, try a fresh wipe or have the guide cleaned. If it stays in place, ask maintenance to check the air line, filters and hose. Keep the same paint batch and spray settings for the repeat test.</p>
+    <p>Once you can repeat the pattern, change one thing at a time. If the mark follows the guide, have it cleaned under the approved procedure. If it stays on the same side of the booth, ask maintenance to check the air line, filters and hose. Keep the same paint batch and spray settings for the repeat test.</p>
+    <p>If you suspect the final wipe, ask the coating supplier how to clean the surface. Check whether a wax and grease remover suits the substrate and primer. Adding a fisheye eliminator during the guide test would change the paint as well as the contact. Evaluate any approved additive in a separate trial.</p>
     <p>Count craters in the same area as before. If the edge improves but the center still shows craters, record both results. A single count for the whole panel can hide the difference.</p>
     <h3>What about panels already painted?</h3>
     <p>Check how deep the craters are. <a href="https://www.ppg.com/en-US/refinish/fisheyes" target="_blank" rel="noopener noreferrer">PPG describes how to level and repaint a cured finish</a>.</p>
@@ -94,4 +99,8 @@ import FieldArticle from '../../layouts/FieldArticle.astro';
     background: #eef6fb; border: 1px solid #bbd7e5; border-radius: 6px; font-weight: 650; line-height: 1.45;
   }
   .log-link span { font-size: 1.15rem; }
+  @media (max-width: 600px) {
+    /* The mobile artwork stacks two labeled cross sections vertically. */
+    #paint-sections img { max-height: 740px; }
+  }
 </style>

@@ -24,8 +24,8 @@ type Cleaner = {
 };
 const groups: { id: string; label: string; heading: string; intro: string; machines: Cleaner[] }[] = [
   {
-    id: 'sheet', label: 'PCB & sheet', heading: 'Which circuit board cleaning machine fits your line?',
-    intro: 'For bare boards and cut sheets, check the support rails, panel thickness and clearance on both faces. A dry cleaner lifts loose particles before printing or lamination.',
+    id: 'sheet', label: 'PCB & sheet', heading: 'Dry PCB cleaning equipment by process',
+    intro: 'When cleaning PCBs before printing or lamination, check the panel thickness and clearance on both faces. On a drawing of your bare printed circuit boards, mark the area that must be clean and the edges that rest on the rails.',
     machines: boards
   },
   {
@@ -60,12 +60,12 @@ const methods = [
     setup: 'Brushes loosen debris for extraction. The STMT750 has a 750 mm cleaning width, integrated static control, a 0–45 m/min speed range and a separate Toray-cartridge collector. Check where the specified adhesive rollers contact the panel.'
   }
 ];
-const title = 'Dry PCB Cleaning Equipment & Film Cleaners';
-const description = 'Compare dry PCB cleaning equipment for bare boards, FPC and film. Choose a circuit board cleaning machine by panel thickness, clearance and line speed.';
+const title = 'Circuit Board Cleaning Machine & Film Cleaner Options';
+const description = 'Choose a circuit board cleaning machine for loose dust before printing or lamination. Compare dry PCB cleaning equipment with roller cleaners for FPC and film.';
 const faqItems = [
   {
-    question: 'Can a dry PCB cleaner remove flux residues after soldering?',
-    answer: 'No. Dry rollers collect loose dust and fibers. Keep freshly printed solder paste and populated boards out of the roller path. If you need to clean flux after reflow, ask the flux supplier which process suits your assembly. For example, a spray-in-air wash for water-soluble flux also needs compatible rinsing and drying steps.'
+    question: 'Can a dry PCB cleaner remove solder flux after reflow?',
+    answer: 'No. Dry rollers lift loose dust and fibers without liquid cleaning agents. Keep wet solder paste and populated PCB assemblies out of the roller path. If flux must come off, ask the flux supplier which cleaning solutions are compatible with the board and components. A wash for water-soluble flux also needs suitable rinsing and drying steps.'
   },
   {
     question: 'Which dimensions should I check for a PCB cleaning machine?',
@@ -150,7 +150,7 @@ const faqItems = [
   >
     <div class="container products-hero-inner">
       <span class="products-hero-kicker" data-aos="fade-down" data-aos-duration="600">Dry surface cleaning</span>
-      <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">Dry PCB Cleaning Equipment and Film Cleaners</h1>
+      <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">Choose a Circuit Board Cleaning Machine or Film Cleaner</h1>
       <p data-aos="fade-up" data-aos-duration="700" data-aos-delay="200">
         Start with how the material moves. A rigid board rides on rails, a flexible circuit may need a carrier and a continuous film runs under tension. Check which surfaces can touch a roller.
       </p>
@@ -184,7 +184,7 @@ const faqItems = [
         ))}
       </div>
       <details class="cleaning-notes">
-        <summary>How the two methods work and what to check</summary>
+        <summary>Compare dry cleaning methods and surface contact</summary>
         {methods.map(method => <p><strong>{method.title}.</strong> {method.setup}</p>)}
       </details>
     </section>
@@ -200,7 +200,7 @@ const faqItems = [
 
         {id === 'sheet' && (
           <details class="cleaning-notes">
-            <summary>Which PCB cleaner fits printing, lamination or routing?</summary>
+            <summary>Which circuit board cleaning machine fits printing, lamination or routing?</summary>
             <dl class="process-routes">
               <div>
                 <dt>Before paste printing</dt>
@@ -215,7 +215,7 @@ const faqItems = [
                 <dd><a href="/products/cleaning-machine/non-contact-cleaning-machine">STMT750 brush and vacuum machine</a> · Check dust collection and test contact on the actual finish.</dd>
               </div>
             </dl>
-            <p><strong>Compare two machines on the same panel.</strong> Mark equal inspection areas near a rail and at the center. Photograph each area before cleaning and at the printer infeed. Use the same lighting, image scale and <a href="/blog/feret-diameter-particle-images">particle size rule</a>. Check for new surface marks even if the dust count falls.</p>
+            <p><strong>Give each machine a fresh panel from the same lot.</strong> Mark equal inspection areas near a rail and at the center. Photograph each area before cleaning, at the exit and at the next station. Use the same lighting, image scale and <a href="/blog/feret-diameter-particle-images">particle size rule</a>. Compare the change on each panel and check for new roller marks. Running a panel through both machines in succession gives the second machine a different starting surface.</p>
             <p><strong>After reflow?</strong> Check <a href="/blog/dry-pcb-cleaning-vs-flux-removal#process-selection">whether the residue is flux or loose debris</a>. If you need a flux remover, ask the assembly team which chemicals the board and its components can tolerate.</p>
           </details>
         )}

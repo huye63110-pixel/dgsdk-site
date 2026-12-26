@@ -2,10 +2,10 @@
 import Layout from '../../layouts/Layout.astro';
 import GuideCredit from '../../components/GuideCredit.astro';
 
-const headline = 'Static Electricity Control at the Bench and on Film Lines';
-const description = 'Choose static electricity control for an ESD bench or film line. Trace shocks and dust pickup, check the ground path and test an ionizer after a peel.';
+const headline = 'How to Control Static Electricity and Avoid Static Shock';
+const description = 'Static control for general manufacturing starts where charge builds up. Trace a shock at a bench, a sticking tray or dust on film to the right check.';
 const image = '/assets/img/guides/how-to-prevent-static.jpg';
-const updated = '2026-12-26';
+const updated = '2026-12-27';
 const clip = '/assets/video/static-after-separation';
 const video = {
   '@context': 'https://schema.org',
@@ -20,7 +20,7 @@ const video = {
 };
 ---
 
-<Layout title="Static Electricity Control for Benches and Film | Shidike" description={description} image={image}>
+<Layout title="How to Avoid Static Shock on a Production Line | Shidike" description={description} image={image}>
   <link slot="head" rel="preload" as="image" type="image/jpeg" href="/assets/img/static-eliminator/bg-2.jpg" fetchpriority="high" />
   <link slot="head" rel="stylesheet" href="/css/equipment-hero.css" />
   <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.dg-sdk.com"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.dg-sdk.com/guides"}, {"@type": "ListItem", "position": 3, "name": headline, "item": "https://www.dg-sdk.com/guides/how-to-prevent-static"}]})} />
@@ -33,7 +33,7 @@ const video = {
       <span class="products-hero-kicker" data-aos="fade-down" data-aos-duration="600">Static Control Guide</span>
       <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">{headline}</h1>
       <p>
-        To prevent static electricity from building up, limit unnecessary contact and peeling. Ground conductors and use ionized air on insulators that must stay in the process. Check the result where the part sticks or picks up dust.
+        A shock from powered equipment needs an electrical safety check first. For confirmed static, trace the last contact or peel. Check the ground path on metal and where ionized air can reach an insulating surface.
       </p>
     </div>
   </section>
@@ -42,9 +42,9 @@ const video = {
     <div class="container" style="max-width:900px;">
       <GuideCredit {updated} />
 
-      <h2 id="static-control">How to prevent static electricity from disrupting production</h2>
+      <h2 id="static-control">Static control for general manufacturing</h2>
       <p>
-        First ask what you can ground and what still holds charge. A metal fixture can dissipate static through a good ground connection. A plastic tray on that same fixture can stay charged. To reduce static, start with the symptom.
+        Many manufacturing processes bring two surfaces together and pull them apart. To limit charge buildup, remove unnecessary rubbing or peeling first. When comparing static electricity control systems, consider both the metal fixture and the plastic tray on top of it. Grounding the fixture can leave the tray charged.
       </p>
       <ul>
         <li><strong>A person feels a shock.</strong> Start with <a href="#static-shock">the task and the equipment involved</a>.</li>
@@ -57,7 +57,10 @@ const video = {
         If someone feels a shock from powered equipment, stop using it and follow your site's electrical safety procedure. Never repeat the contact to test it. Have a qualified person <a href="https://www.hse.gov.uk/ELECTRICITY/electricequip.htm">check the equipment for a fault</a>.
       </p>
       <p>
-        For a known static problem, note what happened just before contact. Did the operator walk across a new floor, rise from a seat or pull film from a tray? To avoid static shock, identify the pair of materials involved. Then check the approved personnel grounding system for that task.
+        For a confirmed static problem, note what happened just before contact. Did the operator walk across a new floor, rise from a seat or pull film from a tray? A report of shocks at several metal objects after the same walk gives the safety team a reason to check footwear and flooring together.
+      </p>
+      <p>
+        <strong>Electrostatic shock prevention after a process change.</strong> Compare the last shift without reports and the first one with reports. Record the walking route, floor finish, footwear and task. If a new floor coating is the only change, ask the site team to verify the approved personnel grounding system on that section before changing the bench equipment.
       </p>
       <p>
         Near flammable vapors or combustible dust, a spark can ignite a mixture. Follow the site's hazard controls and use equipment approved for the area. Check the <a href="https://www.ccohs.ca/oshanswers/chemicals/static-electricity.html">CCOHS guidance on static ignition</a> with your safety team.
@@ -73,7 +76,7 @@ const video = {
         As a liner peels away, electrons can move from one face to the other. The face that loses electrons becomes positively charged. The face that gains electrons becomes negatively charged.
       </p>
       <p>
-        <strong>Can a low reading hide static charges?</strong> Yes. When the film and liner are close, the fields from positive and negative charges can partly cancel. The meter can show a stronger field after the peel. A single reading on the joined layers cannot tell you how much electric charge each layer carries.
+        <strong>Can a low reading hide electrostatic charges?</strong> Yes. When the film and liner are close, the fields from positive and negative charges can partly cancel. The meter can show a stronger field after the peel. A single reading on the joined layers cannot tell you how much electric charge each layer carries.
       </p>
       <p>
         On the line drawing, mark the first approved point where you can check each exposed face separately. Record the sign of each reading, the two materials and any coating. Learn how the EOS/ESD Association explains charging by <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/">contact and separation</a>.
@@ -97,16 +100,17 @@ const video = {
 
       <h2 id="bench-grounding">How do you prevent static buildup at an electronics bench?</h2>
       <p>
-        Check grounding and bonding with the bench set up for production. Bonding connects conductive items so they share a common potential. Proper grounding gives charge a path from those items to ground.
+        In electronics manufacturing, check grounding and bonding with the bench set up for production. Bonding connects conductive items so they share a common potential. Proper grounding gives charge a path from those items to ground.
       </p>
+      <h3>How to dissipate static electricity from a metal fixture</h3>
       <p>
-        A metal fixture may make good contact with a grounded mat during a bench test. An insulating liner under its feet can break that path. Leave the production feet, spacers and liners in place when you check.
+        A metal fixture may make good contact with a grounded mat during a bench test. An insulating liner under its feet can break that path. Leave the production feet, spacers and liners in place when the ESD team checks the fixture’s connection to ground. A separate test of the mat alone can miss that break.
       </p>
       <p>
         Follow the site's electrostatic discharge (ESD) plan. Check the work surface, equipment and operator records. For seated handling of sensitive parts, verify the wrist strap system as worn. For a mobile task, confirm that the site has tested the footwear and floor together.
       </p>
       <p>
-        An ionizing fan cannot replace personnel grounding. See how the <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/">EOS/ESD Association connects people and workstations to a common ground</a>.
+        An ionizing fan cannot replace personnel grounding. The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/">EOS/ESD Association’s guidance on grounding</a> explains how to bring people and workstations to a common potential.
       </p>
 
       <h2>When does an insulator need ionization?</h2>
@@ -134,9 +138,9 @@ const video = {
         Check the film at production speed. A decay time measured on a stationary test plate cannot tell you how much charge remains on that moving film.
       </p>
 
-      <h2>Which materials help prevent static electricity?</h2>
+      <h2>How do I prevent static electricity when changing trays?</h2>
       <p>
-        Remove plastic packaging you can do without. If a supplier offers an anti-static tray, try it with your part. Lift the part and check both surfaces. Does the new tray leave less charge on the part?
+        Compare the old tray and the proposed anti-static tray with the same parts. Keep the wait time and lift speed the same. Check the empty pocket and the lifted part separately at consistent measuring distances. A low reading on the new tray can hide a high reading on the part.
       </p>
       <p>
         A resistance test tells you how easily charge can move. It cannot predict how much charge the tray and part will generate together. Ask the supplier for both results. See the difference between <a href="/blog/low-charging-vs-dissipative-materials">low-charging and dissipative materials</a>.
@@ -153,7 +157,7 @@ const video = {
         For cold mornings, start with the <a href="/blog/why-is-static-electricity-worse-in-the-winter#first-shift">first-shift winter checklist</a>. If your ESD plan relies on humidity, check the EOS/ESD Association <a href="https://www.esda.org/assets/Documents/Humidity-FAQ-final.pdf">humidity monitoring guidance</a>.
       </p>
 
-      <h2 id="film-checks">How do you check static electricity before lamination?</h2>
+      <h2 id="film-checks">How to avoid static electricity problems before lamination</h2>
       <p>
         Suppose you find specks under a clear laminate. Mark three points on the line drawing. Keep the film, line speed, lighting and inspection method the same for each trial.
       </p>
@@ -181,7 +185,7 @@ const video = {
 
       <h3>Why does dust come back after ionization?</h3>
       <p>
-        The web may pick up a fresh charge at a roller. It may also carry dust that the bar cannot remove. Your three readings help tell the two cases apart.
+        The web can pick up fresh charge at a roller and attract even neutral dust. It can also carry particles that were there before the bar. Compare field readings with photos of the <a href="/blog/what-is-electrostatic-attraction#fresh-pickup">same patch at two stations</a>.
       </p>
       <ul>
         <li><strong>Low after the bar, high at the laminator.</strong> Look for contact with a roller between the two stations.</li>

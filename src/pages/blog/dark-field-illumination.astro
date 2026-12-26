@@ -6,6 +6,10 @@ const url = base + '/blog/dark-field-illumination';
 const title = 'Dark Field Illumination for Checking Dust After Cleaning';
 const seoTitle = 'Dark Field Illumination for Optical Film Inspection';
 const description = 'Why does clean film sometimes show more bright spots? Compare four photos of the same patch under fixed lighting before judging a film cleaning trial.';
+const modified = '2026-12-27';
+const modifiedLabel = new Date(modified + 'T00:00:00Z').toLocaleDateString('en-US', {
+  month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+});
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
@@ -23,7 +27,7 @@ const description = 'Why does clean film sometimes show more bright spots? Compa
     image: base + '/assets/img/blog/dark-field-inspection.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-12-16', dateModified: '2026-12-16', mainEntityOfPage: url
+    datePublished: '2026-12-16', dateModified: modified, mainEntityOfPage: url, inLanguage: 'en-US'
   })} />
 
   <article class="post">
@@ -33,7 +37,11 @@ const description = 'Why does clean film sometimes show more bright spots? Compa
         <div class="post-tags"><span class="blog-tag">Optical Film</span><span class="blog-tag">Surface Inspection</span><span class="blog-tag">Dry Cleaning</span></div>
         <h1>{title}</h1>
         <p class="post-lead">Dark field illumination reveals dust on glossy film by directing the main reflection away from the camera lens. A fiber scatters light into the lens and appears bright against a dark background. Before you attribute extra spots to cleaning, compare the same patch under identical lighting.</p>
-        <div class="post-info"><span>December 16, 2026</span><span>Shidike Technical Team</span><span>5 min read</span></div>
+        <div class="post-info">
+          <time datetime="2026-12-16">December 16, 2026</time>
+          <span>Updated <time datetime={modified}>{modifiedLabel}</time></span>
+          <span>By <a rel="author" href="/about">Shidike Technical Team</a></span><span>5 min read</span>
+        </div>
       </div>
     </header>
     <div class="container post-col post-body">
@@ -46,8 +54,11 @@ const description = 'Why does clean film sometimes show more bright spots? Compa
       <p><em>Look just left of the lens. The curved fiber catches the light while most of the flat surface stays dark. AI-generated illustration.</em></p>
       <section class="py-0" id="reflected-light">
         <h2>How does dark field illumination work?</h2>
-        <p>Consider a machine vision camera facing a glossy sheet at right angles. With bright field illumination, the smooth surface reflects light directly into the lens. Where a fiber redirects some of that bright field light away from the camera, the fiber appears darker than its surroundings.</p>
-        <p>Move the lamp to one side until the reflection from the smooth surface misses the lens. With this illumination technique, known as reflected dark field lighting, the camera picks up scattered light from edges and particles. The <a href="https://advancedillumination.com/lighting-education/bright-field-dark-field-lighting/" target="_blank" rel="noopener noreferrer">examples from Advanced Illumination</a> show how the angle affects contrast.</p>
+        <p>Point a machine vision camera straight down at a glossy sheet. With brightfield illumination, the light source sits where the smooth surface reflects light into the lens. A fiber that redirects some of that light can look dark against the bright sheet.</p>
+        <p>Now move the lamp to one side until the smooth surface reflects light past the lens. In this reflected dark field setup, the camera picks up light scattered by edges and particles. The <a href="https://advancedillumination.com/lighting-education/bright-field-dark-field-lighting/" target="_blank" rel="noopener noreferrer">examples from Advanced Illumination</a> show how the angle changes contrast.</p>
+        <h3>Why does one edge of the film look bright?</h3>
+        <p>Check the light path before counting spots. A curled edge can turn the main reflection back toward the camera. Look for a bright band that tracks the curl. The same edge can also rise out of the focal plane, blurring two small marks into one.</p>
+        <p>Try a clean reference sheet in the same holder. If the band returns along the same edge, check the support height and lamp angle. Low-angle <a href="https://www.edmundoptics.com/knowledge-center/application-notes/illumination/darkfield-illumination-with-ring-lights-for-machine-vision/" target="_blank" rel="noopener noreferrer">ring lights</a> illuminate a patch from several directions. A side lamp lights it from one direction. If you switch between them, capture a fresh before-and-after pair.</p>
         <p>To decide whether bright field or dark field works better for a textured film, compare an accepted sheet with one containing a known defect. Inspect both sheets under each light. Choose the setup that distinguishes the defect from the texture without flagging the grain on the accepted sheet.</p>
       </section>
       <section class="py-0" id="four-views">
@@ -85,9 +96,9 @@ const description = 'Why does clean film sometimes show more bright spots? Compa
           <table>
             <thead><tr><th scope="col">Available evidence</th><th scope="col">Next step</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Only opposite corners of the diagram</th><td>Repeat the trial on a fresh sample. You cannot recreate the missing before image after cleaning.</td></tr>
-              <tr><th scope="row">A new line in the matched pair</th><td>Check the handling-only sheet and inspect the line at higher magnification before another pass.</td></tr>
-              <tr><th scope="row">Fewer visible marks on repeated sheets</th><td>Review the full inspection area, including the edges. Apply the agreed limits for particles and surface damage separately.</td></tr>
+              <tr><th scope="row">Only opposite corners of the diagram</th><td data-column="Next step">Repeat the trial on a fresh sample. You cannot recreate the missing before image after cleaning.</td></tr>
+              <tr><th scope="row">A new line in the matched pair</th><td data-column="Next step">Check the handling-only sheet and inspect the line at higher magnification before another pass.</td></tr>
+              <tr><th scope="row">Fewer visible marks on repeated sheets</th><td data-column="Next step">Review the full inspection area, including the edges. Apply the agreed limits for particles and surface damage separately.</td></tr>
             </tbody>
           </table>
         </div>
@@ -177,6 +188,9 @@ const description = 'Why does clean film sometimes show more bright spots? Compa
     .send-cta, .send-alt { display: inline-block; font-weight: 700; margin-right: 22px; }
     @media (max-width: 767px) {
       .post-body { padding-left: 16px; padding-right: 16px; }
+    }
+    @media (max-width: 600px) {
+      #four-views .post-figure img { max-height: 600px; }
     }
   </style>
 </Layout>
