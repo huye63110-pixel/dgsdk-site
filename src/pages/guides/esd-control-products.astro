@@ -48,6 +48,43 @@ const description = 'Choose ESD control products for electronics assembly. Check
         <img src="/assets/img/guides/esd-products-fan.jpg" alt="Industrial ionizing fan array over display panel conveyor for ESD control for electronics manufacturing" style="width:100%;max-width:640px;border-radius:8px;margin:24px auto;display:block;" loading="lazy" />
       </picture>
 
+      <h2 id="assembly-route">Which ESD control belongs at each step?</h2>
+      <p>
+        Draw the route of one component from the sealed package to the finished assembly. Mark the first point where the package opens and the next point where the part has protection again. In many manufacturing processes the most exposed step lasts only a few seconds. It can fall between the two stations on the equipment list.
+      </p>
+
+      <h3>Check what crosses the boundary of the protected area</h3>
+      <p>
+        Imagine a tray arriving at a test bench in a closed shielding bag. The operator opens the bag, lifts a clear lid and moves the tray to a grounded fixture. A second operator collects failed parts for rework. Ask both operators to show the route, including where they put the lid and what carries a single reject back to the repair bench.
+      </p>
+      <p>
+        Identify the ESD protected area (EPA) on the drawing. If the route crosses its boundary, confirm the packaging approved for that trip. A tray suitable for handling inside the EPA may lack discharge shielding for the trip outside. Check the approved packaging specification for the combination of tray, bag and closure. Include partially filled trays and returns.
+      </p>
+      <p>
+        A loose lid left next to exposed parts can create another problem. Contact and separation between the lid and tray can leave charge on the plastic. If the process no longer needs the lid, give it a storage point away from the exposed parts. If it must stay, record its closest approach and ask the ESD coordinator to assess it in that position.
+      </p>
+
+      <h3>Decide whether the charge can reach ground</h3>
+      <p>
+        A metal nest can pass a check on the maintenance bench and lose its ground path when a new spacer goes underneath it. Verify the assembled fixture using the site procedure. A ground path can remove static charges from a conductor. Charge accumulated on an insulating cover can remain localized even when the frame beneath it is grounded.
+      </p>
+      <div class="esd-table-wrap control-map" role="region" tabindex="0" aria-label="ESD controls and evidence for each transfer step">
+        <table>
+          <thead>
+            <tr><th scope="col">Item at the station</th><th scope="col">First check</th><th scope="col">What to keep on file</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Operator handling an exposed assembly</th><td>Verify the personnel grounding system specified for that task.</td><td>Station, operator check and result under the site procedure.</td></tr>
+            <tr><th scope="row">Metal nest on a removable base</th><td>Verify the path to ground with the base latched in its working position.</td><td>Fixture revision, test points, method and measured result.</td></tr>
+            <tr><th scope="row">Insulating lid that must stay</th><td>Assess the lid as it lifts and as it passes the part.</td><td>Separation point, distance to the part and readings at each position.</td></tr>
+            <tr><th scope="row">Reject leaving the EPA</th><td>Check the approved return package and how it closes around a single part.</td><td>Packaging specification and the route to rework.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/">EOS/ESD Association guide to control procedures and materials</a> covers workstations, personnel grounding and other control methods. Use the limits and verification methods in your facility’s plan for the devices you handle.
+      </p>
+
       <h3>How do you verify effective static control after a tray change?</h3>
       <p>
         In industrial environments, record the tray size and the position of any static neutralizing equipment on the changeover sheet.
@@ -77,7 +114,7 @@ const description = 'Choose ESD control products for electronics assembly. Check
         Use an ionizing bar when each sheet or length of film crosses the same open span. Check that the active emitter span covers the charged area even when the web wanders to one side.
       </p>
       <p>
-        Pulsed AC and pulsed DC describe how a bar drives its emitters. In a pulsed AC corona discharge, the same needle switches polarity to produce positive and negative ions in turn. A negatively charged surface attracts positive ions. A positively charged surface attracts negative ions.
+        Pulsed AC and pulsed DC describe how a bar drives its emitters. In a pulsed AC corona discharge, the same needle switches polarity to produce positive and negative ions in turn. Positive ions neutralize negative charge on the exposed surface. Negative ions neutralize positive charge.
       </p>
       <p>
         When you compare static elimination devices, ask for both decay times and the offset voltage at your mounting distance. Check that the supplier used the same starting and ending voltages for each test.
@@ -108,7 +145,10 @@ const description = 'Choose ESD control products for electronics assembly. Check
 
       <h3>Short-Length Bars for Confined Spaces</h3>
       <p>
-        Where a bar has to sit inside a machine enclosure, a processing chamber or a tight cavity, the constraint is usually length and cross-section rather than performance. Shidike bars are made to order from 300 mm upward in a 30 &times; 82 mm housing, and because the high voltage is generated inside the bar from a DC 24 V supply, there is no separate power supply box to find panel space for and no fixed high-voltage cable dictating where the bar can go. For a workstation or an enclosure that a bar cannot reach at all, an <a href="/products/static-eliminator/st-s200">ST-S200 mini ionizer</a> at 128 &times; 53.5 &times; 180 mm builds directly into the machine.
+        For a small enclosure, draw the connector and cable bend as well as the bar. The ST-G starts at 300 mm in length with a 30 &times; 82 mm cross-section. It generates high voltage inside the housing from a 24 V DC supply. Check the emitter positions against the exposed area before you reserve the mounting holes.
+      </p>
+      <p>
+        If a fixture blocks the bar, check whether air from a side opening can reach the part. The <a href="/products/static-eliminator/st-s200">ST-S200 mini ionizer</a> measures 128 &times; 53.5 &times; 180 mm. Include inlet clearance and a service path in the drawing.
       </p>
 
       <h2>ESD Control Products by Application</h2>
@@ -144,7 +184,7 @@ const description = 'Choose ESD control products for electronics assembly. Check
         Use the device sensitivity and process requirements for your own facility. Confirm cleanliness, airflow and maintenance requirements before specifying an ionizer. Check performance with extraction running and guards in their normal positions.
       </p>
 
-      <h2>Selecting ESD Control Products: Key Criteria</h2>
+      <h2>Choosing an Ionizer for the Available Space and Time</h2>
       <p>
         Measure the gap from the emitters or blower outlet to the charged surface. Compare the distance with the actual test setup. The ST-S200 lists a decay result at 150 mm, while the ST1200 reports several positions out to 900 mm. Use the <a href="/products/static-eliminator/ionizing-air-blowers#installation">blower installation checks</a> to plan measurements across the work area.
       </p>
@@ -176,39 +216,67 @@ const description = 'Choose ESD control products for electronics assembly. Check
       </p>
 
 
+      <h2 id="pickup-trial">Worked example: a cover stays on the pickup pad</h2>
+      <p>
+        A machine lifts a plastic cover, places it in a tray and returns for the next one. At high speed, some covers rise with the head on its return stroke. The downstream field meter shows little change. Before increasing airflow, find out which covers reached that meter.
+      </p>
+      <h3>Match the release signal to the motion</h3>
+      <p>
+        In this illustrative example, the controller sends the release command 180 milliseconds before the head returns. A divider shields the target face for the first 120 milliseconds. That leaves at most 60 milliseconds of exposure before the return stroke. Use the machine event log and an approved view of the cycle to check when the face actually clears the divider.
+      </p>
+      <p>
+        Compare the command time with the vacuum trace for the same pickup head. If vacuum persists for most of that interval, ask the machine team to check the release circuit. If vacuum drops on schedule, check whether the cover clings to one pad or to several heads over the same pocket. A slower cycle can change both the time for vacuum to fall and the time available for ionization.
+      </p>
+      <h3>Account for every transfer</h3>
+      <p>
+        Suppose 93 of 100 covers release on time, four drop late before the head returns and three ride back on the pad. The machine completes 97 drops, but it misses the release deadline seven times. If the meter records just 91 valid readings, six of the dropped covers also lack a measurement. The three retained covers never pass that sensor.
+      </p>
+      <p>
+        Match each reading to a cycle number. A low average for the 91 measured covers tells you little about the three retained ones. Check whether late drops fall outside the sensor trigger window. If they do, mark those readings as missing. Keep the release count based on all 100 attempts.
+      </p>
+      <h3>Choose the next trial from the fault pattern</h3>
+      <ol class="trial-actions">
+        <li><strong>Failures follow the liner.</strong> Keep the original pad and compare an approved alternative liner. Track the same pockets and material lot. Check whether changing the liner also changes the height of the cover.</li>
+        <li><strong>Failures follow the head.</strong> Restore the original liner and compare an approved replacement pad. Save the vacuum traces and check for a change in the time between the command and release.</li>
+        <li><strong>Failures stay in the back row.</strong> Compare the loaded tray with the original installation drawing. Mark the highest divider and check the air path behind it. Verify both polarities and balance at the affected location under the approved test method.</li>
+      </ol>
+      <p>
+        Repeat the starting setup at the end. If its results drift, check for pad wear, a new material lot or a change in air supply before crediting the replacement. Record the electrical result and the on-time release count on separate lines. Have the responsible teams review both before accepting the change.
+      </p>
+
       <h2>Shidike Static Eliminator Specifications</h2>
       <p>
         Compare the catalogue ratings below, then verify the installation on your line.
         All three bars run from a 24 V DC supply at 12 W.
       </p>
-      <div style="overflow-x:auto;margin:0 0 22px;">
-        <table style="width:100%;border-collapse:collapse;font-size:14.5px;">
+      <div class="esd-table-wrap" role="region" tabindex="0" aria-label="Shidike ionizing bar specifications" style="margin:0 0 22px;">
+        <table style="width:100%;min-width:670px;border-collapse:collapse;font-size:14.5px;">
           <thead>
             <tr style="background:#f2f6f9;">
-              <th style="text-align:left;padding:10px 12px;border-bottom:1px solid #e5e7eb;">Model</th>
-              <th style="text-align:left;padding:10px 12px;border-bottom:1px solid #e5e7eb;">Ion balance</th>
-              <th style="text-align:left;padding:10px 12px;border-bottom:1px solid #e5e7eb;">Output</th>
-              <th style="text-align:left;padding:10px 12px;border-bottom:1px solid #e5e7eb;">Working range</th>
-              <th style="text-align:left;padding:10px 12px;border-bottom:1px solid #e5e7eb;">Specified for</th>
+              <th scope="col" style="text-align:left;padding:10px 12px;border-bottom:1px solid #e5e7eb;">Model</th>
+              <th scope="col" style="text-align:left;padding:10px 12px;border-bottom:1px solid #e5e7eb;">Ion balance</th>
+              <th scope="col" style="text-align:left;padding:10px 12px;border-bottom:1px solid #e5e7eb;">Output</th>
+              <th scope="col" style="text-align:left;padding:10px 12px;border-bottom:1px solid #e5e7eb;">Working range</th>
+              <th scope="col" style="text-align:left;padding:10px 12px;border-bottom:1px solid #e5e7eb;">Specified for</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;"><a href="/products/static-eliminator/st-g-series">ST-G</a></td>
+              <th scope="row" style="white-space:nowrap;padding:10px 12px;border-bottom:1px solid #e5e7eb;"><a href="/products/static-eliminator/st-g-series">ST-G</a></th>
               <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;"><strong>&plusmn;50 V</strong></td>
               <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">6.5 kV pulse (pulsed AC)</td>
               <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">30&ndash;1000 mm</td>
               <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Tightest listed balance of these bars</td>
             </tr>
             <tr>
-              <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;"><a href="/products/static-eliminator/st-e-series">ST-E</a></td>
+              <th scope="row" style="white-space:nowrap;padding:10px 12px;border-bottom:1px solid #e5e7eb;"><a href="/products/static-eliminator/st-e-series">ST-E</a></th>
               <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">&plusmn;80 V</td>
               <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">6.5 kV DC pulse</td>
               <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">30&ndash;1000 mm</td>
               <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">Wide webs and long spans</td>
             </tr>
             <tr>
-              <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;"><a href="/products/static-eliminator/st-f-series">ST-F</a></td>
+              <th scope="row" style="white-space:nowrap;padding:10px 12px;border-bottom:1px solid #e5e7eb;"><a href="/products/static-eliminator/st-f-series">ST-F</a></th>
               <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">&plusmn;100 V</td>
               <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">6.5 kV DC pulse</td>
               <td style="padding:10px 12px;border-bottom:1px solid #e5e7eb;">30&ndash;1000 mm</td>
@@ -258,4 +326,27 @@ const description = 'Choose ESD control products for electronics assembly. Check
 
     </div>
   </section>
+  <style>
+    .control-map {
+      margin: 0 0 22px;
+      overflow-x: auto;
+    }
+    .control-map table {
+      width: 100%;
+      min-width: 570px;
+      border-collapse: collapse;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .control-map :is(th, td) {
+      padding: 12px;
+      border-bottom: 1px solid #dce5ea;
+      text-align: left;
+      vertical-align: top;
+    }
+    .control-map thead { background: #f2f6f9; }
+    .control-map tbody th { width: 25%; }
+    .trial-actions { list-style: decimal; padding-left: 1.35em; margin: 0 0 22px; }
+    .trial-actions li { margin-bottom: .65em; line-height: 1.65; }
+  </style>
 </Layout>

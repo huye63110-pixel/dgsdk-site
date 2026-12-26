@@ -355,7 +355,7 @@ export const posts = [
     datePublished: '2026-10-05',
     tags: ['Static Control', 'Ionizing Bars', 'Application Planning'],
     image: '/assets/img/blog/line-scenes/ionizing-bar-retrofit-planning',
-    readTime: '5 min read',
+    readTime: '7 min read',
   },
   {
     slug: 'cleaning-roller-adhesive-roll-particle-transfer',
@@ -399,7 +399,7 @@ export const posts = [
     datePublished: '2026-10-01',
     tags: ['Static Control', 'Ionizer Testing', 'Selection Guide'],
     image: '/assets/img/blog/line-scenes/comparing-ionizer-datasheets',
-    readTime: '6 min read',
+    readTime: '5 min read',
   },
   {
     slug: 'dry-pcb-cleaning-vs-flux-removal',
