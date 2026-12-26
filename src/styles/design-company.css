@@ -97,11 +97,6 @@ body[data-design="company"] #main :is(.ab-btn,.faq-primary-btn,.faq-secondary-bt
 [data-design="company"] #main :is(.application-card-body,.applications-support-card) h3 {font-size:22px;line-height:1.2;font-weight:650;letter-spacing:-.03em;color:var(--ink);}
 [data-design="company"] #main .application-card-body p {font-size:15px;line-height:1.55;color:var(--muted);}
 [data-design="company"] #main .application-card-body .app-problem {color:#102632;font-weight:550;}
-[data-design="company"] #main .application-card-link {
-  margin-top:auto;min-height:44px;padding:10px 14px;background:#f0f7fa;color:#005c82;border-radius:6px;
-  font-size:14px;line-height:1.4;justify-content:space-between;
-}
-[data-design="company"] #main .application-card:hover .application-card-link {background:#d9f4ff;}
 [data-design="company"] #main .applications-support-icon {background:#e0f5ff;color:#0074aa;border-radius:7px;}
 [data-design="company"] #main .applications-also {margin:24px 0 0;text-align:left;max-width:none;}
 body[data-design="company"] #main :is(.faq-tail .container,.mf-col.container,.privacy-content .container) {max-width:825px;}

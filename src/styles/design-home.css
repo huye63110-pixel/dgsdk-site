@@ -108,7 +108,13 @@
 .home-v12 #applications .application-tile-copy > .application-tile-process {font-size:13px;}
 .home-v12 #applications .application-tile h3 {font-size:21px;}
 .home-v12 #applications .application-tile-index {font-size:13px;}
-.home-v12 #applications .application-tile-link {min-height:43px;}
+.home-v12 #applications .application-tile-link,
+.home-v12 #problems .problem-card a {min-height:44px;line-height:1.4;}
+.home-v12 #applications .panel-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.home-v12 #applications .panel-links a {gap:6px;}
+@media (min-width:801px) and (max-width:1030px), (max-width:374px) {
+  .home-v12 #applications .panel-links {grid-template-columns:1fr;}
+}
 /* Application support is a continuous process, with one action at the end. */
 #main .home-v12 #services {background:#0e2633;color:#fff;border:0;}
 .home-v12 #services .section-heading h2,.home-v12 #services .refined-service-steps h3 {color:white;}
@@ -190,7 +196,8 @@
 .home-v12 #company .company-milestones span {font-size:12px;}
 .home-v12 #company .company-milestones strong {display:flex;gap:5px;align-items:baseline;flex-wrap:wrap;}
 @media(max-width:800px) {
-  .home-v12 #products .equipment-actions {display:grid;grid-template-columns:1fr 1fr;width:100%;}
+  .home-v12 #products .equipment-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;}
+  .home-v12 #products .equipment-actions .hero-value-cta {grid-column:1/-1;}
   .home-v12 #products .equipment-actions > a {width:100%;padding:7px 11px;font-size:13px;justify-content:space-between;text-wrap:balance;gap:6px;}
   .home-v12 #company .company-milestones {grid-template-columns:1fr;gap:5px;}
   .home-v12 #company .company-milestones > div {display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:12px;padding:6px 0;}
@@ -199,4 +206,7 @@
 @media(max-width:800px) {
   .home-v12 #products .equipment-actions {align-items:stretch;}
   .home-v12 #products .equipment-actions > a {text-align:left;}
+}
+@media(min-width:801px) and (max-width:980px) {
+  .home-v12 #products .section-heading {flex-direction:column;align-items:flex-start;}
 }
