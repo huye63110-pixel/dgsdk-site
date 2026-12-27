@@ -71,7 +71,8 @@ const schema = {
     <section class="model-reference nextgroup" id="compare" aria-labelledby="compare-heading">
 
     <div class="headline"><h2 id="compare-heading">Which industrial ionizing air blower fits your workstation?</h2>
-    <p id="coverage-note">Read the drawing in two views. On the top view, mark the pickup points. On the side view, measure the outlet-to-part gap. The ST101A’s <strong>40 × 60 cm</strong> describes a coverage area. Neither number tells you how far to mount the fan from the tray.</p></div>
+    <p>Read the top view of the drawing to locate each pickup point. On the side view, measure the gap from the outlet to each part.</p>
+    <p id="coverage-note">Can you mount the ST101A 60&nbsp;cm away? Its <strong>40&nbsp;×&nbsp;60&nbsp;cm</strong> rating describes a coverage area. A 60&nbsp;cm gap needs its own decay test.</p></div>
     <ul>
       <li><strong>Open bench.</strong> Start with the <a href="/products/static-eliminator/st-101a">ST101A</a> for one operator or the horizontal <a href="/products/static-eliminator/st-104a">ST104A</a> for a wider bench.</li>
       <li><strong>Overhead access.</strong> If a side rail blocks the air path, size an overhead ionizing air blower by the clear span above the tray. Allow for the <a href="/products/static-eliminator/st-1200">ST1200</a>’s 1,280 mm body and verify both edges.</li>
@@ -88,7 +89,7 @@ const schema = {
     <p class="small">ST104A lists ion-balance monitoring and an alarm as an option. Confirm the supplied configuration. ST-S200 does not publish an offset-voltage value in volts on its current specification page.</p>
 
     <h3 id="decay-conditions">How do the four blower tests compare?</h3>
-    <p>Match the distance and voltage endpoints first. A single time at 150 mm cannot tell you which fan will discharge a tray at 300 mm. Ask for both polarities at the distance on your drawing.</p>
+    <p>Match the starting voltage, final voltage and distance before comparing decay times. If the gap on your drawing is 300&nbsp;mm, ask for readings at 300&nbsp;mm for both polarities. A result at 150&nbsp;mm alone cannot predict either time.</p>
     <p class="small">Scroll horizontally to read the test conditions.</p>
     <div class="spec-table-wrap table-responsive" role="region" aria-label="Reported charge decay and test conditions" tabindex="0">
       <table class="spec-table">
@@ -156,7 +157,8 @@ const schema = {
       <li><strong>All three pass, but parts still stick.</strong> Check the part just before and after a peel or lift. A new charge can build up after the part leaves the air stream. On a molded housing, check <a href="/blog/how-to-remove-static-electricity-from-plastic#expose-the-recess">when air first reaches the recess</a>.</li>
     </ul>
     <h3 id="tray-pockets">Can a fan-type ionizer reach the bottom row?</h3>
-    <p>A test plate above the tray can discharge quickly while electrostatic charges remain on caps in deep pockets. Mark each missed pickup on a tray sketch. Do the marks cluster behind a divider? Pick one cap there and one in the open. Keep both the same distance from the outlet.</p>
+    <p>A plate above the tray can discharge quickly while caps in deep pockets still hold electrostatic charges. Mark the missed pickups on a tray sketch.</p>
+    <p>Do the marks cluster behind a divider? Compare one cap there with one in the open, both at the same distance from the outlet.</p>
     <p>On a test bench, compare a side mount with a clear path from above. Keep the tray, fan setting and pickup timing fixed. Record the outlet distance for each position. If only the sheltered row improves, review the mounting angle before choosing a larger blower.</p>
     <p>Count missed picks and total attempts for each row. The missed pickup rate is 4% for two misses in 50 attempts and 1% for two in 200. Record these rates separately from the electrical checks. Apply your ESD control limits even when every part releases.</p>
     <p>For example, the <a href="/products/static-eliminator/st-104a#decay-map">ST104A test table</a> shows 2.2 s at 600 mm from the outlet and 3.6 s at 900 mm. Both readings are on the centreline. Moving the test point 300 mm farther back added 1.4 s in that test. For a wide bench, check the <a href="/products/static-eliminator/st-1200#decay-map">ST1200 readings at the centre and edges</a> too.</p>
@@ -174,7 +176,7 @@ const schema = {
 
     <h3>When an ionizing bar or a cleaner is the better fit</h3>
     <p>Does every sheet pass the same point on a line? A bar can span the full width there. Compare <a href={`${category}#bars`}>ST-G, ST-E and ST-F ionizing bars</a> by mounting space, line speed and time in reach of the bar.</p>
-    <p>Dust can stay on a part after the charge drops. If you need to remove contaminants such as loose fibers from a flat surface, compare <a href="/products/cleaning-machine">dry surface cleaning machines</a> and confirm which faces can touch a roller.</p>
+    <p>Dust can stay on a part after the charge drops. To remove contaminants such as loose fibers, compare <a href="/products/cleaning-machine">dry surface cleaning machines</a>. Check which faces of the sheet can touch a roller.</p>
     </section>
   </CatalogLayout>
 
