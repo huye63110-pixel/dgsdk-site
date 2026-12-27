@@ -3,21 +3,15 @@ import { models } from '../data/blowers.js';
 import CatalogIcon from './CatalogIcon.astro';
 import CatalogTools from './CatalogTools.astro';
 
-interface Props { dedicated?: boolean }
-const { dedicated = false } = Astro.props;
-const category = '/products/static-eliminator';
-const guide = dedicated ? '' : category + '/ionizing-air-blowers';
+import { staticControl } from '../data/products.js';
+const category = staticControl.href;
 ---
 
-<section id="blowers" class:list={{ nextgroup: !dedicated }} aria-labelledby="blower-heading">
+<section id="blowers" aria-labelledby="blower-heading">
   <div class="nav-top">
     <div class="headline">
-      <h2 id="blower-heading">{dedicated ? 'Four models for benches and enclosures' : 'Ionizing air blowers for benches and enclosures'}</h2>
-      {dedicated ? (
-        <p>Compare bench, overhead and in-machine models. Check the supply and mounting space first, then compare discharge times at your farthest pickup point.</p>
-      ) : (
-        <p>For static control at a bench, follow the airflow to the part. Choose a side outlet for an open work area or check overhead access if a tray blocks the path.</p>
-      )}
+      <h2 id="blower-heading">Four models for benches and enclosures</h2>
+      <p>Compare bench, overhead and in-machine models. Check the supply and mounting space first, then compare discharge times at your farthest pickup point.</p>
     </div>
     <button class="compare" type="button" aria-controls="fan-specs" aria-expanded="false">
       <span class="open-label"><CatalogIcon name="compare" /> Compare {models.length} blowers</span>
@@ -34,7 +28,7 @@ const guide = dedicated ? '' : category + '/ionizing-air-blowers';
       </tbody>
     </table>
     <p>Coverage is a sizing reference. Confirm working distance and decay time on your own setup.</p>
-    <a class="more" href={guide + '#compare'}>Full specification table and test conditions <CatalogIcon name={dedicated ? 'down' : 'arrow'} /></a>
+    <a class="more" href="#compare">Full specification table and test conditions <CatalogIcon name="down" /></a>
   </div>
 
   <div class="fan-list">
@@ -65,9 +59,9 @@ const guide = dedicated ? '' : category + '/ionizing-air-blowers';
   </div>
 
   <CatalogTools title="Blower selection and setup" items={[
-    { icon: 'fan', label: dedicated ? 'Installation guide' : 'ESD ionizer fan guide', href: dedicated ? '#installation' : guide },
-    { icon: 'check', label: 'Bench check', href: guide + '#bench-check' },
-    ...(dedicated ? [{ icon: 'calc' as const, label: 'Pickup timing calculator', href: '/guides/what-is-an-ionizing-air-blower#pickup-calculator' }] : []),
+    { icon: 'fan', label: 'Installation guide', href: '#installation' },
+    { icon: 'check', label: 'Bench check', href: '#bench-check' },
+    { icon: 'calc', label: 'Pickup timing calculator', href: '/guides/what-is-an-ionizing-air-blower#pickup-calculator' },
     { icon: 'drawing', label: 'Comparison worksheet', href: '/blog/comparing-ionizer-datasheets#comparison-worksheet' },
   ]} />
 

@@ -1,0 +1,106 @@
+---
+import StaticCatalogPage from '../../../layouts/StaticCatalogPage.astro';
+import BarCatalog from '../../../components/BarCatalog.astro';
+import WebCoverageCheck from '../../../components/WebCoverageCheck.astro';
+import { ionizingBlowers } from '../../../data/products.js';
+
+const faqs = [
+  {
+    question: 'What is an anti-static bar?',
+    answer: 'An anti-static bar, also called an ionizing bar, produces positive and negative ions along a row of emitters. These ions help neutralize static charge on the exposed surface. On a film line, check the web just after it leaves the roller and again before winding. If the readings change, check which surfaces the film touched in between.'
+  },
+  {
+    question: 'How do I size a bar for a wide web?',
+    answer: 'Measure the charged width and include the sideways movement of the web. Check the active emitter span against both extreme positions. The overall housing length and the active span can differ. Include mounting clearance and the distance from the emitter points to the web in your drawing.'
+  },
+  {
+    question: 'What does the 6.5 kV rating mean?',
+    answer: 'The three bar series use a 24 V DC supply. The 6.5 kV rating refers to the output at the emitters. The ST-G uses pulsed AC, while the ST-E and ST-F use pulsed DC. Ion balance describes the offset measured on a test plate. Check the residual charge on your material separately.'
+  },
+  {
+    question: 'How close should the bar be to the material?',
+    answer: 'The ST-G, ST-E and ST-F list a 30–1000 mm working distance. Check the available gap over the full range of material movement. At the proposed position, verify charge at the centre and both edges downstream at production speed. Decay time depends on the test setup and distance.'
+  },
+  {
+    question: 'Can an ionizing bar prevent ESD damage by itself?',
+    answer: 'No. A bar can reduce static electricity on insulating film. An electrostatic discharge (ESD) control plan also covers grounding for personnel and conductive equipment. Verify offset voltage and decay time at the point of use, then check the actual material separately.'
+  }
+];
+---
+
+<StaticCatalogPage
+  section="bars"
+  title="Ionizing Bars for Film and Assembly Lines | Shidike"
+  description="Compare ST-G, ST-E and ST-F ionizing bars by pulse type, ion balance and working distance. Calculate the span you need for a moving web or conveyor."
+  heading="Ionizing Bars for Film and Assembly Lines"
+  intro="An ionizing bar spans the moving material where the charged face is exposed. Measure the full width, including sideways travel, and the gap between the emitters and the material."
+  faqHeading="Ionizing bar questions"
+  {faqs}
+>
+  <BarCatalog />
+  <section class="bar-selection-guide nextgroup" aria-labelledby="series-choice">
+    <h2 id="series-choice">Which bar should you test first?</h2>
+    <p>Drawings may call for an anti-static bar or a static eliminator bar. To choose a series, check which requirement is hardest to meet on your line.</p>
+    <dl>
+      <div>
+        <dt>Ion balance</dt>
+        <dd>Start with the <a href="/products/static-eliminator/st-g-series">ST-G</a> if your specification calls for the smallest offset of the three. Its listed ion balance is ±50 V. Verify it at the intended working distance.</dd>
+      </div>
+      <div>
+        <dt>Wide webs</dt>
+        <dd>The <a href="/products/static-eliminator/st-e-series">ST-E</a> has alternating positive and negative pins, each with a fixed polarity. Check the active span against the <a href="#bar-coverage">outermost film positions</a> and test both edges.</dd>
+      </div>
+      <div>
+        <dt>Short exposure</dt>
+        <dd>For a fast conveyor, compare the pulsed DC <a href="/products/static-eliminator/st-f-series">ST-F</a> at your maximum line speed. Measure the charge just before the next transfer, including the edge nearest the guard.</dd>
+      </div>
+    </dl>
+    <p>If parts turn in a fixture or sit in a tray, compare <a href={ionizingBlowers.href}>ionizing air blowers for workstations</a> to see whether airflow can reach the exposed faces.</p>
+  </section>
+  <section slot="related" class="config-section" aria-labelledby="check-fit">
+    <div class="container">
+      <h2 id="check-fit">Check the fit before ordering</h2>
+      <div class="span-columns">
+        <WebCoverageCheck />
+        <div>
+          <h3 class="selection-step">How much of the cycle can the bar use?</h3>
+          <p>Time one part from the moment its charged face comes into view. A carrier can shield the face throughout a long stop. <a href="/guides/what-is-an-ionizing-bar#assembly-line">Trace the lift and transfer</a> to find the first clear position for a bar.</p>
+          <p>Suppose a conveyor indexes every two seconds. The part lifts at 1.40 s and reaches the next fixture at 1.80 s. That leaves <strong>at most 0.40 s</strong> for ionization. If the face moves out of range sooner, use the shorter interval.</p>
+          <p>Check how well the bar neutralizes static at the actual gap and cycle speed. Compare the center and both edges just before the fixture. If only one edge still sticks, check whether the carrier blocks that edge or the panel runs beyond the active span.</p>
+          <details>
+            <summary>What if the center passes but the left edge still sticks?</summary>
+            <p>Put the web guide log beside the defect record. Did the fault start when the web moved left? Check the outermost position of that edge against the treatment zone on the supplier’s drawing. If both edges remain within the zone, look for something that blocks the charged face.</p>
+            <p>A frame, guard or sensor bracket can shield one edge from the emitters. Compare the two sides with the machine in its normal operating configuration. Leave guards and protective controls in place. Use approved sensors and ask the machine owner to arrange any access the check requires.</p>
+            <p>An edge can pass the first check and pick up charge at the next peel. A wider bar upstream cannot treat charge created farther down the line. Follow the <a href="/blog/static-returns-after-ionization#three-point-map">three measurement positions on a film line</a> to find where the readings diverge.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+  <Fragment slot="selection">
+    <h2 id="two-lane-layout">What should a quote for two conveyor lanes include?</h2>
+    <p>For assembly line ionizer bars, send a front view of the loaded conveyor with both panel heights, the divider and connector clearance. Dimension <a href="/guides/what-is-an-ionizing-bar#two-lane-span">both lanes and the mounting bracket</a> from one rail. If the bracket position is fixed, include the <a href="/guides/what-is-an-ionizing-bar#lane-calculator">minimum span for that centerline</a> and ask the supplier to mark the usable width at each working gap.</p>
+    <p>Request a reading at the inner edge, center and outer edge of each lane at production speed. A reading over the gap between lanes misses both panels. If a tall carrier blocks one lane, ask for a second layout with separate mounting positions and compare the same six points.</p>
+    <p>For a model review, include the material, maximum speed, working gap and any limits on ion balance or discharge time.</p>
+    <p><a class="send-cta" data-cta="ion-bar-selection" href="/contact?type=selection&amp;product=Ionizing%20Bar#ct-form">Request an ionizing bar recommendation →</a></p>
+  </Fragment>
+</StaticCatalogPage>
+<style>
+  .span-columns { display: grid; gap: 28px 5%; margin-top: 26px; }
+  @media (min-width: 1050px) { .span-columns { grid-template-columns: 1.1fr 1fr; } }
+  .span-columns h3 { font-size: 1.18rem; line-height: 1.35; margin: 0 0 .55em; }
+  .span-columns :global(p) { color: var(--cat-muted); font-size: 16px; line-height: 1.6; }
+  .span-columns a { color: #005d82; text-underline-offset: 3px; }
+  .span-columns summary { color: #084f72; font-weight: 640; line-height: 1.5; padding: 12px 0; cursor: pointer; border-top: 1px solid var(--cat-line); }
+  #two-lane-layout { scroll-margin-top: 104px; }
+  .bar-selection-guide { color: var(--navy1); }
+  .bar-selection-guide h2 { margin: 0 0 12px; font-size: clamp(22px, 2vw, 28px); line-height: 1.2; }
+  .bar-selection-guide :is(p,dd) { margin: 0; color: #354c59; font-size: 16px; line-height: 1.6; }
+  .bar-selection-guide a { color: var(--ocean); font-weight: 600; text-underline-offset: 3px; }
+  .bar-selection-guide dl { margin: 20px 0; border-bottom: 1px solid var(--edge); }
+  .bar-selection-guide dl div { display: grid; grid-template-columns: minmax(144px,22%) 1fr; gap: 12px; border-top: 1px solid var(--edge); padding: 17px 0; }
+  .bar-selection-guide dt { font-weight: 650; line-height: 1.6; }
+  @media(max-width: 740px) {
+    .bar-selection-guide dl div { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>

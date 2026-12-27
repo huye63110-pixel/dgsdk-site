@@ -159,26 +159,22 @@ const webProducts = [
 export const sheetProducts = cleaningMachine.sheetProducts;
 export const webProducts = cleaningMachine.webProducts;
 
-// The three groups the Products mega menu shows down its left column, in the
-// order the confirmed design lists them. Every href is a page that already
-// exists — the menu adds no new product URLs.
+// Families have their own landing pages. Existing model URLs stay directly
+// below the static control path, regardless of their navigation hierarchy.
+export const staticControl = {
+  id: 'static-control', label: 'Static Control', href: '/products/static-eliminator',
+};
+export const ionizingBars = {
+  id: 'ionizing-bars', label: 'Ionizing Bars', heading: 'Compare ionizing bars',
+  href: staticControl.href + '/ionizing-bars', base: staticControl.href, items: barProducts,
+};
+export const ionizingBlowers = {
+  id: 'air-blowers', label: 'Ionizing Air Blowers', heading: 'Compare blower models',
+  href: staticControl.href + '/ionizing-air-blowers', base: staticControl.href, items: blowerProducts,
+};
+export const staticFamilies = [ionizingBars, ionizingBlowers];
 export const productCategories = [
-  {
-    id: 'static-control',
-    label: 'Static Control',
-    heading: 'Ionizing Bars',
-    href: '/products/static-eliminator',
-    base: '/products/static-eliminator',
-    items: barProducts,
-  },
-  {
-    id: 'air-blowers',
-    label: 'Ionizing Air Blowers',
-    heading: 'Compare blower models',
-    href: '/products/static-eliminator/ionizing-air-blowers',
-    base: '/products/static-eliminator',
-    items: blowerProducts,
-  },
+  ...staticFamilies,
   {
     id: 'cleaning-machines',
     label: 'Cleaning Machines',

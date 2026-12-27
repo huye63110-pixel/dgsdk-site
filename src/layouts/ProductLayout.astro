@@ -17,12 +17,14 @@ const _rawHref = Astro.url.href;
 const canonical = Astro.url.pathname === '/' ? _rawHref : _rawHref.replace(/\/$/, '');
 const base = "https://www.dg-sdk.com";
 
-// Build breadcrumb from URL path
+// StaticBreadcrumb renders both the links and their schema for static equipment.
+// Other models still derive their breadcrumb from the URL path.
 const pathParts = new URL(canonical).pathname.replace(/\/$/, '').split('/').filter(Boolean);
 // A family page can name a series, but cannot select a variant for a buyer.
 const productPath = '/' + pathParts.join('/');
 const catalogue = [...barProducts, ...blowerProducts, ...sheetProducts, ...webProducts];
 const item = catalogue.find(entry => new URL(entry.url).pathname === productPath);
+const hasFamilyTrail = barProducts.includes(item) || blowerProducts.includes(item);
 const model = sku || (item?.slug === 'roll-chip-cleaner' ? '' : item?.code) || '';
 const quoteName = model && !productName.includes(model) ? productName + ' (' + model + ')' : productName;
 const quoteHref = '/contact?type=quote&product=' + encodeURIComponent(quoteName) + '#ct-form';
@@ -50,7 +52,7 @@ const breadcrumbItems = [
 ---
 
 <Layout title={title} description={description} image={image} quoteHref={quoteHref}>
-  <script type="application/ld+json" set:html={JSON.stringify({
+  {!hasFamilyTrail && <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": breadcrumbItems.map((item, i) => ({
@@ -59,7 +61,7 @@ const breadcrumbItems = [
       "name": item.name,
       "item": item.url,
     }))
-  })} />
+  })} />}
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "ItemPage",

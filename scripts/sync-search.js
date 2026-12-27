@@ -54,8 +54,8 @@ const decode = (s) =>
 const pages = new Map(); // url -> h1
 for (const file of findIndexHtml(PRODUCT_ROOT)) {
   const url = "/" + relative(DIST, file).replace(/\/index\.html$/, "").split(/[\\/]/).join("/");
-  // Category landing pages are not products; only leaf pages carry a model.
-  if (url.split("/").length !== 4) continue;
+  // Include equipment overviews, family comparisons and individual models.
+  if (![3, 4].includes(url.split("/").length)) continue;
   const m = readFileSync(file, "utf8").match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
   if (!m) { console.warn(`${YEL}!${OFF} no <h1> on ${url}, skipped`); continue; }
   pages.set(url, decode(m[1].replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim());

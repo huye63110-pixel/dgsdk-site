@@ -1,4 +1,4 @@
-/* Product collections, shared by static control, air blowers and cleaning. */
+/* Product collections, shared by static control, bars, blowers and cleaning. */
 body[data-design="catalog"] {
   --cat-shell: min(1200px, calc(100% - 80px));
   --cat-ink: var(--ink, #102632);
@@ -47,6 +47,23 @@ body[data-design="catalog"] #main .products-hero.equipment-hero::before {
   body[data-design="catalog"] #main .products-hero.equipment-hero::before {
     mask-image: linear-gradient(90deg,transparent,black 16%,black 93%,transparent);
   }
+}
+/* The bar sits on the right half of its source photo. The bench photo needs
+   both the top of the fan and the bottom of the tray in the frame. */
+body[data-design="catalog"] #main .equipment-hero[data-family="bars"]::before {
+  background-size: 147% auto !important;
+  background-position: right 60% !important;
+}
+body[data-design="catalog"] #main .equipment-hero[data-family="blowers"]::before {
+  inset: 50% auto auto calc(50% + min(25%, 300px));
+  transform: translate(-50%,-50%);
+  width: min(41vw, 445px);
+  height: auto;
+  max-height: 90%;
+  aspect-ratio: 3 / 2;
+  border-radius: 8px;
+  background-position: center 16% !important;
+  mask-image: none;
 }
 body[data-design="catalog"] #main .products-hero-inner {
   text-align: left !important;
@@ -176,7 +193,15 @@ body[data-design="catalog"] #main .catalog-nav nav a {
   font-size: 15px;
   line-height: 1.36;
 }
-body[data-design="catalog"] #main .catalog-nav a:first-child { border-radius: 7px 7px 0 0; }
+body[data-design="catalog"] #main .catalog-nav a.parent { border-radius: 7px 7px 0 0; font-weight: 650; }
+@media (min-width: 901px) {
+  body[data-design="catalog"] #main .catalog-nav nav a.family {
+    padding-left: 13px;
+    margin-left: 17px;
+    border-left: 1px solid var(--cat-line);
+    font-size: 14px;
+  }
+}
 body[data-design="catalog"] #main .catalog-nav nav a.factory {
   margin: 0;
   border: none;
@@ -478,8 +503,7 @@ body[data-design="catalog"] #main .faq-tail .faq-item p { max-width: 87ch; }
     padding: 13px;
     font-size: 14px;
   }
-  body[data-design="catalog"] #main .catalog-nav nav a:nth-child(3) { border-bottom: 0; }
-  body[data-design="catalog"] #main .catalog-nav nav a:first-child { border-radius: 7px 0 0 0; }
+  body[data-design="catalog"] #main .catalog-nav nav a:nth-last-child(2) { border-bottom: 0; border-radius: 0 0 0 7px; }
   body[data-design="catalog"] #main .catalog-nav nav a.factory { border-radius: 0 0 7px 0; border-left: 1px solid var(--edge); }
   body[data-design="catalog"] #main .chooser .choice { border-radius: 0 0 0 7px; }
   body[data-design="catalog"] #main .chooser .choice + .choice { border-radius: 0 0 7px 0; }
@@ -503,6 +527,20 @@ body[data-design="catalog"] #main .faq-tail .faq-item p { max-width: 87ch; }
     height: min(45vw,290px);
     background-position: center 58% !important;
     mask-image: linear-gradient(transparent,black 27%);
+  }
+  body[data-design="catalog"] #main .products-hero[data-family="bars"]::before {
+    background-position: right 59% !important;
+  }
+  body[data-design="catalog"] #main .products-hero[data-family="blowers"] {
+    padding-bottom: min(calc(66.67vw + 14px), 360px) !important;
+  }
+  body[data-design="catalog"] #main .products-hero[data-family="blowers"]::before {
+    inset: auto auto 20px 50%;
+    width: min(calc(100% - 40px), 480px);
+    height: auto;
+    transform: translateX(-50%);
+    background-position: center !important;
+    mask-image: none;
   }
   body[data-design="catalog"] #main .equipment-hero .products-hero-kicker { font-size: 10px !important; }
   body[data-design="catalog"] #main .equipment-hero h1 {

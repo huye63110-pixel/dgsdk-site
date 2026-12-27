@@ -343,6 +343,14 @@ body { margin: 0; }
   transition: background .15s ease, border-color .15s ease;
 }
 .site-header .mega-cats li + li { margin-top: 2px; }
+.site-header .mega-cats .mega-families {
+  margin: 2px 0 8px 14px;
+  padding-left: 8px;
+  border-left: 1px solid var(--mega-line);
+}
+.site-header .mega-families .mega-cat { padding: 12px 10px; gap: 6px; font-size: 13.5px; }
+.site-header .mega-model small { display: block; margin-top: 4px; font-size: 12px; color: var(--mega-muted); }
+.site-header .mega-cat[aria-current="page"] .mega-cat-go { color: var(--brand); }
 .site-header .mega-cat-go { flex-shrink: 0; font-size: 14px; color: var(--mega-muted); }
 .site-header .mega-cat:hover { background: #ffffff0d; }
 .site-header .mega-cat.is-active { background: #24343f; border-color: var(--mega-line); }
@@ -459,6 +467,8 @@ body { margin: 0; }
   .site-header .mega-eyebrow { margin-bottom: 12px; }
   .site-header .mega-note { display: none; }
   .site-header .mega-cat { padding: 13px 0; font-size: 13.5px; }
+  .site-header .mega-cats .mega-families { margin: 0 0 6px 4px; padding-left: 10px; }
+  .site-header .mega-families .mega-cat { padding: 12px 0; }
   .site-header .mega-cat:hover, .site-header .mega-cat.is-active { background: none; border-color: transparent; }
   .site-header .mega-models { max-height: none; overflow: visible; }
   .site-header .mega-cats li > .mega-model-list { padding: 0 0 8px 14px; }

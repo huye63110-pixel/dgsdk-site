@@ -1,0 +1,47 @@
+---
+import { staticControl, staticFamilies, ionizingBars } from '../data/products.js';
+
+// Model URLs predate the family pages. Follow the catalog, not the URL depth.
+const path = Astro.url.pathname.replace(/\/$/, '');
+const family = staticFamilies.find(group =>
+  path === group.href || group.items.some(item => new URL(item.url).pathname === path)
+);
+const model = family?.items.find(item => new URL(item.url).pathname === path);
+const trail = [
+  { label: 'Home', href: '/' },
+  staticControl,
+  ...(family ? [family] : []),
+  ...(model ? [{ label: model.code + (family === ionizingBars ? ' Series' : ''), href: path }] : []),
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map(({ label, href }, index) => ({
+    '@type': 'ListItem', position: index + 1, name: label,
+    item: new URL(href, Astro.site).href,
+  })),
+};
+---
+<nav class:list={['static-trail', model ? 'breadcrumb' : 'catalog-trail']} aria-label="Breadcrumb">
+  {trail.map(({ label, href }, index) => (
+    <span class="step">
+      {index > 0 && <span class="separator" aria-hidden="true">/</span>}
+      {href === path ? <span aria-current="page">{label}</span> : <a href={href}>{label}</a>}
+    </span>
+  ))}
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+<style>
+  .static-trail { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 9px; text-shadow: none; }
+  .static-trail .step { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .separator { color: #7994a4; }
+  .catalog-trail { margin: 0 0 15px; font-size: 13px; line-height: 1.5; color: #19384c; }
+  .catalog-trail [aria-current] { font-weight: 650; }
+  .catalog-trail a { color: #056493; text-decoration: none; }
+  .catalog-trail a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 700px) {
+    .static-trail .step { gap: 6px; }
+    .catalog-trail { gap: 2px 6px; margin-bottom: 10px; font-size: 12px; }
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 import ProductLayout from '../../../layouts/ProductLayout.astro';
+import StaticBreadcrumb from '../../../components/StaticBreadcrumb.astro';
 ---
 
 <ProductLayout title="ST-E Pulsed DC Ionizing Bar | Wide-Span Ion Balance | Shidike"
@@ -7,13 +8,7 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
   image="/assets/img/static-eliminator/st-e.jpg">
   <section class="product-detail-page">
     <div class="container">
-      <div class="breadcrumb">
-        <a href="/">Home</a>
-        <span>/</span>
-        <a href="/products/static-eliminator">Static Eliminator</a>
-        <span>/</span>
-        <span>ST-E Series</span>
-      </div>
+      <StaticBreadcrumb />
 
       <div class="product-top">
         <div class="product-gallery">
@@ -395,7 +390,7 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
         New to ionization? <a href="/guides/what-is-an-ionizing-bar">What is an ionizing bar</a> covers how
         corona discharge neutralizes a charged surface, and
         <a href="/guides/ionizing-bar-voltage-output">ionizing bar voltage output</a> explains the 6.5&nbsp;kV figure. To compare the range, see all
-        <a href="/products/static-eliminator">industrial static eliminators and ionizing bars</a>.
+        <a href="/products/static-eliminator/ionizing-bars">three ionizing bar series</a>.
       </p>
     </div>
   </section>
