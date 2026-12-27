@@ -176,10 +176,13 @@ const faqItems = [
       <p>Suppose a conveyor indexes every two seconds. The part lifts at 1.40 s and reaches the next fixture at 1.80 s. That leaves <strong>at most 0.40 s</strong> for ionization. If the face moves out of range sooner, use the shorter interval.</p>
       <p>Check how well the bar neutralizes static at the actual gap and cycle speed. Compare the center and both edges just before the fixture. If only one edge still sticks, check whether the carrier blocks that edge or the panel runs beyond the active span.</p>
       <WebCoverageCheck />
+      <h3 class="selection-step" id="two-lane-layout">What should a quote for two conveyor lanes include?</h3>
+      <p>For assembly line ionizer bars, ask the supplier to mark the usable span on a front view of the loaded conveyor. Show both panel heights, the center divider and the space for the connectors. Use the same rail as the reference for <a href="/guides/what-is-an-ionizing-bar#two-lane-span">both lanes and the mounting bracket</a>.</p>
+      <p>Request a reading at the inner edge, center and outer edge of each lane at production speed. A reading over the gap between lanes misses both panels. If a tall carrier blocks one lane, ask for a second layout with separate mounting positions and compare the same six points.</p>
       <h3 class="selection-step">What if the center passes but the left edge still sticks?</h3>
       <p>Put the web guide log beside the defect record. Did the fault start when the web moved left? Check the outermost position of that edge against the treatment zone on the supplier’s drawing. If both edges remain within the zone, look for something that blocks the charged face.</p>
       <p>A frame, guard or sensor bracket can shield one edge from the emitters. Compare the two sides with the machine in its normal operating configuration. Leave guards and protective controls in place. Use approved sensors and ask the machine owner to arrange any access the check requires.</p>
-      <p>One detail can change the choice of equipment. If the edge passes under the bar but picks up charge again at a downstream peel, a wider bar at the first station still leaves the new charge untreated. Follow the <a href="/blog/static-returns-after-ionization#three-point-map">three measurement positions on a film line</a> to find where the readings diverge.</p>
+      <p>An edge can pass the first check and pick up charge at the next peel. A wider bar upstream cannot treat charge created farther down the line. Follow the <a href="/blog/static-returns-after-ionization#three-point-map">three measurement positions on a film line</a> to find where the readings diverge.</p>
       <h3 class="selection-step">Where should the first trial go?</h3>
       <p>Mark two places on a sketch. Put an X where the defect costs you a part. Then follow the material back to the last place where two surfaces separated. A static eliminator can only reach a face while that face is exposed. Start with the open space between those marks.</p>
       <div class="station-examples">
@@ -196,11 +199,11 @@ const faqItems = [
         <details>
           <summary>One corner of an assembly tray keeps failing</summary>
           <p>Check the tray with the normal load, lid and parts in place. A side-mounted fan may reach an empty tray but lose the back row behind tall components. Compare the front and rear pockets. A second approved angle can reveal whether the obstruction is responsible.</p>
-          <p>If the blower removes static cling but also shifts a loose part, keep looking at placement. A successful trial has to protect both release and alignment. For electronics, assess the risk of static discharge against the site’s ESD plan separately. A clean pickup says little about the electrical exposure of a component.</p>
+          <p>If the part releases but slides out of alignment, review the blower angle. For electronics, check the risk of static discharge under the site’s ESD plan. Record the electrical readings alongside the pickup results.</p>
         </details>
       </div>
       <h3 class="selection-step">What would justify a second unit?</h3>
-      <p>Look for two distinct charging events. For example, a liner can peel before inspection and a second protective film can separate before packing. Check the exposed face at each point. If the first position meets the agreed limit and charge returns only after the second peel, evaluate that second location on its own. If both positions show the same high reading, check the first unit’s coverage and working gap before adding equipment.</p>
+      <p>A liner might peel before inspection and a second film just before packing. Check the exposed surface after each peel. If the first reading meets your limit and the second rises, test a unit at the second peel. If both readings are high, check the first unit’s coverage and mounting gap before adding equipment.</p>
       <h3 class="selection-step">What should a static charge eliminator manufacturer demonstrate?</h3>
       <p>Pick a job that produces a repeatable fault. For a sheet feeder, agree on the stack height, the sheet finish and the number of lifts. For a winder, agree on the roll diameter, lane and length to inspect. Keep a sample of the rejected material so two people can count the same fault consistently.</p>
       <p>Ask for a record of the slowest location as well as the easiest one. For example, an operator might report fewer double feeds while a new air setting blows the first sheet out of register. Count misfeeds separately. If the operator has to realign a sheet, log that intervention too.</p>
