@@ -7,7 +7,7 @@ const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/dark-field-illumination';
 const title = 'Dark Field Illumination for Checking Dust After Cleaning';
 const seoTitle = 'Dark Field Illumination for Optical Film Inspection';
-const description = 'Why does clean film sometimes show more bright spots? Compare four photos of the same patch under fixed lighting before judging a film cleaning trial.';
+const description = 'Dark field illumination can reveal more dust on a cleaner film. Compare four photos of the same patch and check exposure before judging a cleaning trial.';
 const modified = '2026-12-27';
 const modifiedLabel = new Date(modified + 'T00:00:00Z').toLocaleDateString('en-US', {
   month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC',
@@ -58,9 +58,10 @@ const modifiedLabel = new Date(modified + 'T00:00:00Z').toLocaleDateString('en-U
       <section class="py-0" id="reflected-light">
         <h2>How does dark field illumination work?</h2>
         <p>On reflective surfaces, the angle of the light source determines which surface features a machine vision camera sees. With bright field lighting, the camera receives the main reflection. A fiber that scatters light away from the lens appears dark.</p>
-        <p>For dark field lighting, move the lamp to one side. The reflected light misses the lens, but scattered light from the fiber reaches it. This illumination technique produces an image with a dark background even on a mirrored surface. See the <a href="https://advancedillumination.com/lighting-education/bright-field-dark-field-lighting/" target="_blank" rel="noopener noreferrer">lighting examples from Advanced Illumination</a>.</p>
+        <p>For dark field lighting, angle the lamp so the main reflection misses the lens. On a mirrored surface, this illumination technique produces an image with a nearly black background. In a reflected-light microscope, scattered light enters the objective, producing a bright outline of the fiber. See the <a href="https://advancedillumination.com/lighting-education/bright-field-dark-field-lighting/" target="_blank" rel="noopener noreferrer">lighting examples from Advanced Illumination</a>.</p>
         <h3 id="brightness">Is the brighter speck always bigger?</h3>
         <p>No. Shape and refractive index also affect brightness. <a href="https://www.nist.gov/publications/selection-calibration-particles-scanning-surface-inspection-systems" target="_blank" rel="noopener noreferrer">NIST describes this problem in surface inspection</a>. A calibration bead and a fiber of similar size can look quite different.</p>
+        <p>A pair of specks illustrates the effect of exposure. At high intensity, neighboring pixels can <a href="https://www.cs.toronto.edu/~sven/Papers/ENCYCL-S.pdf#page=2" target="_blank" rel="noopener noreferrer">reach the sensor’s limit</a>. Try a shorter exposure on a reference sheet. If one white patch resolves into two specks, check that you can still see the faintest defect you need to catch.</p>
         <p>Check the smallest defect your customer rejects at the center and edges of the image. A defect that vanishes near one edge exposes a blind spot in the inspection.</p>
         <h3>Why does one edge of the film look bright?</h3>
         <p>A curled edge can reflect light into the lens or blur two particles into one. If a clean reference sheet shows the same band, check the support height and lamp angle.</p>
@@ -80,7 +81,8 @@ const modifiedLabel = new Date(modified + 'T00:00:00Z').toLocaleDateString('en-U
         <p><em>Each row shows one lighting mode. The counts illustrate the method and do not represent a machine test.</em></p>
         <p>Bright field drops from two marks to one. Dark field drops from four to three. Both views lose the same curved mark. The dots in the lower right were already present before cleaning.</p>
         <PairedTrial kind="lighting" />
-        <p>The reductions differ because each view starts with a different count. Check the next patch and both sides of the inspection area for the missing fiber. It may have moved.</p>
+        <p>The reductions differ because each view starts with a different count. Check adjacent patches for the missing fiber. It may have moved.</p>
+        <p>Overlay your two dark field photos at the marked corner. A drop from four to three can hide a new speck if two old ones disappeared. Circle new arrivals separately.</p>
         <p>A line that remains in place could be a scratch, an edge or a fiber. Compare <a href="https://evidentscientific.com/en/microscope-resource/knowledge-hub/techniques/darkfieldreflect" target="_blank" rel="noopener noreferrer">Evident’s reflected-light examples</a>.</p>
       </section>
       <section class="py-0" id="paired-images">
