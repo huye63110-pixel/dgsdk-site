@@ -1,8 +1,10 @@
 ---
+import TechnicalByline from '../components/TechnicalByline.astro';
 import Layout from './Layout.astro';
 import { posts } from '../data/resources.js';
 
 interface Props {
+  focus?: string;
   seoTitle: string;
   description: string;
   breadcrumb: string;
@@ -46,15 +48,16 @@ const publisher = {
     <header class="post-head">
       <div class="container post-col">
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>{breadcrumb}</div>
-        <div class="post-tags">{tags.map(tag => <span class="blog-tag">{tag}</span>)}</div>
+        <div class="post-tags">{tags.map(tag => <Fragment><span class="blog-tag">{tag}</span>{Astro.props.focus && ' '}</Fragment>)}</div>
         <h1>{title}</h1>
         {(Array.isArray(lead) ? lead : [lead]).map(line => <p class="post-lead">{line}</p>)}
         <div class="post-info">
           <time datetime={datePublished}>{date}</time>
           {modified !== datePublished && <span>Updated <time datetime={modified}>{modifiedLabel}</time></span>}
-          <span>By <a href="/about" rel="author">Shidike Technical Team</a></span>
+          {!Astro.props.focus && <span>By <a href="/about" rel="author">Shidike Technical Team</a></span>}
           <span>{readTime}</span>
         </div>
+        {Astro.props.focus && <div class="credit"><TechnicalByline focus={Astro.props.focus} /></div>}
       </div>
     </header>
     <div class="container post-col post-body"><slot /></div>
@@ -62,6 +65,7 @@ const publisher = {
 </Layout>
 
 <style>
+  .credit { margin-top: 10px; }
   .post-tags, .post-info { display: flex; flex-wrap: wrap; align-items: center; }
   .post-tags { gap: 6px; margin-bottom: 14px; }
   .blog-tag { padding: 4px 9px; }

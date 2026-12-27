@@ -43,7 +43,7 @@ function comparePaint([a1, b1, a2, b2]) {
   if (first === second) {
     return first > 0
       ? { result: 'A1 and A2 had more craters. Both used the usual guide.',
-          note: 'Inspect the contact face of the usual guide and check its cleaning history.' }
+          note: 'Check the contact face and cleaning record.' }
       : { result: 'B1 and B2 had more craters. Both used the cleaned guide.',
           note: 'Check how the guide was cleaned and handled. Compare the wipe, residue and contact path.' };
   }

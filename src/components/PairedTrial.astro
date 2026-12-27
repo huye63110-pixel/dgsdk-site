@@ -22,7 +22,7 @@ const ids = values.map((_, index) => id + '-' + index);
   <div class="intro" id={id + '-intro'}>
     {lighting
       ? 'Start with the example above or enter your own counts. Use the same patch, scale and counting rule in all four images.'
-      : 'Replace the example counts with wet fisheyes from equal areas in one zone. Panels A1 and A2 used the usual guide. B1 and B2 used the cleaned guide.'}
+      : 'Count craters in equal areas of wet paint. Panels A1 and A2 used the usual guide. B1 and B2 used the cleaned guide.'}
   </div>
   {rows.map(([name, ...labels], row) => (
     <fieldset disabled>
@@ -46,7 +46,7 @@ const ids = values.map((_, index) => id + '-' + index);
     <span>{initial.note}</span>
   </output>
   <div class="foot">
-    <small>{lighting ? 'Changes in visible marks do not measure removal efficiency.' : 'Repeat the swap to check the pattern before attributing a cause.'}</small>
+    <small>{lighting ? 'Changes in visible marks do not measure removal efficiency.' : 'Repeat the swap to confirm the pattern.'}</small>
     <button type="button" hidden>Reset example</button>
   </div>
   <noscript>The example is shown above. Enable JavaScript to compare your own counts.</noscript>

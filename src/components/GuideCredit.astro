@@ -1,12 +1,22 @@
 ---
-interface Props { updated: string }
-const { updated } = Astro.props;
+import TechnicalByline from './TechnicalByline.astro';
+
+interface Props { updated: string; focus?: string }
+const { updated, focus } = Astro.props;
 const label = new Date(updated + 'T00:00:00Z').toLocaleDateString('en-US', {
   month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC',
 });
 ---
-<p class="guide-credit">By <a rel="author" href="/about">Shidike</a> · Updated <time datetime={updated}>{label}</time></p>
+{focus ? (
+  <p class="guide-credit with-focus">
+    <TechnicalByline {focus} />
+    <span>Updated <time datetime={updated}>{label}</time></span>
+  </p>
+) : (
+  <p class="guide-credit">By <a rel="author" href="/about">Shidike</a> · Updated <time datetime={updated}>{label}</time></p>
+)}
 
 <style>
   p.guide-credit { font-size: 14px !important; color: var(--ed-muted); margin: 0 0 18px; }
+  p.with-focus { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 26px; }
 </style>

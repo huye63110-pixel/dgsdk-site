@@ -1,4 +1,5 @@
 ---
+import TechnicalByline from '../../components/TechnicalByline.astro';
 import Layout from '../../layouts/Layout.astro';
 import PairedTrial from '../../components/PairedTrial.astro';
 
@@ -35,14 +36,15 @@ const modifiedLabel = new Date(modified + 'T00:00:00Z').toLocaleDateString('en-U
     <header class="post-head">
       <div class="container post-col">
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Dark Field Illumination</div>
-        <div class="post-tags"><span class="blog-tag">Optical Film</span><span class="blog-tag">Surface Inspection</span><span class="blog-tag">Dry Cleaning</span></div>
+        <div class="post-tags"><span class="blog-tag">Optical Film</span> <span class="blog-tag">Surface Inspection</span> <span class="blog-tag">Dry Cleaning</span></div>
         <h1>{title}</h1>
         <p class="post-lead">Dark field illumination reveals dust on glossy film by keeping the main reflection out of the camera lens. To check a cleaner, compare the same patch under identical lighting. Switching lights mid-trial can make a cleaner sheet look dirtier.</p>
         <div class="post-info">
           <time datetime="2026-12-16">December 16, 2026</time>
           <span>Updated <time datetime={modified}>{modifiedLabel}</time></span>
-          <span>By <a rel="author" href="/about">Shidike Technical Team</a></span><span>5 min read</span>
+          <span>5 min read</span>
         </div>
+        <div class="credit"><TechnicalByline focus="Optical film inspection" /></div>
       </div>
     </header>
     <div class="container post-col post-body">
@@ -135,6 +137,7 @@ const modifiedLabel = new Date(modified + 'T00:00:00Z').toLocaleDateString('en-U
       letter-spacing: -.02em; color: var(--navy); margin: 0 0 14px;
     }
     .post-lead { font-size: 1.05rem; line-height: 1.75; color: #46545f; margin: 0 0 18px; }
+    .credit { margin-top: 10px; }
     .post-info { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: #8a99a4; }
 
     .post-body { padding: 34px 0 70px; }

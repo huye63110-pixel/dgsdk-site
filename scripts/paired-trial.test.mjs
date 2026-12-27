@@ -29,6 +29,8 @@ test('tracks the guide even when the booth side changes', () => {
 });
 
 test('checks the correct booth side in a crossover with either order of counts', () => {
+  // The guide totals (13 vs 6) can hide a repeated booth-side difference.
+  assert.match(pairedTrial('paint', [11, 2, 2, 4]).result, /A1 and B2.+left/);
   assert.match(pairedTrial('paint', [6, 1, 3, 4]).result, /A1 and B2.+left/);
   assert.match(pairedTrial('paint', [0, 4, 9, 6]).result, /B1 and A2.+right/);
 });
