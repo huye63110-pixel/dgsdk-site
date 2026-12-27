@@ -1,8 +1,10 @@
 ---
+import TechnicalByline from '../components/TechnicalByline.astro';
 import Layout from './Layout.astro';
 import { guides } from '../data/resources.js';
 
 interface Props {
+  focus?: string;
   title: string;
   description: string;
   headline: string;
@@ -58,10 +60,11 @@ const schema = {
         <h1>{headline}</h1>
         <p class="post-lead">{lead}</p>
         <div class="post-info">
-          <span>By <a rel="author" href="/about">Shidike</a></span>
+          {!Astro.props.focus && <span>By <a rel="author" href="/about">Shidike</a></span>}
           <time datetime={published}>{formatDate(published)}</time>
           {updated !== published && <span>Updated <time datetime={updated}>{formatDate(updated)}</time></span>}
         </div>
+        {Astro.props.focus && <div class="credit"><TechnicalByline focus={Astro.props.focus} /></div>}
       </div>
     </header>
     <div class="container post-col post-body">
@@ -71,7 +74,7 @@ const schema = {
       </picture>
       <p><em>AI illustration. {caption}</em></p>
       <nav class="section-links" aria-label="In this guide">
-        {sections.map(([id, label]) => <a href={'#' + id}>{label}<span aria-hidden="true">↓</span></a>)}
+        {sections.map(([id, label]) => <Fragment><a href={'#' + id}>{label} <span aria-hidden="true">↓</span></a>{' '}</Fragment>)}
       </nav>
       <slot />
       <aside class="post-cta" aria-label="Equipment and trial resources">
@@ -84,6 +87,7 @@ const schema = {
   </article>
 </Layout>
 <style>
+  .credit { margin-top: 10px; }
   .field-guide .post-info { display: flex; align-items: center; flex-wrap: wrap; }
   .post-info a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
   .section-links { display: flex; gap: 8px; flex-wrap: wrap; }

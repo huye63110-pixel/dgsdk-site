@@ -33,18 +33,18 @@ const video = {
       <span class="products-hero-kicker" data-aos="fade-down" data-aos-duration="600">Static Control Guide</span>
       <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">{headline}</h1>
       <p>
-        A shock from powered equipment needs an electrical safety check first. For confirmed static, trace the last contact or peel. Check the ground path on metal and where ionized air can reach an insulating surface.
+        A shock from powered equipment needs an electrical safety check first. Once the team confirms static, find where two surfaces last touched and separated. Verify the ground path on metal. For a plastic part, check whether ions reach its charged face in time.
       </p>
     </div>
   </section>
 
   <section class="category-info-block">
     <div class="container" style="max-width:900px;">
-      <GuideCredit {updated} />
+      <GuideCredit {updated} focus="Industrial static control" />
 
       <h2 id="static-control">Static control for general manufacturing</h2>
       <p>
-        Many manufacturing processes bring two surfaces together and pull them apart. To limit charge buildup, remove unnecessary rubbing or peeling first. When comparing static electricity control systems, consider both the metal fixture and the plastic tray on top of it. Grounding the fixture can leave the tray charged.
+        Metal fixtures and plastic trays need different controls. Grounding a fixture can leave the plastic tray on top of it charged. When you compare static electricity control systems, start with the face that touches the part. Reduce unnecessary rubbing or peeling first.
       </p>
       <ul>
         <li><strong>A person feels a shock.</strong> Start with <a href="#static-shock">the task and the equipment involved</a>.</li>
@@ -58,10 +58,13 @@ const video = {
         If someone feels a shock from powered equipment, stop using it and follow your site's electrical safety procedure. Never repeat the contact to test it. Have a qualified person <a href="https://www.hse.gov.uk/ELECTRICITY/electricequip.htm">check the equipment for a fault</a>.
       </p>
       <p>
-        For a confirmed static problem, note what happened just before contact. Did the operator walk across a new floor, rise from a seat or pull film from a tray? A report of shocks at several metal objects after the same walk gives the safety team a reason to check footwear and flooring together.
+        For a confirmed static problem, note what happened just before contact. Did the operator walk across a new floor, rise from a seat or pull film from a tray? Did shocks occur at several metal objects after the same walk? Ask the safety team to check the footwear and floor together.
       </p>
       <p>
-        <strong>Electrostatic shock prevention after a process change.</strong> Compare the last shift without reports and the first one with reports. Record the walking route, floor finish, footwear and task. Did the reports start after the floor was recoated? Ask the site team to check the approved personnel grounding system in that area before changing the bench equipment.
+        <strong>Electrostatic shock prevention after a floor change.</strong> When did the shocks start? Compare the routes, shoes and tasks on two shifts, one before and one after the floor was recoated.
+      </p>
+      <p>
+        Ask the site team to check the approved personnel grounding system in that area before changing bench equipment.
       </p>
       <p>
         Near flammable vapors or combustible dust, a spark can ignite a mixture. Follow the site's hazard controls and use equipment approved for the area. Check the <a href="https://www.ccohs.ca/oshanswers/chemicals/static-electricity.html">CCOHS guidance on static ignition</a> with your safety team.
@@ -77,10 +80,10 @@ const video = {
         As a liner peels away, electrons can move from one face to the other. The face that loses electrons becomes positively charged. The face that gains electrons becomes negatively charged.
       </p>
       <p>
-        <strong>Can a low reading hide static charges?</strong> Yes. When the film and liner are close, the fields from positive and negative charges can partly cancel. The meter can show a stronger field after the peel. A single reading on the joined layers cannot tell you how much electric charge each layer carries.
+        <strong>Can a low reading hide static charges?</strong> Yes. Opposite fields can partly cancel while the layers touch. The field can rise after the peel, so check each exposed face.
       </p>
       <p>
-        Mark the first approved sensor position for each exposed face on the line drawing. Log the material, coating and sign of each reading. The EOS/ESD Association explains how <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/">contact and separation</a> can charge both surfaces.
+        Mark the first approved sensor position for each exposed face on the line drawing. Log the material, coating and sign of each reading. See the EOS/ESD Association’s guide to <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/">contact and separation</a> for more on how each face gets its charge.
       </p>
       <figure class="static-demo">
         <video controls playsinline preload="none" poster={clip + '.jpg'} width="1152" height="648" aria-label={video.name} aria-describedby="static-caption">
@@ -104,14 +107,15 @@ const video = {
         A plastic lid rides flat on the belt, then follows it around the end roller instead of sliding onto the next conveyor. The lid may arrive charged or acquire charge as it separates from the belt. Grounding the frame alone cannot drain an insulating lid.
       </p>
       <p>
-        To find where charges build up, have the line team compare the same face of the lid at approved sensor positions. Keep guards in place. Record the sensor gap and nearby metal at each point, since different supports can change the field reading.
+        To find where charges build up, have the line team compare the same face of the lid at approved sensor positions. Keep guards in place. Note the sensor gap and nearby metal. A change in support can alter the reading.
       </p>
       <ul>
         <li><strong>Already high at the infeed.</strong> Trace the last separation upstream, such as lifting the lid out of a stack.</li>
         <li><strong>Higher just after release.</strong> Check the newly exposed face. A bar downstream can help at the next operation, but it cannot free a lid that never left the belt.</li>
-        <li><strong>Only some lids release.</strong> <a href="/blog/triboelectric-charging#release-check">Count the retained lids too</a>. A sensor on the next conveyor sees only successful transfers. Record <a href="/guides/industrial-static-eliminator#trial-acceptance">electrical readings and transfer failures separately</a>.</li>
+        <li><strong>Only some lids release.</strong> <a href="/blog/triboelectric-charging#release-check">Count the retained lids too</a>. A sensor on the next conveyor sees only successful transfers.</li>
       </ul>
-      <p>For sensitive electronics, ask the ESD team to assess the risk of a static discharge at the first conductive contact. A smooth transfer does not establish that the part is protected.</p>
+      <p>Suppose 1,000 lids enter the transfer and 12 stay on the belt. The next sensor sees only 988. It misses the 12 that stuck. Record <a href="/guides/industrial-static-eliminator#trial-acceptance">electrical readings and transfer failures separately</a>.</p>
+      <p>For sensitive electronics, ask the ESD team where the part first touches a conductor. Check the risk of a static discharge there even if every part transfers smoothly.</p>
 
       <h2 id="bench-grounding">How do you prevent static buildup at an electronics bench?</h2>
       <p>
@@ -205,7 +209,7 @@ const video = {
       <ul>
         <li><strong>Low after the bar, high at the laminator.</strong> Look for contact with a roller between the two stations.</li>
         <li><strong>One edge stays high.</strong> Check the layout for a guard that blocks ions from reaching that edge. Leave guards in place.</li>
-        <li><strong>Low at both stations, with specks left on the film.</strong> Look upstream for loose particles and review the <a href="/guides/what-is-web-cleaning">web cleaning process</a>.</li>
+        <li><strong>Low at both stations, with specks left on the film.</strong> Where did the specks first appear? Check for loose dust before and after the <a href="/guides/what-is-web-cleaning">web cleaning process</a>.</li>
       </ul>
       <p>
         Did product quality improve? Compare the number of trapped specks per square meter with the field readings for each run. If only the readings fell, check how much dust arrived on the film. Change one factor at a time and compare equal lengths at the same speed.

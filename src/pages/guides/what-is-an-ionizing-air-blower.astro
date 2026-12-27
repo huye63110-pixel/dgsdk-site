@@ -5,6 +5,7 @@ import TrialComparison from '../../components/TrialComparison.astro';
 ---
 
 <FieldGuide
+  focus="Industrial static control"
   title="What Does an Ionizer Fan Do? Ionizing Air Blower Guide"
   headline="What Does an Ionizer Fan Do at a Workbench?"
   description="An ionizing air blower reduces charge on exposed parts. Check why plastic still sticks in a tray and compare fan discharge times with the time before pickup."
@@ -23,7 +24,7 @@ import TrialComparison from '../../components/TrialComparison.astro';
 >
   <h2 id="principle">What is an ionizer in a fan?</h2>
   <p>
-    The ionizer creates ions at its emitter points. The fan carries them to the work area.
+    The ionizer in a fan creates positive and negative ions at its emitter points. The fan carries them to the part.
     An ordinary fan can move just as much air while leaving a plastic housing charged.
     A grounded fixture can drain charge from a conductive tool, but charge can stay on the insulating housing.
   </p>
@@ -44,13 +45,18 @@ import TrialComparison from '../../components/TrialComparison.astro';
     An ionizing air blower reduces electrical charge on the part. An air purifier with a particle filter
     captures airborne particles as air passes through it. The EPA explains
     <a href="https://www.epa.gov/indoor-air-quality-iaq/what-hepa-filter">how HEPA filters capture particulate matter</a>.
+  </p>
+  <p>
     A charge decay test measures how quickly charge falls. It cannot tell you whether a filter caught a fiber.
   </p>
   <p>
     Suppose a connector lifts cleanly, but a fiber still crosses one pin. Compare photos of that pin
-    before the tray enters the station and just before pickup. If the same fiber is there in both,
-    check how the parts arrive and where debris can be removed. If new fibers appear only at the
-    bench, check the airflow path past wipes, packaging and the tray liner.
+    before the tray enters the station and just before pickup.
+  </p>
+  <ul>
+    <li><strong>Fiber in both photos.</strong> Check how the parts arrive and where you can remove debris.</li>
+    <li><strong>New fibers at the bench.</strong> Trace the airflow past wipes, packaging and the tray liner.</li>
+  </ul>
   </p>
   <p>
     Some <a href="https://www.epa.gov/indoor-air-quality-iaq/what-are-ionizers-and-other-ozone-generating-air-cleaners">electronic air cleaners can produce ozone</a>.
@@ -62,7 +68,10 @@ import TrialComparison from '../../components/TrialComparison.astro';
   <p>
     Watch one pickup cycle. If the underside stays pressed against the tray until the gripper lifts
     the part, air passing over the top cannot directly reach that underside. A longer wait before lifting
-    may change very little. Mark the instant the two surfaces separate and the first point where air
+    may change very little.
+  </p>
+  <p>
+    Mark the instant the two surfaces separate and the first point where air
     can reach the newly exposed face. For a fault at release, watch the pad and the receiving nest as well.
   </p>
   <figure>

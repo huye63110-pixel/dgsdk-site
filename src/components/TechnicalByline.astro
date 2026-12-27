@@ -1,0 +1,35 @@
+---
+interface Props { focus: string }
+const { focus } = Astro.props;
+---
+
+<span class="technical-byline">
+  <span class="team">By Shidike Technical Team <span class="focus">{focus}</span></span>
+  <a href="/about" rel="author" aria-label="About Shidike">About us <span aria-hidden="true">→</span></a>
+</span>
+
+<style>
+  .technical-byline {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2px 16px;
+    color: var(--ed-ink, #243e50);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .team { font-weight: 600; }
+  .focus { display: block; font-weight: 400; font-size: 13px; color: var(--ed-muted, #4b6171); }
+  .technical-byline a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 40px;
+    color: var(--brand-deep, #005986);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .technical-byline a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+</style>
