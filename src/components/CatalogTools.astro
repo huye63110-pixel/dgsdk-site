@@ -9,7 +9,7 @@ const {title, items} = Astro.props;
 ---
 <div class="tools">
   <h3>{title}</h3>
-  <div class="toolset">
+  <div class:list={['toolset', { paired: items.length === 4 }]}>
     {items.map(({icon, label, href}) => (
       <a href={href} class="resource">
         <CatalogIcon name={icon} /><span>{label}</span>
@@ -22,6 +22,9 @@ const {title, items} = Astro.props;
   .tools { margin-top: 26px; }
   .tools h3 { font-size: 19px; letter-spacing: -.015em; font-weight: 600; margin: 0 0 10px; }
   .toolset { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; }
+  @media (min-width: 701px) {
+    .toolset.paired { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   .toolset .resource {
     display: flex; align-items: center; gap: 10px; line-height: 1.38; min-height: 70px;
     padding: 14px 16px; background: var(--mist); color: var(--ocean); font-size: 15px;

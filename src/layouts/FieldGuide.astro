@@ -2,6 +2,7 @@
 import TechnicalByline from '../components/TechnicalByline.astro';
 import Layout from './Layout.astro';
 import { guides } from '../data/resources.js';
+import { technicalCredits } from '../data/technicalTeam.js';
 
 interface Props {
   focus?: string;
@@ -37,8 +38,10 @@ const schema = {
       '@type': 'Article', '@id': canonical + '#article', headline, description,
       mainEntityOfPage: canonical, url: canonical, image: base + image,
       inLanguage: 'en-US', datePublished: published, dateModified: updated,
-      author: { '@type': 'Organization', name: 'Shidike', url: base + '/about' },
-      publisher: { '@type': 'Organization', name: 'Shidike', url: base },
+      ...(Astro.props.focus ? technicalCredits : {
+        author: { '@type': 'Organization', name: 'Shidike', url: base + '/about' },
+        publisher: { '@type': 'Organization', name: 'Shidike', url: base },
+      }),
     },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: base },

@@ -1,0 +1,137 @@
+---
+import { laneSpan } from '../lib/laneSpan.js';
+
+const inputs = [
+  ['left-start', 'Left lane', 'Left edge', 40],
+  ['left-end', 'Left lane', 'Right edge', 220],
+  ['right-start', 'Right lane', 'Left edge', 260],
+  ['right-end', 'Right lane', 'Right edge', 440],
+  ['fixed-center', 'Fixed bracket', 'Centerline', 260],
+] as const;
+const sample = laneSpan(inputs.map(([, , , value]) => value));
+---
+<section class="lane-check" id="lane-calculator" aria-labelledby="lane-title">
+  <h4 id="lane-title">Check your two-lane drawing</h4>
+  <p id="lane-datum">Use mm from the left rail. Include sideways travel when marking the outer limits of each lane.</p>
+  <div class="dimensions">
+    {['Left lane', 'Right lane', 'Fixed bracket'].map(group => (
+      <fieldset disabled>
+        <legend>{group}</legend>
+        <div class="fields">
+          {inputs.filter(([, name]) => group === name).map(([id, , label, value]) => (
+            <label for={'lane-' + id}>
+              {label}
+              <input id={'lane-' + id} type="number" min="0" max="1000000" step="0.01" inputmode="decimal"
+                value={value} required aria-describedby="lane-datum lane-error" />
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+  </div>
+  <p class="error" id="lane-error" role="alert" hidden></p>
+  <div class="results">
+    <div class="plot" style={sample.diagram} aria-hidden="true">
+      <span>Panels</span><div class="rail"><i class="left"></i><i class="right"></i></div>
+      <span>Movable</span><div class="rail"><i class="movable"></i></div>
+      <span>Fixed</span><div class="rail"><i class="fixed"></i></div>
+    </div>
+    <div class="outputs" aria-live="polite" aria-atomic="true">
+      <div>Movable bracket<strong><span data-mm="movable">{sample.movable}</span> mm</strong>
+        Center at <span data-mm="midpoint">{sample.midpoint}</span> mm from left rail.</div>
+      <div>Fixed bracket<strong><span data-mm="fixed">{sample.fixed}</span> mm</strong>
+        <span data-mm="extra">{sample.extra}</span> mm extra width.</div>
+    </div>
+  </div>
+  <div class="notes">
+    <small>These are minimum spans for symmetric coverage. Confirm the usable width at your working gap.</small>
+    <button type="button" hidden>Reset example</button>
+  </div>
+  <noscript>The drawing shows the example above. Enable JavaScript to enter other positions.</noscript>
+</section>
+
+<script>
+  import { laneSpan } from '../lib/laneSpan.js';
+  const section = document.querySelector<HTMLElement>('#lane-calculator');
+  if (section) {
+    const fields = Array.from(section.querySelectorAll('input'));
+    const reset = section.querySelector('button')!;
+    const error = section.querySelector<HTMLElement>('#lane-error')!;
+    const results = section.querySelector<HTMLElement>('.results')!;
+    const plot = section.querySelector<HTMLElement>('.plot')!;
+    function update() {
+      const plan = laneSpan(fields.map(input => input.valueAsNumber));
+      error.textContent = plan.error ?? '';
+      error.hidden = !plan.error;
+      results.hidden = !!plan.error;
+      fields.forEach((input, index) => {
+        const invalid = !input.validity.valid || plan.invalid?.includes(index) === true;
+        input.setAttribute('aria-invalid', String(invalid));
+      });
+      if (!plan.diagram) return;
+      for (const [key, value] of Object.entries(plan.diagram)) plot.style.setProperty(key, value);
+      for (const key of ['movable', 'midpoint', 'fixed', 'extra'] as const) {
+        results.querySelector('[data-mm="' + key + '"]')!.textContent = String(plan[key]);
+      }
+    }
+    section.querySelectorAll('fieldset').forEach(group => { group.disabled = false; });
+    reset.hidden = false;
+    section.addEventListener('input', update);
+    reset.addEventListener('click', () => {
+      fields.forEach(input => { input.value = input.defaultValue; });
+      update();
+    });
+    update();
+  }
+</script>
+
+<style>
+  .lane-check {
+    color: #17364a; background: #f3f8fb; padding: clamp(14px, 3vw, 26px);
+    margin: 22px 0; border: 1px solid #cadae4; border-radius: 10px; scroll-margin-top: 116px;
+    text-align: left; line-height: 1.45; font-size: 15px; font-variant-numeric: tabular-nums;
+  }
+  .lane-check [hidden] { display: none; }
+  .lane-check h4 { margin: 0 0 6px; font-size: 20px; line-height: 1.3; color: #112d40; }
+  .lane-check p { font-size: 16px; margin: 0 0 16px; }
+  .dimensions, .fields, .outputs { display: grid; gap: 14px; grid-template-columns: 2fr 2fr 1.1fr; }
+  .fields { gap: 8px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  fieldset:last-child .fields { grid-template-columns: 1fr; }
+  fieldset, legend, label { min-width: 0; padding: 0; margin: 0; border: 0; }
+  legend { font-size: 15px; font-weight: 650; float: none; margin-bottom: 3px; }
+  label, small { color: #3f5a69; font-size: 14px; }
+  input, button { box-sizing: border-box; color: #12374c; background: #fff; border: 1px solid #90afc0; min-height: 44px; border-radius: 5px; }
+  input { display: block; width: 100%; min-width: 0; margin-top: 3px; font-size: 16px; padding: 7px; }
+  .lane-check :is(input,button):focus-visible { outline: 3px solid #086495; outline-offset: 2px; }
+  .lane-check input[aria-invalid="true"] { border-color: #942e1f; }
+  .lane-check p.error { margin-block: 14px 0; color: #942e1f; }
+  .plot {
+    display: grid; grid-template-columns: auto 1fr; gap: 9px 16px; align-items: center;
+    font-size: 14px; margin: 19px 0 17px; padding-top: 15px; border-top: 1px solid #cfdee7;
+  }
+  .rail { position: relative; height: 16px; background: #e0ecf2; border-radius: 2px; }
+  i { position: absolute; display: block; height: 100%; border-radius: 2px; background: #496c81; }
+  .left { left: var(--first-start); width: var(--first-width); }
+  .right { left: var(--second-start); width: var(--second-width); }
+  .movable { left: var(--first-start); width: var(--span); background: #027876; }
+  .fixed { inset-inline: 0; background: #115787; }
+  .movable::after, .fixed::after { content: ''; position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 2px solid white; box-shadow: 0 0 0 1px #163747; }
+  .outputs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-size: 14px; }
+  .outputs div { background: #fff; border-radius: 6px; padding: 12px 16px; overflow-wrap: anywhere; }
+  .outputs strong { display: block; color: #115787; font-size: 22px; }
+  .outputs div:first-child strong { color: #006763; }
+  .notes { display: flex; align-items: center; gap: 12px; margin-top: 15px; }
+  button { flex: none; padding: 8px 13px; font: inherit; font-weight: 600; cursor: pointer; }
+  button:hover { border-color: #025886; background: #eaf6ff; }
+  @media (max-width: 690px) {
+    .dimensions { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+    .outputs div { padding: 10px; }
+    .outputs strong { font-size: 19px; margin-block: 3px; }
+    .lane-check p { font-size: 15px; line-height: 1.5; margin-bottom: 12px; }
+    fieldset:last-child label { display: grid; align-items: center; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    fieldset:last-child input { margin-top: 0; }
+    .plot { margin: 14px 0 12px; padding-top: 12px; gap: 7px 9px; }
+    .notes { flex-direction: column; align-items: stretch; margin-top: 12px; gap: 8px; }
+  }
+  @media (max-width: 365px) { .outputs { grid-template-columns: 1fr; } }
+</style>

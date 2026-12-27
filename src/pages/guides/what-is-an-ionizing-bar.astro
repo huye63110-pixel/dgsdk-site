@@ -1,6 +1,8 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import GuideCredit from '../../components/GuideCredit.astro';
+import LaneSpanCheck from '../../components/LaneSpanCheck.astro';
+import { technicalCredits } from '../../data/technicalTeam.js';
 
 const description = 'See how an ionizing bar works. Find where to mount a static neutralizing bar after a film peel, check both edges and read the voltage ratings.';
 const updated = '2026-12-27';
@@ -28,6 +30,7 @@ const updated = '2026-12-27';
 
       <nav class="bar-guide-links" aria-label="Ionizing bar guide sections">
         <a href="#assembly-line">Assembly line placement</a>
+        <a href="#lane-calculator">Two-lane calculator</a>
         <a href="#moving-film-check">Film test</a>
         <a href="#voltage-ratings">Voltage ratings</a>
         <a href="#electrodes">Electrode function</a>
@@ -181,8 +184,9 @@ const updated = '2026-12-27';
         <li><strong>Semiconductor wafer handling</strong> — support ESD control around bare die during back-end processes</li>
       </ul>
 
-      <h3 id="assembly-line">Where should a static neutralizing bar go on an assembly line?</h3>
-      <p>On an indexing conveyor, follow a single carrier through the dwell and transfer. A bar over the dwell point has little effect on a face hidden against the carrier. If that face separates only as the gripper lifts, evaluate the next exposed span and record how long the part spends there.</p>
+      <h3 id="assembly-line">Where should assembly line ionizer bars go?</h3>
+      <p>Place a static neutralizing bar where the charged face is exposed, between the last separation and the first step that needs charge control. Trace one carrier through a complete cycle before choosing the bracket position.</p>
+      <p>On an indexing conveyor, a long stop gives you no useful exposure if the carrier covers the charged face. If the underside first separates as the gripper lifts, time the next open span. If the pick has already failed by then, a bar farther down the line cannot fix that pick.</p>
       <p>
         Suppose a plastic panel sticks to a fixture after a protective liner peels away. If the peel creates the charge, evaluate a bar across the exposed panel <strong>after the peel and before the fixture</strong>. A bar upstream of the peel would miss the charge created there.
       </p>
@@ -199,7 +203,8 @@ const updated = '2026-12-27';
         <li><strong>Adjustable bracket.</strong> The outer edges are 440 − 40 = <strong>400 mm</strong> apart. The midpoint is 240 mm from the rail.</li>
         <li><strong>Fixed bracket at 260 mm.</strong> The left edge is now 220 mm from the bracket center and the right edge is 180 mm away. A symmetrical treatment zone centered on that bracket needs at least <strong>440 mm</strong> of usable width.</li>
       </ul>
-      <p>These example widths assume fixed lanes. Add any sideways travel before you check the supplier’s drawing. A housing length alone cannot tell you how far the ions reach at each panel height.</p>
+      <LaneSpanCheck />
+      <p>A housing length alone cannot tell you how far the ions reach at each panel height. Ask for the active span and the working gap on the same drawing.</p>
       <p>Check the two inner edges as well as the outer ones. A divider can shield the edges closest to the center. If the lanes carry different parts, send the supplier a <a href="/products/static-eliminator#two-lane-layout">two-lane layout for model selection</a>.</p>
 
       <picture>
@@ -503,5 +508,12 @@ const updated = '2026-12-27';
   </script>
 
   <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.dg-sdk.com"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.dg-sdk.com/guides"}, {"@type": "ListItem", "position": 3, "name": "What Is an Ionizing Bar?", "item": "https://www.dg-sdk.com/guides/what-is-an-ionizing-bar"}]})} />
-  <script type="application/ld+json" is:inline set:html={JSON.stringify({"@context": "https://schema.org", "@type": "Article", "headline": "What Is an Ionizing Bar and Where Should It Go?", "description": description, "url": "https://www.dg-sdk.com/guides/what-is-an-ionizing-bar", "image": "https://www.dg-sdk.com/assets/img/guides/ionizing-bar-action.jpg", "datePublished": "2026-05-26", "dateModified": updated, "author": {"@type": "Organization", "name": "Shidike", "url": "https://www.dg-sdk.com/about"}, "publisher": {"@type": "Organization", "name": "Shidike", "legalName": "Dongguan Shidike Intelligent Equipment Co., Ltd."}, "mainEntityOfPage": "https://www.dg-sdk.com/guides/what-is-an-ionizing-bar", "inLanguage": "en"})} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Article',
+    headline: 'What Is an Ionizing Bar and Where Should It Go?', description,
+    url: 'https://www.dg-sdk.com/guides/what-is-an-ionizing-bar',
+    image: 'https://www.dg-sdk.com/assets/img/guides/ionizing-bar-action.jpg',
+    datePublished: '2026-05-26', dateModified: updated, ...technicalCredits,
+    mainEntityOfPage: 'https://www.dg-sdk.com/guides/what-is-an-ionizing-bar', inLanguage: 'en',
+  })} />
 </Layout>

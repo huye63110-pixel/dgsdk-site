@@ -2,6 +2,7 @@
 import TechnicalByline from '../components/TechnicalByline.astro';
 import Layout from './Layout.astro';
 import { posts } from '../data/resources.js';
+import { technicalCredits } from '../data/technicalTeam.js';
 
 interface Props {
   focus?: string;
@@ -40,7 +41,9 @@ const publisher = {
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
-    image: base + image + '.jpg', author: publisher, publisher, datePublished,
+    image: base + image + '.jpg',
+    ...(Astro.props.focus ? technicalCredits : { author: publisher, publisher }),
+    datePublished,
     dateModified: modified, mainEntityOfPage: url, inLanguage: 'en',
   })} />
 
