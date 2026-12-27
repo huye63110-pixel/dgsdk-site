@@ -64,8 +64,8 @@ const title = 'Circuit Board Cleaning Machine & Film Cleaner Options';
 const description = 'Choose a circuit board cleaning machine for loose dust before printing or lamination. Compare dry PCB cleaning equipment with roller cleaners for FPC and film.';
 const faqItems = [
   {
-    question: 'Can a dry PCB cleaner remove solder flux after reflow?',
-    answer: 'No. Dry rollers lift loose dust and fibers without liquid cleaning agents. Keep wet solder paste and populated PCB assemblies out of the roller path. If flux must come off, ask the flux supplier which cleaning solutions are compatible with the board and components. A wash for water-soluble flux also needs suitable rinsing and drying steps.'
+    question: 'Can I clean flux residues with a dry PCB cleaner after reflow?',
+    answer: 'No. A dry roller lifts loose dust and fibers from a bare board without liquid cleaning agents. It cannot remove solder flux around joints or under components. Keep populated PCB assemblies and wet solder paste out of the roller path. If removal is required, confirm compatible cleaning solutions with the flux supplier. For water-soluble flux, include rinsing and drying in the process review.'
   },
   {
     question: 'Which dimensions should I check for a PCB cleaning machine?',
@@ -216,7 +216,7 @@ const faqItems = [
               </div>
             </dl>
             <p><strong>Give each machine a fresh panel from the same lot.</strong> Mark equal inspection areas near a rail and at the center. Photograph each area before cleaning, at the exit and at the next station. Use the same lighting, image scale and <a href="/blog/feret-diameter-particle-images">particle size rule</a>. Compare the change on each panel and check for new roller marks. Running a panel through both machines in succession gives the second machine a different starting surface.</p>
-            <p><strong>After reflow?</strong> Check <a href="/blog/dry-pcb-cleaning-vs-flux-removal#process-selection">whether the residue is flux or loose debris</a>. If you need a flux remover, ask the assembly team which chemicals the board and its components can tolerate.</p>
+            <p><strong>Did the mark appear after reflow?</strong> Compare a photo of the bare board before printing with the same spot on the assembly. Check <a href="/blog/dry-pcb-cleaning-vs-flux-removal#process-selection">whether the residue is flux or loose debris</a>. If the deposit is around a solder joint, identify the paste and check <a href="/blog/dry-pcb-cleaning-vs-flux-removal#no-clean-flux">whether the flux residues can stay</a> before specifying a cleaning process.</p>
           </details>
         )}
 
