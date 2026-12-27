@@ -3,13 +3,13 @@ interface Props { focus: string }
 const { focus } = Astro.props;
 ---
 
-<span class="technical-byline">
-  <span class="team">By Shidike Technical Team <span class="focus">{focus}</span></span>
-  <a href="/about" rel="author" aria-label="About Shidike">About us <span aria-hidden="true">→</span></a>
+<span class="technical-credit" role="group" aria-label="Article credits">
+  <span class="team">By <strong>Shidike Technical Team</strong> <span class="focus">{focus}</span></span>
+  <a href="/about" rel="author" aria-label="About us at Shidike">About us <span aria-hidden="true">→</span></a>
 </span>
 
 <style>
-  .technical-byline {
+  .technical-credit {
     display: inline-flex;
     align-items: center;
     flex-wrap: wrap;
@@ -18,9 +18,9 @@ const { focus } = Astro.props;
     font-size: 14px;
     line-height: 1.45;
   }
-  .team { font-weight: 600; }
+  .team, .team strong { font-weight: 600; }
   .focus { display: block; font-weight: 400; font-size: 13px; color: var(--ed-muted, #4b6171); }
-  .technical-byline a {
+  .technical-credit a {
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -31,5 +31,5 @@ const { focus } = Astro.props;
     font-weight: 600;
     white-space: nowrap;
   }
-  .technical-byline a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .technical-credit a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 </style>
