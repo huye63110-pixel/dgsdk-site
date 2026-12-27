@@ -1,23 +1,32 @@
 ---
 import CatalogIcon from './CatalogIcon.astro';
-import { barProducts, blowerProducts } from '../data/products.js';
+import { staticControl, ionizingBars, ionizingBlowers } from '../data/products.js';
 
 const sections = {
   static: {
-    name: 'Static Eliminators & Ionizing Bars',
-    href: '/products/static-eliminator',
+    name: staticControl.label,
+    href: staticControl.href,
     prompt: ['Help me find a', 'static eliminator for:'],
     options: [
-      { icon: 'bar', title: 'A moving web, film or conveyor', action: 'View ' + barProducts.length + ' ionizing bars', href: '#bars' },
-      { icon: 'blower', title: 'A workstation, bench or enclosure', action: 'View ' + blowerProducts.length + ' air blowers', href: '#blowers' },
+      { icon: 'bar', title: 'A moving web, film or conveyor', action: 'View ' + ionizingBars.items.length + ' ionizing bars', href: ionizingBars.href },
+      { icon: 'blower', title: 'A workstation, bench or enclosure', action: 'View ' + ionizingBlowers.items.length + ' air blowers', href: ionizingBlowers.href },
+    ],
+  },
+  bars: {
+    name: ionizingBars.label,
+    href: ionizingBars.href,
+    prompt: ['Help me choose', 'an ionizing bar'],
+    options: [
+      { icon: 'compare', title: 'Compare the three series', action: 'Pulse type and ion balance', href: '#bars', open: 'bar-specs' },
+      { icon: 'bar', title: 'Check the required span', action: 'Web width calculator', href: '#bar-coverage' },
     ],
   },
   blowers: {
-    name: 'Ionizing Air Blowers',
-    href: '/products/static-eliminator/ionizing-air-blowers',
+    name: ionizingBlowers.label,
+    href: ionizingBlowers.href,
     prompt: ['Help me choose', 'a blower for my bench or machine'],
     options: [
-      { icon: 'blower', title: 'Compare the four models', action: 'Dimensions and weight', href: '#blowers' },
+      { icon: 'blower', title: 'Compare the four models', action: 'Dimensions and weight', href: '#blowers', open: 'fan-specs' },
       { icon: 'bar', title: 'Plan the installation', action: 'Airflow and bench checks', href: '#installation' },
     ],
   },
@@ -41,11 +50,11 @@ const {prompt, options} = sections[category];
     <div id="chooser" class="chooser">
       <div class="prompt"><span id="choose-title">{prompt[0]}<br />{' '}{prompt[1]}</span></div>
       <nav class="choices" aria-labelledby="choose-title">
-        {options.map(({icon, title, action, href}) => (
-          <a class="choice" href={href} data-open={category === 'blowers' && href === '#blowers' ? 'fan-specs' : undefined}>
-            <CatalogIcon name={icon} />
-            <strong>{title}</strong>
-            <span class="destination">{action}<CatalogIcon name={href.startsWith('#') ? 'down' : 'open'} /></span>
+        {options.map(option => (
+          <a class="choice" href={option.href} data-open={'open' in option ? option.open : undefined}>
+            <CatalogIcon name={option.icon} />
+            <strong>{option.title}</strong>
+            <span class="destination">{option.action}<CatalogIcon name={option.href.startsWith('#') ? 'down' : 'open'} /></span>
           </a>
         ))}
       </nav>
@@ -54,7 +63,7 @@ const {prompt, options} = sections[category];
       <h2>Browse categories</h2>
       <nav aria-label="Product categories">
         {Object.entries(sections).map(([key, entry]) => (
-          <a href={entry.href} aria-current={category === key ? 'page' : undefined}>
+          <a href={entry.href} class:list={{ parent: key === 'static', family: key === 'bars' || key === 'blowers' }} aria-current={category === key ? 'page' : undefined}>
             {entry.name}<CatalogIcon name="chev" />
           </a>
         ))}
@@ -129,7 +138,8 @@ const {prompt, options} = sections[category];
     .catalog-nav h2 { display: none; }
     .catalog-nav nav { grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--edge); }
     .catalog-nav a { padding: 12px; font-size: 14px; }
-    .catalog-nav a:nth-child(even) { border-left: 1px solid var(--edge); }
+    .catalog-nav .parent { grid-column: 1 / -1; }
+    .catalog-nav .family + .family { border-left: 1px solid var(--edge); }
     .catalog-nav .factory { margin: 0; border-top: none; }
   }
   @media(max-width: 700px) {

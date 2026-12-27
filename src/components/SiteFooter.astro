@@ -7,6 +7,7 @@
 // Contact details here are the ones from PR #9 and #10 and must stay in step
 // with the Organization/LocalBusiness JSON-LD in Layout.astro.
 import { WHATSAPP, social } from '../data/social.js';
+import { staticControl, staticFamilies } from '../data/products.js';
 
 const quickLinks = [
   ['/', 'Home'],
@@ -20,7 +21,7 @@ const quickLinks = [
 ];
 
 const productLinks = [
-  ['/products/static-eliminator', 'Static Eliminators & Ionizing Bars'],
+  ...[staticControl, ...staticFamilies].map(({href, label}) => [href, label]),
   ['/products/cleaning-machine', 'Industrial Cleaning Machines'],
 ];
 
@@ -33,7 +34,7 @@ const productLinks = [
         <a href="/" aria-label="Shidike home">
           <img src="/logo.png" alt="Shidike" width="600" height="168" loading="lazy" />
         </a>
-        <p>Shidike builds industrial static eliminators and ionizing bars as its primary line, supported by precision contact cleaning machines for production lines worldwide.</p>
+        <p>Shidike builds ionizing bars, ionizing air blowers and precision surface cleaning machines for production lines worldwide.</p>
       </div>
 
       <nav class="hf-column" aria-labelledby="hf-quick-title">

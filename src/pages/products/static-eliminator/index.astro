@@ -1,45 +1,15 @@
 ---
-import Layout from '../../../layouts/Layout.astro';
-import CatalogLayout from '../../../components/CatalogLayout.astro';
-import BlowerCatalog from '../../../components/BlowerCatalog.astro';
-import BarCatalog from '../../../components/BarCatalog.astro';
-import WebCoverageCheck from '../../../components/WebCoverageCheck.astro';
-import { barProducts, blowerProducts } from '../../../data/products.js';
+import StaticCatalogPage from '../../../layouts/StaticCatalogPage.astro';
+import { ionizingBars, ionizingBlowers } from '../../../data/products.js';
 
-const base = 'https://www.dg-sdk.com';
-const shareImage = '/assets/img/static-eliminator/st-g.webp';
-const canonical = base + '/products/static-eliminator';
-const allStaticProducts = [...barProducts, ...blowerProducts];
-const title = 'Industrial Static Eliminators | Bars & Air Blowers';
-const description = 'Choose an industrial static eliminator for your line. Compare ionizing bars and air blowers by width, gap and cycle time, then request a model review.';
-const faqItems = [
-  {
-    question: 'What is an anti-static bar?',
-    answer: 'An anti-static bar, also called an ionizing bar, produces positive and negative ions along a row of emitters. These ions help neutralize static charge on the exposed surface. On a film line, check the web just after it leaves the roller and again before winding. If the readings change, check which surfaces the film touched in between.'
-  },
+const faqs = [
   {
     question: 'Should I use a bar or an ionizing air blower on an assembly line?',
     answer: 'Follow the part through one cycle. If each panel passes the same open point on a conveyor, a bar can span the panel there. If an operator turns the part in a fixture, check whether a blower can reach each exposed face without disturbing the work. Test behind obstructions as well as in front of the outlet.'
   },
   {
-    question: 'How do I size a bar for a wide web?',
-    answer: 'Measure the charged width and include the sideways movement of the web. Check the active emitter span against both extreme positions. The overall housing length and the active span can differ. Include mounting clearance and the distance from the emitter points to the web in your drawing.'
-  },
-  {
-    question: 'What does the 6.5 kV rating mean?',
-    answer: 'The three bar series use a 24 V DC supply. The 6.5 kV rating refers to the output at the emitters. The ST-G uses pulsed AC, while the ST-E and ST-F use pulsed DC. Ion balance describes the offset measured on a test plate. Check the residual charge on your material separately.'
-  },
-  {
-    question: 'How close should the bar be to the material?',
-    answer: 'The ST-G, ST-E and ST-F list a 30–1000 mm working distance. Check the available gap over the full range of material movement. At the proposed position, verify charge at the centre and both edges downstream at production speed. Decay time depends on the test setup and distance.'
-  },
-  {
     question: 'Do these static eliminators need compressed air?',
     answer: 'The ST-G, ST-E and ST-F bars can operate without compressed air. All four blowers use built-in fans. If your drawing calls for an ionizing air gun, check whether an operator needs to aim a jet into a recess. A fixed bar or blower needs a clear path to that same spot during the cycle.'
-  },
-  {
-    question: 'Can an ionizing bar prevent ESD damage by itself?',
-    answer: 'No. A bar can reduce static electricity on insulating film. An electrostatic discharge (ESD) control plan also covers grounding for personnel and conductive equipment. Verify offset voltage and decay time at the point of use, then check the actual material separately.'
   },
   {
     question: 'How much area does an ionizing air blower cover?',
@@ -52,99 +22,92 @@ const faqItems = [
 ];
 ---
 
-<Layout
-  title={`${title} | Shidike`}
-  image={shareImage}
-  description={description}
+<StaticCatalogPage
+  section="static"
+  title={'Industrial Static Eliminators | Bars & Air Blowers | Shidike'}
+  description="Choose an industrial static eliminator for your line. Compare ionizing bars and air blowers by width, gap and cycle time, then request a model review."
+  heading="Industrial Static Eliminators"
+  intro="Choose an industrial ionizer by where the charge builds up. A bar spans moving film or boards. A blower directs ionized air to parts in trays, on benches or inside machines."
+  faqHeading="Static control questions"
+  {faqs}
 >
-  <link slot="head" rel="preload" as="image" type="image/webp" href="/assets/img/static-eliminator/static-eliminator-category-banner.webp" fetchpriority="high" />
-  <link slot="head" rel="stylesheet" href="/css/equipment-hero.css" />
-  <script type="application/ld+json" set:html={JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: base },
-      { '@type': 'ListItem', position: 2, name: 'Anti Static Bars and Ionizing Air Blowers', item: canonical }
-    ]
-  })} />
-  <script type="application/ld+json" set:html={JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
-    name: title,
-    url: canonical,
-    description,
-    image: base + shareImage,
-    mainEntity: {
-      '@type': 'ItemList',
-      numberOfItems: allStaticProducts.length,
-      itemListElement: allStaticProducts.map((product, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        name: product.name,
-        url: product.url,
-        image: product.image
-      }))
-    }
-  })} />
-  <script type="application/ld+json" set:html={JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqItems.map(item => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: { '@type': 'Answer', text: item.answer }
-    }))
-  })} />
-
-  <section
-    class="products-hero equipment-hero"
-    style="background: #edf4fb url('/assets/img/static-eliminator/static-eliminator-category-banner.webp') center/86% auto no-repeat; background-attachment: scroll;"
-  >
-    <div class="container products-hero-inner">
-      <span class="products-hero-kicker" data-aos="fade-down" data-aos-duration="600">Static control for production lines</span>
-      <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">Industrial Static Eliminators, Ionizing Bars and Air Blowers</h1>
-      <p data-aos="fade-up" data-aos-duration="700" data-aos-delay="200">
-        Compare assembly line ionizer bars for moving film and boards with ionized air blowers for trays and workstations. Choose an industrial static eliminator that can reach the charged face before the next transfer.
-      </p>
+  <section class="selection-checks" id="selection-checks" aria-labelledby="selection-heading">
+    <h2 id="selection-heading">Bar or blower? Three checks before you choose</h2>
+    <div class="position-checks">
+      <div id="bars">
+        <h3 id="bar-heading">
+          <a href={ionizingBars.href}>
+            <img src="/assets/img/static-eliminator/st-g.webp" alt="" width="1200" height="900" />
+            <span id="bar-specs">Ionizing Bars <span aria-hidden="true">→</span></span>
+          </a>
+        </h3>
+        <dl>
+          <dt>Working width</dt>
+          <dd>Mark the farthest positions of both film edges. <a id="bar-coverage" href={ionizingBars.href + '#bar-coverage'}>Calculate the width to cover</a> for the web or <a id="two-lane-layout" href={ionizingBars.href + '#two-lane-layout'}>check two conveyor lanes</a>.</dd>
+          <dt>Path to the film</dt>
+          <dd>Measure the gap to the exposed face after the peel. Check for a roller or guard between the bar and that face.</dd>
+          <dt>Time available</dt>
+          <dd>Divide the exposed length in meters by web speed in meters per second. Check the result against a trial at line speed.</dd>
+        </dl>
+      </div>
+      <div id="blowers">
+        <h3 id="blower-heading">
+          <a href={ionizingBlowers.href}>
+            <img src="/assets/img/static-eliminator/st-101a.webp" alt="" width="1136" height="855" />
+            <span id="fan-specs">Ionizing Air Blowers <span aria-hidden="true">→</span></span>
+          </a>
+        </h3>
+        <dl>
+          <dt>Working width</dt>
+          <dd>Mark the outermost pickup points on the loaded tray. Include the positions used by both hands.</dd>
+          <dt>Air path to the part</dt>
+          <dd>With the tray loaded, check the pocket behind the tallest divider as well as the one facing the outlet. <a href={ionizingBlowers.href + '#bench-results'}>Compare the two readings</a> before adding a second fan.</dd>
+          <dt>Time available</dt>
+          <dd>Time the interval from exposure to pickup. Compare it with <a href="/guides/what-is-an-ionizing-air-blower#timing">both discharge times</a> at the same point.</dd>
+        </dl>
+      </div>
     </div>
   </section>
 
-  <CatalogLayout category="static">
-    <BarCatalog />
-    <BlowerCatalog />
-    <section class="selection-checks nextgroup" id="selection-checks" aria-labelledby="selection-heading">
-      <h2 id="selection-heading">Bar or blower? Three checks before you choose</h2>
-      <div class="position-checks">
-        <div>
-          <h3><a href="#bars">Ionizing bar over a moving web <span aria-hidden="true">↑</span></a></h3>
-          <dl>
-            <dt>Working width</dt>
-            <dd>Mark the farthest positions of both film edges. <a href="#bar-coverage">Calculate the width to cover</a> for a fixed or adjustable mount.</dd>
-            <dt>Path to the film</dt>
-            <dd>Measure the gap to the exposed face after the peel. Check for a roller or guard between the bar and that face.</dd>
-            <dt>Time available</dt>
-            <dd>Divide the exposed length in meters by web speed in meters per second. Check the result against a trial at line speed.</dd>
-          </dl>
-        </div>
-        <div>
-          <h3><a href="#blowers">Ionizing blower at a parts tray <span aria-hidden="true">↑</span></a></h3>
-          <dl>
-            <dt>Working width</dt>
-            <dd>Mark the outermost pickup points on the loaded tray. Include the positions used by both hands.</dd>
-            <dt>Can air flow around the divider?</dt>
-            <dd>With the tray loaded, check the pocket behind the tallest divider as well as the one facing the outlet. <a href="/products/static-eliminator/ionizing-air-blowers#bench-results">Compare the two readings</a> before adding a second fan.</dd>
-            <dt>Time available</dt>
-            <dd>Time the interval from exposure to pickup. Compare it with <a href="/guides/what-is-an-ionizing-air-blower#timing">both discharge times</a> at the same point.</dd>
-          </dl>
-        </div>
-      </div>
-    </section>
-  </CatalogLayout>
+  <section class="station-review nextgroup" aria-labelledby="model-review">
+    <h2 id="model-review">Which industrial ionizers fit each station?</h2>
+    <p>A laminator can need a bar at the liner peel and a blower at the inspection bench. To <a href="/guides/industrial-static-eliminator#bar-or-blower">choose between a bar and a blower</a>, mark the fault on a line drawing. To <a href={ionizingBars.href}>compare bars</a>, give the span and maximum speed. To <a href={ionizingBlowers.href}>compare blowers</a>, show the loaded fixture and the time before pickup.</p>
+    <p>On an equipment drawing, separate the <a href="/guides/what-is-an-ionizing-bar#voltage-ratings">supply and emitter voltages</a> from the acceptance test on the workpiece. Ask for a measured result at the slowest point on your fixture, with the line running at the intended speed.</p>
+    <h3 class="selection-step">Where should the first trial go?</h3>
+    <p>Mark two places on a sketch. Put an X where the defect costs you a part. Then follow the material back to the last place where two surfaces separated. A static eliminator can only reach a face while that face is exposed. Start with the open space between those marks.</p>
+    <div class="station-examples">
+      <details>
+        <summary>Film clings at the rewinder</summary>
+        <p>A bar at the unwind may give a good reading there. The web still touches guides, rollers and sometimes a second liner before winding. Follow one strip. Check it after the bar, after the last separating contact and just before rewind. Use the same meter geometry and record the face each time.</p>
+        <p>If the charge rises after a guide, look for a clear span after that guide. If the electrical readings stay low while one edge wrinkles, compare alignment and winding tension across lanes. A <a href="/blog/static-returns-after-ionization#observation-log">paired rewind log</a> helps separate those cases.</p>
+      </details>
+      <details>
+        <summary>Two sheets lift together at a feeder</summary>
+        <p>Watch the leading edge during the air pulse and lift. Can ions reach the gap between the top two sheets before the second one rises? A reading on the top of the stack can miss the two faces that stick together.</p>
+        <p>Repeat the check with a full stack and a nearly empty stack. The top surface can move farther from the bar as the stack drops. If the feeder raises the stack automatically, record the actual height at pickup. Keep the sheet lot, vacuum settings and feed rate fixed. Count double picks and missed picks separately.</p>
+      </details>
+      <details>
+        <summary>One corner of an assembly tray keeps failing</summary>
+        <p>Check the tray with the normal load, lid and parts in place. A side-mounted fan may reach an empty tray but lose the back row behind tall components. Compare the front and rear pockets. A second approved angle can reveal whether the obstruction is responsible.</p>
+        <p>If the part releases but slides out of alignment, review the blower angle. For electronics, check the risk of static discharge under the site’s ESD plan. Record the electrical readings alongside the pickup results.</p>
+      </details>
+      <details>
+        <summary>What would justify a second unit?</summary>
+        <p>A liner might peel before inspection and a second film just before packing. Check the exposed surface after each peel. If the first reading meets your limit and the second rises, test a unit at the second peel. If both readings are high, check the first unit’s coverage and mounting gap before adding equipment.</p>
+      </details>
+      <details>
+        <summary>What should a static charge eliminator manufacturer demonstrate?</summary>
+        <p>Pick a job that produces a repeatable fault. For a sheet feeder, agree on the stack height, the sheet finish and the number of lifts. For a winder, agree on the roll diameter, lane and length to inspect. Keep a sample of the rejected material so two people can count the same fault consistently.</p>
+        <p>Ask for a record of the slowest location as well as the easiest one. For example, an operator might report fewer double feeds while a new air setting blows the first sheet out of register. Count misfeeds separately. If the operator has to realign a sheet, log that intervention too.</p>
+        <p>Repeat with the next material grade before specifying the same model on a second line. A new liner, thicker carrier or different tray depth can change which surface the ions reach. Give the supplier both drawings and mark any settings the operator cannot change between jobs.</p>
+      </details>
+    </div>
+  </section>
 
-  <section class="related-categories-section">
+  <section slot="related" class="related-categories-section">
     <div class="container">
-      <h2 class="related-cat-title">Next: Industrial Cleaning Machines</h2>
-      <p class="related-cat-desc">After static control, Shidike's second product line removes particles from PCB, FPC, optical film, polarizer, and display substrates.</p>
+      <h2 class="related-cat-title">Related equipment and guides</h2>
+      <p class="related-cat-desc">If dust stays on the surface after the charge drops, check whether the process also needs particle removal.</p>
       <div class="related-cat-grid">
         <a href="/products/cleaning-machine" class="related-cat-card">
           <picture><source srcset="/assets/img/cleaning-machine/polarizer-cleaner.webp" type="image/webp" /><img src="/assets/img/cleaning-machine/polarizer-cleaner.jpg" alt="Shidike industrial cleaning machines" loading="lazy" /></picture>
@@ -166,76 +129,21 @@ const faqItems = [
     </div>
   </section>
 
-  <section class="faq-tail">
-    <div class="container">
-      <h2 id="model-review">Which anti-static ionizers fit each station?</h2>
-      <p>A laminator can need a bar at the liner peel and a blower at the inspection bench. To <a href="/guides/industrial-static-eliminator#bar-or-blower">choose between a bar and a blower</a>, mark the fault on a line drawing. To <a href="#bars">compare bars</a>, give the span and maximum speed. To <a href="#blowers">compare blowers</a>, show the loaded fixture and the time before pickup.</p>
-      <p>On an equipment drawing, separate the <a href="/guides/what-is-an-ionizing-bar#voltage-ratings">supply and emitter voltages</a> from the acceptance test on the workpiece. Ask for a measured result at the slowest point on your fixture, with the line running at the intended speed.</p>
-      <h3 class="selection-step">How much of the cycle can the bar use?</h3>
-      <p>Time one part from the moment its charged face comes into view. A carrier can shield the face throughout a long stop. <a href="/guides/what-is-an-ionizing-bar#assembly-line">Trace the lift and transfer</a> to find the first clear position for a bar.</p>
-      <p>Suppose a conveyor indexes every two seconds. The part lifts at 1.40 s and reaches the next fixture at 1.80 s. That leaves <strong>at most 0.40 s</strong> for ionization. If the face moves out of range sooner, use the shorter interval.</p>
-      <p>Check how well the bar neutralizes static at the actual gap and cycle speed. Compare the center and both edges just before the fixture. If only one edge still sticks, check whether the carrier blocks that edge or the panel runs beyond the active span.</p>
-      <WebCoverageCheck />
-      <h3 class="selection-step" id="two-lane-layout">What should a quote for two conveyor lanes include?</h3>
-      <p>For assembly line ionizer bars, send a front view of the loaded conveyor with both panel heights, the divider and connector clearance. Dimension <a href="/guides/what-is-an-ionizing-bar#two-lane-span">both lanes and the mounting bracket</a> from one rail. If the bracket position is fixed, include the <a href="/guides/what-is-an-ionizing-bar#lane-calculator">minimum span for that centerline</a> and ask the supplier to mark the usable width at each working gap.</p>
-      <p>Request a reading at the inner edge, center and outer edge of each lane at production speed. A reading over the gap between lanes misses both panels. If a tall carrier blocks one lane, ask for a second layout with separate mounting positions and compare the same six points.</p>
-      <h3 class="selection-step">What if the center passes but the left edge still sticks?</h3>
-      <p>Put the web guide log beside the defect record. Did the fault start when the web moved left? Check the outermost position of that edge against the treatment zone on the supplier’s drawing. If both edges remain within the zone, look for something that blocks the charged face.</p>
-      <p>A frame, guard or sensor bracket can shield one edge from the emitters. Compare the two sides with the machine in its normal operating configuration. Leave guards and protective controls in place. Use approved sensors and ask the machine owner to arrange any access the check requires.</p>
-      <p>An edge can pass the first check and pick up charge at the next peel. A wider bar upstream cannot treat charge created farther down the line. Follow the <a href="/blog/static-returns-after-ionization#three-point-map">three measurement positions on a film line</a> to find where the readings diverge.</p>
-      <h3 class="selection-step">Where should the first trial go?</h3>
-      <p>Mark two places on a sketch. Put an X where the defect costs you a part. Then follow the material back to the last place where two surfaces separated. A static eliminator can only reach a face while that face is exposed. Start with the open space between those marks.</p>
-      <div class="station-examples">
-        <details>
-          <summary>Film clings at the rewinder</summary>
-          <p>A bar at the unwind may give a good reading there. The web still touches guides, rollers and sometimes a second liner before winding. Follow one strip. Check it after the bar, after the last separating contact and just before rewind. Use the same meter geometry and record the face each time.</p>
-          <p>If the charge rises after a guide, look for a clear span after that guide. If the electrical readings stay low while one edge wrinkles, compare alignment and winding tension across lanes. A <a href="/blog/static-returns-after-ionization#observation-log">paired rewind log</a> helps separate those cases.</p>
-        </details>
-        <details>
-          <summary>Two sheets lift together at a feeder</summary>
-          <p>Watch the leading edge during the air pulse and lift. Can ions reach the gap between the top two sheets before the second one rises? A reading on the top of the stack can miss the two faces that stick together.</p>
-          <p>Repeat the check with a full stack and a nearly empty stack. The top surface can move farther from the bar as the stack drops. If the feeder raises the stack automatically, record the actual height at pickup. Keep the sheet lot, vacuum settings and feed rate fixed. Count double picks and missed picks separately.</p>
-        </details>
-        <details>
-          <summary>One corner of an assembly tray keeps failing</summary>
-          <p>Check the tray with the normal load, lid and parts in place. A side-mounted fan may reach an empty tray but lose the back row behind tall components. Compare the front and rear pockets. A second approved angle can reveal whether the obstruction is responsible.</p>
-          <p>If the part releases but slides out of alignment, review the blower angle. For electronics, check the risk of static discharge under the site’s ESD plan. Record the electrical readings alongside the pickup results.</p>
-        </details>
-      </div>
-      <h3 class="selection-step">What would justify a second unit?</h3>
-      <p>A liner might peel before inspection and a second film just before packing. Check the exposed surface after each peel. If the first reading meets your limit and the second rises, test a unit at the second peel. If both readings are high, check the first unit’s coverage and mounting gap before adding equipment.</p>
-      <h3 class="selection-step">What should a static charge eliminator manufacturer demonstrate?</h3>
-      <p>Pick a job that produces a repeatable fault. For a sheet feeder, agree on the stack height, the sheet finish and the number of lifts. For a winder, agree on the roll diameter, lane and length to inspect. Keep a sample of the rejected material so two people can count the same fault consistently.</p>
-      <p>Ask for a record of the slowest location as well as the easiest one. For example, an operator might report fewer double feeds while a new air setting blows the first sheet out of register. Count misfeeds separately. If the operator has to realign a sheet, log that intervention too.</p>
-      <p>Repeat with the next material grade before specifying the same model on a second line. A new liner, thicker carrier or different tray depth can change which surface the ions reach. Give the supplier both drawings and mark any settings the operator cannot change between jobs.</p>
-      <h3 class="selection-step">What to include in a selection request</h3>
-      <p>Describe the point where static affects production. On a web line, include a sketch of the <a href="/blog/lithium-battery-ionizing-bar-guide#section3">measurement positions before winding</a>. For glass handling, include <a href="/blog/photovoltaic-ionizing-bar-guide#section2">matched inspection images before layup</a>. For a shared bench, mark the <a href="/products/static-eliminator/ionizing-air-blowers#bench-check">pickup points and airflow obstructions</a>.</p>
-      <p>Send a drawing or photo showing where charge builds up and where you need it controlled. If you have a test report, include the measurement conditions from the <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">ionizer comparison worksheet</a>.</p>
-      <ul class="send-list">
-        <li>Material and target width</li>
-        <li>Line speed or time available at the workstation</li>
-        <li>Problem observed, measured surface voltage and required limit</li>
-        <li>Ionizer-to-target distance and available mounting space</li>
-        <li>Required PLC, alarm, or machine-control signals</li>
-      </ul>
-      <p><a class="send-cta" href="/contact?type=selection&amp;product=Industrial%20Static%20Control#ct-form">Send your application details →</a></p>
-
-      <h2>Common questions</h2>
-      <div class="faq-list">
-        {faqItems.map(item => (
-          <details class="faq-item">
-            <summary><h3 class="faq-question">{item.question}</h3></summary>
-            <p class="faq-answer">{item.answer}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
+  <Fragment slot="selection">
+    <h2>What to include in a selection request</h2>
+    <p>Describe the point where static affects production. On a web line, include a sketch of the <a href="/blog/lithium-battery-ionizing-bar-guide#section3">measurement positions before winding</a>. For glass handling, include <a href="/blog/photovoltaic-ionizing-bar-guide#section2">matched inspection images before layup</a>. For a shared bench, mark the <a href="/products/static-eliminator/ionizing-air-blowers#bench-check">pickup points and airflow obstructions</a>.</p>
+    <p>Send a drawing or photo showing where charge builds up and where you need it controlled. If you have a test report, include the measurement conditions from the <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">ionizer comparison worksheet</a>.</p>
+    <ul class="send-list">
+      <li>Material and target width</li>
+      <li>Line speed or time available at the workstation</li>
+      <li>Problem observed, measured surface voltage and required limit</li>
+      <li>Ionizer-to-target distance and available mounting space</li>
+      <li>Required PLC, alarm, or machine-control signals</li>
+    </ul>
+    <p><a class="send-cta" href="/contact?type=selection&amp;product=Industrial%20Static%20Control#ct-form">Send your application details →</a></p>
+  </Fragment>
 
   <style>
-    /* The lower half was grey -> white -> grey with three different container
-       widths. Make it one continuous surface on a single left edge. */
-    /* "Next" block: same surface, no seam, and no rounded floating cards */
     .related-categories-section { padding: 64px 0 !important; background: #f7f8fa !important; }
     .related-cat-title { margin-bottom: 6px; }
     .related-cat-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 20px !important; max-width: 900px; }
@@ -253,14 +161,16 @@ const faqItems = [
     @media(max-width: 700px) {
       .related-cat-grid { grid-template-columns: 1fr !important; }
     }
-    .faq-tail p a:not(.send-cta) { color: #005d9c; text-underline-offset: 3px; }
-
     .selection-checks h2 { font-size: clamp(20px, 2vw, 25px); margin-bottom: 16px; }
     .position-checks { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
     .position-checks > div { display: grid; grid-template-rows: subgrid; grid-row: span 7; gap: 0; border: 1px solid var(--hairline); border-radius: 6px; }
     .position-checks h3 { margin: 0; font-size: 16px; line-height: 1.4; }
-    .position-checks h3 a { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-radius: 5px 5px 0 0; padding: 12px 16px; background: #112936; color: white; text-decoration: none; }
-    .position-checks h3 a:hover, .position-checks h3 a:focus-visible { background: #005d82; }
+    .position-checks [id] { scroll-margin-top: 115px; }
+    .position-checks h3 a { display: block; border-radius: 5px 5px 0 0; overflow: hidden; color: white; text-decoration: none; }
+    .position-checks img { display: block; width: 100%; height: clamp(136px, 13vw, 196px); object-fit: contain; background: white; }
+    #bars img { object-fit: cover; }
+    .position-checks h3 a > span { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; background: #103754; }
+    .position-checks h3 a:is(:hover,:focus-visible) > span { background: #005d82; }
     .position-checks h3 span { font-size: 18px; }
     .position-checks dl { display: grid; grid-row: span 6; grid-template-rows: subgrid; gap: 0; margin: 0; }
     .position-checks dt, .position-checks dd { margin-inline: 16px; font-size: 15px; line-height: 1.5; }
@@ -269,23 +179,14 @@ const faqItems = [
     .position-checks dd { margin-block: 3px 14px; color: #354c59; }
     .position-checks dd a { color: #005d82; text-decoration: underline; text-underline-offset: 3px; }
     @media (max-width: 740px) { .position-checks { grid-template-columns: minmax(0,1fr); } }
-    .faq-tail { background: #f7f8fa; padding: 56px 0 84px; }
-    .faq-tail .container { max-width: 820px; }
-    .faq-tail h2 { text-align: center; font-size: 1.85rem; letter-spacing: -0.015em; margin: 0 0 8px; }
-    .faq-tail h2 + p { text-align: center; color: var(--ink-muted); margin: 0 auto 22px; max-width: 62ch; }
-    .faq-tail .selection-step { margin: 1.6em 0 .55em; font-size: 1.18rem; line-height: 1.35; }
+    .station-review h2 { margin: 0 0 14px; font-size: clamp(22px, 2vw, 28px); line-height: 1.2; scroll-margin-top: 104px; }
+    .station-review h3 { font-size: 19px; line-height: 1.35; margin: 1.6em 0 .55em; }
+    .station-review p { line-height: 1.6; color: #354c59; }
     .station-examples { margin: 1rem 0; border-top: 1px solid var(--hairline); }
     .station-examples details { border-bottom: 1px solid var(--hairline); }
     .station-examples summary { color: #084f72; font-weight: 650; padding: 14px 2px; line-height: 1.5; cursor: pointer; }
     .station-examples summary:hover { text-decoration: underline; text-underline-offset: 3px; }
     .station-examples summary:focus-visible { outline: 3px solid #007ca3; outline-offset: 2px; }
-    .faq-tail .station-examples p { margin: 0 0 1em; }
-    .faq-tail .send-list { max-width: 46ch; margin: 0 auto 20px; }
-    .faq-tail p:has(.send-cta) { text-align: center; }
-    .faq-tail h2 ~ h2 { margin-top: 56px; }
-    .faq-list { display: flex; flex-direction: column; margin-top: 18px; border-top: 1px solid var(--hairline); }
-    .faq-item { padding: 16px 4px; border-bottom: 1px solid var(--hairline); }
-    .faq-item h3 { margin-top: 0; }
-    .faq-item p { margin-bottom: 0; }
+    .station-examples p { margin: 0 0 1em; }
   </style>
-</Layout>
+</StaticCatalogPage>

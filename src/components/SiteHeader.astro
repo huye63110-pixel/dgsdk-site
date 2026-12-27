@@ -11,7 +11,7 @@
 // not a <summary>. That is what lets the text navigate to the page while the
 // panel still opens on hover, on tap and from the keyboard — a <summary>
 // cannot be a link, which is why the old two-item dropdown could not do both.
-import { productCategories, menuBlurb } from '../data/products.js';
+import { productCategories, staticControl, staticFamilies, menuBlurb } from '../data/products.js';
 import { posts, guides } from '../data/resources.js';
 
 const { path = '/', quoteHref = '/contact' } = Astro.props;
@@ -23,6 +23,11 @@ const { path = '/', quoteHref = '/contact' } = Astro.props;
 const isHome = path === '/';
 const current = (target: string) => path === target ? 'page' : undefined;
 const productSection = path.startsWith('/products/') || path === '/static-eliminator-manufacturer';
+const activeFamily = path === staticControl.href ? staticControl : productCategories.find(cat =>
+  path === cat.href || cat.items.some(item => path === cat.base + '/' + item.slug)
+) ?? productCategories[0];
+const previewFamily = 'items' in activeFamily ? activeFamily : staticFamilies[0];
+const otherCategories = productCategories.filter(cat => !staticFamilies.some(family => family.id === cat.id));
 const resourceSection = /^\/(blog|guides|resources)(\/|$)/.test(path);
 
 // Flattened once so the preview panel and the model lists agree on the key.
@@ -68,9 +73,24 @@ const menuGuides = guides.slice(0, 3);
               <div class="mega-col">
                 <p class="mega-eyebrow">Our Equipment</p>
                 <ul class="mega-cats">
-                  {productCategories.map((cat, i) => (
+                  <li>
+                    <a class:list={['mega-cat', 'mega-parent', activeFamily === staticControl && 'is-active']} href={staticControl.href} aria-current={current(staticControl.href)} data-cat={staticControl.id}>
+                      <span>{staticControl.label}</span><span class="mega-cat-go" aria-hidden="true">→</span>
+                    </a>
+                    <ul class="mega-families">
+                      {staticFamilies.map(cat => (
+                        <li>
+                          <a href={cat.href} class:list={['mega-cat', activeFamily === cat && 'is-active']} data-cat={cat.id} aria-current={current(cat.href)}>
+                            <span class="mega-cat-label">{cat.label}</span>
+                            <span class="mega-cat-go" aria-hidden="true">→</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                  {otherCategories.map(cat => (
                     <li>
-                      <a href={cat.href} class:list={['mega-cat', i === 0 && 'is-active']} data-cat={cat.id}>
+                      <a href={cat.href} class:list={['mega-cat', activeFamily === cat && 'is-active']} data-cat={cat.id} aria-current={current(cat.href)}>
                         <span class="mega-cat-label">{cat.label}</span>
                         <span class="mega-cat-go" aria-hidden="true">→</span>
                       </a>
@@ -81,8 +101,23 @@ const menuGuides = guides.slice(0, 3);
               </div>
 
               <div class="mega-models">
-                {productCategories.map((cat, i) => (
-                  <div class="mega-model-list" data-cat-panel={cat.id} hidden={i !== 0}>
+                <div class="mega-model-list" data-cat-panel={staticControl.id} hidden={activeFamily !== staticControl}>
+                  <a class="mega-group-head" href={staticControl.href}>
+                    <span>Bar or blower?</span><span class="mega-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <ul>
+                    {staticFamilies.map(cat => (
+                      <li>
+                        <a class="mega-model" href={cat.href} data-preview-key={cat.id + ':' + cat.items[0].slug}>
+                          <span class="mega-model-name">{cat.label}</span>
+                          <small>{cat.id === 'ionizing-bars' ? 'Moving film, sheets and conveyors' : 'Benches, trays and machine enclosures'}</small>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                {productCategories.map(cat => (
+                  <div class="mega-model-list" data-cat-panel={cat.id} hidden={activeFamily !== cat}>
                     <a class="mega-group-head" href={cat.href}>
                       <span>{cat.heading}</span>
                       <span class="mega-arrow" aria-hidden="true">↗</span>
@@ -101,8 +136,8 @@ const menuGuides = guides.slice(0, 3);
               </div>
 
               <div class="mega-preview">
-                {previews.map((item, i) => (
-                  <div class="mega-card" data-preview={item.key} hidden={i !== 0}>
+                {previews.map(item => (
+                  <div class="mega-card" data-preview={item.key} hidden={item.cat_id !== previewFamily.id || item.slug !== previewFamily.items[0].slug}>
                     <picture class="mega-card-media">
                       <source srcset={`${item.img}.webp`} type="image/webp" />
                       <img src={`${item.img}.jpg`} alt={item.name} loading="lazy" decoding="async" />
@@ -310,7 +345,7 @@ const menuGuides = guides.slice(0, 3);
       function showCard(key) {
         cards.forEach(function (c) { c.hidden = c.getAttribute('data-preview') !== key; });
         models.forEach(function (m) {
-          m.classList.toggle('is-active', m.getAttribute('data-preview-key') === key);
+          m.classList.toggle('is-active', !m.closest('[hidden]') && m.getAttribute('data-preview-key') === key);
         });
       }
 
@@ -331,7 +366,8 @@ const menuGuides = guides.slice(0, 3);
       // model list. Stacked on a phone that reads as three headings followed by
       // 19 models, so the bars appear to sit under "Cleaning Machines". Each
       // list is moved inside its own category's <li> below 800px, and back into
-      // the middle column above it.
+      // the middle column above it. The overview already contains both
+      // family links in its nested list and needs no duplicate mobile panel.
       var modelsHost = mega.querySelector('.mega-models');
       function syncViewport() {
         if (desktop.matches) {
@@ -340,6 +376,10 @@ const menuGuides = guides.slice(0, 3);
           showCat(active.getAttribute('data-cat'));
         } else {
           panels.forEach(function (panel) {
+            if (panel.getAttribute('data-cat-panel') === 'static-control') {
+              panel.hidden = true;
+              return;
+            }
             panel.hidden = false;
             var cat = mega.querySelector('.mega-cat[data-cat="' + panel.getAttribute('data-cat-panel') + '"]');
             if (cat && cat.parentNode) cat.parentNode.appendChild(panel);

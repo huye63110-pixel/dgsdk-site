@@ -1,0 +1,89 @@
+---
+import Layout from './Layout.astro';
+import CatalogLayout from '../components/CatalogLayout.astro';
+import StaticBreadcrumb from '../components/StaticBreadcrumb.astro';
+import { staticControl, staticFamilies, ionizingBars, ionizingBlowers } from '../data/products.js';
+
+interface Props {
+  section: 'static' | 'bars' | 'blowers';
+  title: string;
+  description: string;
+  heading: string;
+  intro: string;
+  faqHeading: string;
+  faqs: { question: string; answer: string }[];
+}
+
+const { section, title, description, heading, intro, faqHeading, faqs } = Astro.props;
+const family = { static: null, bars: ionizingBars, blowers: ionizingBlowers }[section];
+const banner = {
+  static: '/assets/img/static-eliminator/static-eliminator-category-banner.webp',
+  bars: '/assets/img/static-eliminator/hero-ionizing-bar.webp',
+  blowers: '/assets/img/guides/ionizing-air-blower-bench.webp',
+}[section];
+const absolute = (path: string) => new URL(path, Astro.site).href;
+const canonical = absolute((family ?? staticControl).href);
+// The overview lists families. Only a family page lists individual models.
+const entries = family
+  ? family.items.map(({ name, url, img }) => ({ name, url, image: absolute(img + '.webp') }))
+  : staticFamilies.map(group => ({ name: group.label, url: absolute(group.href), image: group.items[0].image }));
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage', '@id': canonical + '#page', name: heading, url: canonical,
+      description, image: absolute(banner),
+      mainEntity: {
+        '@type': 'ItemList', numberOfItems: entries.length,
+        itemListElement: entries.map((entry, index) => ({
+          '@type': 'ListItem', position: index + 1, item: { '@type': 'WebPage', ...entry },
+        })),
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map(faq => ({
+        '@type': 'Question', name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+      })),
+    },
+  ],
+};
+---
+<Layout {title} {description} {canonical} image={banner}>
+  <link slot="head" rel="preload" as="image" type="image/webp" href={banner} fetchpriority="high" />
+  <link slot="head" rel="stylesheet" href="/css/equipment-hero.css" />
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <section class="products-hero equipment-hero" data-family={section} style={{ backgroundImage: 'url(' + banner + ')' }}>
+    <div class="container products-hero-inner">
+      <StaticBreadcrumb />
+      <h1>{heading}</h1>
+      <p>{intro}</p>
+    </div>
+  </section>
+
+  <CatalogLayout category={section}>
+    <slot />
+  </CatalogLayout>
+  <slot name="related" />
+  <section class="faq-tail">
+    <div class="container">
+      <slot name="selection" />
+      <h2>{faqHeading}</h2>
+      <div class="faq-list">
+        {faqs.map(faq => (
+          <details class="faq-item">
+            <summary><h3 class="faq-question">{faq.question}</h3></summary>
+            <p class="faq-answer">{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .faq-list { display: flex; flex-direction: column; border-top: 1px solid var(--hairline); }
+  .faq-item h3 { margin-top: 0; }
+  .faq-item p { margin-bottom: 0; }
+</style>
