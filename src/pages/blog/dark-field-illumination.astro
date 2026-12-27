@@ -2,6 +2,7 @@
 import TechnicalByline from '../../components/TechnicalByline.astro';
 import Layout from '../../layouts/Layout.astro';
 import PairedTrial from '../../components/PairedTrial.astro';
+import { technicalCredits } from '../../data/technicalTeam.js';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/dark-field-illumination';
@@ -27,8 +28,7 @@ const modifiedLabel = new Date(modified + 'T00:00:00Z').toLocaleDateString('en-U
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
     image: base + '/assets/img/blog/dark-field-inspection.jpg',
-    author: { '@type': 'Organization', name: 'Shidike', url: base },
-    publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
+    ...technicalCredits,
     datePublished: '2026-12-16', dateModified: modified, mainEntityOfPage: url, inLanguage: 'en-US'
   })} />
 
@@ -67,7 +67,10 @@ const modifiedLabel = new Date(modified + 'T00:00:00Z').toLocaleDateString('en-U
         <p>A curled edge can reflect light into the lens. If it rises too far from the focal plane, two specks can blur into one. Inspect a fine line on a flat reference sheet at film height. If it blurs, check the support height. If it stays sharp but the bright band remains, check the lamp angle.</p>
         <p>Low-angle <a href="https://www.edmundoptics.com/knowledge-center/application-notes/illumination/darkfield-illumination-with-ring-lights-for-machine-vision/" target="_blank" rel="noopener noreferrer">ring lights</a> illuminate the patch from several directions. A side lamp illuminates it from one. Repeat both photographs whenever you switch.</p>
         <h3>Bright field vs dark field on textured film</h3>
-        <p>Test both lighting techniques on an accepted sheet and one with known surface defects. If dark field highlights the grain on the good sheet, try bright field illumination. Choose the setup that distinguishes the defect from the texture.</p>
+        <p>To decide whether bright field or dark field works better, inspect a good sheet and one with a known scratch. Low-angle light can make each ridge shine, creating high contrast even on the good sheet. Try bright field illumination. Can you still see the scratch when the grain fades?</p>
+        <h3 id="field-size">Why does the lab count fewer specks than the line camera?</h3>
+        <p>Check the area in each photo. Eight specks in a 4 × 4 mm frame and two in a 2 × 2 mm frame both give <strong>0.5 specks per mm²</strong>. Increasing the magnifying power of the objective narrows the field of view on the same sensor. Use a scale to match the patch and check the smallest visible speck in both views.</p>
+        <p>Check the light path too. In transmitted dark field microscopy, a <a href="https://www.microscopyu.com/glossary/darkfield-stop" target="_blank" rel="noopener noreferrer">stop blocks the central light</a>. The camera above our sample sees light scattered back from the film. Keep separate counts for the two setups.</p>
       </section>
       <section class="py-0" id="four-views">
         <h2>Why can a cleaner sheet show more spots?</h2>
@@ -83,7 +86,7 @@ const modifiedLabel = new Date(modified + 'T00:00:00Z').toLocaleDateString('en-U
         <PairedTrial kind="lighting" />
         <p>The reductions differ because each view starts with a different count. Check adjacent patches for the missing fiber. It may have moved.</p>
         <p>Overlay your two dark field photos at the marked corner. A drop from four to three can hide a new speck if two old ones disappeared. Circle new arrivals separately.</p>
-        <p>A line that remains in place could be a scratch, an edge or a fiber. Compare <a href="https://evidentscientific.com/en/microscope-resource/knowledge-hub/techniques/darkfieldreflect" target="_blank" rel="noopener noreferrer">Evident’s reflected-light examples</a>.</p>
+        <p>A line that remains in place could be a scratch, an edge or a fiber. Compare <a href="https://evidentscientific.com/en/microscope-resource/knowledge-hub/techniques/darkfieldreflect" target="_blank" rel="noopener noreferrer">Evident’s reflected-light examples</a>. On a reflective panel, a lab can use <a href="https://www.microscopyu.com/techniques/dic/reflected-light-dic-microscopy" target="_blank" rel="noopener noreferrer">differential interference contrast</a> to reveal small changes in surface height. Keep that close-up for diagnosis and use the original lighting for the recount.</p>
       </section>
       <section class="py-0" id="paired-images">
         <h2>How do you take comparable before-and-after images?</h2>

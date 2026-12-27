@@ -24,7 +24,7 @@ import TrialComparison from '../../components/TrialComparison.astro';
 >
   <h2 id="principle">What is an ionizer in a fan?</h2>
   <p>
-    The ionizer in a fan creates positive and negative ions at its emitter points. The fan carries them to the part.
+    An ionizing air blower produces positive and negative ions at its emitter points. The fan carries them to the part.
     An ordinary fan can move just as much air while leaving a plastic housing charged.
     A grounded fixture can drain charge from a conductive tool, but charge can stay on the insulating housing.
   </p>
@@ -106,10 +106,12 @@ import TrialComparison from '../../components/TrialComparison.astro';
     ]}
   />
   <p>The divider can block the airflow even when the distance stays the same. If the plate will not fit in the pocket, record where you put it and check the actual part separately.</p>
-  <GuideCheck kind="timing">
-    The starting values combine a hypothetical cycle with the published example. Replace both readings
-    with measurements at the same position, settings and voltage endpoints.
-  </GuideCheck>
+  <div id="pickup-calculator">
+    <GuideCheck kind="timing">
+      The starting values combine a hypothetical cycle with the published example. Replace both readings
+      with measurements at the same position, settings and voltage endpoints.
+    </GuideCheck>
+  </div>
   <p>
     In the example, averaging the readings gives exactly 1.25 seconds and hides the slower polarity.
     A longer exposure than both readings still leaves an open question. What charge remains on the part
@@ -155,17 +157,33 @@ import TrialComparison from '../../components/TrialComparison.astro';
     </table>
   </div>
 
+  <h3 id="across-the-tray">Will every pocket be ready in three seconds?</h3>
+  <p>
+    A center reading can make an ionizing air blower look highly effective. At the left edge, the same blower may need more time than the machine allows.
+    Compare both polarities in the <a href="/products/static-eliminator/st-1200#decay-map">ST1200 test at 900 mm</a>.
+    Each measurement runs from 1,000 V to 100 V in magnitude. The example allows three seconds before pickup.
+  </p>
+  <TrialComparison
+    label="ST1200 plate readings at 900 mm against a hypothetical three-second window"
+    columns={['Position', 'Positive start', 'Negative start', 'Time left at pickup']}
+    rows={[
+      ['Left', '2.9 s', '3.3 s', 'Short by 0.3 s'],
+      ['Center', '2.0 s', '2.5 s', '0.5 s to spare'],
+      ['Right', '2.5 s', '2.9 s', '0.1 s to spare'],
+    ]}
+  />
+  <p>
+    Subtract the slower reading at each position from the available time. On the left, the positive
+    reading fits but the negative one takes too long. Repeat this check at each pickup point with
+    your fixture in place. These are plate readings at 22 °C. The published table does not give
+    the fan setting or humidity. <a href="/products/static-eliminator/ionizing-air-blowers#decay-conditions">Compare the test conditions for all four models</a>.
+  </p>
+
   <h3>How to compare a side mount with an overhead mount</h3>
   <p>
     Draw a dot on the tray plan for each pickup position. Circle the pocket behind the divider
     and the pocket nearest the outlet. The first can receive too little ionized air.
     The second can receive enough airflow to move a loose part. Keep both in the trial.
-  </p>
-  <p>
-    For an overhead ionizing air blower, check the outer positions as well as the center.
-    In the <a href="/products/static-eliminator/st-1200#decay-map">ST1200 test at 900 mm</a>,
-    decay from −1,000 V to −100 V took 2.5 seconds at the center and 3.3 seconds on the left.
-    A three-second window would cover only one of those readings. Check both polarities at your own pickup points.
   </p>
   <ol>
     <li><strong>Label the layouts.</strong> Give the side mount and overhead mount separate run IDs.
@@ -229,3 +247,7 @@ import TrialComparison from '../../components/TrialComparison.astro';
     If the film also carries debris, plan a separate <a href="/guides/what-is-web-cleaning">particle collection step</a>.
   </p>
 </FieldGuide>
+
+<style>
+  #pickup-calculator { scroll-margin-top: 116px; }
+</style>

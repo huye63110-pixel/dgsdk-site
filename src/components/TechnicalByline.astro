@@ -1,10 +1,12 @@
 ---
+import { technicalTeam } from '../data/technicalTeam.js';
+
 interface Props { focus: string }
 const { focus } = Astro.props;
 ---
 
 <span class="technical-credit" role="group" aria-label="Article credits">
-  <span class="team">By <strong>Shidike Technical Team</strong> <span class="focus">{focus}</span></span>
+  <span class="team">By <strong>{technicalTeam.name}</strong> <span class="focus">{focus}</span></span>
   <a href="/about" rel="author" aria-label="About us at Shidike">About us <span aria-hidden="true">→</span></a>
 </span>
 

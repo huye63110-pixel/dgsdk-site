@@ -70,7 +70,7 @@ const schema = {
     <BlowerCatalog dedicated />
     <section class="model-reference nextgroup" id="compare" aria-labelledby="compare-heading">
 
-    <div class="headline"><h2 id="compare-heading">Which ionizing blower fits your workstation?</h2>
+    <div class="headline"><h2 id="compare-heading">Which industrial ionizing air blower fits your workstation?</h2>
     <p id="coverage-note">Read the drawing in two views. On the top view, mark the pickup points. On the side view, measure the outlet-to-part gap. The ST101A’s <strong>40 × 60 cm</strong> describes a coverage area. Neither number tells you how far to mount the fan from the tray.</p></div>
     <ul>
       <li><strong>Open bench.</strong> Start with the <a href="/products/static-eliminator/st-101a">ST101A</a> for one operator or the horizontal <a href="/products/static-eliminator/st-104a">ST104A</a> for a wider bench.</li>
@@ -87,7 +87,8 @@ const schema = {
     </div>
     <p class="small">ST104A lists ion-balance monitoring and an alarm as an option. Confirm the supplied configuration. ST-S200 does not publish an offset-voltage value in volts on its current specification page.</p>
 
-    <h3>Read decay time together with the test conditions</h3>
+    <h3 id="decay-conditions">How do the four blower tests compare?</h3>
+    <p>Match the distance and voltage endpoints first. A single time at 150 mm cannot tell you which fan will discharge a tray at 300 mm. Ask for both polarities at the distance on your drawing.</p>
     <p class="small">Scroll horizontally to read the test conditions.</p>
     <div class="spec-table-wrap table-responsive" role="region" aria-label="Reported charge decay and test conditions" tabindex="0">
       <table class="spec-table">
@@ -197,7 +198,7 @@ const schema = {
   <style>
     .model-reference { line-height: 1.6; overflow-wrap: anywhere; }
     .model-reference h2 { margin: 0 0 14px; font-size: clamp(24px, 2.1vw, 32px); letter-spacing: -.025em; }
-    .model-reference h3 { margin: 28px 0 12px; font-size: 21px; }
+    .model-reference h3 { margin: 28px 0 12px; font-size: 21px; scroll-margin-top: 116px; }
     .model-reference li { margin-block: 12px; }
     .model-reference p { font-size: 16px; line-height: 1.6; color: #38556b; }
     .model-reference p.small { margin-block: 12px; font-size: 14px; }

@@ -14,7 +14,7 @@ const guide = dedicated ? '' : category + '/ionizing-air-blowers';
     <div class="headline">
       <h2 id="blower-heading">{dedicated ? 'Four models for benches and enclosures' : 'Ionizing air blowers for benches and enclosures'}</h2>
       {dedicated ? (
-        <p>Start with the work area. Check airflow at the farthest point with fixtures in place.</p>
+        <p>Compare bench, overhead and in-machine models. Check the supply and mounting space first, then compare discharge times at your farthest pickup point.</p>
       ) : (
         <p>For static control at a bench, follow the airflow to the part. Choose a side outlet for an open work area or check overhead access if a tray blocks the path.</p>
       )}
@@ -67,6 +67,7 @@ const guide = dedicated ? '' : category + '/ionizing-air-blowers';
   <CatalogTools title="Blower selection and setup" items={[
     { icon: 'fan', label: dedicated ? 'Installation guide' : 'ESD ionizer fan guide', href: dedicated ? '#installation' : guide },
     { icon: 'check', label: 'Bench check', href: guide + '#bench-check' },
+    ...(dedicated ? [{ icon: 'calc' as const, label: 'Pickup timing calculator', href: '/guides/what-is-an-ionizing-air-blower#pickup-calculator' }] : []),
     { icon: 'drawing', label: 'Comparison worksheet', href: '/blog/comparing-ionizer-datasheets#comparison-worksheet' },
   ]} />
 
