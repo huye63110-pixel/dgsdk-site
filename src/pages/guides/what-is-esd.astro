@@ -10,8 +10,8 @@ const description = 'Can a chip suffer ESD damage when no one feels a shock? Fol
 const image = '/assets/img/guides/what-is-esd.webp';
 const faqs = [
   {
-    question: 'How do engineers define ESD in electronics?',
-    answer: 'ESD stands for electrostatic discharge. It happens when static charge moves rapidly between objects at different electrical potentials, for example when a charged chip touches a conductive test contact.',
+    question: 'What is ESD (electrostatic discharge) in electronics?',
+    answer: 'Engineers define ESD as a rapid transfer of static charge between objects at different electrical potentials. For example, a charged chip can discharge through a pin when it touches a conductive test socket.',
   },
   {
     question: 'Can ESD damage a chip if nobody feels a shock?',
@@ -69,7 +69,7 @@ const faqs = [
       <GuideCredit {updated} />
       <nav class="esd-toc" aria-label="On this page">
         <strong>On this page</strong>
-        <div><a href="#causes">Causes</a><a href="#voltage">Voltage and sensitivity</a><a href="#models">HBM vs. CDM</a><a href="#damage">Types of damage</a><a href="#industries">Handling examples</a><a href="#prevention">ESD controls</a><a href="#failed-check">Failed checks</a><a href="#standards">Standards</a><a href="#products">Products</a><a href="#faq">FAQ</a></div>
+        <div><a href="#causes">Causes</a><a href="#voltage">Voltage and sensitivity</a><a href="#models">HBM vs. CDM</a><a href="#damage">Types of damage</a><a href="#industries">Handling examples</a><a href="#prevention">ESD controls</a><a href="#feeder-check">Feeder check sheet</a><a href="#standards">Standards</a><a href="#failed-check">Failed checks</a><a href="#products">Products</a><a href="#faq">FAQ</a></div>
       </nav>
       <p>
         <strong>Static electricity is an imbalance of charge. ESD is the moment charge moves rapidly.</strong>
@@ -151,14 +151,49 @@ const faqs = [
         <li><strong>Parts in transit.</strong> Use suitable low-charging packaging with conductive or dissipative properties inside the EPA. When sensitive parts leave the EPA, check that the <a href="/blog/what-is-an-anti-static-bag#shielding">packaging also shields them from external discharges</a>.</li>
       </ol>
       <p class="esd-source">The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/">EOS/ESD Association guide to basic controls</a> covers personnel grounding, ionization and protective packaging.</p>
-      <h3>How to check a feeder after a change</h3>
-      <p>Suppose a new carrier tape changes the peel point. Compare electric field readings before and after the change at the same feeder speed, probe distance and orientation. Use fixed sensors at the peel point and just before pickup where the equipment allows. A low reading after pickup could mean that charge already flowed through a contact.</p>
+      <h2 id="feeder-check">Why did the field reading rise after a reel change?</h2>
+      <p>Imagine two feeders running the same chip and carrier tape lot. An operator changes the reel on lane B. The field reading near pickup rises on B while lane A stays close to its usual value. Before changing the ionizer setting, compare where the two strips of peeled cover tape go.</p>
+      <p>On lane A, the waste strip turns away from the exposed parts. On B, it loops back over the open pockets. A sensor near the pocket can pick up the field from that strip as well as the field from the part. The reading alone cannot tell you which object carries the charge.</p>
       <div class="esd-callout">
-        <strong>What if only one feeder lane changes?</strong>
-        <p>Imagine that two lanes use the same part and tape lot. Only lane B shows a higher field reading near pickup after a reel change. Photograph the peeled tape path on both lanes. Does lane B carry the waste strip back over the open pockets?</p>
-        <p>Have the setup team verify the routing against the approved drawing. Repeat the check with the same sensor geometry. If the reading follows the tape path, you have located a likely field source. To investigate a suspected discharge, keep the lane, reel, time and test results together. The field reading alone cannot show whether current went through a pin.</p>
+        <strong>Record the two lanes before and after one change</strong>
+        <p>Use one sheet for the peel point and another for the pickup point. Keep the reference lane unchanged and record the reel IDs, tape routing and time of each reading.</p>
+        <a class="esd-download" href="/downloads/esd-feeder-check.pdf" download>Download the feeder check sheet (fillable PDF)</a>
       </div>
+      <h3>How to compare the same point on both lanes</h3>
+      <ol class="esd-prevention">
+        <li><strong>Mark the measurement point.</strong> Use the same stage of the cycle on both lanes, such as the last moment before the pickup head touches the part. A reading taken after contact can miss the charge present just before it.</li>
+        <li><strong>Check what the sensor can see.</strong> Record its distance and angle, the pocket position and any nearby metal guide. If the sensing area is wider than the pocket, describe the result as a reading at the pocket. Do not assign it to an individual chip. See <a href="/blog/how-to-measure-static-electricity#instrument">how to distinguish field and voltage readings</a>.</li>
+        <li><strong>Repeat under the same conditions.</strong> Have the setup team check the strip path against the approved drawing. After correcting the routing on B, repeat the readings on both lanes at the same speed and ionizer setting. Use approved fixed sensors for measurements during motion and keep guards in place.</li>
+      </ol>
+      <div class="esd-table-wrap guide-table" role="region" aria-label="Feeder example before and after a routing correction" tabindex="0">
+        <table class="guide-comparison">
+          <caption>Illustrative electric field readings just before pickup, in kV/m. Use your own process limits.</caption>
+          <thead><tr><th scope="col">Feeder lane</th><th scope="col">Before correction</th><th scope="col">After correction</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A · Reference</th><td data-column="Before correction">+1.1 kV/m</td><td data-column="After correction">+1.2 kV/m</td></tr>
+            <tr><th scope="row">B · Reel changed</th><td data-column="Before correction">+4.6 kV/m</td><td data-column="After correction">+1.5 kV/m</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The gap between lanes fell from <strong>3.5 to 0.3 kV/m</strong>. Most of the change occurred on B. That makes the strip path worth investigating. Repeat the comparison over several cycles to see whether the difference exceeds the usual variation. These example readings cannot establish that a discharge occurred or that a chip passed its electrical test.</p>
+
+      <h3>Protecting products after the feeder check</h3>
+      <ul>
+        <li><strong>Only B stays high.</strong> Check for a guide, spacer or pocket that differs between lanes. Ask the ESD coordinator to verify the conductive fixture’s path to ground using the site procedure. Record that result separately from the field reading.</li>
+        <li><strong>Both lanes move together.</strong> Check for a shared change in sensor position, line speed or material lot. If an ionizer serves both lanes, compare decay time and ion balance at both work positions, including the one behind the guide.</li>
+        <li><strong>The field falls but electrical failures continue.</strong> Keep the device test results, affected lots and timestamps for failure analysis. Identify the first conductive contact after the peel and match it to the handling record.</li>
+      </ul>
+      <p>For the next shift, attach the routing photos and applicable limits to the check sheet. Include the plus or minus sign with each reading. Record who reviewed the results and which parts still need evaluation under your ESD control plan.</p>
       <p>Use the <a href="/guides/how-to-prevent-static#bench-grounding">static prevention guide</a> to plan the measurements and decide where grounding or ionization can help.</p>
+
+      <h3>Which boards actually used the suspect reel?</h3>
+      <p>Suppose a board fails an electrical test at 11:15. Lane B had a reel change at 09:55 and the setup team corrected the tape path at 10:20. The board spent time in a buffer before testing. Its test time tells you very little about when the machine placed the chip.</p>
+      <ol class="esd-prevention">
+        <li><strong>Start with the board serial number.</strong> Find the component location on the board, such as U12. Two identical chips on one board may have come from different feeders.</li>
+        <li><strong>Find the placement event.</strong> Match U12 to the machine log. Check the feeder slot, reel ID and placement time. If the machine switched to a backup feeder, use the slot recorded for that pick.</li>
+        <li><strong>Check the clocks.</strong> Compare timestamps on the placement machine, field recorder and tester. Record any clock difference before matching events. If the log only identifies a batch, keep that uncertainty in the report.</li>
+      </ol>
+      <p>A placement at 10:08 on lane B would put U12 in the interval under review. That gives the failure analysis team a lead. It still takes device evidence to establish the cause of the failure.</p>
 
       <h2 id="standards">ESD standards and routine verification</h2>
       <p><a href="https://www.esda.org/store/search/product/314/ansiesd-s20-20-2021?l=en_US">ANSI/ESD S20.20-2021</a> and <a href="https://webstore.iec.ch/en/publication/74748">IEC 61340-5-1:2024</a> address ESD control programs for electronic parts and assemblies. Follow the edition your organization or customer requires. Document the control limits, staff training, checks and actions to take when a check fails.</p>
@@ -220,6 +255,8 @@ const faqs = [
   .esd-callout { border-left: 3px solid #075e87; background: #f0f6f8; padding: 24px; border-radius: 5px; margin: 28px 0; }
   .esd-callout > strong { display: block; margin-bottom: 10px; }
   .esd-callout p:last-child { margin-bottom: 0; }
+  .esd-guide .esd-download { display: inline-block; margin-top: 8px; padding: 12px 16px; border-radius: 6px; background: #075e87; color: #fff; font-size: 15px; font-weight: 600; line-height: 1.45; text-decoration: none; }
+  .esd-guide .esd-download:hover, .esd-guide .esd-download:focus-visible { background: #064866; text-decoration: underline; }
   .esd-table-wrap { overflow-x: auto; border: 1px solid #dfe5e9; border-radius: 8px; margin: 24px 0; }
   .esd-table-wrap table { width: 100%; min-width: 530px; border-collapse: collapse; font-size: 14px; line-height: 1.7; text-align: left; }
   .esd-table-wrap caption { padding: 14px 18px; text-align: left; color: #536172; font-size: 12px; }
