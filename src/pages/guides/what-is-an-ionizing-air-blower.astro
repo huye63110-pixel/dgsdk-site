@@ -9,7 +9,7 @@ import TrialComparison from '../../components/TrialComparison.astro';
   headline="What Does an Ionizer Fan Do at a Workbench?"
   description="An ionizing air blower reduces charge on exposed parts. Check why plastic still sticks in a tray and compare fan discharge times with the time before pickup."
   published="2026-12-22" updated="2026-12-27"
-  lead="An ionizing air blower carries positive and negative ions to a charged part. That can help a plastic housing release from a tray, but only if the ions reach the sticking face before pickup."
+  lead="An ionizing air blower carries positive and negative ions to a part to reduce static charge. If a housing sticks in its tray, check whether the air reaches the contact face before pickup. A fast reading above the tray can miss a shielded pocket."
   heroAlt="A benchtop ionizing blower facing a gray tray of connectors with a tall divider at one end"
   caption="The end divider changes the path from the blower to the last connector. Check the part at pickup height."
   sections={[
@@ -23,25 +23,39 @@ import TrialComparison from '../../components/TrialComparison.astro';
 >
   <h2 id="principle">What is an ionizer in a fan?</h2>
   <p>
-    The ionizer is the part that creates ions at the emitter points. The fan moves the air that carries them.
+    The ionizer creates ions at its emitter points. The fan carries them to the work area.
     An ordinary fan can move just as much air while leaving a plastic housing charged.
     A grounded fixture can drain charge from a conductive tool, but charge can stay on the insulating housing.
   </p>
   <p>
-    The fan delivers those ions to the work area. A negatively charged patch attracts positive ions.
+    A negatively charged patch attracts positive ions.
     A positively charged patch attracts negative ions. As charge falls, the attraction that holds a light
     housing against its tray can weaken. A tight pocket, a vacuum leak or a mechanical snag can still
     cause a missed pick.
   </p>
   <p>
-    <strong>Is it an air cleaner?</strong> Industrial air ionizers for static control are tested at the workpiece.
-    If the charge drops but a speck stays on the housing, the blower may be doing its job.
-    It has no collector for that speck. Indoor air filtration is a separate task.
-  </p>
-  <p>
     Keep the grounding controls in your electrostatic discharge (ESD) plan. The
     <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/">EOS/ESD Association’s control guidance</a>
     explains where ionization helps with insulating materials.
+  </p>
+
+  <h3 id="charge-or-dust">Do industrial ionizers work like an air purifier?</h3>
+  <p>
+    An ionizing air blower reduces electrical charge on the part. An air purifier with a particle filter
+    captures airborne particles as air passes through it. The EPA explains
+    <a href="https://www.epa.gov/indoor-air-quality-iaq/what-hepa-filter">how HEPA filters capture particulate matter</a>.
+    A charge decay test measures how quickly charge falls. It cannot tell you whether a filter caught a fiber.
+  </p>
+  <p>
+    Suppose a connector lifts cleanly, but a fiber still crosses one pin. Compare photos of that pin
+    before the tray enters the station and just before pickup. If the same fiber is there in both,
+    check how the parts arrive and where debris can be removed. If new fibers appear only at the
+    bench, check the airflow path past wipes, packaging and the tray liner.
+  </p>
+  <p>
+    Some <a href="https://www.epa.gov/indoor-air-quality-iaq/what-are-ionizers-and-other-ozone-generating-air-cleaners">electronic air cleaners can produce ozone</a>.
+    If your process has an emissions limit, ask for the test report for the exact blower and settings
+    you plan to use. Ion balance and ozone concentration are separate measurements.
   </p>
 
   <h3>When does the charged face actually see the air?</h3>
@@ -116,7 +130,7 @@ import TrialComparison from '../../components/TrialComparison.astro';
     A separate offset voltage check tells you how the ion balance affects the plate.
     <a href="https://www.esda.org/store/standards/product/264/ansiesd-stm3-1-2024/">ANSI/ESD STM3.1</a>
     describes the measurement methods. Apply the limits in your own control plan.
-    If a supplier gives you a material decay time, check <a href="/blog/charge-relaxation-time-ionizer-decay#test-choice">which charge decay test the number describes</a> before using it to set the pickup delay.
+    Before setting the pickup delay, ask <a href="/blog/charge-relaxation-time-ionizer-decay#test-choice">which charge decay test the supplier ran</a>. A material sample and a test plate in front of a fan can give very different times.
   </p>
   <div class="table-wrap" role="region" aria-label="Troubleshooting a fan at pickup" tabindex="0">
     <table>
@@ -167,9 +181,9 @@ import TrialComparison from '../../components/TrialComparison.astro';
   </p>
   <p>
     Compare another approved mounting angle at the original setting. Watch the lightest cover and repeat the
-    electrical checks at the back. If the new angle reaches the rear pocket without moving the cover,
-    repeat the run after the operator reloads the tray. A few millimeters of variation at a locating stop
-    can change which pocket sits behind a divider.
+    electrical checks at the back. Does the rear pocket pass while the cover stays in place?
+    If so, reload the tray and repeat the run. A small shift at a locating stop can put a different
+    pocket behind the divider.
   </p>
   <p>
     Save a photo of the accepted layout with its run ID, bracket position and fan setting.
@@ -182,6 +196,11 @@ import TrialComparison from '../../components/TrialComparison.astro';
     At an inspection bench, side delivery can reach a single exposed tray. An overhead position may clear
     the walls of several trays. Inside a machine, check whether the exhaust pulls air away from the part.
     If loose components move, include that movement in your trial criteria.
+  </p>
+  <p>
+    Before you shortlist a model, mark the hardest pocket to reach on the tray drawing.
+    Use the <a href="/products/static-eliminator/ionizing-air-blowers#tray-pockets">bottom-row pickup check</a>
+    to compare it with an open pocket at the same distance.
   </p>
   <figure>
     <picture class="post-figure">

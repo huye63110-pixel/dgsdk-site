@@ -1,0 +1,117 @@
+---
+import { examples, pairedTrial } from '../lib/paired-trial.mjs';
+
+interface Props { kind: 'lighting' | 'paint' }
+const { kind } = Astro.props;
+const lighting = kind === 'lighting';
+const id = lighting ? 'compare-marks' : 'panel-swap-check';
+const values = examples[kind];
+const initial = pairedTrial(kind, values);
+const rows = lighting ? [
+  ['Bright field', 'Before cleaning', 'After cleaning'],
+  ['Dark field', 'Before cleaning', 'After cleaning'],
+] : [
+  ['First pair', 'A1 · Left', 'B1 · Right'],
+  ['Second pair', 'A2 · Right', 'B2 · Left'],
+];
+const ids = values.map((_, index) => id + '-' + index);
+---
+
+<div class="trial" id={id} data-paired-trial={kind} role="group" aria-labelledby={id + '-title'}>
+  <h3 id={id + '-title'}>{lighting ? 'Compare the four images' : 'Check the panel swap'}</h3>
+  <div class="intro" id={id + '-intro'}>
+    {lighting
+      ? 'Start with the example above or enter your own counts. Use the same patch, scale and counting rule in all four images.'
+      : 'Replace the example counts with wet fisheyes from equal areas in one zone. Panels A1 and A2 used the usual guide. B1 and B2 used the cleaned guide.'}
+  </div>
+  {rows.map(([name, ...labels], row) => (
+    <fieldset disabled>
+      <legend>{name}</legend>
+      <div class="pair">
+        {labels.map((label, col) => {
+          const index = 2 * row + col;
+          return (
+            <label for={ids[index]}>
+              <span>{label}</span>
+              <input id={ids[index]} value={values[index]} type="text" inputmode="numeric" required
+                autocomplete="off" pattern="[0-9]+" aria-describedby={id + '-intro'} />
+            </label>
+          );
+        })}
+      </div>
+    </fieldset>
+  ))}
+  <output id={id + '-result'} for={ids.join(' ')} aria-live="polite" aria-atomic="true">
+    <strong>{initial.result}</strong>
+    <span>{initial.note}</span>
+  </output>
+  <div class="foot">
+    <small>{lighting ? 'Changes in visible marks do not measure removal efficiency.' : 'Repeat the swap to check the pattern before attributing a cause.'}</small>
+    <button type="button" hidden>Reset example</button>
+  </div>
+  <noscript>The example is shown above. Enable JavaScript to compare your own counts.</noscript>
+</div>
+
+<script>
+  import { pairedTrial } from '../lib/paired-trial.mjs';
+
+  for (const trial of document.querySelectorAll<HTMLElement>('[data-paired-trial]')) {
+    const kind = trial.dataset.pairedTrial;
+    if (kind !== 'lighting' && kind !== 'paint') continue;
+    const inputs = Array.from(trial.querySelectorAll('input'));
+    const reset = trial.querySelector('button')!;
+    const summary = trial.querySelector('output')!;
+    function update() {
+      const check = pairedTrial(kind, inputs.map(input => input.value));
+      inputs.forEach((input, i) => {
+        const invalid = Boolean(check.invalid?.[i]);
+        input.setAttribute('aria-invalid', String(invalid));
+        input.setAttribute('aria-describedby', trial.id + (invalid ? '-result' : '-intro'));
+      });
+      summary.querySelector('strong')!.textContent = check.result;
+      summary.querySelector('span')!.textContent = check.note;
+    }
+    trial.addEventListener('input', update);
+    reset.addEventListener('click', () => {
+      inputs.forEach(input => { input.value = input.defaultValue; });
+      update();
+    });
+    trial.querySelectorAll('fieldset').forEach(group => { group.disabled = false; });
+    reset.hidden = false;
+    update();
+  }
+</script>
+
+<style>
+  .trial {
+    margin: 24px 0; padding: clamp(16px, 3vw, 26px); background: #f2f7fa; color: #183749;
+    border: 1px solid #c9dee7; border-radius: 8px; font-size: 16px; line-height: 1.55;
+  }
+  .trial h3 { margin: 0 0 7px; color: #102b39; font-size: 20px; line-height: 1.3; }
+  .intro { line-height: 1.55; }
+  fieldset { display: block; min-width: 0; margin: 16px 0; padding: 0; border: 0; }
+  legend { display: block; margin: 0 0 5px; padding: 0; font-size: 16px; font-weight: 700; }
+  .pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 16px; }
+  label { display: flex; flex-direction: column; justify-content: end; gap: 4px; min-width: 0; }
+  label span { font-size: 14px; font-weight: 600; color: #385464; }
+  input {
+    width: 100%; min-width: 0; min-height: 44px; padding: 7px 11px; box-sizing: border-box;
+    font: inherit; font-size: 17px; font-variant-numeric: tabular-nums; color: #112f40;
+    border: 1px solid #7395a9; border-radius: 5px; background: white;
+  }
+  input[aria-invalid="true"] { border-color: #9c3323; box-shadow: inset 0 0 0 1px #9c3323; }
+  input:focus-visible, button:focus-visible { outline: 3px solid #00648a; outline-offset: 2px; }
+  output, output strong, output span { display: block; }
+  output { border-top: 1px solid #c3dbe7; padding-top: 14px; }
+  output strong { color: #075271; margin-bottom: 4px; }
+  .foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  small, noscript { font-size: 14px; color: #46606f; line-height: 1.45; }
+  small { flex: 1 1 260px; }
+  button {
+    min-height: 44px; padding: 8px 14px; border-radius: 5px; border: 1px solid #89aaba;
+    color: #035777; background: white; font: inherit; font-size: 14px; font-weight: 650; cursor: pointer;
+  }
+  button[hidden] { display: none; }
+  button:hover { background: #e2f0f6; }
+  @media (max-width: 365px) { .pair { column-gap: 10px; } }
+</style>

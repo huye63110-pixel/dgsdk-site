@@ -1,5 +1,6 @@
 ---
 import FieldArticle from '../../layouts/FieldArticle.astro';
+import PairedTrial from '../../components/PairedTrial.astro';
 ---
 
 <FieldArticle
@@ -8,8 +9,8 @@ import FieldArticle from '../../layouts/FieldArticle.astro';
   breadcrumb="Fisheyes in Paint"
   dateModified="2026-12-27"
   lead={[
-    "Fish eyes in paint form when the wet coating pulls away from a spot. A trace of oil or silicone on the panel or in the compressed air can leave a small crater.",
-    "Run two panels side by side, then repeat with a fresh pair. Swap which side gets the panel from the cleaned guide. Do the craters follow the guide or stay on one side of the booth?",
+    "A fisheye paint defect forms when a wet coating pulls away from a contaminated spot, leaving a small crater. Traces of oil or silicone on a panel or in the spray air can cause it.",
+    "To locate the source, switch two panels across the spray booth. Craters that follow a guide suggest contact contamination. Craters that stay on one side point to the spray equipment or air supply.",
   ]}
 >
   <picture class="post-figure" id="paint-sections">
@@ -18,77 +19,82 @@ import FieldArticle from '../../layouts/FieldArticle.astro';
     <source srcset="/assets/img/blog/fisheye-paint-cross-sections.webp" type="image/webp" />
     <img src="/assets/img/blog/fisheye-paint-cross-sections.jpg" alt="Cross sections show paint thinning at the center of a crater and rising over a solid speck on a panel." width="1440" height="884" fetchpriority="high" decoding="async" />
   </picture>
-  <p><em>A speck can sit in the middle of a crater. Look at the rim as well as the center with a magnifier.</em></p>
+  <p><em>A speck can sit inside a crater. Check the rim under a magnifier.</em></p>
   <section class="py-0" id="recognize-the-mark">
     <h2>What does a fish eye paint defect look like?</h2>
-    <p>The clue to a fisheye paint defect is the rim. A dark dot alone could also be a speck or a pinhole.</p>
-    <p>View the paint surface in low-angle light at the approved inspection station. Photograph the affected area just after spraying and again after the coating cures. If the mark only appears in the second photo, investigate the drying step too.</p>
+    <p>Compare these three paint defects under low-angle light at the inspection station. Photograph the same spot after spraying and after cure.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Paint defects and observations to confirm">
       <table>
         <thead><tr><th scope="col">Mark</th><th scope="col">What to look for</th><th scope="col">What to check next</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Fisheye (fish eye)</th><td data-column="What to look for">The paint draws back. A thin or bare spot forms in the center.</td><td data-column="What to check next">Trace what touched the panel and the wet paint.</td></tr>
-          <tr><th scope="row">Dirt speck or nib</th><td data-column="What to look for">The paint film rises over a solid speck or fiber.</td><td data-column="What to check next">Compare its shape with loose debris seen before painting.</td></tr>
-          <tr><th scope="row">Pinhole</th><td data-column="What to look for">A narrow hole runs into the film.</td><td data-column="What to check next">If holes form as the paint dries, ask the supplier to check film thickness and drying conditions.</td></tr>
+          <tr><th scope="row">Fisheye (fish eye)</th><td data-column="What to look for">Raised rim around a thin or bare center.</td><td data-column="What to check next">Trace contact with the panel and wet paint.</td></tr>
+          <tr><th scope="row">Dirt speck or nib</th><td data-column="What to look for">Coating rises over a solid particle.</td><td data-column="What to check next">Compare with debris on the unpainted panel.</td></tr>
+          <tr><th scope="row">Pinhole</th><td data-column="What to look for">Narrow opening into the coating.</td><td data-column="What to check next">Review film thickness and drying conditions.</td></tr>
         </tbody>
       </table>
     </div>
-    <p>Compare your photos with the examples in the <a href="https://industrial.sherwin-williams.com/content/dam/pcg/sherwin-williams/general-industrial/emeai/gb/en-gb/pdfs/troubleshootings/liquid-coatings-troubleshooting-guide-sherwin.pdf" target="_blank" rel="noopener noreferrer">Sherwin-Williams guide to liquid coating defects</a>.</p>
-    <h3>What if the inspection report says “bittiness”?</h3>
-    <p>A bittiness paint defect shows up as small raised bits in the finish. Look for a solid peak under magnification. Compare the spot with a photo taken before the coat is applied. If the bare panel looks clear, check the paint, mixing tools and booth for <a href="https://www.ppg.com/en-GB/automotive-refinish/dirt-inclusions" target="_blank" rel="noopener noreferrer">sources of dirt</a>.</p>
-    <p>If the whole patch has a rippled texture, compare it with <a href="https://www.ppg.com/en-US/refinish/orange-peel" target="_blank" rel="noopener noreferrer">orange peel</a>. If the undercoat shows through a smooth film, check hiding power and film thickness. Coating inspectors call this <a href="https://www.gardco.com/en-GB/resources/knowledge-library/paint-defects-and-solutions" target="_blank" rel="noopener noreferrer">grinning</a>. Neither pattern belongs in the crater count.</p>
+    <p>Compare the photos with the <a href="https://industrial.sherwin-williams.com/content/dam/pcg/sherwin-williams/general-industrial/emeai/gb/en-gb/pdfs/troubleshootings/liquid-coatings-troubleshooting-guide-sherwin.pdf" target="_blank" rel="noopener noreferrer">Sherwin-Williams guide to liquid coating defects</a>.</p>
+    <h3>Bittiness or orange peel?</h3>
+    <p>A bittiness paint defect has distinct raised particles. If the bare panel was clean, inspect the paint, tools and booth for <a href="https://www.ppg.com/en-GB/automotive-refinish/dirt-inclusions" target="_blank" rel="noopener noreferrer">sources of dirt</a>.</p>
+    <p>A continuous rippled texture suggests <a href="https://www.ppg.com/en-US/refinish/orange-peel" target="_blank" rel="noopener noreferrer">orange peel</a>.</p>
+    <h3 id="bubbles-or-haze">Other marks that resemble craters</h3>
+    <ul>
+      <li><strong>Broken domes.</strong> Trapped air bubbles can leave <a href="https://www.sherwin-williams.com/en-us/project-center/maintenance-repair/how-to-fix-bubbling-pinholes-cratering-paint" target="_blank" rel="noopener noreferrer">small depressions when they burst</a>. Check the wet photo for a bubble.</li>
+      <li><strong>Visible primer.</strong> Smooth, incomplete coverage can indicate <a href="https://www.gardco.com/en-GB/resources/knowledge-library/paint-defects-and-solutions" target="_blank" rel="noopener noreferrer">grinning</a>. Check hiding power and film thickness.</li>
+      <li><strong>Milky haze.</strong> High humidity can contribute to a defect that <a href="https://www.ppg.com/en-GB/automotive-refinish/common-paint-defects-guide/blooming" target="_blank" rel="noopener noreferrer">PPG calls blooming</a>. Compare panel temperature with the dew point at spraying.</li>
+    </ul>
+    <p>Keep uncertain marks out of the fisheye count.</p>
   </section>
   <section class="py-0" id="contamination-paths">
-    <h2>How does oil or silicone reach the paint?</h2>
-    <p>To find out what causes fish eyes in paint, follow the panel from the last cleaning step to the spray gun. A drop of oil with lower surface tension than the wet coating can spread and push paint out of its way. Even a panel that looks clean can carry a patch of oil.</p>
-    <h3>A mark in the same corner of each panel</h3>
-    <p>Check what touched that corner before spraying. Start with the guide stop, the operator’s glove and the sheet above it in the stack. Include the cloth used for the final wipe. A dirty cloth can spread oil across several panels.</p>
-    <h3>A cluster on one side of the spray booth</h3>
-    <p><a href="https://www.byk.com/en/service/ebooks/surface-additives/preventing-cratering" target="_blank" rel="noopener noreferrer">BYK explains how overspray and dust</a> can start craters in wet paint. Check the spray hose and the <a href="/blog/compressed-air-purity-surface-cleaning#sampling-location">air supply at the point of use</a>. A clean sample at the compressor leaves the hose and fittings downstream of that sample point untested.</p>
+    <h2>What causes fish eyes in paint along one edge?</h2>
+    <p>Oil with lower surface tension than the coating can spread through wet paint and displace it. Trace the panel from final cleaning to spraying.</p>
+    <h3>The same corner on every panel</h3>
+    <p>Inspect the guide stop, gloves, adjacent sheet and wiping cloth for residue.</p>
+    <h3>One side of the booth</h3>
+    <p><a href="https://www.byk.com/en/service/ebooks/surface-additives/preventing-cratering" target="_blank" rel="noopener noreferrer">BYK explains how overspray and dust</a> can initiate craters. Check the hose, fittings and <a href="/blog/compressed-air-purity-surface-cleaning#sampling-location">air supply at the point of use</a>. A compressor sample misses downstream contamination.</p>
   </section>
   <section class="py-0" id="panel-comparison">
-    <h2>How to trace the source with two test panels</h2>
-    <p>Suppose a row of craters appears near the guide edge of every panel on the left side of the booth. The guide and the booth both fit the pattern. Use one pair of panels for the first run and a fresh pair to check the result.</p>
+    <h2>How to run a two-panel swap test</h2>
+    <p>If the guide edge always travels on the left, either the guide or the booth could explain the pattern.</p>
     <ol>
-      <li><strong>Match the panels.</strong> Use the same lot, finish, prep and wait time. Mark the guide edge on a sketch.</li>
-      <li><strong>First pair.</strong> Pass A1 along the usual guide and B1 along a matching guide cleaned under your shop procedure. Keep the same grip and angle. Spray A1 on the left and B1 on the right.</li>
-      <li><strong>Fresh pair, opposite sides.</strong> Send A2 along the usual guide and B2 along the cleaned guide. Spray B2 on the left and A2 on the right. Keep the paint, settings and panel orientation the same.</li>
-      <li><strong>Count craters.</strong> Check equal areas along the edge and at the center. Log raised specks separately.</li>
+      <li><strong>Match four panels.</strong> Use one lot, finish, preparation method and wait time. Mark the guide edge.</li>
+      <li><strong>First run.</strong> Send A1 along the usual guide and B1 along an identical guide cleaned by the approved procedure. Spray A1 left, B1 right.</li>
+      <li><strong>Second run.</strong> Keep A2 on the usual guide and B2 on the cleaned guide. Spray B2 left, A2 right.</li>
+      <li><strong>Compare equal areas.</strong> Keep orientation, paint batch and settings constant. Record raised specks separately.</li>
     </ol>
     <h3>Did the craters follow the guide?</h3>
-    <p>Suppose A1 had more craters than B1. Check the same area on the second pair.</p>
+    <p>The example gives A1 six craters and B1 two. After the swap, A2 has five and B2 one. The higher count follows the usual guide to the right.</p>
     <ul>
-      <li><strong>More on A2, now on the right.</strong> The pattern followed the usual guide. Inspect its contact face and cleaning history.</li>
-      <li><strong>More on B2, still on the left.</strong> Check the spray equipment and air supply on that side of the booth.</li>
-      <li><strong>Similar counts on both sides.</strong> Repeat the swap. If the pattern stays unclear, review shared steps such as panel prep and paint supply.</li>
+      <li><strong>A1 and A2 higher.</strong> Inspect the usual guide’s contact face.</li>
+      <li><strong>A1 and B2 higher.</strong> Check the left-side air supply and gun.</li>
+      <li><strong>Similar counts.</strong> Repeat with fresh panels and review shared preparation steps.</li>
     </ul>
-    <p>Keep a marked sample. The swap can point to a source, but it cannot tell you whether a residue is silicone or oil. For that, <a href="/blog/particle-contamination-inspections-identity-source#analytical-evidence">compare the residue with a sample from the suspect source</a>.</p>
+    <PairedTrial kind="paint" />
+    <p>To identify oil or silicone, retain a marked sample and <a href="/blog/particle-contamination-inspections-identity-source#analytical-evidence">compare the residue with a sample from the suspect source</a>.</p>
   </section>
   <section class="py-0" id="defect-log">
-    <h2>What belongs in a “fish eyes” paint defect report?</h2>
-    <p>Keep the wet and cured photos together with the batch number, spray settings and booth position. Record how much of each panel you inspected. Use equal areas at the guide edge and in the center.</p>
-    <p>For example, a strip 2 cm wide and 20 cm long covers 40 cm². A 5 cm by 8 cm rectangle in the center covers the same area. Mark the two zones on a photo so the next shift can find them again.</p>
-    <p>Count fish eyes while the paint is wet. Count them again after cure and match the photos by panel ID. Keep the two counts separate so a crater that persists through drying only appears once per inspection.</p>
+    <h2>What goes in the defect log?</h2>
+    <p>Record panel ID, batch, settings and booth position. Match wet and cured photos without combining their counts.</p>
+    <p>Compare a 2 × 20 cm edge strip with a 5 × 8 cm central patch. Both cover 40 cm². Mark the zones on a photo.</p>
     <p><a class="log-link" href="/downloads/paint-defect-panel-swap.csv" download>Download the two-panel paint defect log (CSV) <span aria-hidden="true">↓</span></a></p>
-    <p><em>All eight rows are labeled by run, panel, booth side and inspection zone. Use a fresh copy for each change to the process.</em></p>
+    <p><em>Eight rows cover both zones on all four panels.</em></p>
   </section>
   <section class="py-0" id="rework">
-    <h2>How do you prevent fish eyes on the next run?</h2>
-    <p>Once you can repeat the pattern, change one thing at a time. If the mark follows the guide, have it cleaned under the approved procedure. If it stays on the same side of the booth, ask maintenance to check the air line, filters and hose. Keep the same paint batch and spray settings for the repeat test.</p>
-    <p>If you suspect the final wipe, ask the coating supplier how to clean the surface. Check whether a wax and grease remover suits the substrate and primer. Adding a fisheye eliminator during the guide test would change the paint as well as the contact. Evaluate any approved additive in a separate trial.</p>
-    <p>Count craters in the same area as before. If the edge improves but the center still shows craters, record both results. A single count for the whole panel can hide the difference.</p>
-    <h3>What about panels already painted?</h3>
-    <p>Check how deep the craters are. <a href="https://www.ppg.com/en-US/refinish/fisheyes" target="_blank" rel="noopener noreferrer">PPG describes how to level and repaint a cured finish</a>.</p>
-    <p>Ask your coating supplier to confirm the repair method. Try it on a test panel and check the coverage before you rework the lot.</p>
+    <h2>How do you prevent a repeat?</h2>
+    <p>Change one factor per trial. Clean the suspect guide or have maintenance inspect the air line, filters and hose. Compare the same zones again.</p>
+    <p>Confirm wipe and cleaner compatibility with the coating supplier. Evaluate any approved fisheye eliminator separately so it cannot mask the effect of cleaning.</p>
+    <h3>Can you repair cured paint?</h3>
+    <p>Check crater depth. <a href="https://www.ppg.com/en-US/refinish/fisheyes" target="_blank" rel="noopener noreferrer">PPG describes how to level and repaint a cured finish</a>.</p>
+    <p>Confirm the repair with the coating supplier and test a spare panel first.</p>
   </section>
   <div class="post-cta">
-    <h2>When is a dry cleaning trial useful?</h2>
-    <p>Try a dry contact cleaner if flat sheets carry loose dust just before painting. Compare the number and <a href="/blog/feret-diameter-particle-images">size of loose particles</a> with the number of craters after spraying. If you remove the dust and still see fish eyes in paint, check for oily films and review the spray process.</p>
+    <h2>When does dry cleaning help?</h2>
+    <p>For loose dust on flat sheets, compare the number and <a href="/blog/feret-diameter-particle-images">size of loose particles</a> before spraying with the crater count afterward. If dust falls but craters persist, investigate oily films and spray conditions.</p>
     <picture class="post-figure">
       <source srcset="/assets/img/cleaning-machine/contact-cleaning-machine.webp" type="image/webp" width="1400" height="895" />
       <img src="/assets/img/cleaning-machine/contact-cleaning-machine.jpg" alt="Shidike sheet cleaner with green conveyor belts and a roller assembly pulled out beside the frame." width="1400" height="895" loading="lazy" decoding="async" />
     </picture>
-    <p><em>Check roller materials against your coating requirements, especially on lines that restrict silicone. A roller can pick up dust and leave an oil film behind.</em></p>
+    <p><em>Confirm roller compatibility, especially where the coating process restricts silicone.</em></p>
     <p><a class="send-cta" href="/products/cleaning-machine/contact-cleaning-machine">Review roller materials &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Contact%20Cleaning%20Machine#ct-form">Discuss a sheet trial &rarr;</a></p>
   </div>
 </FieldArticle>

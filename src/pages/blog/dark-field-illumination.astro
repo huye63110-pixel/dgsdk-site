@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PairedTrial from '../../components/PairedTrial.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/dark-field-illumination';
@@ -36,7 +37,7 @@ const modifiedLabel = new Date(modified + 'T00:00:00Z').toLocaleDateString('en-U
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Dark Field Illumination</div>
         <div class="post-tags"><span class="blog-tag">Optical Film</span><span class="blog-tag">Surface Inspection</span><span class="blog-tag">Dry Cleaning</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">Dark field illumination reveals dust on glossy film by directing the main reflection away from the camera lens. A fiber scatters light into the lens and appears bright against a dark background. Before you attribute extra spots to cleaning, compare the same patch under identical lighting.</p>
+        <p class="post-lead">Dark field illumination reveals dust on glossy film by keeping the main reflection out of the camera lens. To check a cleaner, compare the same patch under identical lighting. Switching lights mid-trial can make a cleaner sheet look dirtier.</p>
         <div class="post-info">
           <time datetime="2026-12-16">December 16, 2026</time>
           <span>Updated <time datetime={modified}>{modifiedLabel}</time></span>
@@ -51,44 +52,45 @@ const modifiedLabel = new Date(modified + 'T00:00:00Z').toLocaleDateString('en-U
         <source srcset="/assets/img/blog/dark-field-inspection.webp" type="image/webp" />
         <img src="/assets/img/blog/dark-field-inspection.jpg" alt="A side light picks out a short curved fiber on a glossy sample beneath an inspection lens." width="1440" height="810" fetchpriority="high" decoding="async" />
       </picture>
-      <p><em>Look just left of the lens. The curved fiber catches the light while most of the flat surface stays dark. AI-generated illustration.</em></p>
+      <p><em>The curved fiber just left of the lens scatters light toward the camera. AI-generated illustration.</em></p>
       <section class="py-0" id="reflected-light">
         <h2>How does dark field illumination work?</h2>
-        <p>Point a machine vision camera straight down at a glossy sheet. With brightfield illumination, the light source sits where the smooth surface reflects light into the lens. A fiber that redirects some of that light can look dark against the bright sheet.</p>
-        <p>Now move the lamp to one side until the smooth surface reflects light past the lens. In this reflected dark field setup, the camera picks up light scattered by edges and particles. The <a href="https://advancedillumination.com/lighting-education/bright-field-dark-field-lighting/" target="_blank" rel="noopener noreferrer">examples from Advanced Illumination</a> show how the angle changes contrast.</p>
+        <p>On reflective surfaces, the angle of the light source determines which surface features a machine vision camera sees. With bright field lighting, the camera receives the main reflection. A fiber that scatters light away from the lens appears dark.</p>
+        <p>For dark field lighting, move the lamp to one side. The reflected light misses the lens, but scattered light from the fiber reaches it. This illumination technique produces an image with a dark background even on a mirrored surface. See the <a href="https://advancedillumination.com/lighting-education/bright-field-dark-field-lighting/" target="_blank" rel="noopener noreferrer">lighting examples from Advanced Illumination</a>.</p>
+        <h3 id="brightness">Is the brighter speck always bigger?</h3>
+        <p>No. Shape and refractive index also affect brightness. <a href="https://www.nist.gov/publications/selection-calibration-particles-scanning-surface-inspection-systems" target="_blank" rel="noopener noreferrer">NIST describes this problem in surface inspection</a>. A calibration bead and a fiber of similar size can look quite different.</p>
+        <p>Check the smallest defect your customer rejects at the center and edges of the image. A defect that vanishes near one edge exposes a blind spot in the inspection.</p>
         <h3>Why does one edge of the film look bright?</h3>
-        <p>Check the light path before counting spots. A curled edge can turn the main reflection back toward the camera. Look for a bright band that tracks the curl. The same edge can also rise out of the focal plane, blurring two small marks into one.</p>
-        <p>Try a clean reference sheet in the same holder. If the band returns along the same edge, check the support height and lamp angle. Low-angle <a href="https://www.edmundoptics.com/knowledge-center/application-notes/illumination/darkfield-illumination-with-ring-lights-for-machine-vision/" target="_blank" rel="noopener noreferrer">ring lights</a> illuminate a patch from several directions. A side lamp lights it from one direction. If you switch between them, capture a fresh before-and-after pair.</p>
-        <p>To decide whether bright field or dark field works better for a textured film, compare an accepted sheet with one containing a known defect. Inspect both sheets under each light. Choose the setup that distinguishes the defect from the texture without flagging the grain on the accepted sheet.</p>
+        <p>A curled edge can reflect light into the lens or blur two particles into one. If a clean reference sheet shows the same band, check the support height and lamp angle.</p>
+        <p>Low-angle <a href="https://www.edmundoptics.com/knowledge-center/application-notes/illumination/darkfield-illumination-with-ring-lights-for-machine-vision/" target="_blank" rel="noopener noreferrer">ring lights</a> illuminate the patch from several directions. A side lamp illuminates it from one. Repeat both photographs whenever you switch.</p>
+        <h3>Bright field vs dark field on textured film</h3>
+        <p>Test both lighting techniques on an accepted sheet and one with known surface defects. If dark field highlights the grain on the good sheet, try bright field illumination. Choose the setup that distinguishes the defect from the texture.</p>
       </section>
       <section class="py-0" id="four-views">
         <h2>Why can a cleaner sheet show more spots?</h2>
-        <p>Suppose a trial report shows two marks before cleaning and three afterward. The operator used bright field for the first photograph and dark field for the second. To interpret that increase, you need two more views of the same area.</p>
+        <p>A report lists two marks before cleaning and three afterward. Look at the opposite corners below. The first image uses bright field and the second uses dark field. What happens when you compare matching pairs?</p>
         <picture class="post-figure">
           <source media="(max-width: 600px)" srcset="/assets/img/blog/inspection-same-area-mobile.webp" type="image/webp" width="800" height="1140" />
           <source media="(max-width: 600px)" srcset="/assets/img/blog/inspection-same-area-mobile.jpg" type="image/jpeg" width="800" height="1140" />
           <source srcset="/assets/img/blog/inspection-same-area.webp" type="image/webp" />
           <img src="/assets/img/blog/inspection-same-area.jpg" alt="Four views of one area show two marks falling to one in bright field and four falling to three in dark field." width="1440" height="960" loading="lazy" decoding="async" />
         </picture>
-        <p><em>Illustrative views of one patch. Each row uses the same lighting before and after the pass. The shapes and counts are hypothetical.</em></p>
-        <p>Read each row from left to right. The bright field count drops from two marks to one, while the dark field count drops from four to three. Both dots in the bottom right image were visible before the pass. The same curved mark disappears in both rows.</p>
-        <p>The original report compared opposite corners of the diagram. That comparison mixes the effect of cleaning with the difference in contrast. Even with matched pairs, the count of visible marks falls by 50% in bright field and 25% in dark field.</p>
-        <p>Neither percentage establishes how much dust the cleaner removed. The curve could have moved beyond the inspection area. Check the next patch in the feed direction and the strips on either side. Compare any similar curve with the original image of that location.</p>
-        <p>A bright line that stays in place could be a scratch, an edge or an attached fiber. <a href="https://evidentscientific.com/en/microscope-resource/knowledge-hub/techniques/darkfieldreflect" target="_blank" rel="noopener noreferrer">Evident’s reflected-light examples</a> show why several kinds of features can look bright.</p>
+        <p><em>Each row shows one lighting mode. The counts illustrate the method and do not represent a machine test.</em></p>
+        <p>Bright field drops from two marks to one. Dark field drops from four to three. Both views lose the same curved mark. The dots in the lower right were already present before cleaning.</p>
+        <PairedTrial kind="lighting" />
+        <p>The reductions differ because each view starts with a different count. Check the next patch and both sides of the inspection area for the missing fiber. It may have moved.</p>
+        <p>A line that remains in place could be a scratch, an edge or a fiber. Compare <a href="https://evidentscientific.com/en/microscope-resource/knowledge-hub/techniques/darkfieldreflect" target="_blank" rel="noopener noreferrer">Evident’s reflected-light examples</a>.</p>
       </section>
       <section class="py-0" id="paired-images">
         <h2>How do you take comparable before-and-after images?</h2>
         <h3>Find the same patch twice</h3>
-        <p>Mark the feed direction on the holder and photograph the whole sheet in position. Record which face is up, which liner is in place and what supports the film.</p>
-        <p>Draw a box around the inspection area on a copy of the photograph. Label one corner with its coordinates, for example 30 mm from the left edge and 15 mm from the leading edge. Reference those same edges when you reposition the sheet.</p>
-        <p>Clear film can reveal dust on the support. Before cleaning, shift the film slightly and take a test shot. If a speck stays fixed in the frame as the sheet moves, inspect the support. Return the sheet to its original position and verify the coordinates.</p>
-        <p>Put a second sheet through the same handling sequence, including the wait and the return to the holder, but skip the cleaning pass. New marks on that sheet warrant a check of the transfer and inspection stations.</p>
+        <p>Photograph the holder with the feed direction, support, exposed face and liner marked. Record one corner of the inspection area, for example 30 mm from the left edge and 15 mm from the leading edge.</p>
+        <p>With transparent film, shift the sheet slightly. A stationary speck may be on the support. Realign the marked corner before testing.</p>
+        <p>Give a second sheet the same handling and wait time but skip cleaning. New marks on this control sheet point to the transfer or inspection station.</p>
         <h3>Save one camera setup for each lighting mode</h3>
-        <p>Set exposure and gain separately for each light, disable automatic adjustments and save both configurations. After cleaning, use the corresponding settings for each photograph. Keep focus, magnification, lamp positions and sheet orientation fixed.</p>
-        <p>Record the field of view in millimeters and the working distance from the lens to the sheet. If you move the camera, check the image scale again before counting.</p>
-        <p>Suppose the first image covers 10 × 10 mm and the second covers 20 × 10 mm. The second covers twice the area. At a constant image width of 1,000 pixels, the horizontal scale changes from 10 to 20 µm per pixel.</p>
-        <p>A horizontal gap of 60 µm would span six pixels in the first image and three in the second. Cropping restores the field boundaries, but the gap still spans only three pixels. Match the original scale before applying the same pixel threshold.</p>
-        <p>For automatic inspection, save the <a href="/blog/surface-particle-inspection-report#object-definition">rule for counting a mark</a> with each camera setup. In a <a href="https://www.mdpi.com/2313-0105/9/2/111" target="_blank" rel="noopener noreferrer">study of coated battery electrodes</a>, filtering reduced false detections, but an oversized filter also hid small defects. Test the filter on the smallest feature you need to detect and retain the raw images.</p>
+        <p>Lock the exposure and gain for each light. Keep the orientation, focus, magnification and working distance fixed. Record the field of view in millimeters.</p>
+        <p>For a 1,000-pixel image, doubling the field width from 10 to 20 mm changes the scale from 10 to 20 µm per pixel. A 60 µm gap shrinks from six pixels to three. Cropping cannot recover that detail.</p>
+        <p>Save the raw images and the <a href="/blog/surface-particle-inspection-report#object-definition">rule for counting a mark</a>. In a <a href="https://www.mdpi.com/2313-0105/9/2/111" target="_blank" rel="noopener noreferrer">study of coated battery electrodes</a>, a large filter hid small defects. Verify that your smallest reject remains visible after filtering.</p>
       </section>
       <section class="py-0" id="decision">
         <h2>Which images can you use to judge a trial?</h2>
@@ -96,23 +98,23 @@ const modifiedLabel = new Date(modified + 'T00:00:00Z').toLocaleDateString('en-U
           <table>
             <thead><tr><th scope="col">Available evidence</th><th scope="col">Next step</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Only opposite corners of the diagram</th><td data-column="Next step">Repeat the trial on a fresh sample. You cannot recreate the missing before image after cleaning.</td></tr>
-              <tr><th scope="row">A new line in the matched pair</th><td data-column="Next step">Check the handling-only sheet and inspect the line at higher magnification before another pass.</td></tr>
-              <tr><th scope="row">Fewer visible marks on repeated sheets</th><td data-column="Next step">Review the full inspection area, including the edges. Apply the agreed limits for particles and surface damage separately.</td></tr>
+              <tr><th scope="row">Only opposite corners</th><td data-column="Next step">Repeat with a fresh sample. The missing before image cannot be recovered.</td></tr>
+              <tr><th scope="row">A new line</th><td data-column="Next step">Check the control sheet and examine the line under a magnifier.</td></tr>
+              <tr><th scope="row">Fewer marks across several sheets</th><td data-column="Next step">Check edges, then apply separate limits to particles and surface damage.</td></tr>
             </tbody>
           </table>
         </div>
-        <p>Use the lighting mode your customer specifies for acceptance and keep the second view for troubleshooting. Adding the two counts can double-count a feature that appears under both lights.</p>
-        <p>In the inspection record, identify the patch, lighting mode and change in count. For the dark field pair above, record four marks before cleaning and three afterward. Flag the missing curve for a check of adjacent areas before classifying it as a removed fiber.</p>
+        <p>Report the customer’s specified lighting mode. Adding both counts can include a fiber twice. For this example, record “dark field, four marks before, three after.”</p>
+        <p>On rigid PCBs, record each face separately. This <a href="/products/cleaning-machine/pcb-cleaner#panel-trial">two-sided panel trial</a> shows how one face can gain particles while the total falls.</p>
       </section>
       <div class="post-cta">
         <h2>What should you send with an optical film sample?</h2>
-        <p>Include the four images, a map of their location and the settings for each pair. Use the <a href="/blog/coated-optical-film-cleaning-trial-samples#handover-worksheet">sample worksheet</a> to identify the coating and which faces may touch a roller.</p>
+        <p>Send the four photos, patch coordinates and camera settings. Use the <a href="/blog/coated-optical-film-cleaning-trial-samples#handover-worksheet">sample worksheet</a> to identify the coating and any restrictions on roller contact.</p>
         <picture class="post-figure">
           <source srcset="/assets/img/cleaning-machine/optical.webp" type="image/webp" width="443" height="352" />
           <img src="/assets/img/cleaning-machine/optical.jpg" alt="Shidike STFK optical film cleaner with a green conveyor extending on both sides of the cleaning head." width="443" height="352" loading="lazy" decoding="async" />
         </picture>
-        <p><em>For an STFK contact cleaning trial, confirm that the film supplier permits roller contact on the test face. Capture the inspection images separately.</em></p>
+        <p><em>Before an STFK trial, confirm roller compatibility with the film supplier. Capture the inspection images separately.</em></p>
         <p><a class="send-cta" href="/products/cleaning-machine/optical-film-cleaner#stfk-trial">Review the STFK trial checklist &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Optical%20Film%20Cleaning%20Trial#ct-form">Discuss a film sample &rarr;</a></p>
       </div>
     </div>

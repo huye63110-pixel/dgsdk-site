@@ -17,7 +17,7 @@ const updated = '2026-12-27';
       <span class="products-hero-kicker" data-aos="fade-down" data-aos-duration="600">Static Elimination Guide</span>
       <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">What Is an Ionizing Bar and Where Should It Go?</h1>
       <p>
-        An ionizing bar releases positive and negative ions to reduce static electricity on film, sheets and parts without touching them. Place the bar where the charged face first comes into view after a peel or transfer.
+        An ionizing bar reduces static on moving film, sheets and parts without touching them. It sends positive and negative ions toward the surface. Mount the bar where the charged face first comes into view after a peel or transfer.
       </p>
     </div>
   </section>
@@ -69,7 +69,7 @@ const updated = '2026-12-27';
         The rating depends on the model. For example, the Shidike ST-G, ST-E and ST-F use a <strong>24&nbsp;V DC input</strong> and generate a rated <strong>6.5&nbsp;kV pulse output</strong> at the emitters. The ST-G also lists ±50&nbsp;V for ion balance. That figure describes the ionizer’s offset under test conditions.
       </p>
       <p>
-        To find the voltage left on a part, measure the part at production speed and at the intended working distance. The <a href="/guides/ionizing-bar-voltage-output">guide to ionizing bar voltage ratings</a> explains how to read each value on a datasheet. For a purchase drawing, see <a href="/blog/st-g-ionizing-bar-guide#st-g-voltage">how to list the three ST-G ratings separately</a>.
+        To check residual voltage, set the planned gap between the bar and the part. Run at production speed and measure the part downstream at a fixed sensor distance. The <a href="/guides/ionizing-bar-voltage-output">guide to ionizing bar voltage ratings</a> explains how to read each value on a datasheet. For a purchase drawing, see <a href="/blog/st-g-ionizing-bar-guide#st-g-voltage">how to list the three ST-G ratings separately</a>.
       </p>
 
       <figure class="video-embed">
@@ -192,6 +192,15 @@ const updated = '2026-12-27';
       <p>
         Does every panel travel the same path? Measure the gap, then <a href="/products/static-eliminator#bars">compare assembly line ionizer bars</a> at that distance. If the part turns in a fixture, check <a href="/guides/what-is-an-ionizing-air-blower#timing">how long the exposed face receives ionized air</a>.
       </p>
+
+      <h3 id="two-lane-span">Can one bar cover two lanes of panels?</h3>
+      <p>Measure all four edges from the same rail. Suppose the left panel runs from 40 to 220 mm and the right one from 260 to 440 mm. Each panel is 180 mm wide. A single bar must reach across the 40 mm gap as well.</p>
+      <ul>
+        <li><strong>Adjustable bracket.</strong> The outer edges are 440 − 40 = <strong>400 mm</strong> apart. The midpoint is 240 mm from the rail.</li>
+        <li><strong>Fixed bracket at 260 mm.</strong> The left edge is now 220 mm from the bracket center and the right edge is 180 mm away. A symmetrical treatment zone centered on that bracket needs at least <strong>440 mm</strong> of usable width.</li>
+      </ul>
+      <p>These example widths assume fixed lanes. Add any sideways travel before you check the supplier’s drawing. A housing length alone cannot tell you how far the ions reach at each panel height.</p>
+      <p>Check the two inner edges as well as the outer ones. A divider can shield the edges closest to the center. If the lanes carry different parts, send the supplier a <a href="/products/static-eliminator#two-lane-layout">two-lane layout for model selection</a>.</p>
 
       <picture>
         <source srcset="/assets/img/guides/ionizing-bar-st-g-closeup.webp" type="image/webp" />
