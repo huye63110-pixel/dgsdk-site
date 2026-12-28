@@ -15,9 +15,10 @@ const quickLinks = [
   ['/resources', 'Resources'],
   ['/guides', 'Guides'],
   ['/blog', 'Blog'],
+  ['/faq', 'FAQ'],
+  ['/static-eliminator-manufacturer', 'Static Eliminator Manufacturer', 'hf-full-width'],
   ['/about', 'About Us'],
   ['/contact', 'Contact Us'],
-  ['/faq', 'FAQ'],
 ];
 
 const productLinks = [
@@ -39,7 +40,7 @@ const productLinks = [
 
       <nav class="hf-column" aria-labelledby="hf-quick-title">
         <h2 id="hf-quick-title">Quick Links</h2>
-        <ul>{quickLinks.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+        <ul>{quickLinks.map(([href, label, layout]) => <li class={layout}><a href={href}>{label}</a></li>)}</ul>
       </nav>
 
       <nav class="hf-column" aria-labelledby="hf-products-title">
@@ -80,6 +81,7 @@ const productLinks = [
 </footer>
 
 <style>
+  .hf-full-width { grid-column: 1 / -1; }
   .hf-privacy { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; flex-shrink: 0; max-width: 100%; }
   .hf-privacy a, .hf-privacy button { display: inline-flex; align-items: center; min-height: 44px; }
   .hf-privacy button { padding: 0; color: inherit; background: none; border: 0; font: inherit; cursor: pointer; }

@@ -3,38 +3,38 @@ import Layout from '../layouts/Layout.astro';
 
 const base = 'https://www.dg-sdk.com';
 const url = base + '/static-eliminator-manufacturer';
-const description = 'Shidike manufactures ionizing bars and air blowers in Dongguan, China. Download a quote worksheet for active width, mounting space and line speed.';
+const description = 'Get a direct quote from Shidike in Dongguan, China. Check ionizing bar dimensions, compare air blowers and download our supplier comparison sheet.';
 
 const faqItems = [
   {
-    question: 'Are you a manufacturer or a trading company?',
-    answer: 'Dongguan Shidike Intelligent Equipment Co., Ltd. manufactures ionizing bars, ionizing air blowers and dry surface cleaning equipment in Dongguan, Guangdong, China. You can request a quotation directly from Shidike.'
+    question: 'Can I buy directly from the factory?',
+    answer: 'Yes. Dongguan Shidike Intelligent Equipment Co., Ltd. makes and sells the equipment under the Shidike brand. Include the quantity, delivery destination and date you need it.'
   },
   {
-    question: 'What dimensions do you need for an ionizing bar?',
-    answer: 'Send the charged width, maximum sideways travel, available mounting length and gap to the material. Include a drawing of any guards or rollers between the bar and the charged face.'
+    question: 'Is film width enough to order a bar?',
+    answer: 'We also need the sideways movement at the proposed mounting point. A guide upstream can hold the film steady while its edges move farther downstream. Measure both edges where the bar will sit.'
   },
   {
-    question: 'Can I specify a bar by the width of my film?',
-    answer: 'Film width is a starting point. The active emitter span needs to cover the charged area as the film moves sideways. Confirm that span and the overall housing length separately on the drawing.'
+    question: 'Can you check my existing mounting drawing?',
+    answer: 'Yes. Mark the hole centers, fixed guards and cable exit. Include the drawing revision and show which dimensions can change. Leave room to reach the emitters for cleaning.'
   },
   {
-    question: 'Can you review an existing installation drawing?',
-    answer: 'Yes. Mark the equipment that must stay in place, the material path, the mounting points and the service access. Identify mandatory dimensions separately from preferred ones.'
+    question: 'Can I reuse my power supply and cables?',
+    answer: 'Send us photos of both labels and the wiring diagrams. Two plugs can look alike yet have different pin assignments. Your machine builder can check the voltage and signals at each pin.'
   },
   {
-    question: 'What consumables should I specify for a contact cleaner?',
-    answer: 'Identify the cleaning roller and adhesive paper roll used by your configuration. For a replacement, include the machine model, roller dimensions, core size and any grade shown on the existing roll.'
+    question: 'How do I compare two blower test reports?',
+    answer: 'Match the distance, fan speed, test positions and starting and ending voltages. Check both polarities and the offset voltage. A reading at the center of an empty bench can miss a slow spot behind a tray divider.'
   },
   {
-    question: 'How can I compare two ionizer quotations?',
-    answer: 'Ask for the working distance, test positions, offset voltage and decay results for both polarities. Check that the voltage endpoints, airflow settings and measurement conditions match before comparing times.'
+    question: 'Why does dust stay on the film after the static drops?',
+    answer: 'A bar reduces the pull that draws fresh dust to the film. If the same specks stay in place, try a separate cleaning step on a sample and inspect that patch again.'
   }
 ];
 ---
 
 <Layout
-  title="Static Charge Eliminator Manufacturer | Shidike"
+  title="Static Charge Eliminator Manufacturer in China | Shidike"
   description={description}
   image="/assets/img/about/engineering-bench.jpg"
 >
@@ -71,158 +71,170 @@ const faqItems = [
     class="products-hero equipment-hero"
     style="background: #edf4fb url('/assets/img/static-eliminator/static-eliminator-category-banner.webp') center/86% auto no-repeat; background-attachment: scroll;">
     <div class="container products-hero-inner">
-      <span class="products-hero-kicker">Manufacturer · Dongguan, China</span>
-      <h1>Static Charge Eliminator Manufacturer in Dongguan</h1>
+      <h1>Static Charge Eliminator Manufacturer in China</h1>
       <p>
-        Shidike manufactures ionizing bars for moving webs and conveyors, air blowers for workstations
-        and dry cleaning machines for boards and film. Send your line layout for a factory quotation.
+        Shidike manufactures ionizing bars for moving film and ionizing air blowers for workbenches.
+        Request a quote directly from our factory in Dongguan.
       </p>
-      <a class="send-cta mf-quote" data-cta="ion-bar-quote" href="/contact?type=quote&amp;product=Ionizing%20Bar#ct-form">
-        Request an Ionizing Bar Quote <span aria-hidden="true">→</span>
-      </a>
+      <div class="mf-actions">
+        <a class="send-cta" data-cta="ion-bar-quote" href="/contact?type=quote&amp;product=Ionizing%20Bar#ct-form">Request an Ionizing Bar Quote <span aria-hidden="true">→</span></a>
+        <a class="mf-jump" href="/contact?type=quote&amp;product=Ionizing%20Air%20Blowers#ct-form">Request a Blower Quote <span aria-hidden="true">→</span></a>
+      </div>
     </div>
   </section>
 
   <section class="mf-body">
     <div class="container mf-col">
       <div class="breadcrumb"><a href="/">Home</a><span>/</span><span>Manufacturer</span></div>
-
-      <p class="mf-answer">
-        <strong>Dongguan Shidike Intelligent Equipment Co., Ltd.</strong> manufactures static control
-        equipment in Zhangmutou, Dongguan, China. Start with the part of the line where the defect appears.
-        <a href="#quotation">See what to include in a quotation request</a> or <a href="/about">visit the company profile</a>.
+      <h2>What does Shidike make in Dongguan?</h2>
+      <p>
+        <a href="/about">Shidike</a> started in Dongguan in 2013. We design, assemble and test static control equipment in Zhangmutou.
+        We also build dry surface cleaners for film, sheets and circuit boards.
       </p>
-      <h2>Which equipment fits the line?</h2>
+      <div class="mf-photos">
+        <figure class="mf-figure">
+          <picture>
+            <source srcset="/assets/img/about/about-workshop-1.webp" type="image/webp" />
+            <img src="/assets/img/about/about-workshop-1.jpg"
+                 alt="Row of surface cleaning machines on the Shidike assembly floor in Dongguan"
+                 width="1400" height="840" loading="lazy" decoding="async" />
+          </picture>
+          <figcaption>Equipment assembly in Dongguan</figcaption>
+        </figure>
+        <figure class="mf-figure">
+          <picture>
+            <source srcset="/assets/img/about/engineering-bench.webp" type="image/webp" />
+            <img src="/assets/img/about/engineering-bench.jpg"
+                 alt="Electronics bench with oscilloscope, bench supply and a controller board under test"
+                 width="1200" height="800" loading="lazy" decoding="async" />
+          </picture>
+          <figcaption>Controller board testing at our electronics bench</figcaption>
+        </figure>
+      </div>
+
+      <h2>Which equipment should you request?</h2>
+      <p>
+        A sheet that sticks at the stacker may pick up charge several rollers upstream.
+        Mark both locations on your layout. For a film line, start with this <a href="#quotation">sample quote request</a>.
+      </p>
       <div class="table-wrap" role="region" aria-label="Equipment and drawing requirements" tabindex="0">
-        <table>
-          <thead><tr><th scope="col">Application</th><th scope="col">Equipment</th><th scope="col">What to confirm</th></tr></thead>
+        <table class="mf-pair">
+          <thead><tr><th scope="col">Station and equipment</th><th scope="col">What to send</th></tr></thead>
           <tbody>
             <tr>
-              <td>Moving film, sheets or conveyors</td>
-              <td><a href="/products/static-eliminator/ionizing-bars">ST-G, ST-E and ST-F ionizing bars</a></td>
-              <td>Active span across the charged area, mounting gap and readings at full line speed.</td>
+              <th scope="row"><strong>Film unwind or conveyor</strong> <a href="/products/static-eliminator/ionizing-bars">ST-G, ST-E and ST-F ionizing bars</a></th>
+              <td>Web width, side travel, working gap and top speed.</td>
             </tr>
             <tr>
-              <td>Fixtures, benches or machine enclosures</td>
-              <td><a href="/products/static-eliminator/ionizing-air-blowers#compare">Compare four ionizing air blowers</a></td>
-              <td>Airflow path, distance to the farthest part and any positions hidden by tooling.</td>
+              <th scope="row"><strong>Bench, tray or enclosure</strong> <a href="/products/static-eliminator/ionizing-air-blowers#compare">Compare four ionizing air blowers</a></th>
+              <td>Work area, mounting height and a photo with the fixture in place.</td>
             </tr>
             <tr>
-              <td>Loose dust before printing or lamination</td>
-              <td><a href="/products/cleaning-machine#sheet">PCB and sheet cleaners</a> or <a href="/products/cleaning-machine#web">film cleaners</a></td>
-              <td>Surface contact limits, support and transfer, particle count and finish after a sample run.</td>
+              <th scope="row"><strong>Dust before printing</strong> <a href="/products/cleaning-machine#sheet">Sheet cleaners</a> or <a href="/products/cleaning-machine#web">web cleaners</a></th>
+              <td>A close-up of the particles and any areas a roller must avoid.</td>
             </tr>
           </tbody>
         </table>
       </div>
-
-      <figure class="mf-figure">
-        <picture>
-          <source srcset="/assets/img/about/engineering-bench.webp" type="image/webp" />
-          <img src="/assets/img/about/engineering-bench.jpg"
-               alt="Electronics bench with oscilloscope, bench supply and a controller board under test"
-               width="1200" height="800" loading="lazy" decoding="async" />
-        </picture>
-        <figcaption>Controller board and test instruments at the Shidike electronics bench.</figcaption>
-      </figure>
-
-      <h2 id="quotation">What determines the price of an ionizing bar?</h2>
-      <p>To compare ionizing bar prices across suppliers, specify the active length, mounting gap, line speed and quantity. Ask each supplier to itemize the bar, power supply, brackets, cable length, connectors and any compressed-air fittings. Confirm lead time and delivery terms for the same destination.</p>
-      <p><strong>Example request.</strong> “We need two bars for a 1,000 mm PET web. The web can move 5 mm either way, the mounting gap is 90 mm and the line runs at 60 m/min. Please confirm the active span and quote the mounting kit and 3 m cables separately.”</p>
-      <p>That web sweeps 1,010 mm across the line. To neutralize static at both edges, ask the manufacturer to confirm coverage at the 90 mm gap. The housing length alone cannot answer that question. If the web travels farther on one side, <a href="/products/static-eliminator/ionizing-bars#bar-coverage">compare fixed and adjustable bar positions</a> before requesting a length.</p>
-      <h3>Will both bars work at the same station?</h3>
-      <p>Put the two proposals beside the line drawing. Mark where the anti-static bar will sit and which face it must reach. An ionizing bar supplies positive and negative ions. A liner still covering the target face at that position can prevent the ions from reaching it.</p>
-      <ul class="send-list">
-        <li><strong>Time on the line.</strong> At 60 m/min the film travels 1 m each second. If the exposed path is 120 mm, the film crosses it in 0.12 s. At 120 m/min that falls to 0.06 s. Ask for a high-speed trial at the actual gap. The bar may reach only part of the exposed path.</li>
-        <li><strong>Air and utilities.</strong> If a proposal requires compressed air, request air consumption per bar at the stated inlet pressure and duty cycle. Confirm whether the quoted flow covers one station or both.</li>
-        <li><strong>Evidence at handoff.</strong> Ask for center and edge readings on the same film face, at the agreed speed and measurement position. For an electrostatic discharge (ESD) control program, list the separate plate tests and limits your site requires.</li>
-      </ul>
-      <p><a href="/downloads/ionizing-bar-quote-worksheet.csv" download>Download the ionizing bar quote worksheet (CSV)</a>. Fill in one column per station. Paste the relevant details into your inquiry and mark any figures that still need confirmation.</p>
-      <p><a class="send-cta" data-cta="ion-bar-quote" href="/contact?type=quote&amp;product=Ionizing%20Bar#ct-form">Request an itemized bar quote &rarr;</a></p>
-      <h2>What to send for a model recommendation</h2>
-      <p>Start with the material and the symptom. A marked sketch helps us check whether the proposed position is accessible and whether the charged face is exposed.</p>
-      <ul class="mf-list">
-        <li><strong>Material and motion.</strong> Identify the target face, width, thickness and normal and maximum line speeds. For a bench, give the area and the time the part stays in position.</li>
-        <li><strong>Drawing.</strong> Mark where the web separates, where the defect appears, any obstructions and available space. For a retrofit, include mounting centres and required control signals.</li>
-        <li><strong>Acceptance check.</strong> Share your inspection method, readings and limits. For cleaning equipment, describe any restricted contact areas and the particles you need to remove.</li>
-      </ul>
+      <p>
+        For a bench, tell us how long the part stays in the airflow before pickup.
+        For film, show where the liner peels away and where the exposed face next touches a roller.
+      </p>
       <p><a class="send-cta" href="/contact?type=selection&amp;product=Industrial%20static%20eliminator#ct-form">Request a model recommendation &rarr;</a></p>
 
-      <h2>Example of a bar drawing review</h2>
+      <h2 id="quotation">How to request an ionizing bar quote</h2>
+      <p>Bar length, quantity and installation hardware all affect the price. Here’s a sample request for a film line.</p>
+      <blockquote class="mf-example">
+        <p>“We need two bars for a 1,000 mm PET web. The film shifts 5 mm to either side. We have a 90 mm gap and normally run at 60 m/min. Can you confirm coverage at both edges and price the brackets and 3 m cables separately?”</p>
+      </blockquote>
       <p>
-        The <a href="/products/static-eliminator/st-g-series">ST-G dimensional table</a> lists
-        1,380 mm between mounting holes for a 1,500 mm housing. Those dimensions locate the brackets.
-        Ask for the active emitter span separately, check both edges at maximum web movement and
-        confirm the final mounting drawing before fabrication.
+        Allow for <strong>1,010 mm</strong> of coverage at the 90 mm gap. That includes 5 mm of travel on each side.
+        Use our <a href="/products/static-eliminator/ionizing-bars#bar-coverage">web width calculator</a> to check your own measurements.
+      </p>
+      <p><a href="/downloads/ionizing-bar-quote-worksheet.csv" download>Download the quote worksheet (CSV)</a> and fill in one column per station. Mark any dimensions you still need to check.</p>
+      <p><a class="send-cta" data-cta="ion-bar-quote" href="/contact?type=quote&amp;product=Ionizing%20Bar#ct-form">Request an itemized bar quote &rarr;</a></p>
+
+      <h3>Which ST-G dimensions should you check?</h3>
+      <p>
+        The 1,500 mm <a href="/products/static-eliminator/st-g-series">ST-G ionizing bar</a> has a mounting hole pitch of 1,380 mm.
+        Check the overall length (L) against your frame clearance and the pitch (P) against your bracket centers.
+        Ask for the active emitter span separately so you can check coverage at both film edges.
+      </p>
+      <figure class="mf-drawing">
+        <picture>
+          <source srcset="/assets/img/static-eliminator/installation-dimensions.webp" type="image/webp" />
+          <img src="/assets/img/static-eliminator/installation-dimensions.jpg"
+               alt="ST-G ionizing bar drawing showing overall length L, mounting hole spacing P and the slotted bracket"
+               width="1536" height="1024" loading="lazy" decoding="async" />
+        </picture>
+        <figcaption><a href="/assets/img/static-eliminator/installation-dimensions.jpg" target="_blank" rel="noopener">Open the full-size mounting drawing</a> for ST-G bars from 300 to 2,700 mm.</figcaption>
+      </figure>
+      <p>
+        The ST-G runs on 24 V DC. If it detects an abnormal discharge, it raises an alarm and shuts off the high voltage.
+        Tell us how you want the line to respond to a fault.
       </p>
       <p>
-        For a moving web, compare the <a href="/blog/ionizing-bar-line-speed-travel-time#web-travel-time">travel time at two speeds</a>.
-        Use a <a href="/guides/what-is-an-ionizing-bar#moving-film-check">moving-film trial</a> to check the actual charge at the critical station.
-        For a bench or enclosure, use the <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">measurement worksheet</a> to compare blower test conditions.
+        The ST-G has a rated ion balance of ±50 V. Your film can still carry a higher voltage.
+        Check the residual voltage at the center and both edges during a <a href="/guides/what-is-an-ionizing-bar#moving-film-check">full-speed trial</a>.
       </p>
 
-      <h2 id="compare-bids">What does each ionizing bar quote cover?</h2>
+      <h2 id="compare-bids">How to compare static charge eliminator suppliers</h2>
       <p>
-        Suppose you receive three quotes to remove static electricity after a liner peel.
-        The first covers a bar and brackets. The second adds a power unit, a cable and a controller.
-        The third assumes you can reuse the controller in your cabinet. In that case, ask the supplier to confirm the model, firmware and number of free connections before you count the saving.
-      </p>
-      <p>
-        Give each supplier the same marked drawing. Ask who supplies every part from the cabinet to the mounting point.
+        When you ask static eliminator manufacturers for prices, give each one the same drawing.
+        One offer may cover a bare bar while another includes power, cables and installation.
+        Compare the cost of getting each station running.
       </p>
       <div class="table-wrap" role="region" tabindex="0" aria-label="What to verify on an ionizing bar quotation">
         <table>
-          <thead><tr><th scope="col">Quote line</th><th scope="col">Question for the supplier</th></tr></thead>
+          <thead><tr><th scope="col">Quote item</th><th scope="col">Question for the supplier</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Mounting</th><td>Does the bracket fit the existing holes? Show the emitter span and service clearance on the drawing.</td></tr>
-            <tr><th scope="row">Power and signal</th><td>Where does each cable end? Include cable lengths, connectors and the exact signal the line controller will receive.</td></tr>
-            <tr><th scope="row">Shared equipment</th><td>Which items serve both stations? Confirm how many bars each quoted controller can support in this layout.</td></tr>
-            <tr><th scope="row">Handover</th><td>Who supplies the meter, records the trial and checks the first roll at full speed? List any site visit separately.</td></tr>
+            <tr><th scope="row">Mounting</th><td>Do the brackets fit our holes? Can we reach the emitters with the guards in place?</td></tr>
+            <tr><th scope="row">Power and controls</th><td>Which supply, cables and alarm signals do we get? Can both bars share a controller?</td></tr>
+            <tr><th scope="row">Compressed air</th><td>Does this setup need air? If so, how much does each bar use at the quoted pressure?</td></tr>
+            <tr><th scope="row">Delivery and startup</th><td>What does shipping to our plant cost? Who checks the first roll at full speed?</td></tr>
           </tbody>
         </table>
       </div>
       <p>
-        <strong>Example for a two-station job.</strong> If the stations share one approved controller,
-        count that controller once. Count the bar, brackets and cable run at each station separately.
-        Mark hardware you already own as “site supplied” and confirm compatibility.
-        Leave an unknown cost open until the vendor confirms it. Entering zero would make the incomplete offer look cheaper.
-      </p>
-      <p>
-        Use the <a href="/downloads/ionizing-bar-bid-sheet.csv" download>three-supplier cost and test sheet (CSV)</a>
-        once the bids arrive. Enter one exact model per column, keep the quote reference and use the same
-        currency and delivery terms. Compare the installed totals only for proposals that meet your trial criteria.
-      </p>
-      <h3>Can you compare a replacement bar with a complete new system?</h3>
-      <p>Start with what has to work on the day the line restarts. A maintenance team may only need a spare for a known installation. A machine builder may need a complete station with mounting hardware, a controller and a signal the line can read. Send the supplier the scope that fits your job.</p>
-      <div class="table-wrap" role="region" tabindex="0" aria-label="Information needed for different ionizing bar orders">
-        <table class="order-check">
-          <thead><tr><th scope="col">What to attach for each order</th><th scope="col">What to confirm</th></tr></thead>
-          <tbody>
-            <tr><th scope="row"><strong>Replacement</strong>Existing model label, connector and bracket drawing</th><td>Which parts can stay, and which settings must be checked again?</td></tr>
-            <tr><th scope="row"><strong>Retrofit</strong>Machine cross section, cable route and spare space in the cabinet</th><td>Can a technician reach the emitters for service after the guards go back on?</td></tr>
-            <tr><th scope="row"><strong>New machine</strong>Web path, speed range and list of control signals</th><td>Who tests the alarms and documents the result before dispatch?</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>A photograph of a connector helps identify it. It cannot confirm the pin assignment, supply or signal level. Have the machine builder and supplier compare the electrical drawings for the exact revisions. Ask them to list any adapter, additional supply or interface module in the quotation.</p>
-      <h3>Which costs repeat on the next machine?</h3>
-      <p>Mark each line in the bid sheet as a one-time engineering charge, an item for each machine or an item for each bar. Keep commissioning and travel separate. A spare bar held in the maintenance store belongs in the spares line.</p>
-      <p><strong>Example for three identical machines.</strong> Each machine has two treatment positions. If the approved design uses one controller per machine, the order needs six installed bars and three controllers. Adding one common spare makes seven bars to purchase. The seventh bar needs no installed cable run. Confirm separately whether the spare needs its own mounting kit or connector.</p>
-      <p>Price the first machine and the two repeat machines separately. If only the first includes a commissioning visit, multiplying that first total by three counts two visits you did not request. Keep any required repeat acceptance tests in the scope for each line.</p>
-      <h3>What if every bar passes at the lower speed?</h3>
-      <p>
-        The line may spend most of the shift at the lower speed yet lose material during a high-speed order.
-        Keep the same roll, face, gap and inspection area for both runs. Use the
-        <a href="/downloads/coater-two-speeds.csv" download>two-speed coating trial (CSV)</a>
-        to record signed readings and specks per square meter. Write down the
-        <a href="/blog/ionizing-bar-line-speed-travel-time#time-and-performance">time between the treatment and inspection points</a>.
-        If a proposal meets the electrical limit at both speeds but specks remain, check particle pickup after treatment.
-        Ask for that investigation separately from a change in bar length.
+        Enter each offer in the <a href="/downloads/ionizing-bar-bid-sheet.csv" download>three-supplier comparison sheet (CSV)</a>.
+        Use one currency and the same delivery terms. Leave missing prices blank until the supplier confirms them.
       </p>
 
-      <h3>What should come back with a sample test?</h3>
-      <p>Ask the manufacturer to return the sample ID, exact model and setup drawing with the results. Mark which film face went past the bar. Keep the raw readings, meter units and the line speed beside each photograph. Ask how much material ran before the first stable reading.</p>
-      <p>Keep one sample from the original lot for the installation check. If the machine builder and your factory use different meters, agree on a comparison method before the trial. Name the person who can sign off the electrical results and the person who can accept the finished material.</p>
+      <h3>Which costs repeat on the next machine?</h3>
+      <p>
+        Consider three identical machines with two bars each.
+        If each controller supports two bars, the installation needs six bars, six cable runs and three controllers.
+        Add one spare bar for the whole line and the order rises to seven bars.
+      </p>
+      <p>
+        Ask the supplier to itemize commissioning separately.
+        If one visit covers all three machines, multiplying the first quote by three would count two extra trips.
+      </p>
+      <div class="table-wrap" role="region" tabindex="0" aria-label="Information needed for different ionizing bar orders">
+        <table class="mf-pair">
+          <thead><tr><th scope="col">Order and attachments</th><th scope="col">What to check</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><strong>Replacement</strong> Model label and connector photos</th><td>Which parts can stay?</td></tr>
+            <tr><th scope="row"><strong>Retrofit</strong> Machine cross section and cable route</th><td>Will the bar fit the available space?</td></tr>
+            <tr><th scope="row"><strong>New line</strong> Web path and control signals</th><td>Who tests the alarms before dispatch?</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>What happens when you double the line speed?</h3>
+      <p>
+        Suppose the next roller is 120 mm away. At 60 m/min, the film reaches it in 0.12 seconds.
+        At 120 m/min, the <a href="/blog/ionizing-bar-line-speed-travel-time#web-travel-time">time before the next contact</a> drops to 0.06 seconds.
+        The film may spend only part of that time within the bar’s effective range.
+      </p>
+      <p>
+        Run the same roll at low speed, then high speed, then low speed again. Keep the film face and meter position fixed.
+        Record the voltage readings and speck counts on the <a href="/downloads/coater-two-speeds.csv" download>two-speed trial sheet (CSV)</a>.
+        If the voltage falls but the speck count stays high, check how the line removes particles.
+      </p>
+      <p>
+        For a blower, the <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">test report checklist</a> helps you spot differences in fan speed and distance.
+      </p>
       <h2>Common questions</h2>
       <div class="faq-list">
         {faqItems.map(item => (
@@ -235,7 +247,7 @@ const faqItems = [
 
       <div class="mf-cta">
         <h2>Already have a model in mind?</h2>
-        <p>Include the model, quantity and delivery requirement. For a replacement bar, give the existing dimensions and mounting arrangement.</p>
+        <p>Tell us the model, quantity and delivery date. Send drawings or photos of a replacement part to the email address on our <a href="/contact#ct-direct-title">contact page</a>.</p>
         <p>
           <a class="send-cta" href="/contact?type=quote#ct-form">Request a quotation &rarr;</a>
           <a class="send-alt" href="/products/static-eliminator">See the equipment range &rarr;</a>
@@ -245,37 +257,45 @@ const faqItems = [
   </section>
 
   <style>
-    .send-cta.mf-quote { margin: 20px 0 0; box-sizing: border-box; text-align: center; }
-    .mf-quote:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+    .mf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin-top: 20px; }
+    .mf-actions .send-cta { margin: 0; text-align: center; }
+    .mf-jump { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; color: white; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+    .mf-actions a:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+    .mf-body .mf-col > h2:first-of-type { margin-top: 20px; }
+    .mf-photos { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; margin: 24px 0; }
+    .mf-photos .mf-figure { margin: 0; }
+    :global(#main) .mf-photos .mf-figure img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; border-radius: 8px; }
+    .mf-drawing { max-width: 620px; margin: 20px auto; }
+    .mf-drawing img { display: block; width: 100%; height: auto; }
+    .mf-photos figcaption, .mf-drawing figcaption { margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--ink-muted); }
+    .mf-example { margin: 0 0 18px; padding: 16px 20px; background: #f2f6f9; border-left: 3px solid var(--brand-deep); border-radius: 0 8px 8px 0; }
+    .mf-body .mf-example p { color: var(--navy); margin: 0; }
+    .mf-body .mf-pair tbody th { font-weight: 400; }
+    .mf-pair tbody strong { display: block; margin-bottom: 4px; }
+    .mf-pair tr > :first-child { width: 46%; }
+    @media (max-width: 600px) {
+      .mf-photos { grid-template-columns: 1fr; }
+      .mf-body .table-wrap :is(th,td) { padding: 10px 7px; overflow-wrap: break-word; }
+      .mf-body .table-wrap table { table-layout: fixed; font-size: 14px; }
+      .mf-body .table-wrap table:not(.mf-pair) tr > :first-child { width: 39%; }
+    }
     @media (max-width: 480px) {
-      .mf-quote { width: 100%; }
+      .mf-actions .send-cta { width: 100%; }
     }
     .mf-body { padding: 40px 0 70px; }
     .mf-col { max-width: 800px; }
     .mf-body .breadcrumb { font-size: 13px; color: var(--ink-muted); margin-bottom: 22px; }
     .mf-body .breadcrumb a { color: var(--brand-deep); text-decoration: none; }
     .mf-body .breadcrumb span { margin: 0 8px; }
-    .mf-answer {
-      font-size: 17px; line-height: 1.75; color: #2e3a44;
-      background: #f2f6f9; border-left: 3px solid var(--brand-deep);
-      padding: 18px 20px; border-radius: 0 8px 8px 0; margin: 0 0 26px;
-    }
     #quotation { scroll-margin-top: 110px; }
     .mf-body h2 { font-size: 1.42rem; font-weight: 700; color: var(--navy); margin: 32px 0 12px; letter-spacing: -.01em; }
     #compare-bids { scroll-margin-top: 110px; }
     .mf-body h3:not(.faq-question) { font-size: 1.13rem; line-height: 1.4; color: var(--navy); margin: 24px 0 10px; }
     .mf-body p { font-size: 16px; line-height: 1.78; color: #3d4a54; margin: 0 0 15px; }
     .mf-body a { color: var(--brand-deep); }
-    .mf-list { margin: 0 0 16px; padding-left: 20px; }
-    .mf-list li { font-size: 15.5px; line-height: 1.7; color: #3d4a54; margin-bottom: 7px; }
     .table-wrap { overflow-x: auto; margin: 0 0 20px; }
     .mf-body table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
     .mf-body th, .mf-body td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
-    .order-check tbody th { width: 46%; font-weight: 400; }
-    .order-check tbody strong { display: block; margin-bottom: 4px; color: var(--navy); }
-    @media (max-width: 480px) {
-      .mf-body .order-check :is(th,td) { padding: 10px 7px; }
-    }
     .mf-body thead th { background: #f2f6f9; font-weight: 700; color: var(--navy); }
     .faq-list { display: flex; flex-direction: column; margin-top: 6px; border-top: 1px solid var(--hairline); }
     .faq-item { padding: 15px 4px; border-bottom: 1px solid var(--hairline); }
@@ -284,13 +304,5 @@ const faqItems = [
     .mf-cta { margin-top: 36px; padding: 24px; background: #f7f8fa; border: 1px solid var(--hairline); border-radius: 10px; }
     .mf-cta h2 { margin-top: 0; font-size: 1.25rem; }
     .send-cta, .send-alt { display: inline-block; font-weight: 700; margin-right: 22px; }
-    .mf-figure { margin: 26px 0; }
-    .mf-figure img {
-      display: block; width: 100%; height: auto;
-      border: 1px solid rgba(0,0,0,.08); border-radius: 10px;
-    }
-    .mf-figure figcaption {
-      margin-top: 9px; font-size: 13.5px; line-height: 1.6; color: #6b7780;
-    }
   </style>
 </Layout>
