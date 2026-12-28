@@ -20,7 +20,7 @@
   <url><loc>https://www.dg-sdk.com/resources</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.dg-sdk.com/guides</loc><lastmod>2026-12-27</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.dg-sdk.com/guides/web-cleaning-machine-setup</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://www.dg-sdk.com/guides/what-is-an-ionizing-air-blower</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.dg-sdk.com/guides/what-is-an-ionizing-air-blower</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.dg-sdk.com/guides/what-is-web-cleaning</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.dg-sdk.com/guides/what-is-esd</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.dg-sdk.com/guides/how-to-prevent-static</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -421,7 +421,7 @@
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/ion-transport-recombination-static-eliminators</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/surface-particle-sampling-recovery-blanks</loc>
@@ -445,7 +445,7 @@
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/how-to-remove-static-electricity-from-plastic</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/fisheye-paint-defect</loc>
@@ -461,7 +461,7 @@
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/triboelectric-charging</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/high-surface-energy-plastics</loc>
@@ -477,7 +477,7 @@
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/what-is-an-anti-static-bag</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/feret-diameter-particle-images</loc>
@@ -485,6 +485,6 @@
   </url>
   <url>
     <loc>https://www.dg-sdk.com/blog/why-is-static-electricity-worse-in-the-winter</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
 </urlset>
