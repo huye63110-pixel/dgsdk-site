@@ -6,6 +6,17 @@
 // The first three guides represent our main equipment families in the menu.
 export const posts = [
   {
+    slug: 'roll-winding-defects',
+    category: 'Surface Cleaning',
+    title: 'Roll Winding Defects in Film — What Caused Those Marks?',
+    excerpt: 'One grain can dent several layers of film. Check the shape of the roll and the spacing between marks before you change the cleaner.',
+    date: 'December 28, 2026',
+    datePublished: '2026-12-28',
+    tags: ['Film Winding', 'Defect Analysis', 'Web Cleaning'],
+    image: '/assets/img/blog/winding-marks',
+    readTime: '5 min read',
+  },
+  {
     slug: 'what-is-electrostatic-attraction',
     category: 'Static Control',
     title: 'What Is Electrostatic Attraction? Why Neutral Dust Moves',

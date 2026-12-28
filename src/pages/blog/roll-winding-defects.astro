@@ -1,0 +1,78 @@
+---
+import FieldArticle from '../../layouts/FieldArticle.astro';
+---
+
+<FieldArticle
+  seoTitle="Roll Winding Defects in Film — Bands and Dents"
+  description="Compare roll winding defects in film. Use the diameter at the damaged layer and the spacing between dents to check whether one grain left several marks."
+  breadcrumb="Roll Winding Defects"
+  lead="Before you adjust the web cleaner, photograph the end of the film roll and its outer surface. A step at the end calls for a check on sideways movement. A ridge that runs all the way around the roll calls for a thickness check. For a row of small dents, save the film in sequence and measure the distance between marks."
+>
+  <picture class="post-figure">
+    <source media="(max-width: 600px)" srcset="/assets/img/blog/winding-marks-mobile.webp" type="image/webp" width="800" height="450" />
+    <source media="(max-width: 600px)" srcset="/assets/img/blog/winding-marks-mobile.jpg" type="image/jpeg" width="800" height="450" />
+    <source srcset="/assets/img/blog/winding-marks.webp" type="image/webp" />
+    <img src="/assets/img/blog/winding-marks.jpg" alt="A ridge circles the film roll on the left. A small dent affects one spot on the roll on the right." width="1440" height="810" fetchpriority="high" decoding="async" />
+  </picture>
+  <p><em>Two roll winding defects seen from the outside. The drawing exaggerates the height of the band and the size of the dent so you can compare their shapes.</em></p>
+
+  <section class="py-0" id="roll-shape">
+    <h2>What does the shape of the defect tell you?</h2>
+    <p>The shape tells you which measurement to take first. Use the same film edge as zero when you compare the roll with an unwound sample.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Film roll defects and the first checks for each pattern">
+      <table>
+        <thead><tr><th scope="col">What you see</th><th scope="col">Possible cause</th><th scope="col">First check</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A step at the roll end</th><td data-column="Possible cause">A group of layers has shifted along the core. This can be a sign of telescoping.</td><td data-column="First check">Compare end views at the winder and after handling. When did the step first appear?</td></tr>
+          <tr><th scope="row">A ridge around the roll</th><td data-column="Possible cause">A thicker strip of film has built up over many wraps, forming a gauge band.</td><td data-column="First check">Measure film thickness across the width at several points along the web. Does the high spot stay the same distance from the edge?</td></tr>
+          <tr><th scope="row">One dent or a short row of dimples</th><td data-column="Possible cause">Something pressed into a small area of film between layers.</td><td data-column="First check">Save both facing surfaces. Look for a speck on one face and a matching impression on the other.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A smooth curve across the roll end can look like a sideways shift in a single photo. A <a href="https://www.jstage.jst.go.jp/article/transjsme/80/819/80_2014dsm0335/_article/-char/en" target="_blank" rel="noopener noreferrer">winding simulation published by the Japan Society of Mechanical Engineers</a> shows how a curved end can develop during winding and how layers can slip under an axial load. A photo taken before the roll left the winder helps separate those possibilities.</p>
+    <p>For a ridge, line up the thickness profile with the photo. R. Duane Smith’s <a href="https://www.tappi.org/content/events/07place/papers/smith.pdf#page=2" target="_blank" rel="noopener noreferrer">TAPPI paper on flexible film winding</a> explains how a small thickness difference can build into a ridge as the thicker areas stack up. If the profiles match, take the measurements back to the film or coating process.</p>
+  </section>
+
+  <section class="py-0" id="trapped-particle">
+    <h2>Can one particle leave several dents?</h2>
+    <p>Yes. A grain trapped between two wraps of thin film can press a mark into several neighboring layers. Counting each dent as a separate particle can overstate how much debris reached the winder.</p>
+    <p>Tim Walker describes the <a href="https://www.webhandling.com/wp-content/uploads/TJWA-WOW8-Web-Lines-2003-2014.pdf#page=117" target="_blank" rel="noopener noreferrer">marks a single particle can leave across several layers</a> in thin film. Save the group of marks together so you can check whether they lined up when the film was wound.</p>
+    <p>Use retained film or samples collected under your plant’s approved procedure. Label the reference edge, film face and unwind order before separating the samples. Photograph both sides under low-angle light before you lift any loose speck. If you find a dent but no grain, keep the cause open.</p>
+  </section>
+
+  <section class="py-0" id="wrap-spacing">
+    <h2>How far apart should marks on adjacent wraps be?</h2>
+    <p>Look for about one turn of film between the marks. Use the roll diameter <strong>at the affected layer</strong>. Find the web position in the winder’s diameter log. If you can’t recover the local diameter, record the spacing and leave the match unconfirmed.</p>
+    <p>Suppose the roll was 200 mm in diameter at the damaged layer. One turn would span about π × 200 mm, or <strong>628 mm</strong>. Using a finished diameter of 300 mm would give 942 mm and could send you looking in the wrong place.</p>
+    <picture class="post-figure">
+      <source media="(max-width: 600px)" srcset="/assets/img/blog/wrap-spacing-mobile.webp" type="image/webp" width="800" height="940" />
+      <source media="(max-width: 600px)" srcset="/assets/img/blog/wrap-spacing-mobile.jpg" type="image/jpeg" width="800" height="940" />
+      <source srcset="/assets/img/blog/wrap-spacing.webp" type="image/webp" />
+      <img src="/assets/img/blog/wrap-spacing.jpg" alt="A wrap at 200 mm diameter spans about 628 mm. On the flat strip, measure between the centers of two dents at the same distance from the reference edge." width="1440" height="810" loading="lazy" decoding="async" />
+    </picture>
+    <p><em>Worked example. The circle shows the roll at the affected layer. The flat strip shows where to measure along the film. The two views use different scales.</em></p>
+    <p>On the flat sample, measure center to center along the web. Check that both marks lie the same distance from your reference edge. A match on both axes supports the adjacent-wrap explanation. Film stretch, slip and the change in diameter with each layer limit the precision of this check.</p>
+    <p>What if the spacing stays constant through a large change in roll diameter? Check the circumference of each fixed-diameter roller that touches that face. A spot on a roller whose surface moves at web speed can mark the film once per turn. Compare the position across the roller with the lane on the film before drawing a conclusion.</p>
+  </section>
+
+  <section class="py-0" id="cleaning-trial">
+    <h2>When is a web cleaning trial worthwhile?</h2>
+    <p>Run a trial when you can see loose particles on the affected face before winding. If a dent already appears on the incoming film, trace it upstream. Picking up a loose particle cannot undo a dent the film has retained.</p>
+    <ol>
+      <li><strong>Locate the pickup point.</strong> Photograph the same patch of film at the proposed cleaning station and just before rewind. <a href="/blog/what-is-electrostatic-attraction#fresh-pickup">Match the specks in both photos</a>. If new ones appear, check the contacts and exposed spans between those points. Confirm that the proposed cleaner would sit downstream of the source.</li>
+      <li><strong>Pair the samples.</strong> Wind adjacent lengths from one lot onto separate rolls with matching cores. This keeps the untreated film from marking the cleaned film. Compare the same lane and face at similar local diameters. Match speed, winding settings and storage time. Check <a href="/guides/web-cleaning-machine-setup#trial">cleaner placement and web coverage</a> first. Use contact cleaning only on a face approved for roller contact.</li>
+      <li><strong>Keep two counts.</strong> Photograph each inspection area before winding and count the loose particles. After unwinding, line up the same area and count only new dents. Compare equal areas on both rolls under the same light. Use a consistent size cutoff for each type of mark.</li>
+    </ol>
+    <p>If the cleaned roll has fewer particles but just as many new dents, look again for marks already on the film or a repeat from a roller. If both counts fall, repeat the comparison on fresh lengths in reverse run order before changing the line.</p>
+  </section>
+
+  <div class="post-cta">
+    <h2>Planning a film cleaning trial?</h2>
+    <p>Send an end view, a close-up with a scale and the distance from the film edge to the mark. Tell us which face can touch a cleaning roller so we can help you plan a sample check.</p>
+    <picture class="post-figure">
+      <source srcset="/assets/img/cleaning-machine/roll-chip-cleaner.webp" type="image/webp" />
+      <img src="/assets/img/cleaning-machine/roll-chip-cleaner.jpg" width="630" height="362" alt="Shidike film cleaner in the center with an unwind stand on the left and a rewind stand on the right." loading="lazy" decoding="async" />
+    </picture>
+    <p><a class="send-cta" href="/products/cleaning-machine/roll-chip-cleaner#film-trials">See the film trial checks &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Web%20Cleaning%20Application#ct-form">Discuss a web cleaning trial &rarr;</a></p>
+  </div>
+</FieldArticle>
