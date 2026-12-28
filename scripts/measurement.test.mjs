@@ -39,9 +39,9 @@ function page(href = url, localStorage = storage(), sessionStorage = storage()) 
   const click = href => listeners.click({
     target: { closest: selector => selector === 'a[href]' ? Object.assign(new URL(href), { closest: () => null, dataset: {} }) : null }
   });
-  const submit = (where='contact', type='quote') => {
+  const submit = (where='contact', type='quote', product='ST-G Ionizing Bar SECRET') => {
     const body = new FormData();
-    const token = window.dgAttribution.prepare(body, where, type, 'ST-G Ionizing Bar SECRET');
+    const token = window.dgAttribution.prepare(body, where, type, product);
     return { body, accepted: () => window.dgAttribution.success(token) };
   };
   const commands = () => window.dataLayer.filter(c => c[0] === 'event');
@@ -99,6 +99,70 @@ test('home, support, email and WhatsApp remain distinct from quote conversions',
     'dg_home_inquiry', 'email_click', 'whatsapp_click', 'phone_click', 'generate_lead'
   ]);
   assert.doesNotMatch(JSON.stringify(p.commands()), /SECRET|5550000/);
+});
+
+test('catalogue quotes and editable selection referrals emit only a fixed product family', () => {
+  const p = page();
+  p.choose(true, false);
+  const groups = {
+    ionizing_bar: ['ST-G', 'ST-E', 'ST-F', 'Ionizing Bars', 'Ioniser bar', 'Static eliminator bar for PCB'],
+    ionizing_blower: [
+      'Ionizing Air Blowers', 'ESD ionizer fan', 'ionising blower', 'ST-S200 Compact Anti-Static Blower',
+      'ST101A', 'ST104A', 'ST1200', 'ST-104A', 'ST‑S200', 'Anti static blower for PCB'
+    ],
+    web_cleaner: [
+      'Web Cleaning Application', 'Web Cleaning Machine for Optical and Protective Film',
+      'Web Cleaning System Review', 'Film converting and web cleaning', 'Contact web cleaner',
+      'Roll-to-roll cleaner', 'Film Cleanliness Before Lamination'
+    ],
+    sheet_cleaner: [
+      'STFK', 'Backlight Panel Cleaning Machine', 'LCM Module Cleaning Machine', 'Polarizer Cleaning Machine',
+      'Inspection Stage Cleaning Machine for AOI', 'Pre-AOI Surface Cleaning', 'Coated Optical Film Cleaning Trial'
+    ],
+    pcb_cleaner: [
+      'FPC 4-Axis Cleaning Machine', 'SMT600', 'STKF', 'PCB Vertical Cleaning Machine',
+      'CCL Cleaning Machine', 'Circuit board cleaner', 'Brush and Vacuum Cleaning Machine',
+      'PCB, FPC and copper-clad laminate cleaning', 'SMT board cleaning and component handling'
+    ],
+    web_sheet_cleaner: ['Contact Web Cleaners and Panel Cleaning Machines', 'Roll and Sheet Film Cleaning'],
+    other: ['Contact Cleaning Machine', 'PCB fixture', 'ST-G and ST1200', 'Household fan',
+      'static control', 'STFK9', 'ST101A2', 'film', 'web design', 'SECRET@example.com'],
+    unknown: ['', '   ', null]
+  };
+  for (const [group, names] of Object.entries(groups)) {
+    for (const name of names) {
+      for (const [where, type] of [['contact', 'selection'], ['product', 'quote']]) {
+        const before = p.commands().length;
+        const { body, accepted } = p.submit(where, type, name?.trim() ? name + ' SECRET' : name);
+        assert.equal(p.commands().length, before);
+        assert.equal(body.has('product_family'), false);
+        accepted();
+        accepted();
+        assert.equal(p.commands().length, before + 1);
+        const [,event,params] = p.commands().at(-1);
+        assert.equal(event, 'generate_lead');
+        assert.deepEqual({...params}, { send_to: 'G-1VWCSVC2C5', form_location: where,
+          inquiry_type: type, product_family: group }, String(name));
+      }
+    }
+  }
+  assert.doesNotMatch(JSON.stringify(p.window.dataLayer), /SECRET/);
+});
+
+test('denied and withdrawn analytics suppress new families, and the generic home event stays unclassified', () => {
+  const p = page();
+  p.choose(false, false);
+  p.submit('product','quote','ST104A').accepted();
+  p.choose(true, false);
+  const request = p.submit('contact','selection','Web Cleaning Application');
+  p.choose(false, true);
+  request.accepted();
+  p.submit('product','quote','STKF').accepted();
+  p.choose(true, false);
+  p.submit('home','other','ST104A').accepted();
+  assert.equal(p.commands().length, 1);
+  assert.equal(p.commands()[0][1], 'dg_home_inquiry');
+  assert.equal('product_family' in p.commands()[0][2], false);
 });
 
 test('withdrawal cancels in-flight conversions and removes attribution, even after opting back in', () => {
