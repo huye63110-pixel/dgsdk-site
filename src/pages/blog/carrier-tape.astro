@@ -1,0 +1,78 @@
+---
+import FieldArticle from '../../layouts/FieldArticle.astro';
+import PeelCounts from '../../components/PeelCounts.astro';
+---
+
+<FieldArticle
+  seoTitle="Carrier Tape Pickup Failures in SMT Feeders"
+  description="A chip can stick to the cover tape or jump out as it peels. Follow one carrier tape pocket through an SMT feeder and compare losses per 1,000 pockets."
+  breadcrumb="Carrier Tape Pickup Failures"
+  lead="A chip can ride away on the cover tape, bounce out as the seal breaks or stay in its pocket until the nozzle misses it. All three can trigger a pickup alarm. Replay the last few frames before the nozzle arrives. Where did the chip go first?"
+>
+  <picture class="post-figure">
+    <source media="(max-width: 600px)" srcset="/assets/img/blog/carrier-tape-peel-mobile.webp" type="image/webp" width="800" height="450" />
+    <source media="(max-width: 600px)" srcset="/assets/img/blog/carrier-tape-peel-mobile.jpg" type="image/jpeg" width="800" height="450" />
+    <source srcset="/assets/img/blog/carrier-tape-peel.webp" type="image/webp" />
+    <img src="/assets/img/blog/carrier-tape-peel.jpg" width="1440" height="810" alt="A small chip on the clear cover strip above an empty pocket in the black carrier tape." fetchpriority="high" decoding="async" />
+  </picture>
+  <p><em>AI-generated illustration of a chip on the peeled strip. Its final position alone cannot tell you whether static charge or adhesive held it there.</em></p>
+
+  <section class="py-0" id="follow-one-pocket">
+    <h2>Where does the chip leave the carrier tape?</h2>
+    <p>In a surface mount technology (SMT) feeder, the carrier tape has a row of pockets that hold the parts. A cover strip seals the pockets until the feeder peels it away. The nozzle needs the exposed part to stay in position for pickup.</p>
+    <p>Use an existing feeder recording. Pick a sprocket hole beside the suspect pocket and follow the same pair of features across three frames. Check the pocket under the cover, as the seal opens and just before pickup. Keep guards in place and follow the machine maker’s procedure for any physical inspection.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="How to trace a missing chip through an SMT tape feeder">
+      <table>
+        <thead><tr><th scope="col">First sign</th><th scope="col">What to save</th><th scope="col">Next check</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Empty under the cover</th><td data-column="What to save">Reel ID, pocket location and the frame before peel.</td><td data-column="Next check">Confirm that the pocket should contain a part. Set aside leader and trailer sections.</td></tr>
+          <tr><th scope="row">Chip follows the strip</th><td data-column="What to save">The first frame where chip and cover move together.</td><td data-column="Next check">Compare the contact mark with the seal edges. Then check for static attraction.</td></tr>
+          <tr><th scope="row">Chip jumps clear</th><td data-column="What to save">The frame where the chip first leaves the pocket and the strip moves away.</td><td data-column="Next check">Look for a jerk at the peel point or a feeder vibration at the same instant.</td></tr>
+          <tr><th scope="row">Chip stays until pickup</th><td data-column="What to save">Position and angle just before the nozzle descends.</td><td data-column="Next check">Review pocket fit, feed position, nozzle alignment and vacuum with the equipment team.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>If the cover is opaque or the camera skips the moment of release, mark the sequence as unclear. Keep that count separate. An empty pocket after peel cannot tell you whether a part was present beforehand.</p>
+  </section>
+
+  <section class="py-0" id="cover-tape">
+    <h2>Why do small parts stick to the cover tape?</h2>
+    <p>When the two strips separate, their surfaces can pick up opposite charges. A light part can follow the charged cover as it bends away. <a href="https://www.nexteck.com.sg/snews/type158.html">Nexteck describes chips sticking during tape removal</a>, including small 0201 and 01005 parts.</p>
+    <p>Start with a retained strip. Compare the area above the pocket with the seal tracks along its edges. Does the same corner of each chip touch one track? Ask the packaging supplier to check the seal position, pocket depth and any adhesive near that corner. Keep an unaffected sample from the same reel for comparison.</p>
+    <p>A high field reading near pickup can also come from the waste strip passing nearby. Use the <a href="/guides/what-is-esd#feeder-check">two-lane feeder check</a> to see what changed after a reel swap.</p>
+  </section>
+
+  <section class="py-0" id="peel-force">
+    <h2>How can peel force make a part jump?</h2>
+    <p>The cover can pull hard, then release suddenly. The pocket moves and the chip bounces free. <a href="https://multimedia.3m.com/mws/media/611487O/choosing-carrier-and-cover-tape.pdf">3M’s guide to carrier and cover tape</a> calls this motion <em>trampolining</em>.</p>
+    <p>Two reels can have the same average peel force. One may peel smoothly while the other catches every few pockets. Ask for the force trace from the suspect reel and a good reel, both tested at the same angle and speed. Compare the spacing of the peaks with the spacing of the jumps.</p>
+    <p>For example, a jump every tenth pocket on a tape with a 4 mm pocket pitch gives you a 40 mm repeat to look for. A matching peak helps you choose a section to inspect. The pattern can also come from the feeder, so keep the feeder ID with each trace.</p>
+  </section>
+
+  <section class="py-0" id="compare-runs">
+    <h2>Did the feeder actually lose fewer chips?</h2>
+    <p>Take two runs on the same feeder with the same part, reel lot and speed. Change one setting approved by your equipment team. Count only occupied pockets you can follow through peel. Record the first departure once. A chip that rides up on the strip and falls later counts as a lift.</p>
+    <p>For each type of loss, multiply the count by 1,000 and divide by the occupied pockets checked. Try the example below or enter your own counts. The calculation runs in your browser.</p>
+    <PeelCounts />
+    <p><strong>Reading the example.</strong> Run B has four lifts and Run A has eight. Run B also covers half as many pockets. The lift rate holds at four per 1,000 while jumps rise from one to three per 1,000. Review the jump frames before changing the static control setup.</p>
+    <p>Repeat the comparison in reverse order. If one run has many more unclear frames, improve the view before comparing rates. A few events in a short run can change the result substantially.</p>
+  </section>
+
+  <section class="py-0" id="ionizer-trial">
+    <h2>When is an ionizing air blower worth testing?</h2>
+    <p>Consider a trial when the chip repeatedly follows the strip and the seal and pocket checks leave the cause open. The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/">EOS/ESD Association explains why grounding alone cannot drain charge from an insulator</a>. Ions in the air can help neutralize charge on exposed film.</p>
+    <p>Check the timing first. If the chip leaves at the bend and the airflow only reaches the empty pocket downstream, the air arrives too late. Measure the <a href="/guides/what-is-an-ionizing-air-blower#timing">time the surface spends in the airflow</a> before the chip moves.</p>
+    <p>Keep existing ESD controls in service. Have the equipment and ESD teams check airflow and ion balance at the working distance. Watch for parts shifting inside open pockets. If they shift, stop the trial and review the airflow. Record field readings, lifts and jumps separately. A lower reading alone cannot show that more chips reached the nozzle.</p>
+  </section>
+
+  <div class="post-cta">
+    <h2>Can the airflow reach your peel point?</h2>
+    <p>Send a side view showing the peel point, guards and pickup position. Mark the available space, distance and time before the chip moves. Shidike can use those details to review a blower position with you.</p>
+    <picture class="post-figure">
+      <source srcset="/assets/img/static-eliminator/st-s200.webp" type="image/webp" />
+      <img src="/assets/img/static-eliminator/st-s200.jpg" width="1200" height="900" alt="Front grille, digital display and airflow control on the compact Shidike ST-S200 ionizing blower." loading="lazy" decoding="async" />
+    </picture>
+    <p>The <a href="/products/static-eliminator/st-s200">ST-S200</a> is a compact option for tight spaces. Its published charge decay test used a 150 mm gap. Check performance at the actual tape path with the guards in place.</p>
+    <p><a class="send-cta" href="/products/static-eliminator/ionizing-air-blowers#decay-conditions">Compare blower test distances &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Ionizing%20Air%20Blowers#ct-form">Review a feeder layout &rarr;</a></p>
+  </div>
+</FieldArticle>

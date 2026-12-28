@@ -6,6 +6,17 @@
 // The first three guides represent our main equipment families in the menu.
 export const posts = [
   {
+    slug: 'carrier-tape',
+    category: 'Static Control',
+    title: 'Why Do Chips Leave the Carrier Tape Before Pickup?',
+    excerpt: 'A chip on the peeled strip and a chip that bounces out can trigger the same pickup alarm. Follow one pocket through peel and compare two feeder runs.',
+    date: 'December 29, 2026',
+    datePublished: '2026-12-29',
+    tags: ['SMT Feeders', 'Cover Tape', 'Static Control'],
+    image: '/assets/img/blog/carrier-tape-peel',
+    readTime: '5 min read',
+  },
+  {
     slug: 'roll-winding-defects',
     category: 'Surface Cleaning',
     title: 'Roll Winding Defects in Film — What Caused Those Marks?',

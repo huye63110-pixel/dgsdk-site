@@ -300,6 +300,15 @@
 
   <!-- ========== Blog / Tutorial Pages ========== -->
   <url>
+    <loc>https://www.dg-sdk.com/blog/carrier-tape</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/carrier-tape-peel.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-s200.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.dg-sdk.com/blog/roll-winding-defects</loc>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/blog/winding-marks.jpg</image:loc>
