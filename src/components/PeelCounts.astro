@@ -1,0 +1,83 @@
+---
+import { peelExample, peelCounts, displayRate } from '../lib/peelCounts.mjs';
+const fields = ['Occupied pockets checked', 'Parts lifted with the cover', 'Parts that jumped free'];
+---
+<div id="peel-counts" role="group" aria-label="Carrier tape comparison">
+  <div class="peel-pair">
+    {peelExample.map((values, i) => {
+      const result = peelCounts(values);
+      return (
+        <fieldset>
+          <legend>Run {i ? 'B' : 'A'}</legend>
+          {fields.map((field, j) => <label>{field}
+            <input inputmode="numeric" type="text" value={values[j]} aria-describedby={'peel-error-' + i} disabled />
+          </label>)}
+          <div class="peel-result" aria-live="polite" aria-atomic="true">
+            <div id={'peel-error-' + i} class="peel-error" hidden></div>
+            <dl>
+              <div><dt>Lifts per 1,000</dt><dd>{displayRate(result.lifts)}</dd></div>
+              <div><dt>Jumps per 1,000</dt><dd>{displayRate(result.jumps)}</dd></div>
+            </dl>
+          </div>
+        </fieldset>
+      );
+    })}
+  </div>
+  <div class="peel-actions">
+    <button hidden type="button">Restore example</button>
+    <a download href="/downloads/carrier-tape-peel-log.csv">Download a blank two-run log (CSV)</a>
+  </div>
+</div>
+<script>
+  import { peelCounts, displayRate } from '../lib/peelCounts.mjs';
+  const section = document.getElementById('peel-counts');
+  if (section) {
+    const reset = section.querySelector('button')!;
+    reset.hidden = false;
+    for (const group of section.querySelectorAll('fieldset')) {
+      const inputs = Array.from(group.querySelectorAll('input'));
+      const results = group.querySelector('dl')!;
+      const outputs = results.querySelectorAll('dd');
+      const error = group.querySelector<HTMLElement>('.peel-error')!;
+      function update() {
+        const values = peelCounts(inputs.map(input => input.value));
+        inputs.forEach((input, i) => input.setAttribute('aria-invalid', String(!!values.invalid?.[i])));
+        results.hidden = !!values.error;
+        error.hidden = !values.error;
+        error.textContent = values.error || '';
+        if (values.error) return;
+        outputs[0].textContent = displayRate(values.lifts);
+        outputs[1].textContent = displayRate(values.jumps);
+      }
+      inputs.forEach(input => { input.disabled = false; });
+      group.addEventListener('input', update);
+      reset.addEventListener('click', () => {
+        inputs.forEach(input => { input.value = input.defaultValue; });
+        update();
+      });
+      update();
+    }
+  }
+</script>
+<style>
+  #peel-counts { margin: 22px 0; }
+  .peel-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+  fieldset { min-inline-size: 0; margin: 0; padding: 8px 16px 16px; border: 1px solid #c1d4de; border-radius: 9px; background: var(--ed-wash); }
+  legend { width: auto; padding: 0 6px; font-weight: 700; color: var(--ed-ink); }
+  label, dl > div { display: grid; grid-template-columns: minmax(0,1fr) 6.2rem; gap: 8px; align-items: center; }
+  label { font-size: 15px; color: var(--ed-copy); line-height: 1.35; margin: 10px 0; }
+  input { min-width: 0; width: 100%; padding: 8px; min-height: 44px; background: #fff; border-radius: 5px; border: 1px solid #7a9bac; color: var(--ed-ink); text-align: right; font: inherit; font-size: 16px; }
+  input[aria-invalid="true"] { border-color: #aa3418; }
+  .peel-result { border-top: 1px solid #c1d4de; margin-top: 14px; padding-top: 10px; font-size: 16px; }
+  .peel-error { color: #8e2d16; line-height: 1.4; }
+  dl, dd { margin: 0; }
+  dt { font-weight: 500; }
+  dd { text-align: right; color: #035775; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .peel-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 22px; margin-top: 9px; font-size: 16px; }
+  button { font: inherit; color: #075671; background: #fff; border: 1px solid #8dadbe; border-radius: 6px; padding: 6px 14px; cursor: pointer; min-height: 44px; }
+  .peel-actions a { padding: 10px 0; }
+  :is(input,button):focus-visible { outline: 3px solid #04739c; outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 680px) { .peel-pair { grid-template-columns: minmax(0,1fr); } }
+  @media print { .peel-actions { display: none; } fieldset { break-inside: avoid; } }
+</style>

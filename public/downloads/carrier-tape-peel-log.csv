@@ -1,0 +1,19 @@
+Field,Run A,Run B,Recording rule
+Date and shift,,,Keep the original recording with this log
+Feeder ID and lane,,,Use the same feeder unless testing a feeder change
+Part and reel lot,,,Record the package and the reel segment
+Carrier and cover tape pair,,,Record both material codes if available
+Speed and approved tape path,,,List the settings that stayed fixed
+Single change,,,Identify the baseline and the change under test
+Frame references,,,Record timestamps for covered pocket and peel and pickup
+Pockets reviewed,,,Include only the production segment sampled
+Already empty before peel,,,Exclude these from the occupied count
+Unclear sequences,,,Exclude and retain separately for review
+Occupied pockets checked,,,Reviewed minus already empty minus unclear
+Parts lifted with cover,,,First visible departure only
+Parts that jumped free,,,Do not count a lifted part that later falls
+Lifts per 1000,,,Lifts times 1000 divided by occupied pockets checked
+Jumps per 1000,,,Jumps times 1000 divided by occupied pockets checked
+Shifts under airflow,,,Record shifts separately from departures
+Pickup alarms after peel,,,Record separately from departures
+Next check,,,Record what will be held constant during the repeat
