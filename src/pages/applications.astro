@@ -5,7 +5,7 @@ const base = 'https://www.dg-sdk.com';
 const canonical = base + '/applications';
 
 const pageTitle = 'Static Control & Surface Cleaning Applications';
-const description = 'Trace film cling, double feeds and dust on parts or PCBs. Compare ionizing bars, air blowers and surface cleaners by process. Download six trial records.';
+const description = 'Trace film cling, double feeds and dust on parts or PCBs. Compare ionizers and dry surface cleaners for six production processes and download trial sheets.';
 
 // Use the same stable fragment for the jump links, homepage and industry list.
 const industries = [
@@ -16,8 +16,8 @@ const industries = [
     title: 'Roll-to-Roll Film & Web Converting',
     image: '/assets/img/homepage/static-costs/film-jam',
     alt: 'Plastic film wrinkling as it leaves a roller',
-    problem: 'Why does film cling at rewind or collect dust before coating?',
-    answer: 'On a slitter rewinder, compare charge on a sticking strip and a free one after the last guide roller and again at rewind. If only one strip gains charge, trace its roller contacts. If dust remains at low charge, test a web cleaner before coating or lamination.',
+    problem: 'Why does one strip stick at rewind while the next runs free?',
+    answer: 'Compare both strips at the slitter exit and again at rewind. If just one gains charge, trace its path for an extra guide roller. If charge stays low but dust remains, test a web cleaner before coating.',
     record: { name: 'Rewind log', file: 'static-at-rewind.csv' },
     routes: [
       { label: 'Cling', text: 'Check the ionizing bar', href: '/guides/what-is-an-ionizing-bar#moving-film-check' },
@@ -32,8 +32,8 @@ const industries = [
     title: 'Packaging, Printing & Labeling',
     image: '/assets/img/homepage/static-costs/stack-misregister',
     alt: 'A stack of white sheets between guides on a press feeder',
-    problem: 'Does the press pick up two sheets, or does a bag fail to open?',
-    answer: 'For double feeds, check where the top sheet first lifts away. If it travels alone but lands crooked, inspect the delivery pile. On a bagger, check the inside face before the fold hides it. If charge stays low, check the opening mechanism and timing.',
+    problem: 'Why do sheets feed in pairs or bags stick shut?',
+    answer: 'If two sheets lift together, check static at pickup. If a single sheet lands crooked, inspect the delivery pile. On a bagging line, test the inner face before the fold. If charge is low, check the opener timing.',
     record: { name: 'Sheet feeder trial', file: 'st-g-feeder-trial.csv' },
     routes: [
       { label: 'Feeder', text: 'Check sheet separation', href: '/blog/st-g-ionizing-bar-guide' },
@@ -48,8 +48,8 @@ const industries = [
     title: 'Injection Molding, Textiles & Nonwovens',
     image: '/assets/img/blog/molded-plastic-inspection',
     alt: 'Illustration of a white fiber inside a molded plastic housing',
-    problem: 'Why does dust settle inside a molded part before packing?',
-    answer: 'Inspect the same recess after ejection and after transfer. A tray wall can block ionized air. Compare dust pickup on equal batches with the opening shielded and exposed. On a moving nonwoven web, compare both edges and the center after roller separation.',
+    problem: 'Why is there dust inside a part that left the mold clean?',
+    answer: 'Check the same recess at ejection and after transfer. Does a tray wall block ionized air? On a nonwoven line, compare the edges and center of the web where it leaves the roller.',
     record: { name: 'Molded part check', file: 'molded-part-dust-check.csv' },
     routes: [
       { label: 'Parts', text: 'Compare ionizing air blowers', href: '/products/static-eliminator/ionizing-air-blowers#compare' },
@@ -64,8 +64,8 @@ const industries = [
     title: 'SMT & Electronics Assembly',
     image: '/assets/img/applications/smt-electronics',
     alt: 'Technician handling electronics at an assembly workstation',
-    problem: 'Where do fibers reach the PCB before solder paste printing?',
-    answer: 'Inspect the same pad area at loading and at the printer inlet. If fibers appear after a transfer, check that station first. For loose debris, test an inline PCB cleaner before printing. If components cling to their tray, check ionizer coverage at pickup.',
+    problem: 'When do fibers land on the solder pads?',
+    answer: 'Compare the same pads at loading and at the printer inlet. If fibers appear between those points, inspect the transfer station. Test an inline cleaner for loose debris. For parts that stick in trays, check ionizer coverage at pickup.',
     record: { name: 'Bare PCB trial', file: 'bare-pcb-cleaning-trial-record.pdf' },
     routes: [
       { label: 'Boards', text: 'Review the SMT600 cleaner', href: '/products/cleaning-machine/smt-cleaner' },
@@ -81,7 +81,7 @@ const industries = [
     image: '/assets/img/applications/pcb-fpc-ccl',
     alt: 'Panel cleaning machine with a conveyor supporting rigid boards',
     problem: 'Will a PCB cleaning machine also handle flexible circuits?',
-    answer: 'A rigid panel can bridge a conveyor gap. A thin FPC may follow the roller. Check support, release and thickness with the carrier in place. Inspect both faces for particles and marks. Dry rollers pick up loose debris. Cured adhesive or flux requires a separate process.',
+    answer: 'A thin flexible circuit may wrap around a roller where a rigid board would bridge the gap. Measure the circuit and carrier together. Check that the sample releases cleanly and inspect both sides for dust or marks.',
     record: { name: 'PCB face check', file: 'rigid-pcb-face-check.csv' },
     routes: [
       { label: 'Rigid', text: 'Review the STKF PCB cleaner', href: '/products/cleaning-machine/pcb-cleaner' },
@@ -97,7 +97,7 @@ const industries = [
     image: '/assets/img/applications/display-optical-film',
     alt: 'A sheet entering a cleaning machine on a green conveyor',
     problem: 'Did a streak appear during liner removal or sheet cleaning?',
-    answer: 'Keep one sheet as received. If the coating allows it, peel two matched sheets and clean only one. Compare the exposed faces under the same light and angle. A streak on both sheets points to the original finish or handling. A streak on one calls for a repeat trial.',
+    answer: 'Keep a reference sheet and peel two others from the same lot. If the coating allows contact, clean only one. Compare both at the same angle under the same light. If both show streaks, check the film and peel step first.',
     record: { name: 'Optical film trial', file: 'optical-film-comparison.csv' },
     routes: [
       { label: 'Trial', text: 'Prepare optical film samples', href: '/blog/coated-optical-film-cleaning-trial-samples#sample-allocation' },
@@ -112,8 +112,8 @@ const supportBlocks = [
     label: 'Industrial Static Control',
     icon: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="19" width="36" height="7" rx="1"/><path d="M13 26v5M21 26v5M27 26v5M35 26v5"/><path d="M17 38h14M20 42h8"/><path d="M24 6v9"/></svg>`,
     title: 'Reduce charge on exposed surfaces',
-    action: 'Compare static eliminators',
-    desc: 'Compare ionizing bars for a moving web with ionizing air blowers for a bench or enclosure. Specify the distance to the material and the area that needs coverage.',
+    action: 'Compare bars and blowers',
+    desc: 'Consider a bar across moving film or a blower above a tray. Measure the working distance and the width you need to cover.',
     href: '/products/static-eliminator'
   },
   {
@@ -121,15 +121,15 @@ const supportBlocks = [
     icon: `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="19" r="8"/><path d="M4 34h40"/><path d="M11 34c0-3 2-5 5-5h16c3 0 5 2 5 5"/><path d="M9 12l2 2M39 12l-2 2"/></svg>`,
     title: 'Pick up loose particles',
     action: 'Browse dry cleaning machines',
-    desc: 'Start with the way the material travels. Boards, cut sheets and continuous film need different support. Check both particle removal and any marks left by contact.',
+    desc: 'A web cleaning system lifts loose dust from moving film. For cut sheets and boards, check how the conveyor supports each piece at the exit.',
     href: '/products/cleaning-machine'
   },
   {
     label: 'Line Integration',
     icon: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="16" width="14" height="16" rx="2"/><rect x="29" y="16" width="14" height="16" rx="2"/><path d="M19 24h10"/><path d="M24 20v-8M24 28v8"/></svg>`,
-    title: 'Fit the equipment into the line you already run',
+    title: 'Fit the unit into your line',
     action: 'Request a layout review',
-    desc: 'Share the line layout, transfer height and controls with Shidike. Mark the inspection point, guard clearances and space for maintenance.',
+    desc: 'Mark the test point, guards and conveyor height on a sketch. Show the space you have to clean the bar or change a roll.',
     href: '/contact?type=selection&product=Production%20Line'
   }
 ];
@@ -137,50 +137,50 @@ const supportBlocks = [
 const faqItems = [
   {
     question: 'Do I need an ionizing bar, a web cleaner or both?',
-    answer: 'An ionizing bar neutralizes charge on an exposed face. A web cleaner removes loose particles from moving film or paper. If the web clings but meets your particle limit, check charge and tension first. If you have both problems, compare readings and samples after each step and again at the next roller.',
-    more: { href: '/guides/what-is-web-cleaning#integration', text: 'Plan a web cleaning system for paper or film' }
+    answer: 'A bar reduces static and a web cleaner lifts loose dust. If clean film still clings, check charge and tension. If you need both units, measure voltage and count particles after each step.',
+    more: { href: '/guides/what-is-web-cleaning#integration', text: 'Plan your web cleaning system' }
   },
   {
-    question: 'How do I remove static from plastic film on a slitter rewinder?',
-    answer: 'Locate the roller or peel point where charge rises. Look for an open span after separation where an ionizing bar can reach the affected face before it sticks. Compare both edges and the center at the same speed and meter distance. If just one strip clings, check which guide touches it after slitting.',
-    more: { href: '/blog/static-returns-after-ionization#three-point-map', text: 'Map charge across the slit web' }
+    question: 'Where should I mount a bar on a slitter rewinder?',
+    answer: 'Find where the film picks up charge. Test a bar just after that roller, facing the charged side. Compare the center and both edges at the same speed and meter distance.',
+    more: { href: '/blog/static-returns-after-ionization#three-point-map', text: 'See how to remove static from plastic film' }
   },
   {
-    question: 'Why do plastic bags stick shut on a packaging line?',
-    answer: 'Film can pick up charge as it unwinds. Once the film folds, a bar above the bag may only reach the outside. Identify which face will form the inside of the bag. Check that face before folding and again where the bag opens. Keep the film lot, speed and opener settings fixed. Count failed openings over the same number of cycles in each run.',
+    question: 'Where should I test static elimination in packaging?',
+    answer: 'Check the inner face of the bag before the film folds. A bar outside the bag may miss that surface. Count failed openings per 100 cycles with the same film, speed and opener settings.',
     more: { href: '/guides/industrial-static-eliminator#bar-or-blower', text: 'Compare a bar with an ionizing air blower' }
   },
   {
     question: 'Why does dust return after an ionizing bar?',
-    answer: 'Check the surface just downstream of the bar and again where the defect appears. A later roller or liner peel can generate fresh charge. If the readings stay low, inspect the path between those points for shedding rollers, airborne dust or a contaminated air supply.',
+    answer: 'A roller or liner peel can charge the film again. Compare readings at the bar exit and where dust returns. If both stay low, look for worn rollers, airborne dust or dirt in the air supply.',
     more: { href: '/blog/film-cleanliness-before-lamination#film-trial', text: 'Trace fibers before lamination' }
   },
   {
-    question: 'How do I remove static from a plastic housing on a grounded fixture?',
-    answer: 'Direct ionized air into the opening while the recess is exposed. A grounded metal fixture can still hold a charged plastic housing. Keep the fixture grounded and compare the same corner on fresh parts before and after transfer. Check whether the housing lip blocks the air.',
+    question: 'Why does a plastic housing stay charged on a grounded fixture?',
+    answer: 'Plastic can retain charge even on grounded metal. Keep the fixture grounded and aim ionized air into the recess. Check whether the lip blocks the flow.',
     more: { href: '/blog/how-to-remove-static-electricity-from-plastic#expose-the-recess', text: 'Check static inside a molded part' }
   },
   {
     question: 'How should I clean a bare PCB before solder paste printing?',
-    answer: 'Identify the contamination first. For loose fibers or chips, compare matching boards with and without an inline cleaning pass before the printer. Inspect the same pads under the same lighting and check the underside clearance. Oily films and bonded residues need a separate process review.',
+    answer: 'For loose fibers, try matched boards with and without a cleaning pass. Compare the same pads in the same light. Oil, cured glue and flux residue call for a different process.',
     more: { href: '/blog/dry-pcb-cleaning-vs-flux-removal#process-selection', text: 'Match the cleaning method to the PCB process' }
   },
   {
-    question: 'Can this equipment fit an existing production line?',
-    answer: 'For a bar, measure the open span and distance to the material. Include any guard or roller that obstructs the path. For a cleaner, share a layout with the transfer height, direction of travel, available length and access for changing consumables.'
+    question: 'What measurements do I need to fit a unit on an existing line?',
+    answer: 'For a bar, measure the open span and the gap to the surface. Mark any guards. For a cleaner, show the feed direction, conveyor height, free length and room to change rolls.'
   },
   {
     question: 'Can a board cleaner run flexible film?',
-    answer: 'A rigid board can bridge a transfer gap. Thin film may wrinkle or follow a tacky roller. Confirm whether the material arrives as individual sheets or a tensioned web, then check support, release and finish on representative samples.'
+    answer: 'A thin sheet can follow the roller. Film on a continuous roll also needs tension control. Test the feed, release and surface finish with your own stock before choosing a machine.'
   },
   {
     question: 'Which ionizing bar should I compare first?',
-    answer: 'Start with the ST-G for a general line review. Compare the ST-E if balance across a wide span is a concern and the ST-F for short exposure at higher speeds. Check the center and edges at production speed before selecting a model.',
+    answer: 'Start with the ST-G. Compare the ST-E for ion balance across a wide web and the ST-F for short exposure at high speed. Check both edges and the center at line speed.',
     more: { href: '/products/static-eliminator/ionizing-bars', text: 'Compare the ST-G, ST-E and ST-F bars' }
   },
   {
-    question: 'What makes a cleaning trial useful?',
-    answer: 'Give the tester a representative sample and a defined inspection area. Identify the particle sizes that count, the permitted number per area and any unacceptable marks. Inspect the same area before and after a pass, then repeat with fresh samples.',
+    question: 'How do I tell if a cleaning trial passed?',
+    answer: 'How many particles of a given size can each sheet carry? Agree on a limit and check the same area before and after cleaning. Repeat with fresh samples and look for new marks.',
     more: { href: '/guides/what-is-web-cleaning#validation', text: 'Get the web cleaning trial record' }
   }
 ];
@@ -233,7 +233,7 @@ const faqItems = [
       <span class="applications-hero-kicker" data-aos="fade-down" data-aos-duration="600">By industry</span>
       <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">{pageTitle}</h1>
       <p>
-        If film sticks, check the charge where the layers separate. If dust remains, compare particle counts one station upstream. Each process below includes a trial record for your line.
+        An ionizer reduces static cling. A contact roller lifts loose particles. Choose one of Shidike’s six trial sheets to check which step your line needs.
       </p>
     </div>
   </section>
@@ -290,10 +290,10 @@ const faqItems = [
       </div>
 
       <p class="applications-also">
-        If dust returns after an air jet, <a href="/blog/compressed-air-purity-surface-cleaning">check the compressed air at the point of use</a>.
-        For charged sheets, see <a href="/guides/what-is-an-ionizing-bar">how an ionizing bar works</a> and where it fits in
-        <a href="/blog/lithium-battery-ionizing-bar-guide">battery electrode handling</a> and
-        <a href="/blog/photovoltaic-ionizing-bar-guide">photovoltaic production</a>.
+        If an air jet leaves dust, <a href="/blog/compressed-air-purity-surface-cleaning">check the air supply</a>.
+        See <a href="/guides/what-is-an-ionizing-bar">how ionizing bars work</a> on
+        <a href="/blog/lithium-battery-ionizing-bar-guide">battery electrode lines</a> and
+        <a href="/blog/photovoltaic-ionizing-bar-guide">solar panel lines</a>.
       </p>
     </div>
   </section>
@@ -304,7 +304,7 @@ const faqItems = [
         <span class="applications-section-label">Equipment selection</span>
         <h2 data-aos="fade-up" data-aos-duration="700">Choose equipment for the defect</h2>
         <p>
-          Compare performance at the station where the defect matters, using the same material and production speed.
+          We design, assemble and test ionizers and dry surface cleaners at Shidike in Dongguan, China. Check the results at your normal production speed.
         </p>
       </div>
 
@@ -325,11 +325,11 @@ const faqItems = [
   <section class="faq-tail">
     <div class="container">
       <h2 id="application-review">What to send for an application review</h2>
-      <p>Start with the material and the defect. If you have a photo or a sketch of the material path, send it to the email address on the contact page.</p>
+      <p>Mark the first sign of the defect on a photo or line sketch. Send it to the email address on our contact page with these details.</p>
       <ul class="send-list">
         <li>Material, thickness and working width</li>
-        <li>Line speed for a continuous web or cycle time for individual sheets and parts</li>
-        <li>Where the defect first appears and any surface voltage readings</li>
+        <li>Line speed for a roll, or cycle time for sheets and parts</li>
+        <li>Where the defect starts and any voltage readings there</li>
         <li>Mounting space and conveyor height</li>
         <li>Required alarms, PLC signals or other machine controls</li>
         <li>For cleaning trials, whether a sample is available</li>
