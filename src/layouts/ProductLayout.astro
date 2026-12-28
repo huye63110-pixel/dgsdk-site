@@ -32,9 +32,9 @@ const selectionHref = '/contact?type=selection&product=' + encodeURIComponent(qu
 const hint = barProducts.includes(item)
   ? 'Include the working width, line speed and distance from the bar to the surface.'
   : blowerProducts.includes(item)
-    ? 'Include the area to cover and the distance from the blower to the workpiece.'
+    ? 'Include the work area, distance to the farthest part and time before pickup.'
     : item?.slug === 'roll-chip-cleaner'
-      ? 'Include the material, web width, line speed and which faces can touch a roller.'
+      ? 'For rolls, give the film width and line speed. For sheets, give the cut size. Which faces can touch a roller?'
       : 'Include the material, dimensions, thickness and the particles you need to remove.';
 const categoryLabels: Record<string, string> = {
   'products': 'Products',

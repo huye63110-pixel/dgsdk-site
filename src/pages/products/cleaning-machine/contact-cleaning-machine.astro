@@ -5,42 +5,42 @@ import CollectionStops from '../../../components/CollectionStops.astro';
 const faqItems = [
   {
     question: 'Which belt will my material need?',
-    answer: 'For individual sheets or boards, choose an elastic, roller or round belt according to material stiffness, thickness and allowable contact on the back face. For continuous film, send a web path drawing and operating tension so the roller support can be reviewed.'
+    answer: 'For sheets and boards, check stiffness, thickness and back-face contact. We use elastic, roller or round belts. For film on a roll, send the web path and running tension.'
   },
   {
     question: 'How is the cleaning roller chosen?',
-    answer: 'Compare liquid silicone, solid silicone or rubber rollers on the intended surface. Check whether the roller picks up the target particles and whether the tack pulls at the coating. Inspect both faces after the pass.'
+    answer: 'Try liquid silicone, solid silicone or rubber on your sample. Check which roller picks up dust without pulling at the coating. Inspect both faces.'
   },
   {
     question: 'Is there a standard machine I can order?',
-    answer: 'Start with the material format and the faces that need cleaning. Confirm the roller width, gap, tack, transport and line interfaces on a drawing and a representative sample before ordering.'
+    answer: 'We configure the cleaner to your sample. Before you order, check the roller width, gap, tack, feed and line connections on the drawing.'
   },
   {
     question: 'How thick a material can it handle?',
-    answer: 'The ST-DT1340 copper-clad laminate configuration lists 0.05–3 mm. For thin or warped panels, check tracking, corner lift and surface marking on the thinnest and most distorted samples you expect to run.'
+    answer: 'The ST-DT1340 handles copper-clad laminate from 0.05 to 3 mm. Try your thinnest and most warped panels. Look for corner lift, drift and marks.'
   },
   {
     question: 'How fast does it run?',
-    answer: 'The ST-DT1340 lists 0–70 m/min, the SMT600 lists 0–45 m/min and the STXF640 and STXF760 PCB cleaners list 0–20 m/min. These are conveyor ranges for specific machines. For a continuous web, confirm pickup, tracking and finish at your intended speed and tension.'
+    answer: 'Conveyor ranges are 0–70 m/min for ST-DT1340, 0–45 m/min for SMT600 and 0–20 m/min for STXF640 and STXF760. For rolls, test pickup and tracking at your web speed and tension.'
   },
   {
     question: 'Can one web cleaning system handle paper and film?',
-    answer: 'Test each grade separately. For paper, check fibre shedding and how quickly the collection surface loads. For film, check release, tracking and changes to the finish. Confirm contact on both faces, web tension and transport requirements before specifying a shared system.'
+    answer: 'Run a trial for each grade. Paper can shed fibers and fill the adhesive roll quickly. Film can wrinkle or take a mark. Check both faces and the feed path before sharing a machine.'
   },
   {
     question: 'What happens to the dust?',
-    answer: 'Loose particles transfer to the elastomer roller and then to the adhesive paper. Check the paper for loading and compare particle counts at the cleaner exit and the next process to identify any fresh contamination during transfer.'
+    answer: 'The roller lifts dust onto its surface. Adhesive paper takes it off the roller. If fresh particles appear past the exit, check the next transfer point.'
   },
   {
     question: 'Does it control static as well?',
-    answer: 'The SMT600 has static eliminators at the inlet and outlet. Agree on a voltage limit, measurement location and instrument setup for your material. Verify the result at operating speed and repeat the check after any downstream roller or liner separation.'
+    answer: 'The SMT600 has an ionizer at each end. Set a voltage limit and a fixed meter position. Repeat the test at line speed and after the next roller or liner peel.'
   }
 ];
 ---
 
 <ProductLayout
   title="Contact Web Cleaners and Panel Cleaning Machines | Shidike"
-  description="Compare contact web cleaners for film and roller cleaners for panels. Check coating compatibility and estimate cleaning stops from your own trial."
+  description="Compare contact web cleaners for continuous film with conveyor cleaners for PCB and display panels. Check roller contact, usable width and time between stops."
   image="/assets/img/cleaning-machine/contact-cleaning-machine.jpg"
   category="Industrial Cleaning Machine">
 
@@ -96,9 +96,10 @@ const faqItems = [
         <div class="product-summary">
           <h1>Contact Web Cleaners and Roller Cleaners for Panels</h1>
           <p class="product-short-desc">
-            For continuous film, a contact web cleaner must follow the <a href="#web-cleaning-system">web path, active width and tension</a>.
-            For individual panels, check how the conveyor supports each board. In both setups, a roller lifts loose dust
-            and transfers it to adhesive paper. Test the finish for marks and <a href="#roll-planner">estimate cleaning stops</a> before choosing a roller.
+            A cleaning roller lifts loose particles and transfers them to adhesive paper.
+            For a continuous roll, check <a href="#web-cleaning-system">web width and tension</a>.
+            For individual boards, compare <a href="#board-specifications">cleaning widths and conveyor speeds</a>.
+            A sample run will help you check for marks and <a href="#roll-planner">estimate time between stops</a>.
           </p>
 
           <div class="product-actions">
@@ -113,41 +114,42 @@ const faqItems = [
             <div><dt>ST-DT1340 thickness</dt><dd><strong>0.05&ndash;3 mm</strong> laminate</dd></div>
             <div><dt>ST-DT1340 conveyor speed</dt><dd><strong>0&ndash;70 m/min</strong></dd></div>
           </dl>
-          <p class="key-specs-note">These figures describe two board cleaners. Check panel dimensions, rails and carrier clearance separately from cleaning width. For roll-fed film, <a href="#web-cleaning-system">review the web handling requirements</a>.</p>
+          <p class="key-specs-note">These figures apply to board cleaners. For film on a roll, see the <a href="/products/cleaning-machine/roll-chip-cleaner">web cleaner for optical and protective film</a>.</p>
         </div>
       </div>
 
       <section class="detail-block pd-section" id="web-cleaning-system">
         <h2>Will a contact web cleaner fit your line?</h2>
-        <p class="pd-lede">A conveyor supports individual boards. Continuous film stays under tension between rollers. Start with a sample sheet to check for marks, then run a <a href="/products/cleaning-machine/roll-chip-cleaner#film-trials">moving film trial</a> to check tracking and release.</p>
+        <p class="pd-lede">A flat sample tells you if the roller marks the finish. A <a href="/products/cleaning-machine/roll-chip-cleaner#film-trials">moving film trial</a> shows how the web tracks and releases under tension. Check both before choosing a cleaner.</p>
         <h3>Specify the active width on the quotation</h3>
-        <p>Two contact web cleaners can share a nominal roller length but have different usable widths. <a href="/guides/web-cleaning-machine-setup#width">Calculate the span swept by the two film edges</a> and ask for the active cleaning width, inactive ends and mounting allowance separately. Include any change in lane position after slitting.</p>
-        <p><strong>Running a narrow web?</strong> Send a sample of your narrowest slit lane and mark its position on the roller. Can the equipment guide that strip at the lowest running tension without wrinkling or catching an edge? Confirm the minimum supported width separately from the maximum cleaning width.</p>
+        <p>Roller length alone can mislead you. <a href="/guides/web-cleaning-machine-setup#width">Measure how far the web edges travel</a>, including shifts after slitting. Ask for separate dimensions for the active width, inactive ends and mounts.</p>
+        <p><strong>Running a narrow web?</strong> Mark the narrowest slit lane on the roller drawing. At minimum tension, does that strip wrinkle or catch? Ask for the smallest width the guides can handle.</p>
         <h3>Which web cleaning equipment is included?</h3>
-        <p>Draw the web path from the unwind through the cleaner to the coater, printer or laminator. Mark travel direction and the face each roller touches. Include minimum and maximum film width, thickness, normal and peak speed, operating tension and unsupported spans.</p>
-        <p>Use the <a href="/guides/what-is-web-cleaning#integration">web cleaning integration checklist</a> to agree who supplies the cleaning head, support rollers, tension control, line interfaces and any unwind or rewind equipment. Confirm what the existing line already provides before comparing quotations.</p>
-        <p>The dry contact head lifts loose particles without liquid cleaning solutions. If the defect looks like an oily streak, keep a marked sample. Ask the coating supplier to identify the deposit before you approve a roller trial.</p>
+        <p>Draw the path from unwind to coater, printer or laminator. Mark the direction, contact faces and unsupported spans. Include width and speed ranges, thickness and tension.</p>
+        <p>Use the <a href="/guides/what-is-web-cleaning#integration">integration checklist</a> for contact web cleaning systems. Mark the hardware you already have. Ask who supplies the cleaning head, support rolls, tension control, line connections and roll stands.</p>
+        <p>A dry head lifts loose dust. For an oily streak, keep a sample and ask the coating supplier to identify the deposit first.</p>
         <h3>Approve roller contact on the actual finish</h3>
-        <p>Identify any face that must stay clear of rollers. Save a high-quality close-up of the approved finish with a scale in the frame. Record the lighting angle so the next shift can reproduce it. Agree on acceptable marks and particle counts by size range.</p>
-        <p>For a <a href="/blog/surface-roughness-particle-adhesion">smooth versus textured film trial</a>, use comparable starting loads, the same inspected area and matching speed and tension. Check both edges and the centre for particle pickup, tracking and new marks. Inspect again just before the next operation to spot contamination picked up during transfer.</p>
+        <p>Mark the faces the roller must avoid. Photograph a good sample with a scale in view. Note the angle of the light. What size speck or scratch would cause you to reject a part?</p>
+        <p>When you <a href="/blog/surface-roughness-particle-adhesion">compare smooth and textured film</a>, match speed, tension and dust load. Check equal areas at both edges and the center. Look again after transfer for fresh dust or marks.</p>
         <h3 id="paper-and-film">Choosing a web cleaning system for paper and film</h3>
-        <p><strong>For paper, check how long pickup lasts.</strong> On a grade that sheds fibres, record the web counter at each inspection. Compare incoming and exit counts as the adhesive surface loads. If you last saw an acceptable result at 2,000 m and saw a failure at 2,500 m, the failure could have started anywhere in that gap. Check more often on the next trial before choosing a service interval.</p>
-        <p><strong>For film, check what touches each face.</strong> A clean particle count can accompany a new roller mark. Keep a reference strip from the same roll and compare release, gloss and tracking at the intended tension. Record the results on the <a href="/guides/what-is-web-cleaning#validation">film trial sheet</a>.</p>
-        <p>If the paper loads the collector too quickly, or the film cannot tolerate contact, <a href="/guides/what-is-web-cleaning#methods">compare extraction and roller cleaning</a>. Confirm each material and the web transport separately. The board conveyor specifications below apply only to the named machines.</p>
+        <p><strong>Paper.</strong> Count fibers before and after the cleaner. Note the meter reading each time.</p>
+        <p>Suppose the paper passes at 2,000 m and fails at 2,500 m. When did pickup fall off? Check more often inside that 500 m gap on the next run.</p>
+        <p><strong>Film.</strong> A roller can collect dust and still leave a visible track. Compare release, gloss and tracking with a strip from the same roll. Record the tension on the <a href="/guides/what-is-web-cleaning#validation">film trial sheet</a>.</p>
+        <p>Does the adhesive roll fill too quickly? Is the coating too delicate? <a href="/guides/what-is-web-cleaning#methods">Compare other cleaning methods</a>.</p>
       </section>
 
       <CollectionStops />
 
       <section class="detail-block pd-section">
-        <h2>How a Machine Is Configured</h2>
-        <p class="pd-lede">Every machine is built to the sample you send. Two choices do most of the work &mdash; what carries your material through, and what lifts the particles off it.</p>
+        <h2>How we match a conveyor and roller to your sample</h2>
+        <p class="pd-lede">Will the belt support a thin leading edge? Can the roller lift dust without lifting the coating? These two checks guide our choice of parts.</p>
 
         <h3>Transport belt</h3>
         <div class="spec-table-wrap">
           <table class="spec-table">
-            <tr><th>Elastic belt</th><td><strong>The standard</strong>, and what almost every machine ships with. We use <strong>Nitta</strong> and <strong>Forbo Siegling</strong> belting.</td></tr>
-            <tr><th>Roller belt</th><td>Specified occasionally, where the standard belt does not suit the material.</td></tr>
-            <tr><th>Round belt</th><td>Specified occasionally, for the same reason.</td></tr>
+            <tr><th scope="row">Elastic belt</th><td>Our usual choice. We use Nitta and Forbo Siegling belts.</td></tr>
+            <tr><th scope="row">Roller belt</th><td>Check the support spacing against the shortest panel.</td></tr>
+            <tr><th scope="row">Round belt</th><td>Mark the tracks where the belts may touch the back face.</td></tr>
           </table>
         </div>
         <p>Thickness, and whether the back face can take contact, are usually what decide it.</p>
@@ -160,17 +162,17 @@ const faqItems = [
             <tr><th>Rubber</th><td>Specified where silicone is unsuitable for the material.</td></tr>
           </table>
         </div>
-        <p>Rollers are graded by tack. Too little and fine particles stay on the material; too much and the roller pulls at the surface or lifts a coating. The roller is matched to your sample, not to a datasheet &mdash; which is why we ask for material before quoting.</p>
+        <p>We check roller tack on your sample before quoting. Too little tack leaves particles behind. Too much can pull the film out of line or lift a coating.</p>
       </section>
 
       <div class="pd-mid-cta">
-        <p>Send your material grade, working width, line speed and a photo of the defect. Mark any coating or exposed face that must stay clear of the rollers.</p>
-        <a href="/contact?type=selection&amp;product=Contact%20Cleaning%20Machine#ct-form">Send your material details &rarr;</a>
+        <p>Tell us whether you feed a roll or individual panels. Include material grade, width, line speed and any face that must stay clear of rollers.</p>
+        <a href="/contact?type=selection&amp;product=Contact%20Web%20Cleaners%20and%20Panel%20Cleaning%20Machines#ct-form">Request a cleaner recommendation &rarr;</a>
       </div>
 
       <section class="detail-block pd-section">
         <h2>How contact web cleaning transfers dust to the paper roll</h2>
-        <p>The elastomer cleaning roller touches the moving surface and lifts loose particles. A separate adhesive roll collects them from the elastomer before it touches the material again.</p>
+        <p>The cleaning roller contacts the web. The adhesive roll touches the cleaning roller, so the paper can collect dust without pressing against your film.</p>
         <figure class="pd-figure transfer-path">
           <picture>
             <source media="(max-width: 600px)" srcset="/assets/img/blog/cleaning-roller-particle-transfer-v1-mobile.webp" width="800" height="1200" />
@@ -185,7 +187,7 @@ const faqItems = [
 
       <section class="detail-block pd-section">
         <h2 id="board-specifications">Board machine specifications</h2>
-        <p class="pd-lede">Compare these two board configurations by material and process stage. Confirm the handling limits and cycle time on a representative sample.</p>
+        <p class="pd-lede">Compare the two board cleaners below. Check rail spacing, carrier clearance and cycle time with your own panel.</p>
         <div class="spec-table-wrap table-responsive board-models">
           <table class="spec-table" aria-labelledby="board-specifications">
             <thead>
@@ -198,7 +200,7 @@ const faqItems = [
               <tr><td>Cleaning roller</td><td>Liquid silicone</td><td>Adhesive roller with adjustable contact pressure</td></tr>
               <tr><td>Adhesive paper roll</td><td>3.0 in core, 20 m, knife-free, 800 D tack</td><td>Low-static paper roll</td></tr>
               <tr><td>Removal rate</td><td>99.9 %, rated &mdash; particle size, material and counting method not specified</td><td>&mdash;</td></tr>
-              <tr><td>Static control</td><td>Integrated static elimination</td><td>Inlet and outlet static eliminators</td></tr>
+              <tr><td>Static control</td><td>Built-in static eliminator</td><td>Ionizers at the inlet and outlet</td></tr>
               <tr><td>Conveyor speed</td><td>0&ndash;70 m/min</td><td>0&ndash;45 m/min, adjustable</td></tr>
               <tr><td>Controls</td><td>Touchscreen, counter and alarm</td><td>Adjustable conveyor width with digital display and bypass mode</td></tr>
               <tr><td>Power</td><td>220 V / 50 Hz, 350 W</td><td>Confirm for the selected configuration</td></tr>
@@ -212,38 +214,38 @@ const faqItems = [
       </section>
 
       <section class="detail-block pd-section">
-        <h2>Where It Goes</h2>
-        <p class="pd-lede">These are lines we have built contact cleaners for. Each is a configuration of the same process, not a different product.</p>
+        <h2>Which panel cleaner fits the process?</h2>
+        <p class="pd-lede">Choose the last step where you can remove loose dust before it affects the product.</p>
         <div class="scenario-list">
           <div class="scenario-item">
             <h3>Copper clad laminate and PCB</h3>
-            <p>Surface cleaning before cutting, drilling, assembly, vision inspection and packing. See <a href="/products/cleaning-machine/ccl-cleaner">CCL</a>, <a href="/products/cleaning-machine/pcb-cleaner">PCB</a> and <a href="/products/cleaning-machine/pcb-vertical-cleaner">vertical PCB</a> builds.</p>
+            <p>Before drilling, assembly or inspection, compare <a href="/products/cleaning-machine/ccl-cleaner">CCL</a>, <a href="/products/cleaning-machine/pcb-cleaner">flat PCB</a> and <a href="/products/cleaning-machine/pcb-vertical-cleaner">vertical PCB</a> routes.</p>
           </div>
           <div class="scenario-item">
             <h3>Flexible circuit</h3>
-            <p>Four-axis and eight-axis configurations for FPC, where the material is thin enough that transport matters as much as cleaning. See <a href="/products/cleaning-machine/fpc-4-axis-cleaner">FPC 4-axis</a> and <a href="/products/cleaning-machine/fpc-8-axis-cleaner">FPC 8-axis</a>.</p>
+            <p>Watch the leading edge of your thinnest circuit at transfer. Compare the <a href="/products/cleaning-machine/fpc-4-axis-cleaner">4-axis</a> and <a href="/products/cleaning-machine/fpc-8-axis-cleaner">8-axis FPC cleaners</a>.</p>
           </div>
           <div class="scenario-item">
             <h3>SMT before print</h3>
-            <p>Removing board debris, fibre, hair and metal particles from pads before solder paste printing or adhesive coating. See the <a href="/products/cleaning-machine/smt-cleaner">SMT inline</a> build.</p>
+            <p>Use the <a href="/products/cleaning-machine/smt-cleaner">inline SMT600</a> to lift loose debris, fibers and metal particles from bare pads before printing solder paste or coating.</p>
           </div>
           <div class="scenario-item">
             <h3>Optical film, polarizer and display</h3>
-            <p>Large-format film, light guide plate, backlight panel and LCM module work, where particles can leave visible defects. See <a href="/products/cleaning-machine/optical-film-cleaner">optical film</a>, <a href="/products/cleaning-machine/polarizer-cleaner">polarizer</a>, <a href="/products/cleaning-machine/backlight-cleaner">backlight</a> and <a href="/products/cleaning-machine/lcm-cleaner">LCM</a>.</p>
+            <p>Check for marks under inspection lighting. Review the setups for <a href="/products/cleaning-machine/optical-film-cleaner">optical film</a>, <a href="/products/cleaning-machine/polarizer-cleaner">polarizers</a>, <a href="/products/cleaning-machine/backlight-cleaner">backlight panels</a> and <a href="/products/cleaning-machine/lcm-cleaner">LCM modules</a>.</p>
           </div>
         </div>
       </section>
 
       <section class="detail-block pd-section">
-        <h2>Adhesive Roller or Brush</h2>
-        <p>A roller can leave a clean strip on the film and still return dust on the next turn. To check whether the system is removing contamination, follow one narrow band across the film, the cleaning roller and the adhesive roll. Record pickup and new marks in the <a href="/downloads/tacky-roller-inspection.csv" download>particle transfer log (CSV)</a>. Approve a roller grade only after checking how the surface tolerates tack and pressure.</p>
-        <p>If tack could damage the finish, evaluate a <a href="/products/cleaning-machine/non-contact-cleaning-machine">brush and vacuum machine</a> on a sample. Brush fibres still touch the material. If the working face must remain untouched, compare <a href="/guides/what-is-web-cleaning">web cleaning methods</a> and check all support and cleaning surfaces on the drawing.</p>
+        <h2>Should you try an adhesive roller or a brush?</h2>
+        <p>Dust can return on the next turn of a roller. Follow one strip from film to roller to paper. Log pickup and any pressure marks in the <a href="/downloads/tacky-roller-inspection.csv" download>particle transfer log (CSV)</a>.</p>
+        <p>If tack lifts the coating, consider a <a href="/products/cleaning-machine/non-contact-cleaning-machine">brush and vacuum machine</a>. The bristles still touch the surface. Does the face need to stay clear? Compare <a href="/guides/what-is-web-cleaning#methods">non-contact methods</a> and check where the support rollers touch.</p>
       </section>
 
       <section id="cover-glass" class="detail-block pd-section">
         <h2>Can a roller clean phone cover glass?</h2>
-        <p>First confirm that the coating supplier allows roller contact. For a trial, use two pieces of glass from the same coated batch. Keep one untouched and support the other on the proposed carrier. Check how the carrier supports the glass where the flat face meets a curved edge.</p>
-        <p>Photograph the same areas before and after one pass under fixed lighting. Compare particle pickup at the center and edges, then inspect both pieces for haze, streaks and adhesive residue. If the roller leaves a visible track, stop the trial and review the contact conditions before increasing tack.</p>
+        <p>Only if the coating allows contact. Keep one glass sample untouched and put another from the same batch on the carrier. Check support where the flat face meets the curved edge.</p>
+        <p>Photograph the same spots before and after one pass in the same light. Look for dust, haze, streaks and residue at the center and edges. Stop if you see a roller track.</p>
       </section>
 
       <section class="detail-block faq-block pd-section">

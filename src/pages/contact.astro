@@ -183,10 +183,15 @@ const faqs = [
             </div>
             <details class="ct-more">
               <summary>Additional application details</summary>
-              <div class="ct-row ct-row-3">
+              <div class="ct-row ct-row-3" data-setup="line">
                 <label class="ct-field"><span>Working width</span><input type="text" name="working_width" /></label>
                 <label class="ct-field"><span>Line speed</span><input type="text" name="line_speed" /></label>
                 <label class="ct-field"><span>Installation distance / space</span><input type="text" name="installation_space" /></label>
+              </div>
+              <div class="ct-row ct-row-3" data-setup="blower" hidden>
+                <label class="ct-field"><span>Work area (width × depth)</span><input type="text" name="work_area" disabled /></label>
+                <label class="ct-field"><span>Fan to part distance</span><input type="text" name="blower_distance" disabled /></label>
+                <label class="ct-field"><span>Time before pickup</span><input type="text" name="time_before_pickup" disabled /></label>
               </div>
               <p class="ct-hint">All optional. Send the inquiry even if the model is not decided yet.</p>
             </details>
@@ -391,7 +396,7 @@ const faqs = [
     .ct-field input:focus, .ct-field textarea:focus, .ct-field select:focus { outline: 2px solid #03b1ee; outline-offset: 1px; border-color: #03b1ee; }
     .ct-field input:user-invalid, .ct-field textarea:user-invalid { border-color: #d0463b; }
 
-    .ct-panel[hidden] { display: none; }
+    .ct-panel[hidden], .ct-row[hidden] { display: none; }
     .ct-more { margin-top: 14px; border: 1px solid #e3e8eb; border-radius: 4px; }
     .ct-more > summary { padding: 11px 14px; font-size: 12.5px; font-weight: 600; line-height: 1.4; color: #0a7ca6; cursor: pointer; }
     .ct-more[open] > summary { border-bottom: 1px solid #e3e8eb; }
@@ -519,6 +524,32 @@ const faqs = [
       var status = document.getElementById('ct-status');
       var labels = Array.prototype.slice.call(form.querySelectorAll('.ct-type'));
       var panels = Array.prototype.slice.call(form.querySelectorAll('.ct-panel'));
+      var productField = form.querySelector('input[name="product"]');
+      var selection = form.querySelector('[data-panel="selection"]');
+      var details = selection.querySelector('details');
+      var summary = details.querySelector('summary');
+      var defaultSummary = summary.textContent;
+      var hasSpecificSetup = false;
+
+      // Product selection works independently of optional analytics. Preserve
+      // both sets of dimensions on edits, but only submit the visible set.
+      function updateSetup() {
+        var product = productField.value.trim().replace(/\s+/g, ' ').replace(/[‑–]/g, '-');
+        var blower = /\b(?:st-?(?:s200|101a|104a|1200)|(?:ioni[zs](?:ing|er)|anti[- ]?static|static eliminator) (?:air )?(?:blower|fan)s?)\b/i.test(product);
+        var web = /\b(?:web|roll[- ]to[- ]roll) clean(?:ing|ers?)\b/i.test(product) && !/\b(?:panel|sheet)\b/i.test(product);
+        var sheet = /\bcut sheet cleaning\b/i.test(product);
+        summary.textContent = blower ? 'Work area, distance and pickup time (optional)'
+          : web ? 'Web width, line speed and space (optional)'
+          : sheet ? 'Sheet width, feed speed and space (optional)' : defaultSummary;
+        hasSpecificSetup = blower || web || sheet;
+        details.querySelectorAll('[data-setup]').forEach(function (row) {
+          row.hidden = row.dataset.setup !== (blower ? 'blower' : 'line');
+          row.querySelectorAll('input').forEach(function (field) {
+            field.disabled = selection.hidden || row.hidden;
+          });
+        });
+      }
+      productField.addEventListener('input', updateSetup);
 
       var BUTTON = { quote: 'Request a Quote', selection: 'Send Inquiry', support: 'Request Support', general: 'Send Inquiry' };
       var TITLE = { quote: 'Request a Quote', selection: 'Help Me Choose Equipment', support: 'After-sales Support', general: 'General Inquiry' };
@@ -540,6 +571,7 @@ const faqs = [
           p.hidden = !on;
           Array.prototype.forEach.call(p.querySelectorAll('input, select, textarea'), function (f) { f.disabled = !on; });
         });
+        updateSetup();
         typeField.value = TITLE[id];
         submit.textContent = BUTTON[id];
         if (focusLabel) {
@@ -557,13 +589,13 @@ const faqs = [
       // These two referrals sometimes encode word separators as literal pluses.
       // Leave all other names alone, including real "+" model suffixes.
       var params = new URLSearchParams(window.location.search);
-      select((params.get('type') || 'quote').toLowerCase());
       var product = params.get('product');
       if (product === 'Industrial+Static+Control' || product === 'Textured+Surface+Cleaning+Review') {
         product = product.replace(/\+/g, ' ');
       }
-      var productField = form.querySelector('input[name="product"]');
       if (product && !productField.value) productField.value = product;
+      select((params.get('type') || 'quote').toLowerCase());
+      if (!selection.hidden && hasSpecificSetup) details.open = true;
 
       var message = form.querySelector('textarea[name="message"]');
       message.addEventListener('input', function () { message.setCustomValidity(''); });

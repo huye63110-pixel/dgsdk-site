@@ -113,11 +113,12 @@ test('catalogue quotes and editable selection referrals emit only a fixed produc
     web_cleaner: [
       'Web Cleaning Application', 'Web Cleaning Machine for Optical and Protective Film',
       'Web Cleaning System Review', 'Film converting and web cleaning', 'Contact web cleaner',
-      'Roll-to-roll cleaner', 'Film Cleanliness Before Lamination'
+      'Roll-to-roll cleaner', 'Film Cleanliness Before Lamination', 'Continuous Web Cleaning for Optical Film'
     ],
     sheet_cleaner: [
       'STFK', 'Backlight Panel Cleaning Machine', 'LCM Module Cleaning Machine', 'Polarizer Cleaning Machine',
-      'Inspection Stage Cleaning Machine for AOI', 'Pre-AOI Surface Cleaning', 'Coated Optical Film Cleaning Trial'
+      'Inspection Stage Cleaning Machine for AOI', 'Pre-AOI Surface Cleaning', 'Coated Optical Film Cleaning Trial',
+      'Cut Sheet Cleaning for Optical Film'
     ],
     pcb_cleaner: [
       'FPC 4-Axis Cleaning Machine', 'SMT600', 'STKF', 'PCB Vertical Cleaning Machine',
