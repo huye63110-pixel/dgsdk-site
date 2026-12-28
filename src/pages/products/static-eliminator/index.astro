@@ -140,10 +140,15 @@ const faqs = [
       <li>Ionizer-to-target distance and available mounting space</li>
       <li>Required PLC, alarm, or machine-control signals</li>
     </ul>
-    <p><a class="send-cta" href="/contact?type=selection&amp;product=Industrial%20Static%20Control#ct-form">Send your application details →</a></p>
+    <p class="selection-actions">
+      <a class="send-cta" href="/contact?type=selection&amp;product=Industrial%20Static%20Control#ct-form">Send your application details →</a>
+      <a href="/static-eliminator-manufacturer#compare-bids">Compare supplier quotes →</a>
+    </p>
   </Fragment>
 
   <style>
+    .selection-actions { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; }
+    .selection-actions a { display: inline-flex; align-items: center; min-height: 44px; }
     .related-categories-section { padding: 64px 0 !important; background: #f7f8fa !important; }
     .related-cat-title { margin-bottom: 6px; }
     .related-cat-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 20px !important; max-width: 900px; }

@@ -67,7 +67,6 @@ const {prompt, options} = sections[category];
             {entry.name}<CatalogIcon name="chev" />
           </a>
         ))}
-        <a class="factory" href="/static-eliminator-manufacturer">About the Manufacturer<CatalogIcon name="open" /></a>
       </nav>
     </aside>
     <div class="catalog-body">
@@ -114,7 +113,6 @@ const {prompt, options} = sections[category];
     color: var(--navy1); text-decoration: none;
   }
   .catalog-nav a :global(svg) { width: 16px; height: 16px; color: #52738c; }
-  .catalog-nav .factory { margin-top: 22px; border-top: 1px solid var(--edge); color: #344d60; }
   .catalog-nav a:is(:hover,[aria-current]) { background: #e8f5ff; color: var(--ocean); }
   .catalog-nav a[aria-current] { box-shadow: inset 3px 0 var(--ocean); font-weight: 650; }
   .catalog-body { min-width: 0; }
@@ -138,9 +136,8 @@ const {prompt, options} = sections[category];
     .catalog-nav h2 { display: none; }
     .catalog-nav nav { grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--edge); }
     .catalog-nav a { padding: 12px; font-size: 14px; }
-    .catalog-nav .parent { grid-column: 1 / -1; }
+    .catalog-nav a:not(.family) { grid-column: 1 / -1; }
     .catalog-nav .family + .family { border-left: 1px solid var(--edge); }
-    .catalog-nav .factory { margin: 0; border-top: none; }
   }
   @media(max-width: 700px) {
     .equipment-catalog { padding-top: 12px; }

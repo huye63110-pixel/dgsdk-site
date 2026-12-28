@@ -202,9 +202,8 @@ body[data-design="catalog"] #main .catalog-nav a.parent { border-radius: 7px 7px
     font-size: 14px;
   }
 }
-body[data-design="catalog"] #main .catalog-nav nav a.factory {
-  margin: 0;
-  border: none;
+body[data-design="catalog"] #main .catalog-nav nav a:last-child {
+  border-bottom: 0;
   border-radius: 0 0 7px 7px;
 }
 body[data-design="catalog"] #main .catalog-nav a:is(:hover,[aria-current]) { background: #eaf7fd; }
@@ -503,8 +502,6 @@ body[data-design="catalog"] #main .faq-tail .faq-item p { max-width: 87ch; }
     padding: 13px;
     font-size: 14px;
   }
-  body[data-design="catalog"] #main .catalog-nav nav a:nth-last-child(2) { border-bottom: 0; border-radius: 0 0 0 7px; }
-  body[data-design="catalog"] #main .catalog-nav nav a.factory { border-radius: 0 0 7px 0; border-left: 1px solid var(--edge); }
   body[data-design="catalog"] #main .chooser .choice { border-radius: 0 0 0 7px; }
   body[data-design="catalog"] #main .chooser .choice + .choice { border-radius: 0 0 7px 0; }
 }
