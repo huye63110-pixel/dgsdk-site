@@ -3,15 +3,15 @@ import CatalogIcon from './CatalogIcon.astro';
 
 interface Props {
   title: string;
-  items: { icon: 'check' | 'calc' | 'drawing' | 'fan'; label: string; href: string }[];
+  items: { id?: string; icon: 'check' | 'calc' | 'drawing' | 'fan'; label: string; href: string }[];
 }
 const {title, items} = Astro.props;
 ---
 <div class="tools">
   <h3>{title}</h3>
   <div class:list={['toolset', { paired: items.length === 4 }]}>
-    {items.map(({icon, label, href}) => (
-      <a href={href} class="resource">
+    {items.map(({id, icon, label, href}) => (
+      <a id={id} href={href} class="resource">
         <CatalogIcon name={icon} /><span>{label}</span>
         <CatalogIcon name={href.startsWith('#') ? 'down' : 'open'} />
       </a>
@@ -32,6 +32,7 @@ const {title, items} = Astro.props;
   }
   .resource :global(svg:first-child) { width: 23px; height: 23px; }
   .resource :global(svg:last-child) { width: 15px; margin-left: auto; color: #4c7590; }
+  .resource[id] { scroll-margin-top: 12px; }
   .resource:hover { background: #e0f1fc; }
   @media(max-width: 1080px) {
     .toolset .resource { padding: 12px; gap: 7px; font-size: 14px; }

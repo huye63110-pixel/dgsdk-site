@@ -1,29 +1,53 @@
 ---
 import StaticCatalogPage from '../../../layouts/StaticCatalogPage.astro';
 import BlowerCatalog from '../../../components/BlowerCatalog.astro';
+import CatalogTools from '../../../components/CatalogTools.astro';
 import { models } from '../../../data/blowers.js';
 import { staticControl } from '../../../data/products.js';
 
 const category = staticControl.href;
 const rows = [
-  { label: 'Typical installation', key: 'use' },
-  { label: 'Listed air coverage', key: 'area' },
+  { label: 'Air coverage', key: 'area' },
   { label: 'Airflow', key: 'airflow' },
   { label: 'Body size (L × W × H)', key: 'dimensions' },
   { label: 'Weight', key: 'weight' },
   { label: 'Supply', key: 'supply' },
   { label: 'Power', key: 'power' },
-  { label: 'Listed ion balance', key: 'balance' },
+  { label: 'Ion balance', key: 'balance' },
 ] as const;
 const faqs = [
-  { question: 'How does an ionizing air blower work?', answer: 'The fan carries positive and negative ions to the part. A charged surface draws in ions of the opposite sign. This helps remove charge from plastic trays and films that cannot drain it through a ground wire.' },
-  { question: 'Should I choose a benchtop or overhead ionizer?', answer: 'Use a bench unit if air can reach the part from the side. If trays block the path, check for a clear route from above. Test the point farthest from the fan before you set the height.' },
-  { question: 'Does “ioniser fan” on a drawing mean an ionizing air blower?', answer: 'For static control, the terms generally describe the same type of fan. Check that the specification calls for both polarities, a decay test and an ion balance limit at the part. A fan size and airflow rating alone cannot establish ESD performance.' },
-  { question: 'Can I use an ordinary fan for ESD control?', answer: 'No. An ESD ionizer fan has a source of both positive and negative ions. An ordinary fan only moves air. Keep the grounding and other controls in your electrostatic discharge (ESD) plan in place.' },
-  { question: 'How far should the fan sit from the part?', answer: 'Measure the gap from the outlet to the part. The coverage figure gives you an area, not this gap. Test both ends of the work area at the planned distance. Check decay time and ion balance against your site limits.' },
-  { question: 'Do I need a compressed air line?', answer: 'No. All four units use an electric fan. Check the power supply and leave space for air to enter and leave the housing. Air guns and nozzles use a different setup.' },
-  { question: 'Can I replace an ionizing bar with a blower?', answer: 'A fan can reach several faces of a part on a bench. A bar can span a moving web at one point on the line. Check the width, the time available to remove charge and how much airflow the part can take.' },
-  { question: 'What should I send for a model recommendation?', answer: 'Send a photo or sketch. Mark the work area and the gap to the part. List the material, cycle time or line speed, power supply and any limits on airflow or dust. Include surface readings, decay and balance limits, and any need for monitoring.' },
+  {
+    question: 'Can one ST104A serve two operators?',
+    answer: 'Yes, if air can reach both work positions in time. The ST104A has a listed coverage area of 60 × 120 cm. Mark the pickup points, parts bins and microscope stands on your bench drawing. If a bin shields one position, compare an overhead layout with two smaller bench units.'
+  },
+  {
+    question: 'Can I mount the ST1200 across a 1,200 mm opening?',
+    answer: 'It will not fit inside that opening. The housing alone is 1,280 mm long, 80 mm wider than the gap. The 140 × 120 cm figure describes air coverage. To check an overhead mount, send the clear distance between the posts and the space above them.'
+  },
+  {
+    question: 'Does an ESD ionizer fan need compressed air?',
+    answer: 'No. All four models use electric fans. You can position a blower at an inspection bench without routing an air hose to it. Keep space around the inlet and outlet, especially if the fan sits inside a machine.'
+  },
+  {
+    question: 'Which power supply should I specify?',
+    answer: 'The ST-S200 uses 24 V DC. The other three models come in 110 V at 60 Hz or 220 V at 50 Hz. Have a different supply? Send us the voltage and frequency so we can check the options.'
+  },
+  {
+    question: 'Can I put the ST101A 60 cm from the tray?',
+    answer: 'How long does the part stay in the air stream? At 600 mm, positive decay took 2.5 s and negative decay took 2.6 s in the ST101A test. Both exceed a two-second pickup window. For a shorter cycle, check a closer position with the loaded tray.'
+  },
+  {
+    question: 'What if the airflow moves lightweight parts?',
+    answer: 'Turn the fan down until the lightest part stays in place. At that same speed, check whether the farthest part loses enough charge before pickup.'
+  },
+  {
+    question: 'Which blower offers an ion balance alarm?',
+    answer: 'The ST104A offers an optional ion balance monitor and alarm. Ask for that option on your quote. Does your controller need a signal too? Tell us which input it accepts so we can check the interface.'
+  },
+  {
+    question: 'When should I use an ionizing bar instead?',
+    answer: 'A bar can span moving film or sheets at a fixed point on the line. A blower suits parts on a workbench when air can reach several exposed faces. For a tray on a conveyor, show us where the part first clears the side wall and how long it stays exposed.'
+  },
 ];
 ---
 
@@ -32,142 +56,95 @@ const faqs = [
   title="Ionizing Air Blowers | Static Eliminator Fan Models | Shidike"
   description="Choose an ESD ionizer fan for a bench, assembly tray or enclosure. Compare four ionizing air blowers by coverage, mounting space, airflow and decay time."
   heading="Ionizing Air Blowers for ESD Workstations"
-  intro="An ionizing air blower carries ions to parts on a bench or in a fixture. Choose a static eliminator fan by the area it must reach and the time available before pickup."
-  faqHeading="Ionizing blower questions"
+  intro="For one open bench, start with the ST101A. For a wide bench, compare the ST104A with the overhead ST1200. The compact ST-S200 fits smaller 24 V DC installations."
+  faqHeading="Before you order"
   {faqs}
 >
   <BlowerCatalog />
-  <section class="model-reference nextgroup" id="compare" aria-labelledby="compare-heading">
+  <section class="model-reference nextgroup" id="installation" aria-labelledby="installation-heading">
+    <h2 id="installation-heading">Which static eliminator fan fits your work area?</h2>
+    <dl class="stations">
+      <div>
+        <dt>Single bench</dt>
+        <dd>The <a href="/products/static-eliminator/st-101a">ST101A</a> has a 40 × 60 cm coverage rating. Check the <a href="/products/static-eliminator/st-101a#decay-map">discharge times</a> at your planned gap.</dd>
+      </div>
+      <div>
+        <dt>Wide workbench</dt>
+        <dd>For two operators working side by side, check the <a href="/products/static-eliminator/st-104a">ST104A</a>. A parts bin between the blower and the second operator can block the air.</dd>
+      </div>
+      <div>
+        <dt>Trays with high sides</dt>
+        <dd>If a tray wall blocks the side path, check the space above it for the <a href="/products/static-eliminator/st-1200">ST1200</a>. Allow for a 1,280 mm housing weighing 14.5 kg.</dd>
+      </div>
+      <div>
+        <dt>Machine enclosure</dt>
+        <dd>Check the <a href="/products/static-eliminator/st-s200">ST-S200</a> against the enclosure drawing. Its 128 × 53.5 × 180 mm body needs additional clearance for the bracket and air inlet.</dd>
+      </div>
+    </dl>
+    <CatalogTools title="Check your layout" items={[
+      { id: 'tray-pockets', icon: 'fan', label: 'Side or overhead mounting', href: '/guides/what-is-an-ionizing-air-blower#installation' },
+      { id: 'charge-check', icon: 'calc', label: 'Pickup timing calculator', href: '/guides/what-is-an-ionizing-air-blower#pickup-calculator' },
+      { id: 'bench-check', icon: 'drawing', label: 'Tray test diagram', href: '/blog/ion-transport-recombination-static-eliminators#bench-check' },
+      { id: 'bench-results', icon: 'check', label: 'Example readings and test log', href: '/blog/ion-transport-recombination-static-eliminators#bench-results' },
+    ]} />
+  </section>
 
-    <div class="headline"><h2 id="compare-heading">Which industrial ionizing air blower fits your workstation?</h2>
-    <p>Read the top view of the drawing to locate each pickup point. On the side view, measure the gap from the outlet to each part.</p>
-    <p id="coverage-note">Can you mount the ST101A 60&nbsp;cm away? Its <strong>40&nbsp;×&nbsp;60&nbsp;cm</strong> rating describes a coverage area. A 60&nbsp;cm gap needs its own decay test.</p></div>
-    <ul>
-      <li><strong>Open bench.</strong> Start with the <a href="/products/static-eliminator/st-101a">ST101A</a> for one operator or the horizontal <a href="/products/static-eliminator/st-104a">ST104A</a> for a wider bench.</li>
-      <li><strong>Overhead access.</strong> If a side rail blocks the air path, size an overhead ionizing air blower by the clear span above the tray. Allow for the <a href="/products/static-eliminator/st-1200">ST1200</a>’s 1,280 mm body and verify both edges.</li>
-      <li><strong>Inside a machine.</strong> Check the <a href="/products/static-eliminator/st-s200">24 V DC ST-S200</a> against the space left for the bracket, air inlet and maintenance.</li>
-    </ul>
-    <p class="small">Scroll horizontally to compare all four models.</p>
+  <section class="model-reference nextgroup" id="compare" aria-labelledby="compare-heading">
+    <h2 id="compare-heading">Ionizing air blower specifications</h2>
+    <p id="coverage-note"><a href="/about">Shidike</a> manufactures these four industrial ionizers in Dongguan, China. We list air coverage for sizing and body dimensions for mounting. Select a model in the table for its full specifications.</p>
+    <p class="small">Scroll across to compare all four models.</p>
     <div class="spec-table-wrap table-responsive" role="region" aria-label="Ionizing blower specifications" tabindex="0">
       <table class="spec-table" aria-describedby="coverage-note">
         <caption>Published model specifications</caption>
-        <thead><tr><th scope="col">Specification</th>{models.map(model => <th scope="col"><a href={`${category}/${model.slug}`}>{model.name}</a></th>)}</tr></thead>
+        <thead><tr><th scope="col">Feature</th>{models.map(model => <th scope="col"><a href={`${category}/${model.slug}`}>{model.name}</a></th>)}</tr></thead>
         <tbody>{rows.map(row => <tr><th scope="row">{row.label}</th>{models.map(model => <td>{model[row.key]}</td>)}</tr>)}</tbody>
       </table>
     </div>
-    <p class="small">ST104A lists ion-balance monitoring and an alarm as an option. Confirm the supplied configuration. ST-S200 does not publish an offset-voltage value in volts on its current specification page.</p>
-
-    <h3 id="decay-conditions">How do the four blower tests compare?</h3>
-    <p>Match the starting voltage, final voltage and distance before comparing decay times. If the gap on your drawing is 300&nbsp;mm, ask for readings at 300&nbsp;mm for both polarities. A result at 150&nbsp;mm alone cannot predict either time.</p>
-    <p class="small">Scroll horizontally to read the test conditions.</p>
-    <div class="spec-table-wrap table-responsive" role="region" aria-label="Reported charge decay and test conditions" tabindex="0">
-      <table class="spec-table">
-        <caption>Selected reported results — different test setups</caption>
-        <thead><tr><th scope="col">Model</th><th scope="col">Reported decay</th><th scope="col">Conditions and limits of comparison</th></tr></thead>
-        <tbody>
-          <tr><th scope="row"><a href={`${category}/st-s200`}>ST-S200</a></th><td>≤1.5 s at 150 mm</td><td>Measured in front of the outlet. Start/end voltage, fan setting and ambient test conditions are not specified. Request them before comparing with other models.</td></tr>
-          <tr><th scope="row"><a href={`${category}/st-101a`}>ST101A</a></th><td>1.2 s positive / 1.3 s negative at 300 mm</td><td>Directly in front; 1 kV to 100 V; 110/220 V supply; 22 °C, 75% RH. Reported fan setting is not specified.</td></tr>
-          <tr><th scope="row"><a href={`${category}/st-104a`}>ST104A</a></th><td>1.1 s at 300 mm, centre</td><td>1 kV to 100 V; 110/220 V supply; 22 °C, 75% RH. The table does not identify polarity or fan setting.</td></tr>
-          <tr><th scope="row"><a href={`${category}/st-1200`}>ST1200</a></th><td>0.9 s positive / 1.1 s negative at 300 mm, centre</td><td>1 kV to 100 V; 110/220 V supply; 22 °C. Humidity and fan setting are not specified.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small">Test conditions vary by model and position. At 900 mm, the ST1200 recorded 2.5 s for negative decay at the center and 3.3 s on the left. With a 3 s pickup window, that difference matters. <a href="/guides/what-is-an-ionizing-air-blower#readings">Check both polarities at each pocket</a> before choosing a mounting point.</p>
-  </section>
-
-  <section class="model-reference nextgroup" id="installation" aria-labelledby="installation-heading">
-
-    <div class="headline"><h2 id="installation-heading">Plan the airflow path and installation</h2></div>
-    <ol>
-      <li><strong>Find where charge builds up.</strong> Follow one part through the manufacturing process. Does it stick as it leaves the tray or only after a liner peels away? Note the material, surface voltage and time left before the next step.</li>
-      <li><strong>Trace the air path.</strong> To neutralize static electricity on a part before pickup, the ionized air must reach the charged face in time. Keep the guards and tools in place and check the pocket behind the tallest divider.</li>
-      <li><strong>Check for side effects.</strong> Watch for light parts that shift in the air stream. Check for changes to dust extraction or cleanroom flow. Leave room to service the inlet and the emitter points.</li>
-      <li><strong>Check the mount and power supply.</strong> Allow for the size and weight of the unit. The ST-S200 runs on 24 V DC. The three larger models come in 110 V / 60 Hz or 220 V / 50 Hz versions.</li>
-    </ol>
-    <p>For sensitive electronics at a pickup station, verify the fan against your ESD control plan. Record when the part clears its cover and when the gripper closes. <a href="/guides/what-is-an-ionizing-air-blower#timing">Compare exposure time with both discharge readings</a> before you choose the mounting position.</p>
-    <h3 id="bench-check">How to test both sides of a shared bench</h3>
-    <figure class="bench-plan">
-      <svg viewBox="0 0 340 218" role="img" aria-labelledby="bench-title bench-desc">
-        <title id="bench-title">Shared bench viewed from above</title>
-        <desc id="bench-desc">Air travels down the drawing from a horizontal blower toward three test points. A is near the outlet. B and C are equally far away, with a tray wall in front of C.</desc>
-        <rect x="1" y="1" width="338" height="216" rx="8" fill="#f3f8fa" stroke="#d1dfe6" />
-        <rect x="32" y="16" width="276" height="37" rx="4" fill="#183849" />
-        <path d="M41 48H299" stroke="#61cee2" stroke-width="3" />
-        <text x="170" y="36" text-anchor="middle" fill="white" font-size="13" font-weight="600">Horizontal blower</text>
-        <g fill="none" stroke="#2285a7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M76 60V144m-5-6 5 6 5-6M170 60V80m-5-6 5 6 5-6M264 60V113m-5-6 5 6 5-6" />
-        </g>
-        <rect x="220" y="120" width="88" height="10" rx="2" fill="#bc6c25" />
-        <g fill="#183849" text-anchor="middle" font-size="13" font-weight="600">
-          <text x="170" y="130">Near</text>
-          <text x="76" y="201">Far · open</text>
-          <text x="264" y="201">Far · shielded</text>
-          <text x="264" y="145">Tray wall</text>
-        </g>
-        {[['A', 170, 99], ['B', 76, 167], ['C', 264, 167]].map(([letter, x, y]) => (
-          <g transform={`translate(${x} ${y})`}>
-            <circle r="13" fill="#006e9d" />
-            <text y="5" text-anchor="middle" fill="white" font-size="14" font-weight="700">{letter}</text>
-          </g>
-        ))}
-      </svg>
-      <figcaption>
-        <strong>Compare two points at the same distance</strong>
-        <p>Start near the outlet at A. Move to the open pickup point B, then test behind the tray at C. Keep the fan speed and plate height fixed.</p>
-        <p>If C takes longer than B, check for <a href="/blog/ion-transport-recombination-static-eliminators">airflow blocked by the fixture</a>. Repeat at the same points after a layout change.</p>
-        <small>Example layout, top view. Positions are illustrative.</small>
-      </figcaption>
-    </figure>
-    <h3 id="bench-results">What if only one tray fails the test?</h3>
-    <p>First check the gap. A tray can sit farther back than it looks. Then check what lies between the fan and the part. Use the same test plate and fan setting for each run.</p>
-    <ul>
-      <li><strong>A passes, but both B and C are slow.</strong> Compare the two gaps to the outlet. Check whether the parts at the back stay in the air stream long enough. Try a closer mounting point if the layout allows it.</li>
-      <li><strong>B passes, but C is slow.</strong> Look along the top edge of the tray. Does the wall block the part? Try a clear path from above on a test bench. Recheck all three points after the change.</li>
-      <li><strong>All three pass, but parts still stick.</strong> Check the part just before and after a peel or lift. A new charge can build up after the part leaves the air stream. On a molded housing, check <a href="/blog/how-to-remove-static-electricity-from-plastic#expose-the-recess">when air first reaches the recess</a>.</li>
-    </ul>
-    <h3 id="tray-pockets">Can a fan-type ionizer reach the bottom row?</h3>
-    <p>A plate above the tray can discharge quickly while caps in deep pockets still hold electrostatic charges. Mark the missed pickups on a tray sketch.</p>
-    <p>Do the marks cluster behind a divider? Compare one cap there with one in the open, both at the same distance from the outlet.</p>
-    <p>On a test bench, compare a side mount with a clear path from above. Keep the tray, fan setting and pickup timing fixed. Record the outlet distance for each position. If only the sheltered row improves, review the mounting angle before choosing a larger blower.</p>
-    <p>Count missed picks and total attempts for each row. The missed pickup rate is 4% for two misses in 50 attempts and 1% for two in 200. Record these rates separately from the electrical checks. Apply your ESD control limits even when every part releases.</p>
-    <p>For example, the <a href="/products/static-eliminator/st-104a#decay-map">ST104A test table</a> shows 2.2 s at 600 mm from the outlet and 3.6 s at 900 mm. Both readings are on the centreline. Moving the test point 300 mm farther back added 1.4 s in that test. For a wide bench, check the <a href="/products/static-eliminator/st-1200#decay-map">ST1200 readings at the centre and edges</a> too.</p>
-
-    <h3 id="charge-check">How can you check a claim that a blower “eliminates static”?</h3>
-    <p>When comparing industrial ionizers, ask for the test point, fan setting and time available before pickup. Match those conditions to the slowest pocket in your tray. Static charge can build up again as the gripper lifts the connector.</p>
-    <p>A connector may lift cleanly and then touch a metal nest. Have the ESD team check the exposed connector just before it reaches the nest. Record the risk of a static discharge at that first contact separately from the pickup rate.</p>
-    <p>Compare the <a href="/guides/what-is-an-ionizing-air-blower#timing">time available before contact</a> with the slower of the two plate readings at that position. Keep the part check in the trial even if both plate readings meet your limits.</p>
-
-    <h3>What to record for the next shift</h3>
-    <p>Use a charged plate monitor. Record both positive and negative decay times and the offset voltage at each point. Note the gap, fan speed, plate setup, room temperature and humidity.</p>
-    <p>Check the part itself with a suitable field meter. Follow the meter instructions for angle and distance. Keep those readings separate from the plate test.</p>
-    <p><a href="/downloads/ionizing-blower-bench-check.csv" download>Download the blower check sheet (CSV)</a> to compare positions against the limits in your ESD control plan. Keep grounding and other required controls in place.</p>
-    <p class="small">Use the <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">ionizer comparison worksheet</a> to record test conditions and results. For background on ionization and ESD controls, see the <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/">EOS/ESD Association guide</a>.</p>
-
-    <h3>When an ionizing bar or a cleaner is the better fit</h3>
-    <p>Does every sheet pass the same point on a line? A bar can span the full width there. Compare <a href={`${category}/ionizing-bars`}>ST-G, ST-E and ST-F ionizing bars</a> by mounting space, line speed and time in reach of the bar.</p>
-    <p>Dust can stay on a part after the charge drops. To remove contaminants such as loose fibers, compare <a href="/products/cleaning-machine">dry surface cleaning machines</a>. Check which faces of the sheet can touch a roller.</p>
+    <details class="test-data">
+      <summary>View decay times and test conditions for all four models</summary>
+      <p id="decay-conditions">The ST-S200 was tested at 150 mm. The other figures below were measured at 300 mm. Match distance, position and voltage endpoints before comparing models.</p>
+      <p class="small">Scroll across to read the test conditions.</p>
+      <div class="spec-table-wrap table-responsive" role="region" aria-label="Reported charge decay and test conditions" tabindex="0">
+        <table class="spec-table">
+          <caption>Selected reported results — different test setups</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">Reported decay</th><th scope="col">Conditions and limits of comparison</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href={`${category}/st-s200`}>ST-S200</a></th><td>≤1.5 s at 150 mm</td><td>Measured in front of the outlet. Ask for the voltage endpoints, fan setting and room conditions.</td></tr>
+            <tr><th scope="row"><a href={`${category}/st-101a`}>ST101A</a></th><td>1.2 s positive / 1.3 s negative at 300 mm</td><td>Directly in front of the unit. The test used 1 kV to 100 V at 22 °C and 75% RH. Supply was 110/220 V. The report omits fan speed.</td></tr>
+            <tr><th scope="row"><a href={`${category}/st-104a`}>ST104A</a></th><td>1.1 s at 300 mm, center</td><td>1 kV to 100 V at 22 °C and 75% RH on a 110/220 V supply. The table does not identify polarity or fan setting.</td></tr>
+            <tr><th scope="row"><a href={`${category}/st-1200`}>ST1200</a></th><td>0.9 s positive / 1.1 s negative at 300 mm, center</td><td>1 kV to 100 V at 22 °C on a 110/220 V supply. Humidity and fan setting are not specified.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Is three seconds enough for an overhead blower?</strong> At 900 mm, the <a href="/products/static-eliminator/st-1200#decay-map">ST1200 test table</a> shows a negative decay time of 2.5 s at the center and 3.3 s on the left. The center clears in time. The left position needs another 0.3 s in that test.</p>
+      <p><strong>Can the compact blower meet a one-second cycle?</strong> The ST-S200 lists a maximum of 1.5 s at 150 mm. That figure alone cannot establish performance in one second. Ask for a test at your actual gap, fan setting and voltage endpoints.</p>
+      <p class="small"><a href="/guides/what-is-an-ionizing-air-blower#readings">Check both polarities at each pickup position</a> before deciding on a mounting height.</p>
+    </details>
+    <p class="small">Working with moving film? <a href="/products/static-eliminator/ionizing-bars">Compare ionizing bars</a>. For loose fibers on the surface, see <a href="/products/cleaning-machine">dry surface cleaning machines</a>.</p>
   </section>
 
   <Fragment slot="selection">
     <h2>Match a blower to your process</h2>
-    <p>Send a photo with the nearest and farthest parts marked. Add the two distances, material, cycle time and power supply. Include your charge readings and test limits if you have them.</p>
+    <p>Mark the nearest and farthest parts on a photo. Tell us the two distances, the time before pickup and your power supply. Do you have limits on airflow, decay time or ion balance? Send those with the photo.</p>
     <p><a class="send-cta" href="/contact?type=selection&amp;product=Ionizing%20Air%20Blowers#ct-form">Request a model recommendation →</a></p>
   </Fragment>
   <style>
     .model-reference { line-height: 1.6; overflow-wrap: anywhere; }
     .model-reference h2 { margin: 0 0 14px; font-size: clamp(24px, 2.1vw, 32px); letter-spacing: -.025em; }
-    .model-reference h3 { margin: 28px 0 12px; font-size: 21px; scroll-margin-top: 116px; }
-    .model-reference li { margin-block: 12px; }
+    .stations { margin: 0; }
+    .stations div { display: grid; grid-template-columns: 27% 1fr; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--hairline); }
+    .stations dt { font-weight: 650; color: var(--navy1); }
+    .stations dd { margin: 0; color: #38556b; }
+    .model-reference a { text-underline-offset: 3px; }
+    .stations dd a { color: #006297; font-weight: 600; text-decoration: underline; }
+    .stations dd a:hover { color: var(--navy1); }
+    .test-data { margin-top: 16px; border-block: 1px solid var(--hairline); }
+    .test-data summary { padding: 15px 0; font-weight: 600; color: var(--ocean); cursor: pointer; }
+    .test-data[open] { padding-bottom: 8px; }
+    .model-reference [id], .model-reference { scroll-margin-top: 12px; }
+    @media (max-width: 700px) { .stations div { grid-template-columns: 1fr; gap: 4px; } }
     .model-reference p { font-size: 16px; line-height: 1.6; color: #38556b; }
     .model-reference p.small { margin-block: 12px; font-size: 14px; }
-    .bench-plan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; margin: 20px 0 24px; }
-    .bench-plan svg { display: block; width: 100%; height: auto; }
-    .bench-plan p { margin: 8px 0; }
-    .bench-plan small { color: var(--hint); font-size: 13px; }
-    @media (max-width: 1100px) {
-      .bench-plan { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-      .bench-plan svg { max-width: 460px; margin-inline: auto; }
-    }
     .model-reference .spec-table-wrap { max-width: 100%; overflow: auto; padding: 0 !important; border-radius: 0 !important; }
     .model-reference table { min-width: 720px; width: 100%; }
     .model-reference th, .model-reference td { vertical-align: top; text-align: left; }
@@ -178,6 +155,12 @@ const faqs = [
       .model-reference .spec-table thead tr > th:first-child { background: #112936; color: white; }
       .model-reference .spec-table { scroll-margin-top: 80px; }
       .model-reference .spec-table-wrap { scroll-padding-left: 112px; }
+    }
+    @media (max-width: 700px) {
+      #compare > .spec-table-wrap { scroll-padding-left: 100px; }
+      #compare > .spec-table-wrap table { min-width: 588px; table-layout: fixed; }
+      #compare > .spec-table-wrap :is(th, td) { padding: 10px 8px; font-size: 14px; }
+      #compare > .spec-table-wrap th:first-child { min-width: 100px; width: 100px; }
     }
     @media (min-width: 1100px) { .model-reference .small:has(+ .spec-table-wrap) { display: none; } }
   </style>

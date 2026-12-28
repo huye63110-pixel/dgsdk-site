@@ -1,7 +1,6 @@
 ---
 import { models } from '../data/blowers.js';
 import CatalogIcon from './CatalogIcon.astro';
-import CatalogTools from './CatalogTools.astro';
 
 import { staticControl } from '../data/products.js';
 const category = staticControl.href;
@@ -10,13 +9,18 @@ const category = staticControl.href;
 <section id="blowers" aria-labelledby="blower-heading">
   <div class="nav-top">
     <div class="headline">
-      <h2 id="blower-heading">Four models for benches and enclosures</h2>
-      <p>Compare bench, overhead and in-machine models. Check the supply and mounting space first, then compare discharge times at your farthest pickup point.</p>
+      <h2 id="blower-heading">Ionizing air blower models</h2>
+      <p>Compare these four industrial ionizers by coverage and airflow. Select a model to see its dimensions, power supply and test data.</p>
     </div>
-    <button class="compare" type="button" aria-controls="fan-specs" aria-expanded="false">
-      <span class="open-label"><CatalogIcon name="compare" /> Compare {models.length} blowers</span>
-      <span class="close-label"><CatalogIcon name="close" /> Hide comparison</span>
-    </button>
+    <div class="fan-actions">
+      <button type="button" class="compare" aria-controls="fan-specs" aria-expanded="false">
+        <span class="open-label"><CatalogIcon name="compare" />Compare {models.length} blowers</span>
+        <span class="close-label"><CatalogIcon name="close" />Hide comparison</span>
+      </button>
+      <a class="fan-selection" href="/contact?type=selection&amp;product=Ionizing%20Air%20Blowers#ct-form">
+        Help Me Choose a Blower <CatalogIcon name="arrow" />
+      </a>
+    </div>
   </div>
   <div class="fold" id="fan-specs" hidden>
     <table aria-label="Blower dimensions and weights">
@@ -28,7 +32,7 @@ const category = staticControl.href;
       </tbody>
     </table>
     <p>Coverage is a sizing reference. Confirm working distance and decay time on your own setup.</p>
-    <a class="more" href="#compare">Full specification table and test conditions <CatalogIcon name="down" /></a>
+    <a class="more" href="#compare">Full specifications and test conditions <CatalogIcon name="down" /></a>
   </div>
 
   <div class="fan-list">
@@ -42,7 +46,7 @@ const category = staticControl.href;
           data-dimensions={model.dimensions} data-use={model.use}>
           <picture>
             <source srcset={`/assets/img/static-eliminator/${model.slug}.webp`} type="image/webp" />
-            <img src={`/assets/img/static-eliminator/${model.slug}.jpg`} alt={`Shidike ${model.type}`}
+            <img src={`/assets/img/static-eliminator/${model.slug}.jpg`} alt={`Shidike ${model.name} ${model.type.toLowerCase()}`}
               width={model.imageWidth} height={model.imageHeight} loading="lazy" decoding="async"
               class:list={{ 'wide-photo': ['st-104a', 'st-1200'].includes(model.slug) }} />
           </picture>
@@ -57,13 +61,6 @@ const category = staticControl.href;
       </div>
     ))}
   </div>
-
-  <CatalogTools title="Blower selection and setup" items={[
-    { icon: 'fan', label: 'Installation guide', href: '#installation' },
-    { icon: 'check', label: 'Bench check', href: '#bench-check' },
-    { icon: 'calc', label: 'Pickup timing calculator', href: '/guides/what-is-an-ionizing-air-blower#pickup-calculator' },
-    { icon: 'drawing', label: 'Comparison worksheet', href: '/blog/comparing-ionizer-datasheets#comparison-worksheet' },
-  ]} />
 
   <dialog id="blower-viewer" aria-labelledby="fan-title" aria-describedby="fan-type fan-caption">
     <div class="viewer-head">
@@ -128,6 +125,18 @@ const category = staticControl.href;
 </script>
 
 <style>
+  .fan-actions { display: grid; gap: 9px; flex: none; }
+  .fan-selection {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 44px; padding: 10px 14px; box-sizing: border-box;
+    border: 1px solid var(--ocean); border-radius: 6px; color: var(--ocean);
+    font-size: 15px; font-weight: 600; line-height: 1.3; text-align: center; text-decoration: none;
+  }
+  .fan-selection:hover { color: white; background: var(--ocean); }
+  @media (max-width: 700px) {
+    .fan-actions { margin-top: 14px; }
+    .fan-actions button.compare { margin-top: 0; }
+  }
   .fan-list {
     --visual: clamp(166px,15.6vw,208px);
     --gap: clamp(14px,1.7vw,26px);
