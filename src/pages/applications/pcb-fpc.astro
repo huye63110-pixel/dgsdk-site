@@ -8,7 +8,7 @@ import Application from '../../layouts/ApplicationLayout.astro';
   headline="PCB handling and surface cleaning"
   description="Check release, support and surface marks on rigid PCBs, flexible circuits and copper-clad laminate. Compare both faces before choosing a panel cleaner."
   lead="Reliable PCB handling starts with a clean release from the roller. Test the thinnest flexible printed circuit (FPC) with its actual carrier, then inspect both faces for dust and marks."
-  mapTitle="Check the panel from entry to exit"
+  mapTitle="What should I check on the first pass?"
   checks={[
     ['Entry thickness', 'Record the panel, any carrier and the total thickness as fed. Mark the leading edge and any cutouts close to it.'],
     ['Roller release', 'Watch the leading edge through an approved viewing point. Record any lift, skew or momentary wrap at transfer.'],
@@ -25,7 +25,7 @@ import Application from '../../layouts/ApplicationLayout.astro';
   ]}
   send="Send the width and thickness range of your boards. Include the carrier in the photo and show us which faces a roller can touch."
 >
-  <h2>Match the test to the material</h2>
+  <h2>Which panel should I test first?</h2>
   <dl>
     <div>
       <dt>Rigid PCB</dt>
@@ -46,9 +46,9 @@ import Application from '../../layouts/ApplicationLayout.astro';
       <figcaption>Compare the band with its position across the board.</figcaption>
     </figure>
     <div>
-      <h2>Why a total particle count can hide damage</h2>
+      <h2>Can a cleaner board still fail inspection?</h2>
       <p>
-        Suppose the center loses loose dust but a fresh line appears near the left guide.
+        Yes. The center may lose loose dust while a fresh line appears near the left guide.
         You might count fewer particles and still have to reject the panel.
         Use the <a href="/products/cleaning-machine/pcb-cleaner#panel-trial">panel trial checklist</a>
         to compare the same zones on both faces.
@@ -56,7 +56,7 @@ import Application from '../../layouts/ApplicationLayout.astro';
       <p>
         Does the line match a band on the roller? Measure from the same side of the conveyor.
         A <a href="/blog/cleaning-roller-adhesive-roll-particle-transfer#diagnostic-patterns">repeating band</a>
-        shows where to inspect. It cannot tell you which surface left the first mark.
+        gives you a starting point for inspection, but it cannot tell you which surface left the first mark.
       </p>
     </div>
   </div>
@@ -80,11 +80,16 @@ import Application from '../../layouts/ApplicationLayout.astro';
     0.50 mm carrier starts at 0.65 mm before you account for tape or a local stiffener.
     Measure the stack where the leading edge enters and where the stiffener passes through.
   </p>
+  <h2>Will a 0.65 mm stack fit an STXT four-axis cleaner?</h2>
   <p>
-    Would that example fit an STXT four-axis cleaner? No. The
-    <a href="/products/cleaning-machine/fpc-4-axis-cleaner">published range for the STXT640 and STXT840</a>
-    is 0.022–0.34 mm. The circuit alone falls inside that range, but the 0.65 mm stack exceeds it.
-    Share the carrier drawing with the machine supplier before you plan a feed test.
+    No. The <a href="/products/cleaning-machine/fpc-4-axis-cleaner">STXT640 and STXT840</a>
+    have a listed thickness range of 0.022–0.34 mm. The 0.15 mm circuit alone falls
+    inside that range. The carrier takes the stack beyond it.
+  </p>
+  <p>
+    Send the carrier drawing to the supplier before you plan a feed test.
+    If the circuit needs support to stay flat, ask about a different feed path.
+    Taking the carrier away can change how the flex leaves the roller.
   </p>
   <p>
     Mark the first unsupported section on a side view. Two panels of the same thickness can
