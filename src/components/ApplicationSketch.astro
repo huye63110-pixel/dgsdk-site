@@ -1,0 +1,71 @@
+---
+import type { Industry } from '../data/applications.ts';
+
+interface Props {
+  line: Industry['id'];
+  step: number;
+}
+
+// Each drawing has the station outline in ink and the point being checked in blue.
+// The adjacent ordered list supplies the same information without relying on color.
+type Drawing = [outline: string, detail: string];
+const roll = (x: number, y: number, r: number) =>
+  'M' + (x-r) + ' ' + y + 'a' + r + ' ' + r + ' 0 1 0 ' + (2*r) + ' 0a' + r + ' ' + r + ' 0 1 0 -' + (2*r) + ' 0Z';
+const feed = 'M14 54H130M24 46H119M24 41H119M24 36H119';
+const chipTray = 'M14 36h9v14h32V36h12v14h32V36h9v20H14z';
+const panel = 'M18 13h108v39H18zM23 18h2m95 0h1M23 47h2m95 0h1';
+const sheet = 'M14 44 48 20h80L94 44z';
+const patterns: Record<Industry['id'], [Drawing, Drawing, Drawing]> = {
+  film: [
+    ['M39 8h66v10H39zM49 18v4m15-4v4m16-4v4m15-4v4' + roll(24,49,10) + roll(120,49,10),
+      'M9 39h126M49 28v5m-2-2h4m11 0h5m13-3v5m-2-2h4m11 0h5'],
+    [roll(70,31,16) + roll(70,31,4), 'M10 47h60Q86 47 86 31L86 10M70 47h64M117 42l6 5-6 5M81 16l5-6 5 6'],
+    [roll(104,34,24) + roll(104,34,15) + roll(104,34,5),
+      'M10 10h94M53 21v17H41V21zM47 21v-6M24 29h10m-5-4 5 4-5 4']
+  ],
+  printing: [
+    [feed + 'M66 6v10h12V6m-11 10-6 6h22l-6-6', 'M24 31q32-10 58-8l37 2M33 17v-9m-4 5 4-5 4 5'],
+    [roll(70,19,11) + roll(70,43,11) + 'M14 39h30v15H14zM94 38h37',
+      'M12 31H132M97 19h24m-6-5 6 5-6 5'],
+    [feed + 'M19 20v34M124 20v34', 'M27 27h90M39 9v12m-4-4 4 4 4-4M103 9v12m-4-4 4 4 4-4']
+  ],
+  packaging: [
+    [roll(31,32,20) + roll(31,32,6) + roll(111,23,11), 'M31 12h80q11 0 11 11v31M83 31H63m5-5-5 5 5 5'],
+    ['M12 25h14v13H12m14-7h9l6-9v18l-6-9m97-6h-14v13h14m-14-7h-9l-6-9v18l6-9',
+      'M43 10v30q0 15 29 15t29-15V10M68 29h-14m5-5-5 5 5 5M76 29h14m-5-5 5 5-5 5'],
+    ['M56 7v18h32V7M9 31h18m90 0h18', 'M27 31q45-14 90 0-45 14-90 0ZM27 31l5 22h80l5-22']
+  ],
+  plastics: [
+    ['M20 7h12v39h80V7h12v51H20zM46 39h53', 'M53 31V10m-5 6 5-6 5 6M91 31V10m-5 6 5-6 5 6'],
+    ['M13 19h10v32h100V19h9v39H13zM35 26v17h68V26M104 9h23', 'M52 8h35m-6-5 6 5-6 5M35 26h8v10h52V26h8'],
+    ['M32 34v21h80V34M47 6h50v11H47zM53 11h37', 'M54 22l-9 22m-2-7 2 7 6-4M72 22v22m-4-5 4 5 4-5M90 22l9 22m-6-4 6 4 2-7']
+  ],
+  semiconductor: [
+    [chipTray + 'M27 39h24v10H27zM71 39h24v10H71zM14 19h92M27 13v12m24-12v12m20-12v12m24-12v12', 'M83 7v23m-5-6 5 6 5-6'],
+    [chipTray+'M76 5v14h14V5M79 19v5h8v-5M27 39h24v10H27z', 'M71 25h24v8H71zM118 37V11m-5 6 5-6 5 6'],
+    ['M14 15h32V6H14zM56 12h63v10H56zM52 57h72M82 42h24v9H82zM116 35v22',
+      'M20 21l36 25m-7-1 7 1-3-7M73 27v9m-3-3 3 3 3-3M93 27v9m-3-3 3 3 3-3']
+  ],
+  smt: [
+    [panel, 'M35 23h8v16h-8zm16 0h8v16h-8zm16 0h8v16h-8zm16 0h8v16h-8zm16 0h8v16h-8zM60 16q-4 10 12 15t19 16'],
+    [roll(69,18,13)+roll(69,46,13)+roll(24,44,8)+roll(117,44,8), 'M10 32h124v3H10zM93 17h29l-6-5m6 5-6 5'],
+    [panel+roll(83,26,18)+'M96 39l18 18m-21-15 17 17', 'M74 20h6v12h-6zm11 0h6v12h-6z']
+  ],
+  pcb: [
+    ['M14 41h114v9H14zM17 33h109v8H17z', 'M106 12h5v12h-5m-73 0H18V12h15M21 18h87M31 16v4m15-4v4m15-4v4m15-4v4m15-4v4'],
+    [roll(44,42,16)+roll(111,39,12), 'M11 25h96M44 25a17 17 0 0 1 17 17M79 37v14m-4-4 4 4 4-4'],
+    [panel, 'M54 13v39M90 13v39M28 31h16m18 0h20m18 0h16M33 26l-5 5 5 5m78-10 5 5-5 5']
+  ],
+  optical: [
+    [sheet+'M14 50h80l34-24M14 56h80l34-24','M58 26h29m-21 7h10'],
+    [sheet,'M14 44h38q13-22-5-35l36 6q13 7 4 15M26 18h12m-6-5 6 5-6 5'],
+    ['M20 39h103M20 47h103M20 55h103'+roll(92,23,14),'M38 39l23-24m-9 1 9-1-1 9M38 39l-17-19m35 31h23']
+  ]
+};
+const {line, step} = Astro.props;
+const [outline, focus] = patterns[line][step];
+---
+<svg aria-hidden="true" viewBox="0 0 144 66" width="144" height="66" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d={outline} stroke="#385c6c" stroke-width="1.7" />
+  <path d={focus} stroke="#0086b9" stroke-width="2.6" />
+</svg>

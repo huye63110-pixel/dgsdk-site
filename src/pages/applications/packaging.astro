@@ -1,0 +1,184 @@
+---
+import Application from '../../layouts/ApplicationLayout.astro';
+---
+
+<Application
+  line="packaging"
+  title="Static Elimination in Packaging for Film &amp; Bags"
+  headline="Static elimination in packaging for pouches that stick"
+  description="Check why plastic bags stick shut. Compare the film faces, vacuum grip and opening time before you choose a static eliminator for a packaging line."
+  lead="A static bar can help a pouch open if the two film faces separate long enough for ions to reach them. Check vacuum grip and the first gap before moving the bar."
+  mapTitle="Check the pouch filling machine at three points"
+  checks={[
+    ['Film supply', 'Note the lot and film face. On a roll-fed line, identify the last point where the inside face is open before folding.'],
+    ['Grip and separation', 'Watch the same corner through an approved camera view. Record which cup grips first and when a visible gap forms.'],
+    ['At the fill nozzle', 'Define how far the mouth must open by the fill signal. Count a late opening separately from a lost grip.']
+  ]}
+  equipment={[
+    ['st-g-series', 'For exposed film before folding. Confirm the active span covers both edges of the bag.'],
+    ['st-f-series', 'For a short exposure interval on fast film. Check remaining charge at the actual opening speed.']
+  ]}
+  questions={[
+    ["Where does plastic bag static electricity come from?", "Film can gain charge as it unwinds, leaves a guide or separates from another layer in a stack. Compare the exposed faces at successive steps. If the charge jumps at one guide, look for an open span just beyond it."],
+    ["Can I neutralize a pouch through the outside wall?", "Ions in the air land on surfaces they can reach. A lower reading outside a pouch does not show that the two inner faces have lost their charge. Find an opening or check the film before the pouch is formed."],
+    ["Should I test an ionizing bar when the cups slip?", "Start with the vacuum trace and the contact patch. A cup that loses its grip cannot pull the pouch open. Once both cups hold, test whether the film still clings during separation and whether the opening stays wide enough for the nozzle."]
+  ]}
+  send="Tell us whether you feed premade pouches or form bags from a roll. Include bag width, cycle rate and a view of the last exposed film face."
+>
+  <h2>Why do plastic bags stick together on a filling line?</h2>
+  <p>
+    Film can pick up charge when two layers pull apart. The charged walls of a bag may
+    spring back together even while both cups hold. Watch the lip of the bag on a slow
+    replay. Does the gap open, then close again before the nozzle arrives?
+  </p>
+  <p>
+    A bag that never opens at all deserves a different check. Compare an unused pouch
+    from the same stack with one from a good lot. Look for a tight seal near the cut edge
+    or layers that have stuck together under pressure in storage.
+  </p>
+  <h2>Can ions reach the faces that stick together?</h2>
+  <p>
+    On a roll-fed bag maker, the inside of the pouch may face the bar before the web folds.
+    On a premade pouch line, those faces can stay together until pickup. A bar above a stack
+    has access to the outside face. The two machines need different tests.
+  </p>
+  <dl>
+    <div>
+      <dt>One cup lets go</dt>
+      <dd>Look for a wrinkle under that cup. Compare vacuum, cup condition and opener timing with a successful cycle before moving the bar.</dd>
+    </div>
+    <div>
+      <dt>Both faces move as a pair</dt>
+      <dd>Find the first gap. If the faces stay sealed, check for blocking or a seal across the mouth. If they separate and come back together, compare the film charge where the two faces are exposed.</dd>
+    </div>
+    <div>
+      <dt>Misses rise with speed</dt>
+      <dd>Measure the time between first grip and the fill signal. On a moving web, use the <a href="/blog/ionizing-bar-line-speed-travel-time">film travel time</a> from the last open span. A full machine cycle can overstate the time available.</dd>
+    </div>
+  </dl>
+  <div class="field-example">
+    <figure>
+      <img src="/assets/img/applications/stf-open-web.webp" width="1536" height="1024" alt="Illustration of a Shidike ST-F ionizing bar spanning a flat packaging web between two rollers" loading="lazy" decoding="async" />
+      <figcaption>ST-F over the open web · placement illustration</figcaption>
+    </figure>
+    <div>
+      <h2>Where should the bar go before the film folds?</h2>
+      <p>
+        On a roll-fed pouch filling machine, follow the face that will become the inside
+        of the bag. Mark the last open span before the forming section. A bar here can face
+        that surface while the film is flat.
+      </p>
+      <p>
+        The ST-F shown here is a pulsed DC bar. Check each edge as well as the center
+        at production speed. If the film touches another guide after the bar,
+        measure again before the fold.
+      </p>
+    </div>
+  </div>
+  <h2>How do you compare failed openings?</h2>
+  <p>
+    Start with the usual settings. Try one approved change, then go back to the original
+    setup. Use the same film lot and speed each time. Decide what counts as an open bag
+    before the trial and count each failed cycle once.
+  </p>
+  <p>
+    Divide failures by total attempts and multiply by 100. For example, 3 misses in 150 attempts
+    means 2 misses per 100 attempts.
+  </p>
+  <p>
+    Keep the reason beside the total. If two of those three misses were lost grips, only one
+    cycle had both cups holding while the mouth stayed closed. A change in charge could explain
+    that one event. You still need to trace the two lost grips.
+  </p>
+  <p>
+    If the fault starts at the <a href="/applications/web-converting">slitter or rewind</a>,
+    check that stage before changing the filler. For rigid cartons that feed in pairs, use the
+    <a href="/applications/printing">sheet feeder check</a>.
+  </p>
+  <h2>What if static drops but the bag still opens late?</h2>
+  <p>
+    Compare the time of first grip with the deadline for filling. For example, if both
+    cups seal at 0.24 seconds and the nozzle arrives at 0.36 seconds, the opener has
+    0.12 seconds. If one cup seals 0.05 seconds later on the next cycle, only 0.07 seconds
+    remain. Check that timing before you specify a faster bar.
+  </p>
+  <p>
+    When you plan static elimination in packaging, use two acceptance checks. Does
+    the film hold less charge at the opening station? Do more bags reach the required
+    opening by the fill signal? The second result tells the operator whether the change
+    helps the line.
+  </p>
+  <details class="trial-note">
+    <summary><h3>Video check for a bag that opens at one corner</h3></summary>
+    <p>
+      Take two clips from the same view. In one, the spout clears both lips of the pouch.
+      In the other, it catches the back lip. Use the fill signal as time zero and work
+      backward through both clips. This gives you a common reference even when the line
+      hesitates between cycles.
+    </p>
+    <p>
+      Look at the left and right corners separately. In the good cycle, when does each
+      corner first admit light? In the failed cycle, does the delay start with the
+      rear cup or with the motion of the opening arm? Note the frame where the two
+      clips first differ.
+    </p>
+    <p>
+      For example, a camera that records 200 frames per second captures one frame
+      every 5 milliseconds. A difference of six frames gives a 30-millisecond delay.
+      Check the recorded frame rate before comparing clips from different cameras.
+      Use the original timestamps if the recorder drops frames.
+    </p>
+    <p>
+      A side view can hide the far corner. If the sensor says the bag is open while
+      the spout still catches, check which part of the opening the sensor sees.
+      Ask the machine supplier to compare that area with the path of the spout.
+    </p>
+  </details>
+  <h2>What should you send with a pouch sample?</h2>
+  <p>
+    Keep a few pouches together in the order they came off the stack. Mark the side that faced
+    the pickup cups. A loose sample that someone has already opened loses the original contact
+    between the two layers. A short video of a failed opening beside a good one preserves the
+    timing that the sample cannot show.
+  </p>
+  <h2>Which static bar should you compare on a roll-fed line?</h2>
+  <p>
+    Start with the width of the exposed film, including its sideways movement.
+    Mark the bar position on a drawing and measure from the emitter line to the film.
+    If the web moves closer to the bar during a stop, include that position too.
+  </p>
+  <p>
+    The ST-G uses pulsed AC. The ST-F uses pulsed DC. Both take a 24 V DC supply,
+    so the supply voltage alone will not tell you which discharge method you have.
+    Compare the two at the same line speed, gap and film grade if both models fit the station.
+  </p>
+  <p>
+    Check the charge across the film at the position where the bag starts to form.
+    How much charge reaches the opener? A catalog lists the balance of the ions under a
+    test setup. You still need to check the bag on your machine.
+  </p>
+  <p>
+    If a premade bag arrives with the inner layers already touching, send a side view
+    of the pickup head instead. Ask the machine supplier to check
+    where the cups pull and how far the arms travel.
+  </p>
+  <details class="trial-note">
+    <summary><h3>How to read the repeat run in the bag opening log</h3></summary>
+    <p>
+      Suppose you count five failures in the first 200 bags, one in the next 200
+      after the change, and one when you go back to the first setup.
+      The low count stayed with you. Did the stack get shorter, or did the film
+      come from a different part of the roll?
+    </p>
+    <p>
+      Write the stack height or roll position beside each run. Compare the same
+      part of a fresh stack under each setup. Keep the first few bags after a
+      restart in a separate group if that is where the misses occur.
+    </p>
+    <p>
+      If only the grip failures fall, check the vacuum record first. If both cups
+      hold and the mouth now stays open as the film charge falls, repeat that
+      comparison with another lot before choosing the bar.
+    </p>
+  </details>
+</Application>

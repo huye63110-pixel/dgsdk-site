@@ -1,0 +1,109 @@
+---
+import Application from '../../layouts/ApplicationLayout.astro';
+---
+
+<Application
+  line="film"
+  title="Static Control for Web Converting &amp; Film Slitting"
+  headline="Static control for film and web converting"
+  description="Find where a slit film lane picks up charge before rewind. Compare adjacent strips, check tension and test a web cleaner for dust before coating."
+  lead="If film clings on just one lane of a slitter rewinder, compare it with the lane next to it. Start with the first roller where the readings differ."
+  mapTitle="Three checks for slitting and rewinding"
+  checks={[
+    ['After the bar', 'Measure both lanes on the same film face. Keep the meter gap and backing consistent. Record the sign and range.'],
+    ['After separation', 'Follow each strip past the next roller. Note the face that touched it and any extra guide on the problem lane.'],
+    ['Before rewind', 'Record the reading where cling first appears. Log roll diameter, tension and whether the lanes share a shaft.']
+  ]}
+  equipment={[
+    ['st-g-series', 'For a span where the charged film face is still exposed. Check both edges at running speed.'],
+    ['roll-chip-cleaner', 'For loose dust on a moving web. Check how the film tracks and look for marks before it reaches the coater.']
+  ]}
+  questions={[
+    ["Where should a static bar go on a slitter rewinder?", "Look for the last roller where the reading rises. The first open span after that roller gives you a place to test. Confirm that the bar can face the charged side and cover the outer lanes at normal web speed."],
+    ["Will a wider bar fix one bad edge?", "Only if coverage is the problem. Trace the route of both outside strips. One strip may rub a guide after it passes the bar. Check where the lanes split and where the readings first differ before you order a new length."],
+    ["Why does film stick more tightly near the core?", "Inner wraps experience a different winding history from the outer wraps. Compare the first and last affected layers with your tension log. If the problem follows roll build or storage time while charge stays low, ask the film supplier to check blocking."]
+  ]}
+  send="Send the web width, line speed, a side view of the rollers and the readings from both lanes. Mark the film face that touches each roller."
+>
+  <div class="field-example">
+    <figure>
+      <img src="/assets/img/blog/line-scenes/static-returns-after-ionization.webp" width="1536" height="1024" alt="Two strips of clear film follow separate roller paths toward winding shafts" loading="lazy" decoding="async" />
+      <figcaption>Follow the strip that clings, then compare it with the next strip.</figcaption>
+    </figure>
+    <div>
+      <h2>Why can two lanes carry different charges?</h2>
+      <p>
+        In web converting, a machine carries a continuous roll of film through steps such as
+        coating, printing and cutting. During slitting and rewinding, each strip can pick up
+        charge as it separates from a roller. Two strips cut from the same web can take different
+        paths to the winding shafts.
+      </p>
+      <p>
+        Compare readings from equivalent positions at the same speed. A change in backing
+        or a nearby metal guide can change what the meter sees.
+      </p>
+    </div>
+  </div>
+  <dl>
+    <div>
+      <dt>High at the first check</dt>
+      <dd>Check the bar’s status, service record and coverage across the film. If the center improves but one edge does not, <a href="/guides/what-is-an-ionizing-bar#moving-film-check">map the working width</a> before selecting a longer bar.</dd>
+    </div>
+    <div>
+      <dt>Low at A, rising at B or C</dt>
+      <dd>Mark the last new contact before the rise. Evaluate the next open span on the affected face. Repeat the <a href="/blog/static-returns-after-ionization#three-point-map">three-point check</a> with the same stock and speed.</dd>
+    </div>
+    <div>
+      <dt>Low readings, persistent cling</dt>
+      <dd>Compare roll hardness, winding tension and storage conditions. If layers stick more as the roll builds, investigate pressure and blocking before adding another bar.</dd>
+    </div>
+  </dl>
+  <h2>How much time does the moving film give the bar?</h2>
+  <p>
+    At 120 m/min, the film moves 2 m every second. A point on the web crosses a 100 mm
+    open span in 0.05 seconds. When the line speeds up to 240 m/min, that
+    <a href="/blog/ionizing-bar-line-speed-travel-time#travel-time-calculation">travel time</a>
+    falls to 0.025 seconds.
+  </p>
+  <p>
+    The ion pattern may cover only part of the span. Treat the travel time as the longest
+    possible exposure in that gap. Check the residual charge downstream to see what the
+    bar actually did at each speed.
+  </p>
+  <p>
+    Planning a <a href="/blog/ionizing-bar-retrofit-planning">retrofit</a>?
+    Sketch the open span from the side. Mark how far the bar will sit from the film.
+  </p>
+  <p>
+    Check normal production speed as well as the slow setup run. Compare both lanes
+    at the same roll diameter so a growing roll does not hide the effect of the change.
+  </p>
+  <h2>When does a web cleaning system help?</h2>
+  <p>
+    If a lane still carries loose particles, inspect matching areas at the cleaner exit
+    and just before the coating head. Dust that first appears between them points to the next roller
+    or the surrounding air. Use a <a href="/guides/what-is-web-cleaning#validation">web cleaning trial</a>
+    to check for new marks as well as particle pickup.
+  </p>
+  <p>
+    On textiles and nonwoven webs, check both edges for loose fibers and confirm whether
+    roller contact is allowed. Keep line tension and speed fixed when comparing samples.
+  </p>
+  <h2>How can you trace a dusty lane back to the source?</h2>
+  <p>
+    A slit edge gives you a new reference point. Record how far that edge sits from
+    the original edge of the parent web. Then add the distance from the slit edge to
+    the dusty band. Keep the same reference side as you trace the film upstream.
+  </p>
+  <p>
+    Imagine the second lane starts 200 mm from the reference edge. A band 35 mm
+    into that lane maps to 235 mm on the original web if the film stays aligned.
+    Check the roller and the parent film at that position. Allow for sideways web
+    movement, and reverse the measurement if the film turns over.
+  </p>
+  <p>
+    Before a contact trial, identify the coated face and any adhesive or protective liner.
+    Compare a cleaned sample with an untreated strip from the same region.
+    Keep the light angle fixed so a new roller track is visible alongside any change in dust.
+  </p>
+</Application>

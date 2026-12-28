@@ -1,0 +1,368 @@
+---
+import Application from '../../layouts/ApplicationLayout.astro';
+---
+
+<Application
+  line="semiconductor"
+  title="ESD in Semiconductor Assembly and IC Tray Pickup"
+  headline="Static control for semiconductor assembly"
+  description="Trace missed pickups and late releases in IC trays. Check ion delivery at the pocket and verify the handling cycle before choosing an ESD ionizer."
+  lead="To trace a missed pick in semiconductor assembly, compare the same head over two pockets. Check the vacuum seal first. Test an ESD ionizer if the seal holds and the IC still clings."
+  mapTitle="Where does the IC tray pickup cycle go wrong?"
+  checks={[
+    ['Locate the pocket', 'Mark the row, column and pickup head. Compare a missed pick with a clean pick from the same lot.'],
+    ['Watch the lift', 'Use the cycle record to check when vacuum builds. Note whether the package stays in the tray or lifts and falls back.'],
+    ['Check the release', 'Look at the receiving nest. Does the part leave the tip on time, drop late or return with the head?']
+  ]}
+  equipment={[
+    ['st-101a', 'For an open bench trial. Check the pocket behind the tray wall as well as the center.'],
+    ['st-1200', 'For a wider work area. Verify coverage at the far positions with the handler in place.']
+  ]}
+  questions={[
+    ["Why can one tray pocket fail while the others work?", "A pocket near the rim may sit outside the airflow. It may also have less clearance. Compare two trays of the same design. If the fault follows a single tray, inspect the pocket for wear, debris or a damaged corner before you change the fan."],
+    ["Can I use a field meter to check the voltage on a small IC?", "A meter can see the tray, the package and nearby metal together. Keep the meter at the same distance and leave the fixtures in place. Ask your ESD lead how to test that package and which limits to use."],
+    ["Does a successful pick prove the device is safe from ESD?", "No. A pick count tells you about handling. It does not tell you what electrical stress the device saw. Log the handling result and the electrical checks separately, and use your site’s release criteria for both."]
+  ]}
+  send="Include a tray drawing, pocket depth, pickup timing and your ESD limits. Identify any restrictions on airflow and particles."
+>
+  <h2>Is the tray wall blocking the ionizer?</h2>
+  <p>
+    It can. The rim can block the flow of ions to the nearest row.
+    Watch one integrated circuit (IC) as the pickup head lifts it out of the tray.
+  </p>
+  <p>
+    Contact with the wall can leave the package charged as it pulls away.
+    The IC may cling to the wall even when the head has enough vacuum to lift a
+    part from a pocket at the center.
+  </p>
+  <p>
+    A reading in free air can miss a pocket behind a raised lip. Compare the center,
+    an outer pocket and a position behind the lip with the usual fixtures in place.
+    Keep the fan speed fixed while you run the checks in your ESD plan.
+  </p>
+  <dl>
+    <div>
+      <dt>The fault follows one head</dt>
+      <dd>Compare the vacuum trace, tip wear and seating on a good head. A late vacuum seal can mimic a part sticking to an IC tray.</dd>
+    </div>
+    <div>
+      <dt>The pocket stays slow</dt>
+      <dd>Use a charged plate monitor to time how fast a positive charge falls. Repeat for a negative charge. A slow result on one side can hide in an average. Check both times and the offset voltage against your site limits.</dd>
+    </div>
+    <div>
+      <dt>The part lifts but returns</dt>
+      <dd>Check vacuum release and pad contact at the receiving nest. Count late drops separately from packages that never left the tray. Use the <a href="/downloads/pickup-release-trial.csv" download>pickup and release log (CSV)</a> to match each miss to its cycle.</dd>
+    </div>
+  </dl>
+  <details class="trial-note">
+    <summary><h3>Is the nozzle at fault if it always picks from one corner?</h3></summary>
+    <p>
+      You need a second comparison. Suppose every miss comes from row one,
+      column eight. The tray wall is high there, and nozzle two makes every
+      attempt. Either could play a part.
+    </p>
+    <p>
+      Open the route history for a complete tray, including successful picks.
+      Does nozzle two also serve the middle row? Does another head visit that
+      corner on a different approved job? Look for a comparison that changes
+      just one of those two conditions.
+    </p>
+    <p>
+      Imagine nozzle two misses three times in 60 attempts at that corner.
+      At the center it completes all 60 attempts. This narrows the search,
+      but the tip may still seal poorly if it lands slightly off center near
+      the rail. Compare its vacuum curve in both locations.
+    </p>
+    <p>
+      What if both heads miss at the same corner? Check how much space the
+      tray drawing allows beside the package. Look for a tilt just before contact.
+      Then compare the air path at the two positions.
+    </p>
+    <p>
+      If the machine always pairs one nozzle with one pocket, the original log
+      cannot separate them. Ask the equipment engineer for an approved comparison.
+      A photo of the tray helps them preserve the loading direction and package
+      orientation when they plan it.
+    </p>
+    <p>
+      Use the <a href="/downloads/ic-tray-event-log.csv" download>IC tray event log (CSV)</a>
+      to keep the head, pocket and outcome on one line. Include a good cycle
+      beside each miss. Keep a count of all attempts for that position in
+      the handler report.
+    </p>
+  </details>
+  <div class="field-example">
+    <figure>
+      <img src="/assets/img/applications/st101a-tray-check.webp" width="1536" height="1024" alt="Illustration of a Shidike ST101A benchtop ionizer facing an IC tray with a raised rim" loading="lazy" decoding="async" />
+      <figcaption>ST101A bench trial · placement illustration</figcaption>
+    </figure>
+    <div>
+      <h2>Where should you test the ESD ionizer?</h2>
+      <p>
+        Compare the tray with and without the usual obstruction. Start at the pocket
+        that misses pickups. Check the farthest pocket as well, since a change in angle
+        can improve one position and leave another in the shadow of the rim.
+      </p>
+      <p>
+        If the plate cannot fit, label the nearest accessible position on the
+        <a href="/blog/ion-transport-recombination-static-eliminators#bench-check">tray test map</a>.
+        That reading describes the test position. It cannot establish the voltage on the package.
+      </p>
+    </div>
+  </div>
+  <p>
+    These checks cover packaged devices. Keep your normal grounding and ESD controls in place.
+    If you handle bare wafers or exposed die, ask your process team for a separate test plan.
+    Before you use a blower in a controlled area, ask for
+    <a href="/products/cleaning-machine#semiconductor-cleanroom">particle data for that setup</a>.
+  </p>
+  <h2>How long can ions reach the part?</h2>
+  <p>
+    Look at the interval between the cover opening and the pickup head moving over the pocket.
+    Suppose the cover clears the tray at 0.12 seconds and the head blocks the airflow at 0.30 seconds.
+    The open interval is 0.18 seconds, even if the machine takes a full second to finish the cycle.
+    Use the <a href="/guides/what-is-an-ionizing-air-blower#pickup-calculator">blower timing calculator</a> to check your own cycle.
+  </p>
+  <p>
+    Use the timing to choose where to try the blower. If the next pocket is exposed for longer
+    while it waits, check that position too.
+  </p>
+  <p>
+    Did the head miss fewer picks? Does the new setup
+    still pass your ESD checks? Keep both results, since a test plate and a packaged IC can
+    lose charge at different rates.
+  </p>
+  <h2>Can the ST101A reach the target before pickup?</h2>
+  <p>
+    With only 0.18 seconds to work, try an earlier point on the line.
+    Why? At 300 mm in front of the outlet, the
+    <a href="/products/static-eliminator/st-101a#decay-map">ST101A test table</a> lists
+    1.2 seconds for positive decay and 1.3 seconds for negative decay.
+  </p>
+  <p>
+    The test used a plate that started at a magnitude of 1,000 V and finished at 100 V.
+    The room was at 22 °C and 75% relative humidity. Those readings are both longer than
+    the short opening in our example. The table does not tell you the voltage on an IC
+    inside a tray.
+  </p>
+  <p>
+    An earlier station may give the package more time. Check the airflow again after
+    the tray enters the handler, since a cover or a guide can shield an entire row.
+    If the tray stays closed until pickup, discuss that limitation before choosing a blower.
+  </p>
+  <details class="trial-note">
+    <summary><h3>Why record two decay times and a balance reading?</h3></summary>
+    <p>
+      A positively charged plate needs negative ions to bring its voltage down.
+      A negatively charged plate needs positive ions. A blower may deliver one
+      polarity to the corner faster than the other. The time for each polarity
+      tells you how long the plate takes to reach the chosen end voltage.
+    </p>
+    <p>
+      Consider a bench check where the positive test takes 0.7 seconds and
+      the negative test takes 1.5 seconds. Their average is 1.1 seconds.
+      Say your team gives each test 1.2 seconds in this example. The negative
+      test takes 0.3 seconds too long, even though the average looks fine.
+    </p>
+    <p>
+      Offset voltage answers a separate question. What voltage does the plate
+      settle at when you expose it to the ionized air? Keep the sign with the
+      reading. A short decay time in both directions can still come with an
+      offset outside your site's limits.
+    </p>
+    <p>
+      On the bench sheet, put the start and end voltages beside the monitor ID.
+      Copy the limits from the plan for that station. The numbers in this example
+      only show how to read the sheet. Your ESD team sets the test method and
+      the limits for the devices you handle.
+    </p>
+    <p>
+      When a limit is missed, keep the original result. If you change the fan
+      setting, move the blower or service the emitters, use a new run ID and
+      repeat the approved checks. A result at the center of an empty bench
+      cannot close a failed check behind a tray wall.
+    </p>
+  </details>
+  <h2>Should the blower face the tray or sit above it?</h2>
+  <p>
+    Choose the position that gives the slowest pocket enough time. A side blower
+    can face a single exposed row. An overhead unit can reach several rows when
+    the handler leaves the top of the tray open.
+  </p>
+  <p>
+    Watch the cover and the head as they move. Either one can interrupt the path.
+  </p>
+  <p>
+    Start with the <a href="/products/static-eliminator/st-1200#decay-map">ST1200 test map</a>.
+    Look at negative decay at 900 mm. The center took 2.5 seconds.
+    The left took 3.3 seconds and the right took 2.9 seconds.
+    The test ran from 1 kV to 100 V in magnitude at 22 °C.
+  </p>
+  <p>
+    What if the tray waits for three seconds before pickup? The left reading
+    takes longer than that wait. A center reading alone would miss the issue.
+  </p>
+  <p>
+    Start your bench check at the left edge, then repeat it across the actual
+    tray. Ask the ESD team to check the device in that pocket.
+  </p>
+  <details class="trial-note">
+    <summary><h3>How do I compare two mounting positions on a loaded tray?</h3></summary>
+    <p>
+      Keep the tray, package type and timing the same. Mark one corner beside
+      the feed rail, one pocket near the middle and the pocket that failed.
+      Photograph each position from the side and from above. Show the edge
+      of the outlet and the lip of the tray in the same view.
+    </p>
+    <p>
+      At the side position, can the blower reach across a row of tall packages?
+      Find the first pocket behind that row. Check the path with a full tray
+      and again when the handler has picked half the parts. The first row may
+      have shielded the next one while the tray was full.
+    </p>
+    <p>
+      At the overhead position, look at the order in which the head visits
+      the pockets. The last pocket may sit in open air for several seconds.
+      The first one may have only the interval between the cover lifting
+      and the head arriving. Record both intervals.
+    </p>
+    <p>
+      Which is the harder position to reach? The far corner may have slower
+      decay yet plenty of time. The first corner may get a strong flow for
+      only a moment. Match each local reading to its own time window before
+      deciding which point needs work.
+    </p>
+    <p>
+      If you compare two blower models, measure both with the same monitor and
+      the same voltage endpoints at the planned mounting points. The ST101A
+      table shows readings in front of a bench unit. The ST1200 table covers
+      three lateral positions. Their center values alone cannot tell you which
+      one suits the tray.
+    </p>
+    <p>
+      Keep the drawing with the
+      <a href="/guides/what-is-an-ionizing-air-blower#installation">bench comparison</a>.
+      Does the blower block a service door or crowd the moving head?
+      Does the airflow shift a light package? If so, ask the equipment
+      supplier to review another position.
+    </p>
+  </details>
+  <h2>What should you compare between shifts?</h2>
+  <p>
+    Match the same head, pocket and loading direction across the shift change.
+    On a semiconductor assembly line, a change of tray lot and a nozzle change can happen
+    during the same stop. Compare the last good cycles with the first miss after the stop.
+  </p>
+  <p>
+    Imagine that the corner closest to the operator fails on two trays. Check how each
+    tray entered the handler. If those corners have different pocket numbers, the pattern
+    may follow a machine position. That is a useful place to check for a blocked air path.
+  </p>
+  <details class="trial-note">
+    <summary><h3>Why does the package come back with the head?</h3></summary>
+    <p>
+      The tip may still have suction when the head rises. Look at the last frame
+      with the part at the nest. Did it touch the seat before the tip rose?
+      A package that
+      never reached the seat calls for a different check from one that touched
+      down and lifted again.
+    </p>
+    <p>
+      Put the release command, the first change in vacuum and the moment the
+      part clears the tip on one timeline. Mark when the head starts to return.
+    </p>
+    <p>
+      For example, the controller requests release at 420 milliseconds.
+      The return stroke starts at 460 milliseconds. A sensor change at
+      475 milliseconds comes 15 milliseconds after that motion starts.
+    </p>
+    <p>
+      Ask the handler supplier when the valve opens and where the sensor sits.
+      That delay alone tells you little about static.
+    </p>
+    <p>
+      If the signal changes well before the return, compare the camera view
+      with a good cycle. Look for contact with the side of the tip, a tilted
+      package or a part that rocks in the nest. The sensor reads pressure
+      where it sits in the vacuum line. The image shows when the part actually moves.
+    </p>
+    <p>
+      Make sure the video and the controller share a time reference.
+      At 50 frames per second, consecutive frames are 20 milliseconds apart.
+      That clip alone cannot establish the order of events separated
+      by 15 milliseconds. Keep that uncertainty with the record.
+    </p>
+    <p>
+      If the tip, timing and seating match, compare charge readings from
+      the same runs. Count how often the part comes back. Ask the ESD team
+      to review the electrical checks before you release the job.
+    </p>
+  </details>
+  <h2>Did the new setup fix the pickup problem?</h2>
+  <p>
+    Compare misses per attempt at the original trouble spot. Keep the result for
+    the whole tray as a second check. A change can move the trouble to another row
+    or leave the worst pocket out of the next run.
+  </p>
+  <details class="trial-note">
+    <summary><h3>Can a lower miss rate hide a bad pocket?</h3></summary>
+    <p>
+      Yes. In this example the line appears to improve even though the problem
+      at the corner stays exactly the same. The difference comes from how often
+      the machine visits that corner.
+    </p>
+    <p>
+      On the first shift, the handler makes 1,000 pick attempts. It visits the
+      corner 100 times and misses four picks there. Every other pick succeeds.
+      That gives four misses per 1,000 attempts across the line and four misses
+      per 100 attempts at the corner.
+    </p>
+    <p>
+      On the next shift, the handler again makes 1,000 attempts. The job mix
+      changes. It visits the corner just 25 times and misses once. Every other
+      pick succeeds. The total now looks better at one miss per 1,000 attempts.
+    </p>
+    <p>
+      What happened at the corner? One miss in 25 attempts is still four
+      per 100. The two observed rates at that pocket are identical. You have
+      little evidence that the corner itself improved.
+    </p>
+    <p>
+      Go back to the route history. Did the second shift run partial trays,
+      skip an empty row or use a different starting pocket? Record how often
+      each setup used the corner and ask for a repeat with the same route.
+      Your quality team can decide how many attempts the job needs.
+    </p>
+    <p>
+      If the controller retries a missed pick, agree on the unit before
+      comparing runs. One package that takes three attempts represents two
+      failed attempts and one successful attempt. The same package counts
+      once if you track parts that needed a retry.
+    </p>
+    <p>
+      Keep both numbers when a retry has a cost. A line may deliver every
+      package eventually and still lose time at the same pocket. A count of
+      packages that reached the nest would hide those extra cycles.
+    </p>
+  </details>
+  <h2>Which result should stop a blower trial?</h2>
+  <p>
+    Stop and follow your site's review process if the setup fails an ESD
+    check or the air moves a package in its pocket. A lower miss count
+    cannot settle either issue. Record the run ID before the setup changes.
+  </p>
+  <dl>
+    <div>
+      <dt>Fewer misses, failed ESD check</dt>
+      <dd>Send the position, polarity and reading to your ESD lead. Use the <a href="/guides/what-is-esd#failed-check">failed check questions</a> to trace the affected period under your site procedure.</dd>
+    </div>
+    <div>
+      <dt>Checks pass, same misses</dt>
+      <dd>Give the handler supplier one good and one failed trace for the same pocket. Mark the moment the seal forms and the first frame in which the package moves. Review the mechanical difference before buying another blower.</dd>
+    </div>
+    <div>
+      <dt>Both checks improve</dt>
+      <dd>Repeat with a fresh tray from the next lot. Keep the slowest pocket in the route. Save the outlet position, fan setting and photo of the loaded tray so the next shift can reproduce the setup.</dd>
+    </div>
+  </dl>
+</Application>

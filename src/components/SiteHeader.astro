@@ -163,7 +163,7 @@ const menuGuides = guides.slice(0, 3);
         </div>
       </div>
 
-      <a href="/applications" class="nav-link" aria-current={current('/applications')}>Applications</a>
+      <a href="/applications" class="nav-link" aria-current={current('/applications')} data-current-section={path.startsWith('/applications/') || undefined}>Applications</a>
 
       <div class="nav-item" data-menu="resources">
         <div class="nav-item-head">

@@ -701,28 +701,196 @@
   <url>
     <loc>https://www.dg-sdk.com/applications</loc>
     <image:image>
-      <image:loc>https://www.dg-sdk.com/assets/img/homepage/static-costs/film-jam.jpg</image:loc>
-      <image:title>Ionizing bars at the unwind of a roll-to-roll film converting line</image:title>
+      <image:loc>https://www.dg-sdk.com/assets/img/homepage/static-costs/film-jam.webp</image:loc>
+      <image:title>Clear plastic film wrinkling as it leaves a roller</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://www.dg-sdk.com/assets/img/homepage/static-costs/stack-misregister.jpg</image:loc>
-      <image:title>Charged sheets fanning apart on a press delivery</image:title>
+      <image:loc>https://www.dg-sdk.com/assets/img/homepage/static-costs/stack-misregister.webp</image:loc>
+      <image:title>A stack of white sheets between guides on a press feeder</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://www.dg-sdk.com/assets/img/homepage/static-costs/operator-shock.jpg</image:loc>
-      <image:title>Static discharge when handling plastic film</image:title>
+      <image:loc>https://www.dg-sdk.com/assets/img/applications/pouch-opening.webp</image:loc>
+      <image:title>Illustration of a clear pouch held open at a packaging station</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://www.dg-sdk.com/assets/img/homepage/static-costs/component-failure.jpg</image:loc>
-      <image:title>SMT placement head over a PCB on an assembly line</image:title>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/molded-plastic-inspection.webp</image:loc>
+      <image:title>A pale fiber inside the corner of a molded plastic housing</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://www.dg-sdk.com/assets/img/applications/pcb-fpc-ccl.jpg</image:loc>
-      <image:title>Shidike cleaning machine on a PCB production floor</image:title>
+      <image:loc>https://www.dg-sdk.com/assets/img/applications/semiconductor-tray.webp</image:loc>
+      <image:title>Illustration of a pickup nozzle over packaged chips in a pocketed tray</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://www.dg-sdk.com/assets/img/applications/display-optical-film.jpg</image:loc>
-      <image:title>Shidike cleaning machine handling a large optical panel in a cleanroom</image:title>
+      <image:loc>https://www.dg-sdk.com/assets/img/applications/smt-electronics.webp</image:loc>
+      <image:title>Technician handling electronics under an ionizing blower at a workstation</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/applications/pcb-fpc-ccl.webp</image:loc>
+      <image:title>Conveyor supporting rigid boards at the exit of a panel cleaning machine</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/line-scenes/coated-optical-film-cleaning-trial-samples.webp</image:loc>
+      <image:title>Two coated film samples with a clear liner partially lifted on one sheet</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://www.dg-sdk.com/applications/web-converting</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/homepage/static-costs/film-jam.webp</image:loc>
+      <image:title>Clear plastic film wrinkling as it leaves a roller</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/line-scenes/static-returns-after-ionization.webp</image:loc>
+      <image:title>Two strips of clear film follow separate roller paths toward winding shafts</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-g.webp</image:loc>
+      <image:title>ST-G Intelligent Ionizing Bar</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/cleaning-machine/roll-chip-cleaner.webp</image:loc>
+      <image:title>Web Cleaner for Film</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://www.dg-sdk.com/applications/printing</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/homepage/static-costs/stack-misregister.webp</image:loc>
+      <image:title>A stack of white sheets between guides on a press feeder</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/applications/stg-sheet-feeder.webp</image:loc>
+      <image:title>Illustration of a Shidike ST-G ionizing bar above the leading edge of a stack of press sheets</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-g.webp</image:loc>
+      <image:title>ST-G Intelligent Ionizing Bar</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-s200.webp</image:loc>
+      <image:title>ST-S200 Compact Ionizing Blower</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://www.dg-sdk.com/applications/packaging</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/applications/pouch-opening.webp</image:loc>
+      <image:title>Illustration of a clear pouch held open at a packaging station</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/applications/stf-open-web.webp</image:loc>
+      <image:title>Illustration of a Shidike ST-F ionizing bar spanning a flat packaging web between two rollers</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-g.webp</image:loc>
+      <image:title>ST-G Intelligent Ionizing Bar</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-f.webp</image:loc>
+      <image:title>ST-F Intelligent Ionizing Bar</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://www.dg-sdk.com/applications/plastics</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/molded-plastic-inspection.webp</image:loc>
+      <image:title>A pale fiber inside the corner of a molded plastic housing</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/applications/sts200-housing.webp</image:loc>
+      <image:title>Illustration of a Shidike ST-S200 compact ionizing blower beside a molded housing on a tilt fixture</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-s200.webp</image:loc>
+      <image:title>ST-S200 Compact Ionizing Blower</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-1200.jpg</image:loc>
+      <image:title>ST1200 Overhead Blower</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://www.dg-sdk.com/applications/semiconductor</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/applications/semiconductor-tray.webp</image:loc>
+      <image:title>Illustration of a pickup nozzle over packaged chips in a pocketed tray</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/applications/st101a-tray-check.webp</image:loc>
+      <image:title>Illustration of a Shidike ST101A benchtop ionizer facing an IC tray with a raised rim</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-101a.webp</image:loc>
+      <image:title>ST101A Benchtop Ionizer</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-1200.jpg</image:loc>
+      <image:title>ST1200 Overhead Blower</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://www.dg-sdk.com/applications/smt-assembly</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/applications/smt-electronics.webp</image:loc>
+      <image:title>Technician handling electronics under an ionizing blower at a workstation</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/line-scenes/particle-contamination-inspections-identity-source.webp</image:loc>
+      <image:title>A pale fiber crosses two adjacent gold contacts on a green circuit board</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/cleaning-machine/smt-cleaner.webp</image:loc>
+      <image:title>Inline PCB Cleaner for SMT</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/cleaning-machine/pcb-cleaner.webp</image:loc>
+      <image:title>STKF Series PCB Cleaner</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://www.dg-sdk.com/applications/pcb-fpc</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/applications/pcb-fpc-ccl.webp</image:loc>
+      <image:title>Conveyor supporting rigid boards at the exit of a panel cleaning machine</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/line-scenes/cleaning-roller-adhesive-roll-particle-transfer.webp</image:loc>
+      <image:title>A narrow band of particles on a blue cleaning roller below a white collection roll</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/cleaning-machine/pcb-cleaner.webp</image:loc>
+      <image:title>STKF Series PCB Cleaner</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/cleaning-machine/fpc-4-axis-cleaner.webp</image:loc>
+      <image:title>FPC 4-Axis Cleaner</image:title>
+    </image:image>
+  </url>
+
+  <url>
+    <loc>https://www.dg-sdk.com/applications/optical-film</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/line-scenes/coated-optical-film-cleaning-trial-samples.webp</image:loc>
+      <image:title>Two coated film samples with a clear liner partially lifted on one sheet</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/line-scenes/optical-film-cleaner-tutorial.webp</image:loc>
+      <image:title>A pale stripe across a dark optical film sheet under low-angle illumination</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/cleaning-machine/optical.webp</image:loc>
+      <image:title>Large-Size Optical Film Cleaner</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/cleaning-machine/polarizer-cleaner.webp</image:loc>
+      <image:title>Polarizer Precision Cleaner</image:title>
     </image:image>
   </url>
 

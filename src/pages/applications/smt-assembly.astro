@@ -1,0 +1,193 @@
+---
+import Application from '../../layouts/ApplicationLayout.astro';
+---
+
+<Application
+  line="smt"
+  title="SMT Line Cleaning Before Solder Paste Printing"
+  headline="Bare board cleaning on an SMT line"
+  description="Find where fibers reach solder pads between the loader and paste printer. Compare matched boards with and without cleaning at normal SMT line speed."
+  lead="Check the same pads at the loader, the cleaner exit and the printer inlet. On an SMT line, a fiber that first appears at the printer points to the last transfer."
+  mapTitle="Where should you check before solder paste printing?"
+  checks={[
+    ['At the loader', 'Choose a pad group by board ID and orientation. Photograph it before the first transfer. Record the smallest fiber you can reliably see.'],
+    ['After cleaning', 'Inspect the same group in the same light. Record loose debris and any new marks. Keep the upper and lower faces separate.'],
+    ['At printer entry', 'Inspect again before paste touches the board. Note the last conveyor contact and any waiting time since the cleaner.']
+  ]}
+  equipment={[
+    ['smt-cleaner', 'For bare panels ahead of the printer. Check board support, cycle time and the handoff to the next conveyor.'],
+    ['pcb-cleaner', 'For a separate rigid panel stage. Verify panel thickness, finish and discharge at the exit with a sample.']
+  ]}
+  questions={[
+    ["Where does an inline cleaner fit on an SMT line?", "Look for a straight, supported transfer just before the printer. Check rail width, conveyor height and board spacing. A long queue after cleaning gives loose fibers another chance to land on the pads."],
+    ["Can a bare board cleaner remove solder paste or flux?", "The dry pass here takes place before paste printing. Does the board already carry paste, flux or components? Set it aside and check which process your team approves for that board."],
+    ["How do I know whether a cleaner will slow the printer?", "Time the handoff from one panel to the next with the printer asking for boards. Include the longest panel, a normal pause and the first restart. Compare the actual interval with the time the printer can allow between boards."]
+  ]}
+  send="Include board size, panel thickness, the smallest supported edge, conveyor height and cycle time. Mark a pad group and attach matching inspection photos."
+>
+  <h2>Did the debris survive the pass or return later?</h2>
+  <p>
+    Use matched panels from the same lot. Send one group through the approved cleaning mode
+    and one through bypass. Keep the feed direction and inspection method fixed. Check the
+    result at the printer, where the condition of the pads matters.
+  </p>
+  <dl>
+    <div>
+      <dt>Fibers remain at the exit</dt>
+      <dd>Check whether the cleaning roller reaches the affected face. Mark the pad under the fiber. Note the roller condition and how the panel sits on its supports. Compare the count on the same area before and after the pass.</dd>
+    </div>
+    <div>
+      <dt>Clean at exit, dusty at print</dt>
+      <dd>Inspect transfer belts, stops and overhead sources. If the pattern follows a rail, compare the rail side with the center. A second cleaning pass upstream may leave the same source in place.</dd>
+    </div>
+    <div>
+      <dt>The pad looks smeared</dt>
+      <dd>Identify the material before changing roller pressure. Dry pickup targets loose debris. If you see oil or flux, first <a href="/blog/dry-pcb-cleaning-vs-flux-removal#process-selection">check which cleaning method suits the residue</a>.</dd>
+    </div>
+  </dl>
+  <div class="field-example">
+    <figure>
+      <img src="/assets/img/blog/line-scenes/particle-contamination-inspections-identity-source.webp" width="1536" height="1024" alt="A pale fiber crosses two adjacent gold contacts on a green circuit board" loading="lazy" decoding="async" />
+      <figcaption>One fiber crosses two contacts. Count the fiber once.</figcaption>
+    </figure>
+    <div>
+      <h2>Should you count fibers or affected pads?</h2>
+      <p>
+        Use both counts for different questions. A fiber that moves from one pad to the next
+        is still on the board. A fiber that spans two pads affects both sites, even if it
+        counts as one particle in the cleaning trial.
+      </p>
+      <p>
+        Mark the same pad group on each photo. If a fiber reappears along the rail side,
+        compare the <a href="/blog/particle-contamination-inspections-identity-source">materials that touch that edge</a>
+        before you change the cleaning settings.
+      </p>
+    </div>
+  </div>
+  <p>
+    Before accepting a setup, include the thinnest panel and the one with the least edge support.
+    Run the <a href="/products/cleaning-machine/smt-cleaner#board-trial">inline board trial</a>
+    through a normal printer cycle. Record stops, board marks and the final particle count.
+  </p>
+  <p>
+    When the board arrives clean but a packaged component stays in its tray,
+    check <a href="/applications/semiconductor">pickup and release at the handler</a>.
+  </p>
+  <h2>How does the SMT600 collect loose particles?</h2>
+  <p>
+    The brush frees loose dust so the vacuum can draw it away. The rollers lift
+    particles off the board. As the rollers turn, the dust sticks to a sheet of
+    adhesive paper. Static control at both ends helps the board attract less dust.
+  </p>
+  <p>
+    If you see a narrow trail after the pass, record its position from the conveyor rail.
+    Compare that lane on the board with the
+    <a href="/blog/cleaning-roller-adhesive-roll-particle-transfer#separate-the-checks">roller and collection paper</a>.
+    A loaded section of paper gives you a different starting point from a clean strip
+    on the roller that never touched a recessed area.
+  </p>
+  <h2>Will the panel fit the cleaning stage?</h2>
+  <p>
+    The Shidike SMT600 can clean panels from 50 to 600 mm wide. Include the
+    breakaway rails when you measure the panel. A 480 mm board
+    with a 10 mm rail on each side presents a 500 mm panel to the transfer.
+  </p>
+  <p>
+    Width is only the first check. Mark where the conveyor grips the panel, how much
+    of its edge the rails cover and where the first pad sits.
+  </p>
+  <p>
+    Does a carrier cover one face? Try single-sided cleaning on the exposed surface first.
+    Check the carrier separately
+    for loose debris that could travel to the next station.
+  </p>
+  <h2>What does a print defect tell you?</h2>
+  <p>
+    A print defect tells you where to look. A fiber can keep the stencil from sitting
+    flat on a pad during solder paste printing. If the print inspection flags a pad,
+    match its coordinates to the photo taken just before printing.
+  </p>
+  <p>
+    If the same pad prints poorly on several clean panels, ask your print engineer to check
+    the stencil and the printer settings. Keep the print results separate from the particle
+    counts so the trial can show which part of the process changed.
+  </p>
+  <details class="trial-note">
+    <summary><h3>Which board triggered the printer alarm?</h3></summary>
+    <p>
+      Match the panel ID, board number and pad before you compare photos.
+      Suppose a panel carries four copies of a circuit. The inspection report flags a
+      low paste deposit on pad 12 of connector J3. All four boards have a J3.
+      A photo of the right connector on the wrong board can send you back to the
+      cleaner for no reason.
+    </p>
+    <p>
+      Start with the panel ID. Find the same corner mark in the loader photo and
+      in the image from the solder paste inspection system. Which edge entered
+      the printer first? If the camera looks from the other face, the row on
+      your left may appear on the right.
+    </p>
+    <p>
+      Mark the copy number and the end of the connector that carries pin one.
+      Confirm the pad number against the assembly drawing. Then compare that
+      spot across all three photos. Save the wide view as well as the close-up
+      so the next shift can check your match.
+    </p>
+    <p>
+      If a fiber crosses that pad before printing, flag the panel for review.
+      If the same pad looks clear in every photo, record the smallest feature
+      your camera could resolve. The photo can only rule out debris you could
+      have seen at that scale.
+    </p>
+  </details>
+  <h2>How many panels can the line accept?</h2>
+  <p>
+    The slower stage sets the pace. A printer that calls for one panel every 10 seconds
+    can take 360 panels per hour before stops. A cleaner that takes 12 seconds to hand
+    off each panel would deliver at most 300 per hour in that example.
+  </p>
+  <p>
+    Use timestamps from the actual conveyor. Check when the printer requests a board
+    and when the board arrives. The difference includes the handshake, conveyor travel
+    and any wait at the stop. A roller speed alone cannot tell you that interval.
+  </p>
+  <details class="trial-note">
+    <summary><h3>Does the buffer hide a slow handoff?</h3></summary>
+    <p>
+      Yes. A full buffer can feed the printer while the cleaner falls behind.
+      In the example above, the printer wants six panels per minute and the
+      cleaner supplies five. A buffer with ten panels can cover that gap for
+      about ten minutes if both machines run steadily. A five-minute trial
+      could finish without a single printer stop.
+    </p>
+    <p>
+      Count the panels in the buffer at the start and end of the run. In five
+      minutes the printer would take 30 panels while the cleaner would add 25.
+      The five missing panels tell you why the printer stayed busy.
+    </p>
+    <p>
+      Next, separate panel travel from waiting time. Does a panel sit at the
+      cleaner exit while the next conveyor waits for a signal? Check the time
+      stamps with the line integrator. A faster roller will do little if most
+      of the delay comes after the board clears it.
+    </p>
+  </details>
+  <h2>Which result belongs in the acceptance record?</h2>
+  <p>
+    Record the board ID and the number of pads inspected in each run.
+    If one run covers twice as many pads, a raw count of dirty pads can be misleading.
+    For example, four affected pads out of 800 and two out of 400 both give 0.5%.
+    Those sample counts alone show no improvement in the proportion.
+  </p>
+  <p>
+    Keep position data alongside that proportion. A single fiber across several fine-pitch
+    pads may need more attention than several fibers on an unused rail.
+    Ask the quality team which pads matter most. Can both inspectors see the same
+    small fiber in the test photo?
+  </p>
+  <p>
+    Finish with a photo taken at the printer inlet, the longest handoff interval and
+    a list of any new board marks. Did the boards arrive clean and on time?
+    Could you still use every panel?
+  </p>
+</Application>

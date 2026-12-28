@@ -1,0 +1,296 @@
+---
+import Layout from './Layout.astro';
+import ApplicationSketch from '../components/ApplicationSketch.astro';
+import { industries, applicationPath, applicationInquiry, type Industry } from '../data/applications.ts';
+import { barProducts, blowerProducts, sheetProducts, webProducts } from '../data/products.js';
+
+type Entry = [label: string, note: string];
+interface Props {
+  line: Industry['id'];
+  title: string;
+  headline: string;
+  description: string;
+  lead: string;
+  mapTitle: string;
+  checks: [Entry, Entry, Entry];
+  equipment: Entry[];
+  questions: Entry[];
+  send: string;
+}
+
+const { line, title, headline, description, lead, mapTitle, checks, equipment, send, questions } = Astro.props;
+const current = industries.find(item => item.id === line);
+if (!current || applicationPath(current) !== Astro.url.pathname.replace(/\/$/, '')) {
+  throw new Error('Application record and route must agree for ' + line);
+}
+const base = 'https://www.dg-sdk.com';
+const canonical = base + applicationPath(current);
+const catalog = [...barProducts, ...blowerProducts, ...sheetProducts, ...webProducts];
+const options = equipment.map(([slug, note]) => {
+  const product = catalog.find(entry => entry.slug === slug);
+  if (!product) throw new Error('Unknown application product ' + slug);
+  return { note, name: product.name, url: new URL(product.url).pathname, image: new URL(product.image).pathname };
+});
+const fileType = current.record.file.split('.').pop()?.toUpperCase();
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Applications', href: '/applications' },
+  { name: current.label, href: applicationPath(current) }
+];
+---
+
+<Layout title={title + ' | Shidike'} description={description} canonical={canonical} image={current.image + '.webp'}>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map(({ name, href }, i) => ({
+      '@type': 'ListItem', position: i + 1, name, item: base + href
+    }))
+  })} />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'WebPage',
+    name: headline, description, url: canonical, inLanguage: 'en',
+    author: { '@type': 'Organization', '@id': base + '/#organization', name: 'Shidike', url: base + '/about' },
+    image: base + current.image + '.webp',
+    isPartOf: { '@type': 'CollectionPage', name: 'Applications', url: base + '/applications' }
+  })} />
+  <div class="container industry-detail">
+    <nav aria-label="Breadcrumb" class="line-crumbs">
+      {crumbs.map(({ name, href }, i) => i < 2 ?
+        <><a href={href}>{name}</a><span aria-hidden="true">/</span></> :
+        <span aria-current="page">{name}</span>
+      )}
+    </nav>
+    <div class="reading-layout">
+      <nav class="line-index" aria-label="Applications by industry">
+        <a class="all" href="/applications#processes">All applications <span aria-hidden="true">↗</span></a>
+        {industries.map(item => (
+          <a href={applicationPath(item)} aria-current={item.id === line ? 'page' : undefined}>
+            {item.label}<span aria-hidden="true">›</span>
+          </a>
+        ))}
+      </nav>
+
+      <article class="line-content">
+        <header class="line-lead">
+          <div>
+            <h1>{headline}</h1>
+            <p>{lead}</p>
+            <a class="download" download href={'/downloads/' + current.record.file}>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
+                <path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/>
+              </svg>
+              {current.record.name} ({fileType})
+            </a>
+          </div>
+          <picture>
+            <source srcset={current.image + '.webp'} type="image/webp" />
+            <img src={current.image + '.jpg'} width="960" height="540" alt={current.alt} fetchpriority="high" decoding="async" />
+          </picture>
+        </header>
+
+        <section class="line-map" aria-labelledby="checkpoints">
+          <h2 id="checkpoints">{mapTitle}</h2>
+          <ol>
+            {checks.map(([label, note], i) => (
+              <li>
+                <div class="sketch" aria-hidden="true">
+                  <span>{'ABC'[i]}</span>
+                  <ApplicationSketch line={line} step={i} />
+                </div>
+                <div>
+                  <h3>{label}</h3>
+                  <p>{note}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section class="decisions">
+          <slot />
+        </section>
+
+        <section class="line-equipment" aria-labelledby="equipment">
+          <h2 id="equipment">Equipment to evaluate</h2>
+          <div class="line-models">
+            {options.map(item => (
+              <a href={item.url} class="line-model">
+                <img src={item.image} alt={item.name} width="200" height="136" loading="lazy" decoding="async" />
+                <div>
+                  <h3>{item.name} <span aria-hidden="true">→</span></h3>
+                  <p>{item.note}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+        <section class="line-questions" aria-labelledby="trial-questions">
+          <h2 id="trial-questions">Questions before a trial</h2>
+          {questions.map(([question, answer]) => (
+            <details>
+              <summary><h3>{question}</h3></summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </section>
+        <p class="line-credit">Application note by <a href="/about" rel="author">Shidike</a>, a manufacturer of static control and surface cleaning equipment.</p>
+        <section class="line-request" aria-labelledby="line-review">
+          <div>
+            <h2 id="line-review">Discuss your line with Shidike</h2>
+            <p>{send}</p>
+          </div>
+          <a class="send-cta" href={applicationInquiry(current)}>Request a review <span aria-hidden="true">↗</span></a>
+        </section>
+        <a class="directory-return" href={'/applications#' + line}><span aria-hidden="true">←</span> Back to all industries</a>
+      </article>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .industry-detail { padding-block:0 45px; }
+  .line-crumbs { display:flex;align-items:center;gap:11px;font-size:14px;line-height:1.4;color:#526977;padding:20px 0 30px; }
+  .line-crumbs [aria-hidden] { color:#8ca1ab; }
+  .line-crumbs a { color:#006d99;text-decoration:none; }
+  .line-crumbs a:hover, .directory-return:hover { text-decoration:underline;text-underline-offset:4px; }
+  .reading-layout { display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(28px,3.6vw,54px);align-items:start; }
+  .line-index { position:sticky;top:104px;display:flex;flex-direction:column; }
+  .line-index a {
+    display:flex;align-items:center;justify-content:space-between;gap:9px;
+    padding:13px;font:500 15px/1.38 Geist,Arial,sans-serif;color:#314d5e;
+    text-decoration:none;border-bottom:1px solid var(--rule);
+  }
+  .line-index a span { font-size:18px;line-height:1;color:#558094; }
+  .line-index .all { padding:0 13px 16px 0;font-size:20px;font-weight:650;color:var(--ink);letter-spacing:-.025em; }
+  .line-index a[aria-current] { background:#e5f6ff;box-shadow:inset 3px 0 #008abe;color:#006692;font-weight:650; }
+  .line-index a:hover { color:#006692;background:#f0f9fd; }
+  .line-content { min-width:0; }
+  .line-content :is(h1,h2,h3,p) { margin:0; }
+  .line-content :is(h1,h2,h3) { color:var(--ink);font-weight:650;text-wrap:pretty; }
+  .line-content h1 { font-size:clamp(32px,2.8vw,42px);line-height:1.09;letter-spacing:-.04em;text-wrap:balance; }
+  .line-content h2 { font-size:clamp(23px,1.95vw,29px);line-height:1.2;letter-spacing:-.032em; }
+  .line-content h3 { font-size:18px;line-height:1.3;letter-spacing:-.02em; }
+  .line-content p { color:#465f6c;font-size:16px;line-height:1.58; }
+  .line-lead { display:grid;grid-template-columns:1.32fr 1fr;gap:clamp(20px,2.5vw,36px);align-items:center; }
+  .line-lead picture { display:block;aspect-ratio:1.45;border-radius:8px;overflow:hidden;background:#e7eff3; }
+  .line-lead img { display:block;width:100%;height:100%;object-fit:cover; }
+  .line-lead p { margin:15px 0 20px; }
+  .download, .directory-return {
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:44px;color:#00688e;text-decoration:none;font-size:14px;line-height:1.45;font-weight:600;
+  }
+  .download { padding:10px 16px;border-radius:6px;border:1px solid #8eb8c9; }
+  .download:hover { background:#e7f8ff;border-color:#2386ac; }
+  .line-content section:not(.line-request) { padding:0;margin:38px 0 0;text-align:left; }
+  .line-map ol {
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;
+    margin:19px 0 0;padding:0;background:#f2f7fa;border:1px solid #dce7eb;border-radius:8px;
+  }
+  .line-map li { position:relative;min-width:0;padding:16px 22px 23px; }
+  .line-map li + li { border-left:1px solid #d6e5eb; }
+  .sketch { display:flex;justify-content:center;align-items:center;height:80px;margin:0 0 10px; }
+  .sketch span {
+    display:grid;place-items:center;position:absolute;top:14px;left:14px;
+    width:23px;height:23px;background:#006e96;color:white;border-radius:50%;
+    font-weight:650;font-size:12px;
+  }
+  .sketch :global(svg) { max-width:78%;height:auto; }
+  .line-map li + li::before {
+    position:absolute;top:47px;left:-7px;content:'';width:12px;height:12px;
+    border-top:1px solid #95b2c1;border-right:1px solid #95b2c1;
+    transform:rotate(45deg);background:#f2f7fa;
+  }
+  .line-map p, .line-model p { font-size:15px;line-height:1.5;margin-top:7px; }
+  .decisions :global(h2) { color:var(--ink);font-size:clamp(23px,1.95vw,29px);line-height:1.2;letter-spacing:-.032em;font-weight:650;margin:0 0 16px; }
+  .decisions :global(p) { color:#354e5c;font-size:16px;line-height:1.65;max-width:83ch;margin:0 0 14px; }
+  .decisions :global(a) { color:#006b94;text-decoration:underline;text-underline-offset:3px; }
+  .decisions :global(a:hover) { color:#0c2a39; }
+  .decisions :global(dl) { margin:0 0 17px;border-top:1px solid var(--rule); }
+  .decisions :global(dl > div) { display:grid;grid-template-columns:30% 1fr;gap:24px;border-bottom:1px solid var(--rule);padding:16px 0; }
+  .decisions :global(dt) { color:var(--ink);font-weight:610;line-height:1.5; }
+  .decisions :global(dd) { color:#395460;margin:0;line-height:1.58; }
+  .decisions :global(.field-example) { display:grid;grid-template-columns:42% 1fr;gap:28px;align-items:center;margin:32px 0 22px; }
+  .decisions :global(figure) { margin:0; }
+  .decisions :global(figure img) { width:100%;height:auto;display:block;border-radius:7px; }
+  .decisions :global(figcaption) { color:#486474;font-size:13px;line-height:1.5;margin:7px 0 0; }
+  .decisions :global(.trial-note) {
+    margin:20px 0 26px;border:1px solid #cfdee6;border-radius:8px;
+    background:#f5f9fb;padding:0 clamp(14px,2vw,22px);
+  }
+  .decisions :global(.trial-note summary) {
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:16px 0;list-style:none;cursor:pointer;
+  }
+  .decisions :global(.trial-note summary::-webkit-details-marker) { display:none; }
+  .decisions :global(.trial-note summary h3) { font-size:17px;color:#00648a;letter-spacing:-.01em; }
+  .decisions :global(.trial-note summary::after) {
+    content:'+';flex-shrink:0;font-size:22px;line-height:1;color:#00648a;
+  }
+  .decisions :global(.trial-note summary:hover h3) { text-decoration:underline;text-underline-offset:4px; }
+  .decisions :global(.trial-note[open] summary::after) { content:'−'; }
+  .decisions :global(.trial-note[open] summary) { border-bottom:1px solid #d3e2e9;margin-bottom:15px; }
+  .decisions :global(.trial-note p:last-child) { margin-bottom:19px; }
+  .line-models { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px; }
+  .line-model { display:grid;grid-template-columns:30% 1fr;align-items:center;text-decoration:none;gap:18px;padding:19px;border:1px solid #d1dfe5;border-radius:8px; }
+  .line-model:hover { border-color:#58afd0; }
+  .line-model h3 { color:#006a92;font-size:17px; }
+  .line-model h3 span { white-space:nowrap; }
+  .line-model img { display:block;width:100%;height:auto;aspect-ratio:1.3;object-fit:contain; }
+  .line-questions h2 { margin-bottom:15px; }
+  .line-questions details { border-bottom:1px solid var(--rule); }
+  .line-questions summary { display:flex;align-items:center;gap:15px;justify-content:space-between;list-style:none;cursor:pointer;padding:16px 0; }
+  .line-questions summary::-webkit-details-marker { display:none; }
+  .line-questions summary::after { content:'+';color:#00688e;font-size:21px;line-height:1; }
+  .line-questions details[open] summary::after { content:'−'; }
+  .line-questions summary:hover h3 { color:#00688e; }
+  .line-questions h3 { font-size:17px;line-height:1.4;letter-spacing:-.01em; }
+  .line-questions p { padding-bottom:20px;max-width:80ch; }
+  .line-content .line-credit { margin-top:22px;max-width:76ch;font-size:14px; }
+  .line-credit a { color:#00688e;text-underline-offset:3px; }
+  .line-request { background:#102e40;color:white;display:flex;align-items:center;justify-content:space-between;gap:35px;margin:36px 0 10px;padding:30px;border-radius:8px; }
+  .line-request h2 { color:white;font-size:22px; }
+  .line-request p { color:#d8eaf4;margin-top:9px;font-size:15px; }
+  .line-request a { flex-shrink:0; }
+  @media (max-height:640px) { .line-index { position:static; } }
+  @media (max-width:1160px) {
+    .reading-layout { grid-template-columns:202px minmax(0,1fr);gap:26px; }
+    .line-index a { padding:13px 10px;font-size:14px; }
+    .line-map li { padding:16px; }
+    .line-lead { grid-template-columns:1.4fr 1fr; }
+    .line-lead picture { aspect-ratio:1.2; }
+    .line-model { padding:16px;gap:14px; }
+    .sketch span { left:10px;top:10px; }
+  }
+  @media (max-width:1000px) {
+    .reading-layout { display:block; }
+    .line-index { display:none; }
+    .line-lead picture { aspect-ratio:1.4; }
+    .line-crumbs { padding:14px 0 24px; }
+    .line-crumbs a { min-height:40px;display:flex;align-items:center; }
+  }
+  @media (max-width:740px) {
+    .line-crumbs { padding:9px 0 14px;font-size:13px;gap:8px;flex-wrap:wrap; }
+    .line-lead { grid-template-columns:1fr;gap:20px; }
+    .line-lead p { margin:12px 0 16px; }
+    .line-lead picture { aspect-ratio:2; }
+    .line-content section:not(.line-request) { margin-top:29px; }
+    .line-map ol, .line-models { grid-template-columns:1fr; }
+    .decisions :global(.field-example) { grid-template-columns:1fr;gap:20px; }
+    .line-map li { display:grid;grid-template-columns:28% minmax(0,1fr);gap:15px;align-items:center; }
+    .line-map li + li { border:0;border-top:1px solid #d6e5eb; }
+    .line-map li + li::before { display:none; }
+    .line-map h3 { font-size:17px; }
+    .line-map p { margin-top:5px; }
+    .sketch { margin:0; }
+    .sketch :global(svg) { max-width:100%;width:132px; }
+    .sketch span { top:9px;left:10px;width:19px;height:19px;font-size:11px; }
+    .decisions :global(dl > div) { grid-template-columns:1fr;gap:5px; }
+    .line-request { flex-direction:column;align-items:start;padding:22px;gap:18px;margin-top:26px; }
+    .industry-detail { padding-bottom:26px; }
+  }
+  @media print {
+    .reading-layout { display:block; }
+    .line-index, .line-request, .directory-return { display:none; }
+    .line-map, .line-model, .decisions :global(dl > div) { break-inside:avoid; }
+  }
+</style>
