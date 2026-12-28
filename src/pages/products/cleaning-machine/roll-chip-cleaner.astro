@@ -4,30 +4,30 @@ import ProductLayout from '../../../layouts/ProductLayout.astro';
 const faqItems = [
   {
     question: 'Can one setup handle both rolls and cut sheets?',
-    answer: 'Confirm the feed and support arrangement for each format. A web runs under tension. A cut sheet needs support as each edge enters and leaves the rollers. Ask which parts and settings must change between jobs.'
+    answer: 'A roll runs under tension. Sheets need support at both edges. Ask us which guides, supports and settings change when you switch formats.'
   },
   {
     question: 'Can the roller touch the adhesive side of a protective film?',
-    answer: 'Keep the release liner in place for the initial trial. Test only faces approved for roller contact. If the process exposes adhesive before cleaning, review that surface separately with the film supplier.'
+    answer: 'Keep the liner on for the first trial. Ask your film supplier about any exposed adhesive before you let a roller touch it.'
   },
   {
     question: 'How can I check for roller marks or residue?',
-    answer: 'Keep an untreated sample from the same roll. Compare it with the cleaned film under the same lighting and magnification. If residue is critical, agree on a separate test with your quality team before the trial.'
+    answer: 'Save an uncleaned strip. Compare both strips under the same light at the same zoom. Ask your quality team for a separate residue test if needed.'
   },
   {
     question: 'Does the machine include static control?',
-    answer: 'Yes. The integrated static eliminator helps reduce surface charge. Check residual charge at the cleaner exit and again at the next operation using consistent measurement geometry.'
+    answer: 'Yes. Compare surface charge at the cleaner exit and at the next station. Keep the meter distance and backing the same.'
   },
   {
-    question: 'Is a cleanroom classification available?',
-    answer: 'The specifications on this page give no cleanroom rating. Ask for particle data covering operation and consumable changes for the configuration your facility will use.'
+    question: 'Does Shidike list a cleanroom rating?',
+    answer: 'No. If you need particle data for a cleanroom, tell us the test conditions. Include normal operation and a roller change.'
   }
 ];
 ---
 
-<ProductLayout title="Web Cleaner Machine for Optical and Protective Film | Shidike"
+<ProductLayout title="Web Cleaner Machine for Optical Film Rolls | Shidike"
   productName="Web Cleaning Machine for Optical and Protective Film"
-  description="Compare a web cleaning machine before cutting with a sheet cleaner after cutting. Check loose dust, film release, edge marks and tracking on the same roll."
+  description="Compare contact web cleaning before cutting with sheet cleaning after cutting. Check film width, roller contact and static control, then request a trial."
   image="/assets/img/cleaning-machine/roll-chip-cleaner.webp">
   <section class="product-detail-page">
     <div class="container">
@@ -42,24 +42,22 @@ const faqItems = [
 
       <div class="product-top">
 
-        <div class="product-gallery">
-          <div class="product-main-image slider-wrapper">
-            <button class="slider-arrow left" id="prevImage">‹</button>
-            <img id="mainProductImage" fetchpriority="high" loading="eager" src="/assets/img/cleaning-machine/roll-chip-cleaner.jpg" alt="Shidike film cleaning machine between separate unwind and rewind stands" />
-            <button class="slider-arrow right" id="nextImage">›</button>
+        <figure class="product-gallery film-line">
+          <div class="product-main-image">
+            <picture>
+              <source srcset="/assets/img/cleaning-machine/roll-chip-cleaner.webp" type="image/webp" />
+              <img id="mainProductImage" fetchpriority="high" loading="eager" width="630" height="362" src="/assets/img/cleaning-machine/roll-chip-cleaner.jpg" alt="Shidike contact web cleaner between two freestanding roll stations" />
+            </picture>
           </div>
-
-          <div class="product-thumbs">
-            <img class="thumb-image active-thumb" src="/assets/img/cleaning-machine/roll-chip-cleaner.jpg" data-full="/assets/img/cleaning-machine/roll-chip-cleaner.jpg" loading="lazy" alt="Film web cleaner with unwind and rewind stands" />
-          </div>
-        </div>
+          <figcaption>The cleaner sits between the unwind stand on the left and the rewind stand on the right. <a href="#quote-scope">Which units do you need?</a></figcaption>
+        </figure>
 
         <div class="product-summary">
           <h1>Web Cleaner Machine for Optical and Protective Film</h1>
           <p class="product-short-desc">
-            This web cleaning machine uses adhesive rollers to lift loose dust from optical and protective film.
-            For roll-fed work, check tension and release. For cut sheets, check edge support.
-            The Roll Chip cleaner includes static control and a window for roller changes.
+            Use a contact web cleaner to lift loose dust before you cut optical or protective film.
+            If only the cut edge collects dust, <a href="#film-trials">test sheet cleaning after the blade</a>.
+            Shidike combines adhesive rollers with a built-in static eliminator.
           </p>
 
           <div class="product-actions">
@@ -69,8 +67,8 @@ const faqItems = [
 
           <div class="product-highlights">
             <div class="highlight-item">
-              <strong class="highlight-label">Rolls and Cut Sheets</strong>
-              <p>Choose the feed arrangement for continuous film or individual sheets.</p>
+              <strong class="highlight-label">Film feed</strong>
+              <p>Specify web tension for rolls or leading-edge support for cut sheets.</p>
             </div>
             <div class="highlight-item">
               <strong class="highlight-label">Adhesive Rollers</strong>
@@ -87,20 +85,27 @@ const faqItems = [
 
       <section class="detail-block">
         <h2>Should you clean the film before or after cutting?</h2>
-        <p>Check the same lane just before and after the cutter. If incoming film already carries dust, trial a contact web cleaner after the unwind. If particles appear along a freshly cut edge, inspect the cutter and test sheet cleaning downstream. A roller upstream cannot collect debris created later.</p>
-        <p>Confirm which face may touch the cleaning roller. Keep any exposed adhesive or contact-sensitive coating out of the roller path until the film supplier approves a trial. Then <a href="#film-trials">compare the checks for rolls and cut sheets</a>.</p>
+        <p>Inspect the same lane on both sides of the cutter. Dust on the incoming roll calls for a trial after the unwind. Fresh debris along the cut calls for a blade check first.</p>
+        <p>Ask your film supplier which coated faces may touch a roller. Keep exposed adhesive clear until the supplier approves a trial.</p>
       </section>
 
       <section class="detail-block">
-        <h2>What to send with a sample</h2>
-        <p>On a roll-fed line, mark the liner take-up and the last roller touching the bonding face. Use the <a href="/guides/web-cleaning-machine-setup#path">web cleaning machine setup guide</a> to choose the sample position. For cut pieces, mark the leading edge and carrier. If the optical face needs a dedicated sheet process, compare the <a href="/products/cleaning-machine/optical-film-cleaner#stfk-trial">STFK sheet trial</a>.</p>
+        <h2>What do we need for a film trial?</h2>
+        <p>For contact web cleaning, mark the liner take-up and the last roller touching the bonding face. <a href="/guides/web-cleaning-machine-setup#path">Map the web path</a>.</p>
+        <p>For cut sheets, mark the leading edge and carrier. Compare the <a href="/products/cleaning-machine/optical-film-cleaner#stfk-trial">STFK optical sheet trial</a>.</p>
         <ul class="feature-list">
           <li>Film grade, width and thickness, including any liner</li>
           <li>Web tension and line speed for rolls, or cut length and feed spacing for sheets</li>
-          <li>A sketch showing the coating or liner on each face and which surfaces may touch rollers</li>
+          <li>A sketch of each coating or liner and the faces that allow contact</li>
           <li>Examples of the particles to remove and any marks that would cause rejection</li>
         </ul>
       </section>
+
+      <div class="pd-mid-cta film-trial">
+        <p>Tell us where you first see dust, the film width and which faces allow contact.</p>
+        <a href="/contact?type=selection&amp;product=Continuous%20Web%20Cleaning%20for%20Optical%20Film#ct-form">Plan a roll trial &rarr;</a>
+        <a href="/contact?type=selection&amp;product=Cut%20Sheet%20Cleaning%20for%20Optical%20Film#ct-form">Plan a sheet trial &rarr;</a>
+      </div>
 
       <section class="detail-block">
         <h2>What to check on the first pass</h2>
@@ -115,7 +120,7 @@ const faqItems = [
           </div>
           <div class="advantage-card green">
             <h3>Surface charge</h3>
-            <p>Measure charge separately. A low reading alone cannot show how many particles remain.</p>
+            <p>Check charge and particle count separately. A sheet can carry little charge and still hold dust.</p>
           </div>
         </div>
       </section>
@@ -123,15 +128,17 @@ const faqItems = [
       <section class="detail-block">
         <h2>Technical Specifications</h2>
         <div class="spec-table-wrap">
-          <table class="spec-table">
-            <tr><td>Application</td><td>Universal cleaning for roll and sheet materials</td></tr>
-            <tr><td>Material Types</td><td>Optical film rolls, thin sheet materials, protective films</td></tr>
-            <tr><td>Cleaning Method</td><td>Adhesive roller</td></tr>
-            <tr><td>Static Elimination</td><td>Integrated intelligent static eliminator</td></tr>
-            <tr><td>Maintenance</td><td>Quick-change window structure</td></tr>
-            <tr><td>Power Supply</td><td>220V / 50Hz</td></tr>
+          <table class="spec-table" aria-label="Film cleaner specifications">
+            <tr><th scope="row">Feed format</th><td>Continuous rolls or cut sheets with matching supports</td></tr>
+            <tr><th scope="row">Material</th><td>Optical film, protective film and thin sheets</td></tr>
+            <tr><th scope="row">Cleaning method</th><td>Adhesive roller</td></tr>
+            <tr><th scope="row">Static control</th><td>Integrated static eliminator</td></tr>
+            <tr><th scope="row">Maintenance</th><td>Access window for roller changes</td></tr>
+            <tr><th scope="row">Power supply</th><td>220 V / 50 Hz</td></tr>
           </table>
         </div>
+        <p>How far does the film travel sideways? <a href="/guides/web-cleaning-machine-setup#width">Check the active width</a> for both the narrowest and widest rolls.</p>
+        <p class="film-maker"><a href="/about">Dongguan Shidike Intelligent Equipment Co., Ltd.</a> builds this cleaner in Dongguan, China. We check roller tack and film release on your sample before quoting.</p>
       </section>
 
       <section class="detail-block">
@@ -147,43 +154,43 @@ const faqItems = [
       <section class="detail-block" id="film-trials">
         <h2>Film trials before and after cutting</h2>
         <h3 id="face-map">Does the order call for one clean face or two?</h3>
-        <p>Mark the two faces A and B on a sample sketch. Identify the face that bonds to the next layer, the face that touches the support roll and the point where any liner comes off. A particle count on the outside of a liner tells you little about the face underneath.</p>
-        <p>If the order calls for double-side cleaning, ask for a drawing of the proposed roller arrangement. Confirm which faces may touch a roller before you approve a trial. For single-sided work, check that the support surface leaves the reverse face free of marks.</p>
-        <p>Trace the dust path on the drawing, too. Which roller touches the film? Where does it transfer the particles to the adhesive roll? Ask the supplier to show how the operator can reach that roll for a change. Check the service space against the guarding on your line.</p>
+        <p>Label the two faces A and B. Mark the bonding face, the support roller and the point where each liner comes off. Dust on the liner tells you little about the surface below it.</p>
+        <p>For two faces, ask for the roller layout. For one face, check for support marks on the back.</p>
+        <p>Trace dust from film to roller to adhesive roll. Allow room for roll changes behind the guard.</p>
         <h3>Compare the two cleaning positions</h3>
-        <p>Take two adjacent samples from the same lane and mark the face that will be laminated. For trial A, clean the web before the cut. For trial B, cut first and clean the sheet. Use one trial route per sample and keep an untreated piece as a reference.</p>
-        <p>Inspect an equal area along the cut edge and at the center. If the center stays clean but the edge count rises after cutting, check the blade and transfer path before changing roller tack. <a href="/downloads/film-cutting-trial.csv" download>Download the paired film trial record (CSV)</a>.</p>
+        <p>Take adjacent samples from one lane. Clean A before cutting. Cut B first, then clean it. Keep a third piece untreated.</p>
+        <p>Check equal areas at the edge and center. Keep the lighting, face and minimum particle size the same. <a href="/downloads/film-cutting-trial.csv" download>Download the trial record (CSV)</a>.</p>
         <div class="scenario-list">
           <div class="scenario-item">
             <h3>Continuous optical film before cutting</h3>
-            <p>Use a short sample to check roller contact, then run a representative roll through the proposed web path. At normal and peak operating speeds, record tension and check whether the film tracks straight. Inspect both edges and the center for marks and remaining particles.</p>
+            <p>Check a short sample for marks. Run a roll at normal and peak speeds. Log tension, tracking and dust at both edges and the center.</p>
           </div>
           <div class="scenario-item">
             <h3>Thin sheets after cutting</h3>
-            <p>Start with the thinnest sheet in the intended size range. Check that the leading edge enters flat and the trailing edge releases cleanly. Then feed a series at production spacing and check for skew, overlapping sheets and new edge marks.</p>
+            <p>Feed the thinnest sheets at production spacing. Watch for lifted corners, skew and overlap as each sheet enters and leaves.</p>
           </div>
           <div class="scenario-item">
             <h3>At the next operation</h3>
-            <p>On a lamination line, use the <a href="/guides/what-is-web-cleaning#validation">three-point inspection checklist</a> to compare incoming film, cleaner exit and laminator infeed. If counts rise after the exit, check intervening rollers or sheet handling before changing the roller settings.</p>
+            <p>Compare the <a href="/guides/what-is-web-cleaning#validation">three inspection points</a>. If dust returns between the cleaner and the laminator, trace the last roller or transfer belt.</p>
           </div>
         </div>
       </section>
 
       <section class="detail-block">
-        <h2>Which trial result should decide the feed format?</h2>
-        <p>Suppose a dust spot becomes trapped at lamination. A clean sample just after the rollers tells you how the head performed. The sample at the laminator tells you which route protected the film all the way to the nip. Match the lane, face, inspected area and particle size range before comparing them.</p>
+        <h2>Which result decides the feed format?</h2>
+        <p>Base your decision on the film that reaches the laminator. The cleaner exit shows only part of the journey.</p>
         <ul class="feature-list">
-          <li><strong>Only the cut edge gets worse.</strong> Compare both routes just after the blade. If cleaning the sheet removes the extra particles, check that it also releases flat at production spacing.</li>
-          <li><strong>Both routes reach the nip with clean edges.</strong> Compare film tracking, surface marks and time lost to stops. Include the time needed to thread a new roll or clear a sheet feed.</li>
-          <li><strong>Both samples pick up dust after cleaning.</strong> Inspect the last shared transfer point. A second cleaning head farther upstream would still leave that contact in the path.</li>
+          <li><strong>Only the edge gets worse.</strong> Check the blade. Does the cleaned sheet release flat?</li>
+          <li><strong>Both edges stay clean.</strong> Compare tracking, surface marks and stops for threading or sheet jams.</li>
+          <li><strong>Dust returns on both routes.</strong> Check the last shared transfer point first.</li>
         </ul>
       </section>
 
       <section class="detail-block">
         <h2>How to read a film trial report</h2>
-        <p>Ask the supplier to mark the lane on the roll and the matching edge on each cut sheet. A sheet turned over at inspection can put the operator-side edge on the opposite side of the photograph. Keep a small orientation mark outside the area you inspect. Match the photographs before comparing counts.</p>
+        <p>Mark one corner outside the inspection area. A flipped sheet can put the same edge on opposite sides of two photos.</p>
         <h3>Example of a cut-edge problem</h3>
-        <p>These sample counts illustrate the decision. They are not machine performance figures. Each entry covers the same area at the same cut edge, with the same lighting and minimum particle size.</p>
+        <p>These illustrative counts cover the same area at the cut edge. Actual results depend on the film and process.</p>
         <div class="spec-table-wrap" role="region" aria-label="Illustrative particle counts in a fixed edge area" tabindex="0">
           <table class="spec-table">
             <thead><tr><th scope="col">Trial route</th><th scope="col">Just after cutting</th><th scope="col">At the laminator</th></tr></thead>
@@ -194,17 +201,17 @@ const faqItems = [
             </tbody>
           </table>
         </div>
-        <p>The two cleaned routes start with similar counts just after the cut. Only route B still has a cleaning step ahead of it. In this example, the operator should inspect the blade area and repeat the sheet trial. The counts alone cannot show whether the blade, a guide or a transfer belt supplied the particles.</p>
-        <p>Now check the center photographs. If the roll-fed cleaner already protects the center and the dust sits entirely inside a trim strip that leaves the product, confirm the final crop line. Spending time on an edge the customer discards may have little effect on finished yield.</p>
+        <p>Only route B still has a cleaning step after the cut. The count drops from 11 to 4. Repeat that trial and inspect the blade, guides and belt to find the source.</p>
+        <p>Will you trim off that edge? If so, compare the area that stays in the finished product before changing the line.</p>
         <h3>What if the cleaner leaves a faint line?</h3>
-        <p>Keep the untreated reference under the same inspection light. Mark the distance from the web edge to the line. Compare the mark with the part that touched the roller and with the material just beyond the contact area. Record whether the line moves with the film or stays at a fixed position on the machine.</p>
-        <p>Send both images with the grade and exposed face. Before approving the feed format, have the film owner review the surface finish under the agreed inspection conditions. A lower particle count cannot settle an optical defect.</p>
+        <p>Under the same light, compare the untouched strip with the roller contact area. Measure from the film edge. Does the line follow the film or stay at a fixed machine position?</p>
+        <p>Send both photos with the film grade and face label. Have the film owner check the finish even if the count falls.</p>
       </section>
 
-      <section class="detail-block">
+      <section class="detail-block" id="quote-scope">
         <h2>What does the quotation cover?</h2>
-        <p>The main photo shows an unwind stand on the left, the cleaner in the center and a rewind stand on the right. Ask for an itemized quotation showing who supplies each unit, the support rollers, tension control and line interfaces. For cut sheets, confirm the infeed and outfeed supports instead.</p>
-        <p>Use the <a href="/guides/what-is-web-cleaning#integration">web cleaning system checklist</a> to mark existing equipment and any additional work on the line drawing.</p>
+        <p>Already have stands? Ask for the cleaner and its interfaces. For a separate roll-to-roll line, price both stands, support rollers and tension control separately. For sheets, specify infeed and outfeed support.</p>
+        <p>Mark existing equipment on the <a href="/guides/what-is-web-cleaning#integration">web cleaning system checklist</a>.</p>
       </section>
 
       <section class="detail-block faq-block">
@@ -241,6 +248,19 @@ const faqItems = [
     </div>
   </section>
 
+  <style>
+    .film-line { margin: 0; }
+    .film-line figcaption { margin-top: 12px; color: #4c606c; font-size: 14px; line-height: 1.55; }
+    .film-line a { color: #006490; text-decoration: underline; text-underline-offset: 3px; }
+    .pd-mid-cta.film-trial { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) repeat(2, 188px); gap: 12px; }
+    .film-trial p { margin: 0; }
+    .product-detail-page .pd-mid-cta.film-trial > a { width: 100%; margin: 0; }
+    @media (max-width: 860px) {
+      .pd-mid-cta.film-trial { grid-template-columns: 1fr 1fr; }
+      .film-trial p { grid-column: 1 / -1; }
+    }
+    @media (max-width: 510px) { .pd-mid-cta.film-trial { grid-template-columns: 1fr; } }
+  </style>
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'FAQPage',

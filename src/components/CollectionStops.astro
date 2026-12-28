@@ -13,8 +13,8 @@ const initial = collectionStops(length, speed, minutes, first, second)!;
 ---
 <section class="detail-block pd-section" id="roll-planner" aria-labelledby="roll-heading">
   <h2 id="roll-heading">Web cleaning downtime calculator</h2>
-  <p>How much time will you lose renewing the adhesive collection surface during one job? Compare two intervals from trials at the same line speed. Each interval is the distance the web travels between refreshes.</p>
-  <p>The initial values are hypothetical. Compare only intervals that met your particle and surface finish requirements.</p>
+  <p>How many times will the line stop for fresh adhesive? Enter the meters you ran between changes in two trials at the same speed.</p>
+  <p>The starting values are examples. Use your own results from runs that passed both the dust and finish checks.</p>
   <noscript><p>Enable JavaScript to enter your trial data and download a comparison. The example below shows a 12,000 m job at 60 m/min with five minutes per stop.</p></noscript>
   <div class="planner">
     <div class="controls" hidden>
@@ -71,9 +71,9 @@ const initial = collectionStops(length, speed, minutes, first, second)!;
     <summary>How the calculation works</summary>
     <p>Start with a fresh surface. Divide the job length by the interval, round up to the next whole number if needed, then subtract one. A refresh due exactly at the end adds no stop to this job.</p>
     <p>For example, a 12,000 m job with a 3,000 m interval needs refreshes at 3,000, 6,000 and 9,000 m. At 60 m/min the web runs for 200 minutes. Three five-minute stops bring the total to 215 minutes. A 6,000 m interval adds just one stop, for a total of 205 minutes.</p>
-    <p>This estimate assumes steady speed, a fixed time per refresh and no other delays. If the line slows down, include the extra time in your measured loss per stop.</p>
+    <p>The estimate holds speed and time per change steady. It leaves out other delays. If you slow down and ramp back up, count that lost time too.</p>
   </details>
-  <p>Use the <a href="/blog/cleaning-roller-adhesive-roll-particle-transfer#inspection-log">particle transfer log</a> to check collection performance before changing the interval. For a web path review, <a href="/contact?type=selection&amp;product=Web%20Cleaning%20System%20Review#ct-form">send the material, web width, tension and line speed</a>.</p>
+  <p>Check the <a href="/blog/cleaning-roller-adhesive-roll-particle-transfer#inspection-log">particle transfer log</a> before you extend a run. If dust returns before the next planned stop, <a href="/contact?type=selection&amp;product=Web%20Cleaning%20System%20Review#ct-form">send us the material, width, tension and line speed</a>.</p>
 </section>
 
 <script>

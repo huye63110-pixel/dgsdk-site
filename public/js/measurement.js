@@ -172,6 +172,29 @@
     }
   }
 
+  // The editable product field may contain personal details. Return only a
+  // fixed category, never a model, query string or part of the input.
+  function productFamily(product) {
+    const name = typeof product === 'string' ? product.trim().replace(/\s+/g, ' ').replace(/[‑–]/g, '-') : '';
+    if (!name) return 'unknown';
+    const bar = /\b(?:ioni[zs](?:ing|er) bars?|static eliminator bars?|st-[gef])\b/i.test(name);
+    const blower = /\b(?:(?:ioni[zs](?:ing|er)|anti[- ]?static|static eliminator) (?:air )?(?:blowers?|fans?)|st-?(?:s200|101a|104a|1200))\b/i.test(name);
+    const web = /\b(?:(?:web|roll[- ]to[- ]roll) clean(?:ing|ers?)|film cleanliness before lamination)\b/i.test(name);
+    const sheet = /\b(?:(?:sheet|panel|polarizer|lcm module|inspection stage) clean(?:ing|ers?)|optical film cleaning trial|pre-aoi surface cleaning|stfk)\b/i.test(name);
+    // PCB and film alone can also describe the workpiece for an ionizer.
+    const pcb = /\b(?:smt600|stkf|stxt|stxs|stc-640|st-dt1340|stmt750|brush and vacuum cleaning machine)\b/i.test(name)
+      || /\b(?:pcb|fpc|ccl|circuit board|smt board|copper-clad laminate) (?:(?:4-axis|8-axis|vertical|roller|surface) )?clean(?:ing|ers?)\b/i.test(name);
+    const both = /\broll and sheet film cleaning\b/i.test(name) || (web && sheet);
+    const families = [];
+    if (bar) families.push('ionizing_bar');
+    if (blower) families.push('ionizing_blower');
+    if (pcb) families.push('pcb_cleaner');
+    if (both) families.push('web_sheet_cleaner');
+    else if (web) families.push('web_cleaner');
+    else if (sheet) families.push('sheet_cleaner');
+    return families.length === 1 ? families[0] : 'other';
+  }
+
   // Callers keep the token private and call success only after Formspree
   // accepts the POST. A retry, revocation or double callback cannot replay it.
   const pending = new WeakMap();
@@ -184,8 +207,7 @@
       const params = { form_location: location };
       if (!home) {
         params.inquiry_type = type;
-        params.product_family = /\b(?:ioni[zs]ing bars?|ioniser bars?|ionizer bars?|static eliminator bars?|st-[gef])\b/i.test(product)
-          ? 'ionizing_bar' : product ? 'other' : 'unknown';
+        params.product_family = productFamily(product);
       }
       if (choice.ads && firstTouch?.expires > Date.now()) {
         if (!body.has('lead_id') && window.crypto?.randomUUID) {
