@@ -1,0 +1,183 @@
+---
+import Application from '../../layouts/ApplicationLayout.astro';
+---
+
+<Application
+  line="plastics"
+  title="Injection Molding Troubleshooting for Dust"
+  headline="Injection molding troubleshooting for dust"
+  description="Trace dust in a molded plastic housing from ejection to packing. Test whether tray walls block ionized air before choosing a compact or overhead blower."
+  lead="Dust inside a molded housing can come from the mold, the tray or the air around the transfer. Inspect the same recess at all three stages to find where it first appears."
+  mapTitle="Inspect the same recess at three points"
+  checks={[
+    ['After ejection', 'Choose a cavity and mark the inside corner on a reference photo. Inspect it before the part touches the tray.'],
+    ['In the fixture', 'Check whether a tray wall, pad or neighboring part shields the opening. Note how long the recess faces the outlet.'],
+    ['Before packing', 'Inspect the same parts under the same light. Count parts with new dust and note any new contact with pads or gloves.']
+  ]}
+  equipment={[
+    ['st-s200', 'For a small exposed recess where a local air path is available. Test with the actual fixture in place.'],
+    ['st-1200', 'For multiple parts across a workbench. Compare the outer pockets with the center of a loaded tray.']
+  ]}
+  questions={[
+    ["Why does the part attract dust again after I blow it off?", "A blowoff can move loose dust while the surface still carries charge. Photograph the recess immediately and again after the usual wait. If the new dust appears only after the tray moves, inspect the transfer path as well as the air supply."],
+    ["Should I increase fan speed to reach a deep corner?", "First check what the opening faces. A rib between the blower and the recess can leave the same shadow at a higher speed. If the fixture allows it, try a second angle with the same fan setting and compare the two corners."],
+    ["Can grounding the metal nest remove charge from the part?", "A ground connection drains charge from a conductive nest. The plastic wall can still hold a local charge. Check the corner that gathers dust. Leave the usual ground connections in place."]
+  ]}
+  send="Show the cavity and tray from the blower position. Include the normal cycle time, distance to the recess and the first station where dust appears."
+>
+  <h2>Is static on plastic drawing dust into the recess?</h2>
+  <p>
+    A molded part can pick up charge as it separates from the mold or slides out of a tray.
+    Grounding the fixture alone may leave charge on the housing. The outer face may receive
+    ionized air while a rib shields the inside corner. Check both faces before deciding
+    whether the blower needs more reach.
+  </p>
+  <dl>
+    <div>
+      <dt>Dust is there at ejection</dt>
+      <dd>Compare parts from the same cavity and look for repeat marks in the same place. Check the mold release and the first transfer before you move the blower.</dd>
+    </div>
+    <div>
+      <dt>Only one recess gains dust</dt>
+      <dd>Try a second approved angle that lets air reach the recess. Use the same lot and number of parts. Hold the fan setting and cycle time steady. Record any extra handling.</dd>
+    </div>
+    <div>
+      <dt>Charge falls but dust remains</dt>
+      <dd>A fiber already caught in a corner may stay there. Check the tray and pads for shedding. Compare the surface again after transfer before selecting a separate cleaning step.</dd>
+    </div>
+  </dl>
+  <p>
+    The <a href="/blog/how-to-remove-static-electricity-from-plastic#expose-the-recess">molded housing test</a>
+    shows how to compare two orientations. A narrow opening is useful only if it stays
+    exposed long enough for ions to reach the inside surface.
+  </p>
+  <p>
+    For continuous plastic films or nonwoven textiles, use the
+    <a href="/applications/web-converting">moving web check</a> to compare both edges with the center.
+  </p>
+  <div class="field-example">
+    <figure>
+      <img src="/assets/img/applications/sts200-housing.webp" width="1536" height="1024" alt="Illustration of a Shidike ST-S200 compact ionizing blower beside a molded housing on a tilt fixture" loading="lazy" decoding="async" />
+      <figcaption>ST-S200 and an adjustable fixture · bench equipment illustration</figcaption>
+    </figure>
+    <div>
+      <h2>How do you check the air path into a recess?</h2>
+      <p>
+        Look through the opening from the blower position. Can you see the base of the rib?
+        On a bench, a tilt fixture lets you turn the housing while keeping the ST-S200 fan
+        at the same setting.
+      </p>
+      <p>
+        Start with the housing in its production position. In the second run, turn the opening
+        toward the outlet. Keep the gap to the test spot the same and log any change in the
+        number of dusty parts.
+      </p>
+    </div>
+  </div>
+  <h2>Can a published decay time predict dust pickup?</h2>
+  <p>
+    No. Shidike lists a decay time of up to 1.5 seconds at 150 mm from the ST-S200 outlet.
+    That test point tells you little about the inside corner of a part behind a raised wall.
+    The corner may face the outlet for only a fraction of the transfer cycle.
+  </p>
+  <p>
+    If the open face improves while the recess still attracts dust, check the obstruction
+    first. Did a new angle help on the bench? Try it in the production fixture and check
+    the cycle time and contact points again.
+  </p>
+  <h2>When is a separate plastic parts cleaning step useful?</h2>
+  <p>
+    Check whether a particle sits loosely on the surface or seems fixed in the plastic.
+    A fiber that moves between pictures may respond to a cleaning step. A dark speck that
+    appears at the same depth in the same cavity needs a closer look at molding and material
+    handling. A blower cannot remove a speck inside the wall.
+  </p>
+  <p>
+    Use one row per cavity in your trial record. For example, if one cavity produces most of
+    the dusty parts, a total for the whole mold can hide the difference.
+  </p>
+  <p>
+    For each cavity, note how many parts you checked and how many picked up dust. Compare
+    those two counts with the last run from the same cavity.
+  </p>
+  <h2>Can a clean tray still be the source of the problem?</h2>
+  <p>
+    Yes. A tray can look clean and still touch the same rib on every cycle. Check the
+    contact points on the housing and the insert. A sliding fit can generate charge,
+    and a worn pad can shed short fibers directly into the cavity.
+  </p>
+  <p>
+    Keep the part and the tray positions in your log. If the fault always follows the
+    same tray pocket across several cavities, inspect that pocket. If it follows one mold
+    cavity through several trays, compare parts from that cavity before transfer.
+  </p>
+  <details class="trial-note">
+    <summary><h3>Worked example with two cavities and two tray pockets</h3></summary>
+    <p>
+      Imagine that the robot puts every housing from cavity one into pocket A and
+      every housing from cavity two into pocket B. Only the parts in pocket A have
+      dust on the inner rib. Which should you inspect first, the mold or the tray?
+    </p>
+    <p>
+      You cannot separate the two from that run. Look for an approved setup where the
+      same cavity feeds another pocket. A second tray layout may already give you
+      that comparison. Keep track of which end of the housing faces the blower.
+    </p>
+    <p>
+      If the two groups look alike at ejection but the dirty rib now follows
+      pocket A, look for a rub mark there. A strip of felt or a foam pad may graze
+      the rib as the part settles. Compare any loose fibers on the pad with the
+      ones in the recess.
+    </p>
+    <p>
+      If the fault stays with cavity one and you can already see it at ejection,
+      photograph the part before it touches a tray. Ask the molding team to
+      compare the surface of that cavity with its neighbor. Keep both views in
+      the job record.
+    </p>
+    <p>
+      Sometimes the defect disappears as soon as you turn the part. That also
+      changes the air path. Repeat the comparison with the same orientation
+      before blaming a worn insert.
+    </p>
+  </details>
+  <h2>What if one blower has to cover a whole tray?</h2>
+  <p>
+    Draw the loaded tray as a grid. Mark the center, the far corners and any recess
+    behind another housing. Look from the outlet toward each point. An empty tray
+    may give the fan a clear path that disappears once the first row fills.
+  </p>
+  <p>
+    For a compact machine, the ST-S200 housing measures 128 × 53.5 × 180 mm.
+    Leave room for the bracket to swing and the grille to come off for cleaning.
+    Use the machine drawing to check clearance before comparing it with an overhead unit.
+  </p>
+  <p>
+    On a wide bench, use the same loaded tray and compare the slowest position
+    under each proposed blower. Look at the dust count in that pocket as well as
+    the total. A good average can hide the one corner that still needs rework.
+  </p>
+  <details class="trial-note">
+    <summary><h3>How many parts gained dust during transfer?</h3></summary>
+    <p>
+      Picture a group of 20 housings. Two fail at ejection and four fail after
+      transfer. The total has gone up by two. Did two new parts pick up dust?
+    </p>
+    <p>
+      Check the sample IDs. If the first two parts still fail, two more have
+      joined them. If the first two now pass, all four failures are new.
+      Both runs would show the same totals on a summary sheet.
+    </p>
+    <p>
+      Use the photo ID row on the molded part check to point to an image of each
+      tray. Circle the affected pockets at each step. Follow a newly affected part
+      through the transfer and record the first contact near the dusty rib.
+    </p>
+    <p>
+      Keep the same inspection time after ejection. A freshly molded housing
+      that goes straight into a bag has less time to collect airborne dust
+      than a part waiting on an open tray. Log that wait if the packing station
+      stops during the comparison.
+    </p>
+  </details>
+</Application>

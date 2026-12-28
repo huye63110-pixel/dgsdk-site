@@ -1,0 +1,101 @@
+---
+import Application from '../../layouts/ApplicationLayout.astro';
+---
+
+<Application
+  line="optical"
+  title="Optical Film Cleaning &amp; Liner Peel Checks"
+  headline="Optical film cleaning before lamination"
+  description="Trace streaks on display film and polarizer sheets using three matched samples. Separate liner peel marks from roller tracks before choosing a cleaner."
+  lead="If a streak appears after you peel the release liner from a polarizer sheet, compare three sheets from one lot. Find out whether the mark appeared before the first cleaning pass."
+  mapTitle="Set aside three sheets from one lot"
+  checks={[
+    ['Keep a reference', 'Leave the liner in place. Record the film stack and machine direction. Note which surfaces you can actually see through the liner.'],
+    ['Peel and transfer', 'Peel a second sheet using the approved method. Match the handling and inspection delay of the trial sheet. Skip cleaning.'],
+    ['Peel and clean', 'Photograph the exposed face before the pass. Clean only a face approved for contact. Inspect the same zone again under the same light.']
+  ]}
+  equipment={[
+    ['optical-film-cleaner', 'For cut optical sheets. Check usable width, support and the finish on each contact face.'],
+    ['polarizer-cleaner', 'For cut polarizer sheets. Check which layers stay on the sheet as it travels.']
+  ]}
+  questions={[
+    ["Which face should I inspect after removing a release liner?", "Mark the exposed coating and keep the removed liner beside its matching sheet. Look at both under the same light. If the line leaves with the liner, check the film again before you run a cleaning pass."],
+    ["Can a polarizer film go through a contact cleaner?", "Check the supplier’s instructions for that exact film stack. Some layers may still have a protective mask, while others expose adhesive or a sensitive coating. A trial on the mask only establishes how the mask behaves."],
+    ["Will an ionizer remove a visible streak?", "An ionizer can reduce charge after peeling. An existing scratch or a line in the coating will remain. Compare the same area before and after a short handling delay to see whether new particles are arriving."]
+  ]}
+  send="Send a sketch of the layer stack, sheet size, peel direction and a photo with the lighting angle marked. Identify any face that must stay untouched."
+>
+  <h2>Did the streak follow the release liner?</h2>
+  <p>
+    Match the viewing angle, light and time since peeling. Keep one reference edge in every
+    image so that you can tell whether a line tracks the film or a machine position.
+  </p>
+  <dl>
+    <div>
+      <dt>Both peeled sheets show it</dt>
+      <dd>Check the shared peel and handling steps. A liner can hide an existing mark. A clean-looking sheet with the liner still on cannot rule that out.</dd>
+    </div>
+    <div>
+      <dt>Only the cleaned sheet shows it</dt>
+      <dd>Compare its before and after photos. Check the streak against the guide and roller path. Repeat the test with another matched pair before assigning a cause.</dd>
+    </div>
+    <div>
+      <dt>Dust returns before lamination</dt>
+      <dd>Inspect the transfer gap and the film face exposed by the final peel. Compare charge at the peel and just before lamination. Check new debris separately from marks already on the coating.</dd>
+    </div>
+  </dl>
+  <p>
+    If the film is too delicate for contact, stop at the handling comparison.
+    Ask your coating supplier which face can touch a roller. Use the
+    <a href="/blog/coated-optical-film-cleaning-trial-samples#sample-allocation">sample allocation guide</a>
+    to set aside another pair before the next run.
+  </p>
+  <p>
+    Keep continuous rolls separate from cut sheets. A roll also needs
+    <a href="/applications/web-converting">web tension and tracking checks</a>
+    on the path to the laminator.
+  </p>
+  <h2>How soon after peeling should you inspect the film?</h2>
+  <p>
+    Match the delay on your line. Does a sheet wait 40 seconds for lamination?
+    Take one photo just after the peel. Take another of the same area 40 seconds later.
+  </p>
+  <p>
+    Give the sheet that skips cleaning the same wait as the one that goes through the cleaner.
+    Otherwise the slower route also gives airborne particles more time to settle.
+  </p>
+  <div class="field-example">
+    <figure>
+      <img src="/assets/img/blog/line-scenes/optical-film-cleaner-tutorial.webp" width="1536" height="1024" alt="A pale stripe across a dark optical film sheet under low-angle illumination" loading="lazy" decoding="async" />
+      <figcaption>Keep the sheet edge and the light in the same position for both photos.</figcaption>
+    </figure>
+    <div>
+      <h2>Has the streak gone, or has the light moved?</h2>
+      <p>
+        On polarizer film, a narrow streak may appear only when you tilt the sample.
+        Record the viewing angle and keep a reference edge in the frame. If the streak disappears
+        under a different light, repeat the original view before you count it as removed.
+      </p>
+      <p>
+        Try the <a href="/blog/dark-field-illumination#four-views">four-view inspection</a>
+        if the same sheet looks clean under one lamp and streaky under another.
+      </p>
+    </div>
+  </div>
+  <h2>Will the cleaning roller reach both edges of the film?</h2>
+  <p>
+    Check the widest sheet allowed by the drawing. Then check how far its center can
+    drift to either side. A nominal width that looks comfortable can leave very little
+    room for the edge nearest the guide.
+  </p>
+  <p>
+    For example, suppose a 334 mm sheet can be 1 mm wider and its center can move 2 mm
+    in either direction. The full path spans 335 + 2 + 2 = 339 mm. Even a fully usable
+    338 mm roller would miss part of that path.
+  </p>
+  <p>
+    Compare your result with the <a href="/products/cleaning-machine/optical-film-cleaner#stfk-width">STFK cleaning widths</a>.
+    If the machine uses a fixed edge guide, record the extreme positions of both edges directly.
+    Include any adhesive border that the roller must avoid.
+  </p>
+</Application>

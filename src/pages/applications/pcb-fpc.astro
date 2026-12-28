@@ -1,0 +1,106 @@
+---
+import Application from '../../layouts/ApplicationLayout.astro';
+---
+
+<Application
+  line="pcb"
+  title="PCB Handling &amp; Cleaning for Rigid and Flex Panels"
+  headline="PCB handling and surface cleaning"
+  description="Check release, support and surface marks on rigid PCBs, flexible circuits and copper-clad laminate. Compare both faces before choosing a panel cleaner."
+  lead="Reliable PCB handling starts with a clean release from the roller. Test the thinnest flexible printed circuit (FPC) with its actual carrier, then inspect both faces for dust and marks."
+  mapTitle="Check the panel from entry to exit"
+  checks={[
+    ['Entry thickness', 'Record the panel, any carrier and the total thickness as fed. Mark the leading edge and any cutouts close to it.'],
+    ['Roller release', 'Watch the leading edge through an approved viewing point. Record any lift, skew or momentary wrap at transfer.'],
+    ['Both faces', 'Inspect the left, center and right on each side. Count particles and record new lines or marks at the exit and next station.']
+  ]}
+  equipment={[
+    ['pcb-cleaner', 'For rigid boards. Compare both faces and check that rails and supports leave the inspection area clear.'],
+    ['fpc-4-axis-cleaner', 'For thin flexible circuits. Check how the panel leaves the roller and whether it needs a carrier.']
+  ]}
+  questions={[
+    ["Can I use the same machine for rigid boards and flexible printed circuits?", "Run the thinnest flex and the thickest rigid panel as separate trials. Compare the complete feed thickness, edge support and release at the exit. A width that fits both panels answers only one part of the question."],
+    ["Does a carrier change which face I can clean?", "Yes. A solid carrier covers the face that rests against it. Mark any windows and raised edges on the drawing. Confirm which areas the roller can reach before you set a cleaning requirement for the underside."],
+    ["What if a clean panel leaves the machine with a line on it?", "Hold the panel for inspection. Measure the distance from the reference edge to the line and compare it with the contact points along the path. Check another sample from the same lot before you change more than one setting."]
+  ]}
+  send="Send the width and thickness range of your boards. Include the carrier in the photo and show us which faces a roller can touch."
+>
+  <h2>Match the test to the material</h2>
+  <dl>
+    <div>
+      <dt>Rigid PCB</dt>
+      <dd>Start with a panel that has little edge support. If a line repeats on one face, match its lateral position to the guide or roller before adjusting the whole machine.</dd>
+    </div>
+    <div>
+      <dt>Flexible printed circuits</dt>
+      <dd>Check the thinnest sample in its intended orientation. If the leading edge lifts, review the unsupported span, carrier and release path. Compare the <a href="/products/cleaning-machine#fpc-selection">FPC feed ranges</a> using the full stack thickness.</dd>
+    </div>
+    <div>
+      <dt>Copper clad laminate (CCL)</dt>
+      <dd>Identify the copper face, surface finish and permitted contact areas. Compare fresh marks under fixed lighting before deciding whether to trial a <a href="/products/cleaning-machine/ccl-cleaner">CCL cleaning machine</a>.</dd>
+    </div>
+  </dl>
+  <div class="field-example">
+    <figure>
+      <img src="/assets/img/blog/line-scenes/cleaning-roller-adhesive-roll-particle-transfer.webp" width="1536" height="1024" alt="A narrow band of particles on a blue cleaning roller below a white collection roll" loading="lazy" decoding="async" />
+      <figcaption>Compare the band with its position across the board.</figcaption>
+    </figure>
+    <div>
+      <h2>Why a total particle count can hide damage</h2>
+      <p>
+        Suppose the center loses loose dust but a fresh line appears near the left guide.
+        You might count fewer particles and still have to reject the panel.
+        Use the <a href="/products/cleaning-machine/pcb-cleaner#panel-trial">panel trial checklist</a>
+        to compare the same zones on both faces.
+      </p>
+      <p>
+        Does the line match a band on the roller? Measure from the same side of the conveyor.
+        A <a href="/blog/cleaning-roller-adhesive-roll-particle-transfer#diagnostic-patterns">repeating band</a>
+        gives you a location to inspect, but it cannot tell you which surface left the first mark.
+      </p>
+    </div>
+  </div>
+  <p>
+    For copper clad laminate, mark the copper face on the photo before the first pass.
+    Record the grain direction and light angle. When you flip the panel, the left edge
+    in the first photo may appear on the right in the second.
+  </p>
+  <p>
+    Label the same reference corner in both photos. This lets you trace a line on either
+    face back to its position on the machine.
+  </p>
+  <p>
+    For a bare board going directly to a solder paste printer, add the
+    <a href="/applications/smt-assembly">printer inlet inspection</a>. For a continuous roll,
+    start with <a href="/applications/web-converting">web handling and tension</a>.
+  </p>
+  <h2>How should you measure a flex panel on a carrier?</h2>
+  <p>
+    A machine sees the entire stack at its thickest point. For example, a 0.15 mm circuit on a
+    0.50 mm carrier starts at 0.65 mm before you account for tape or a local stiffener.
+    Measure the stack where the leading edge enters and where the stiffener passes through.
+  </p>
+  <p>
+    Would that example fit an STXT four-axis cleaner? No. The
+    <a href="/products/cleaning-machine/fpc-4-axis-cleaner">published range for the STXT640 and STXT840</a>
+    is 0.022–0.34 mm. The circuit alone falls inside that range, but the 0.65 mm stack exceeds it.
+    Share the carrier drawing with the machine supplier before you plan a feed test.
+  </p>
+  <p>
+    Mark the first unsupported section on a side view. Two panels of the same thickness can
+    behave differently when one has a slot near the leading edge. Use that weaker edge in
+    the release trial if it matches the production direction.
+  </p>
+  <h2>How can you tell where a band of particles came from?</h2>
+  <p>
+    Start with a photo that includes the panel edge and a fixed conveyor reference.
+    Suppose the edge is 20 mm from that reference and the band is 60 mm in from the edge.
+    The band sits 80 mm from the reference.
+  </p>
+  <p>
+    On a second approved panel format, the edge sits 30 mm from the reference.
+    If the band is now 50 mm in from the edge, it still sits at 80 mm on the machine.
+    Inspect that lane of the roller and support first. If the band stays 60 mm from the
+    panel edge instead, check the incoming panel and its earlier handling steps.
+  </p>
+</Application>

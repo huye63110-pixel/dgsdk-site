@@ -1,0 +1,93 @@
+---
+import Application from '../../layouts/ApplicationLayout.astro';
+---
+
+<Application
+  line="printing"
+  title="Sheet Feeder Static Control for Printing Presses"
+  headline="Static control at the sheet feeder"
+  description="Trace paper sticking and double feeds at pickup, handoff and delivery. Find out whether an ionizing bar can reach the sheet faces on a running press."
+  lead="A sheet feeder can lift two sheets together when static holds the paper faces against each other. Check the first gap at the leading edge before you choose an ionizing bar."
+  mapTitle="Where do sheets stick in sheet fed printing?"
+  checks={[
+    ['Pickup', 'Watch which corner lifts first. Record whether the second sheet rises with the first and the moment a gap opens.'],
+    ['Handoff', 'Check that one sheet reaches the gripper. Note when the guide or pickup head blocks the gap again.'],
+    ['Delivery', 'Follow a single sheet to the pile. Log a curled edge or a sideways shift separately from a double feed.']
+  ]}
+  equipment={[
+    ['st-g-series', 'For a repeatable open gap across the feeder. Check both corners through the full range of stack heights.'],
+    ['st-s200', 'For a local corner with little mounting space. Check that the sheet stays in register when the air is on.']
+  ]}
+  questions={[
+    ["What changes as the pile gets lower?", "Some sheet feeders lift the pile to maintain a fixed pickup height. Others leave a different gap as the stack falls. Check the actual top sheet position at the start and end of a run. A constant stack height does not rule out a change in the corner that lifts first."],
+    ["Can a stronger air blast separate the sheets?", "It may lift one corner, but it can also shift a light sheet before the gripper closes. Count skew and double feeds separately. Try the approved air settings with the same paper and keep a record of the edge position at handoff."],
+    ["Will the same position work for labels on a release liner?", "The separation point is different. Look at the peel edge where the label leaves the backing. Check whether the label follows the liner, or whether it releases on time and moves off the intended path later."]
+  ]}
+  send="Include stock type, sheet width, picks per hour and the first and last frames that show a clear path between sheets."
+>
+  <h2>Why do two sheets feed together?</h2>
+  <p>
+    Static can hold the second sheet against the first as the pickup head lifts.
+    Excess vacuum or a late separator can look similar. If the second sheet follows
+    only one corner, compare that edge with the other side of the stack.
+  </p>
+  <p>
+    Can you see a gap before the gripper closes? When the sheets stay together, the bar can reach only the top of the pile. The faces that cling stay hidden.
+  </p>
+  <h2>How long are the paper faces exposed?</h2>
+  <p>
+    At 6,000 picks per hour a cycle lasts 0.6 seconds. The gap may be open for much less.
+    Take an example at 100 frames per second. If the gap opens at frame 24 and closes at frame 32,
+    the bar has just eight frames, or 0.08 seconds, to reach the gap.
+  </p>
+  <p>
+    Use the capture rate of the original recording. Slow playback changes what you see on
+    the screen, while the press still gives the bar the same short interval.
+  </p>
+  <dl>
+    <div>
+      <dt>Two sheets lift together</dt>
+      <dd>Check paper conditioning, curl, vacuum and separator timing. If the first gap appears near one edge, compare charge there with the opposite edge at the same point in the cycle.</dd>
+    </div>
+    <div>
+      <dt>One sheet lands crooked</dt>
+      <dd>Check the delivery guides, pile height and air settings. Treat a shift at delivery as a separate fault. A change at pickup can leave this count unchanged.</dd>
+    </div>
+    <div>
+      <dt>Labels stick after peeling</dt>
+      <dd>Inspect the label and release liner just after separation. Mark which face is exposed to the <a href="/blog/ionizing-bar-retrofit-planning">proposed bar position</a> before the label reaches the applicator.</dd>
+    </div>
+  </dl>
+  <div class="field-example">
+    <figure>
+      <img src="/assets/img/applications/stg-sheet-feeder.webp" width="1536" height="1024" alt="Illustration of a Shidike ST-G ionizing bar above the leading edge of a stack of press sheets" loading="lazy" decoding="async" />
+      <figcaption>ST-G at a press feeder · placement illustration</figcaption>
+    </figure>
+    <div>
+      <h2>Where should I aim an anti static bar for printing?</h2>
+      <p>In sheet-fed printing, look across the leading edge when the first sheet lifts.
+        The top of the pile is easy to reach. The mating faces only become accessible during separation.</p>
+      <p>Mark that opening on a side view. Check it with a full pile and again as the pile falls.
+        If the path stays blocked, review the feeder geometry before choosing a longer bar.</p>
+    </div>
+  </div>
+  <p>
+    For a <a href="/blog/st-g-ionizing-bar-guide">sheet feeder trial</a>, use the same lot, stack height
+    and speed for both runs. Count attempts, double feeds, misses and skewed deliveries.
+    If you handle premade bags, <a href="/applications/packaging">check the opening station</a> instead.
+  </p>
+  <h2>What counts as a better run?</h2>
+  <p>
+    Consider two runs of 5,000 picks each. The first has 12 double feeds and two missed picks.
+    The second has four double feeds and ten missed picks.
+  </p>
+  <p>
+    Did the feeder improve? Both runs have 14 failed picks. Double feeds fell by eight,
+    but eight extra misses took their place.
+  </p>
+  <p>
+    Keep a separate tally for each stop reason and record how long it takes to restart.
+    A feeder that drops fewer sheets but takes longer to recover can still cost the press
+    more production time.
+  </p>
+</Application>
