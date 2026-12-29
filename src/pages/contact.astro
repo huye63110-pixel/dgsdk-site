@@ -181,21 +181,31 @@ const faqs = [
               <label class="ct-field"><span>Material</span><input type="text" name="material" /></label>
               <label class="ct-field"><span>Problem you want to solve</span><input type="text" name="problem" /></label>
             </div>
-            <details class="ct-more">
-              <summary>Additional application details</summary>
-              <div class="ct-row ct-row-3" data-setup="line">
-                <label class="ct-field"><span>Working width</span><input type="text" name="working_width" /></label>
-                <label class="ct-field"><span>Line speed</span><input type="text" name="line_speed" /></label>
-                <label class="ct-field"><span>Installation distance / space</span><input type="text" name="installation_space" /></label>
-              </div>
-              <div class="ct-row ct-row-3" data-setup="blower" hidden>
-                <label class="ct-field"><span>Work area (width × depth)</span><input type="text" name="work_area" disabled /></label>
-                <label class="ct-field"><span>Fan to part distance</span><input type="text" name="blower_distance" disabled /></label>
-                <label class="ct-field"><span>Time before pickup</span><input type="text" name="time_before_pickup" disabled /></label>
-              </div>
-              <p class="ct-hint">All optional. Send the inquiry even if the model is not decided yet.</p>
-            </details>
           </div>
+
+          <details class="ct-more" hidden>
+            <summary>Additional application details</summary>
+            <div class="ct-row ct-row-3" data-setup="line">
+              <label class="ct-field"><span>Working width</span><input type="text" name="working_width" disabled /></label>
+              <label class="ct-field"><span>Line speed</span><input type="text" name="line_speed" disabled /></label>
+              <label class="ct-field"><span>Installation distance / space</span><input type="text" name="installation_space" disabled /></label>
+            </div>
+            <div class="ct-row ct-row-3" data-setup="blower" hidden>
+              <label class="ct-field"><span>Work area (width × depth)</span><input type="text" name="work_area" disabled /></label>
+              <label class="ct-field"><span>Fan to part distance</span><input type="text" name="blower_distance" disabled /></label>
+              <label class="ct-field"><span>Time before pickup</span><input type="text" name="time_before_pickup" disabled /></label>
+            </div>
+            <div class="ct-row ct-row-3" data-setup="bar" hidden>
+              <label class="ct-field"><span>Film or part width (mm)</span><input type="text" inputmode="decimal" name="bar_width_mm" disabled /></label>
+              <label class="ct-field"><span>Travel to the left (mm)</span><input type="text" inputmode="decimal" name="travel_left_mm" disabled /></label>
+              <label class="ct-field"><span>Travel to the right (mm)</span><input type="text" inputmode="decimal" name="travel_right_mm" disabled /></label>
+              <label class="ct-field"><span>Line speed</span><input type="text" name="bar_line_speed" placeholder="m/min" disabled /></label>
+              <label class="ct-field"><span>Bar to material gap</span><input type="text" name="bar_gap" placeholder="mm" disabled /></label>
+              <label class="ct-field"><span>Mount</span><input type="text" name="bar_mount" placeholder="e.g. fixed" disabled /></label>
+              <p class="ct-hint ct-dimensions" role="status" hidden></p>
+            </div>
+            <p class="ct-hint">All optional. Send the inquiry even if the model is not decided yet.</p>
+          </details>
 
           <div class="ct-panel" data-panel="support" hidden>
             <div class="ct-row ct-row-3">
@@ -396,11 +406,12 @@ const faqs = [
     .ct-field input:focus, .ct-field textarea:focus, .ct-field select:focus { outline: 2px solid #03b1ee; outline-offset: 1px; border-color: #03b1ee; }
     .ct-field input:user-invalid, .ct-field textarea:user-invalid { border-color: #d0463b; }
 
-    .ct-panel[hidden], .ct-row[hidden] { display: none; }
+    .ct-panel[hidden], .ct-row[hidden], .ct-more[hidden] { display: none; }
     .ct-more { margin-top: 14px; border: 1px solid #e3e8eb; border-radius: 4px; }
     .ct-more > summary { padding: 11px 14px; font-size: 12.5px; font-weight: 600; line-height: 1.4; color: #0a7ca6; cursor: pointer; }
     .ct-more[open] > summary { border-bottom: 1px solid #e3e8eb; }
     .ct-more > .ct-row, .ct-more > .ct-hint { margin: 14px; }
+    .ct-row .ct-dimensions { grid-column: 1 / -1; margin: 0; color: #075978; font-size: 14px; }
     .ct-hint { margin: 8px 0 0; font-size: 12px; line-height: 1.65; color: #4c606c; }
     .ct-hint a { color: #0a7ca6; }
     .ct-hint-files { margin: 14px 0 20px; }
@@ -515,6 +526,30 @@ const faqs = [
     }
   </style>
 
+  <script>
+    import { takeBarRequest } from '../lib/barRequest.mjs';
+    const params = new URLSearchParams(location.search);
+    if (params.get('setup') === 'coverage' && params.get('type') === 'selection'
+        && params.get('product') === 'Ionizing Bar') {
+      const measurements = takeBarRequest();
+      const row = document.querySelector<HTMLElement>('#ct-form [data-setup="bar"]');
+      const note = row?.querySelector<HTMLElement>('.ct-dimensions');
+      if (row && note && !row.hidden && !row.closest('[hidden]')) {
+        const fields = ['bar_width_mm', 'travel_left_mm', 'travel_right_mm']
+          .map(name => row.querySelector<HTMLInputElement>('input[name="' + name + '"]')!);
+        if (fields.every(f => !f.value)) {
+          if (measurements) fields.forEach((field, i) => {
+            if (measurements[i] !== null) field.value = String(measurements[i]);
+          });
+          note.textContent = measurements
+            ? 'Check the measurements you entered in the bar calculator. You can edit them before sending.'
+            : 'Enter your measurements here if you know them. The calculator values are no longer available.';
+          note.hidden = false;
+          row.closest('form')?.addEventListener('reset', () => { note.hidden = true; });
+        }
+      }
+    }
+  </script>
   <script is:inline>
     (function () {
       var form = document.getElementById('ct-form');
@@ -526,26 +561,31 @@ const faqs = [
       var panels = Array.prototype.slice.call(form.querySelectorAll('.ct-panel'));
       var productField = form.querySelector('input[name="product"]');
       var selection = form.querySelector('[data-panel="selection"]');
-      var details = selection.querySelector('details');
+      var quote = form.querySelector('[data-panel="quote"]');
+      var details = form.querySelector('.ct-more');
       var summary = details.querySelector('summary');
       var defaultSummary = summary.textContent;
       var hasSpecificSetup = false;
 
       // Product selection works independently of optional analytics. Preserve
-      // both sets of dimensions on edits, but only submit the visible set.
+      // edits but send only the applicable fields. A bar quote can use the
+      // same measurements as a bar selection, even when the type changes.
       function updateSetup() {
         var product = productField.value.trim().replace(/\s+/g, ' ').replace(/[‑–]/g, '-');
         var blower = /\b(?:st-?(?:s200|101a|104a|1200)|(?:ioni[zs](?:ing|er)|anti[- ]?static|static eliminator) (?:air )?(?:blower|fan)s?)\b/i.test(product);
         var web = /\b(?:web|roll[- ]to[- ]roll) clean(?:ing|ers?)\b/i.test(product) && !/\b(?:panel|sheet)\b/i.test(product);
         var sheet = /\bcut sheet cleaning\b/i.test(product);
+        var bar = /\b(?:ioni[zs](?:ing|er) bars?|static eliminator bars?|st-[gef])\b/i.test(product) && !blower && !web && !sheet;
         summary.textContent = blower ? 'Work area, distance and pickup time (optional)'
+          : bar ? 'Width, travel and mounting gap (optional)'
           : web ? 'Web width, line speed and space (optional)'
           : sheet ? 'Sheet width, feed speed and space (optional)' : defaultSummary;
-        hasSpecificSetup = blower || web || sheet;
+        hasSpecificSetup = blower || web || sheet || bar;
+        details.hidden = selection.hidden && (quote.hidden || !bar);
         details.querySelectorAll('[data-setup]').forEach(function (row) {
-          row.hidden = row.dataset.setup !== (blower ? 'blower' : 'line');
+          row.hidden = row.dataset.setup !== (blower ? 'blower' : bar ? 'bar' : 'line');
           row.querySelectorAll('input').forEach(function (field) {
-            field.disabled = selection.hidden || row.hidden;
+            field.disabled = details.hidden || row.hidden;
           });
         });
       }
