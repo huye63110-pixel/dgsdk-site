@@ -14,7 +14,7 @@
   <url><loc>https://www.dg-sdk.com/applications/smt-assembly</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.dg-sdk.com/applications/pcb-fpc</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.dg-sdk.com/applications/optical-film</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://www.dg-sdk.com/contact</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.dg-sdk.com/contact</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url>
     <loc>https://www.dg-sdk.com/static-eliminator-manufacturer</loc>
     <lastmod>2026-12-28</lastmod>
@@ -22,7 +22,7 @@
     <priority>0.9</priority>
   </url>
   <url><loc>https://www.dg-sdk.com/faq</loc><lastmod>2026-09-17</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://www.dg-sdk.com/privacy</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://www.dg-sdk.com/privacy</loc><lastmod>2026-12-29</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
 
   <!-- ===== GUIDES (EN) ===== -->
   <url><loc>https://www.dg-sdk.com/resources</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
@@ -119,7 +119,7 @@
 
   <!-- ===== STATIC ELIMINATOR PRODUCTS (EN) ===== -->
   <url><loc>https://www.dg-sdk.com/products/static-eliminator</loc><lastmod>2026-12-28</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://www.dg-sdk.com/products/static-eliminator/ionizing-bars</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.dg-sdk.com/products/static-eliminator/ionizing-bars</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.dg-sdk.com/products/static-eliminator/ionizing-air-blowers</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 
   <url>
