@@ -125,23 +125,26 @@ const faqs = [
           <input type="hidden" name="inquiry_type" id="ct-type-field" value="Request a Quote" />
           <input type="text" name="website" tabindex="-1" autocomplete="off" class="ct-hp" aria-hidden="true" />
 
-          <fieldset class="ct-types">
-            <legend>What is this about?</legend>
-            <div class="ct-type-row" role="radiogroup" aria-label="Inquiry type">
-              {types.map((t, i) => (
-                <label class:list={['ct-type', i === 0 && 'is-active']} data-type={t.id}>
-                  <input type="radio" name="ct_type" value={t.id} checked={i === 0} />
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={t.icon} />
-                  <span>{t.label}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
+          <details class="ct-edit" open>
+            <summary hidden><strong></strong><span>Change</span></summary>
+            <fieldset class="ct-types">
+              <legend>What is this about?</legend>
+              <div class="ct-type-row" role="radiogroup" aria-label="Inquiry type">
+                {types.map((t, i) => (
+                  <label class:list={['ct-type', i === 0 && 'is-active']} data-type={t.id}>
+                    <input type="radio" name="ct_type" value={t.id} checked={i === 0} />
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={t.icon} />
+                    <span>{t.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
 
-          <label class="ct-field">
-            <span>Product, model or application</span>
-            <input type="text" name="product" />
-          </label>
+            <label class="ct-field">
+              <span>Product, model or application</span>
+              <input type="text" name="product" />
+            </label>
+          </details>
 
           <div class="ct-row">
             <label class="ct-field">
@@ -154,34 +157,37 @@ const faqs = [
             </label>
           </div>
 
-          <div class="ct-row ct-row-3">
-            <label class="ct-field">
-              <span>Company</span>
-              <input type="text" name="company" autocomplete="organization" />
-            </label>
-            <label class="ct-field">
-              <span>Country / region</span>
-              <input type="text" name="country" autocomplete="country-name" />
-            </label>
-            <label class="ct-field">
-              <span>Phone</span>
-              <input type="tel" name="phone" autocomplete="tel" />
-            </label>
-          </div>
-
-          <div class="ct-panel" data-panel="quote">
-            <div class="ct-row">
-              <label class="ct-field"><span>Quantity</span><input type="text" name="quantity" /></label>
-              <label class="ct-field"><span>Required delivery</span><input type="text" name="required_delivery" /></label>
+          <details class="ct-extra" open>
+            <summary hidden>Company and application details</summary>
+            <div class="ct-row ct-row-3">
+              <label class="ct-field">
+                <span>Company</span>
+                <input type="text" name="company" autocomplete="organization" />
+              </label>
+              <label class="ct-field">
+                <span>Country / region</span>
+                <input type="text" name="country" autocomplete="country-name" />
+              </label>
+              <label class="ct-field">
+                <span>Phone</span>
+                <input type="tel" name="phone" autocomplete="tel" />
+              </label>
             </div>
-          </div>
 
-          <div class="ct-panel" data-panel="selection" hidden>
-            <div class="ct-row">
-              <label class="ct-field"><span>Material</span><input type="text" name="material" /></label>
-              <label class="ct-field"><span>Problem you want to solve</span><input type="text" name="problem" /></label>
+            <div class="ct-panel" data-panel="quote">
+              <div class="ct-row">
+                <label class="ct-field"><span>Quantity</span><input type="text" name="quantity" /></label>
+                <label class="ct-field"><span>Required delivery</span><input type="text" name="required_delivery" /></label>
+              </div>
             </div>
-          </div>
+
+            <div class="ct-panel" data-panel="selection" hidden>
+              <div class="ct-row">
+                <label class="ct-field"><span>Material</span><input type="text" name="material" /></label>
+                <label class="ct-field"><span>Problem you want to solve</span><input type="text" name="problem" /></label>
+              </div>
+            </div>
+          </details>
 
           <details class="ct-more" hidden>
             <summary>Additional application details</summary>
@@ -425,6 +431,28 @@ const faqs = [
     }
     .ct-submit:hover { background: #22bdf3; }
     .ct-submit:disabled { opacity: .6; cursor: default; }
+
+    /* Leave the full form open for direct visits, support and other product families. */
+    .ct-edit, .ct-extra { min-width: 0; }
+    .ct-form summary[hidden] { display: none; }
+    .ct-quick .ct-lead { margin-bottom: 16px; }
+    .ct-quick summary {
+      display: flex; align-items: center; justify-content: space-between; gap: 9px;
+      min-height: 46px; list-style: none; padding: 11px 0; font-size: 14px; line-height: 1.4;
+      font-weight: 600; color: #07577c; cursor: pointer;
+    }
+    .ct-quick summary::-webkit-details-marker { display: none; }
+    .ct-quick summary:focus-visible { outline: 3px solid #0276b8; outline-offset: 2px; }
+    .ct-quick .ct-edit summary { background: #ecf6fa; border-radius: 5px; margin-bottom: 16px; padding: 12px 13px; }
+    .ct-quick .ct-edit strong { color: #103754; font-weight: 650; overflow-wrap: anywhere; }
+    .ct-quick .ct-edit summary span { text-decoration: underline; text-underline-offset: 3px; }
+    .ct-quick .ct-extra, .ct-quick .ct-more { border: 0; border-top: 1px solid #dce6eb; border-radius: 0; margin: 0; }
+    .ct-quick .ct-extra summary::after, .ct-quick .ct-more summary::after { content: '+'; font-size: 18px; line-height: 1; }
+    .ct-quick .ct-extra[open] summary::after, .ct-quick .ct-more[open] summary::after { content: '−'; }
+    .ct-quick .ct-submit { margin-top: 13px; width: 100%; min-height: 46px; font-size: 15px; }
+    .ct-quick .ct-hint-files { margin: 14px 0 0; }
+    .ct-quick textarea { min-height: 92px; line-height: 1.4; }
+    .ct-quick textarea::placeholder { font-size: 14px; color: #566975; opacity: 1; }
     .ct-status { margin: 16px 0 0; padding: 12px 14px; border-radius: 4px; font-size: 13px; line-height: 1.6; }
     .ct-status.is-ok { background: #e7f8ee; border: 1px solid #b6e3c8; color: #1c6b3e; }
     .ct-status.is-err { background: #fdecea; border: 1px solid #f3c2bd; color: #97372c; }
@@ -515,12 +543,22 @@ const faqs = [
       .ct-faq { padding-block: 0 48px; }
       .ct-form-col { padding: 26px 20px 28px; }
       .ct-type-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ct-quick .ct-row { margin-bottom: 0; }
+      .ct-quick .ct-row .ct-field, .ct-quick .ct-field { margin-bottom: 11px; }
+      .ct-quick .ct-field input, .ct-quick .ct-field textarea { padding: 9px 11px; }
+      .ct-quick .ct-more > .ct-row { margin-inline: 0; }
       .ct-row, .ct-row-3 { grid-template-columns: minmax(0, 1fr); gap: 0; }
       .ct-row .ct-field { margin-bottom: 14px; }
       .ct-field input, .ct-field textarea, .ct-field select { font-size: 16px; }
       .ct-direct { padding: 26px 20px 28px; }
     }
 
+    @media (max-width: 700px) and (max-height: 730px) {
+      .ct-quick .ct-edit summary { margin-bottom: 9px; }
+      .ct-quick .ct-row .ct-field, .ct-quick .ct-field { margin-bottom: 8px; }
+      .ct-quick .ct-field textarea { padding-block: 6px; min-height: 80px; height: 80px; }
+      .ct-quick .ct-submit { margin-top: 6px; }
+    }
     @media (max-width: 540px) {
       .ct-services-row { grid-template-columns: minmax(0, 1fr); gap: 22px; }
     }
@@ -566,6 +604,7 @@ const faqs = [
       var summary = details.querySelector('summary');
       var defaultSummary = summary.textContent;
       var hasSpecificSetup = false;
+      var refreshBarForm;
 
       // Product selection works independently of optional analytics. Preserve
       // edits but send only the applicable fields. A bar quote can use the
@@ -588,6 +627,7 @@ const faqs = [
             field.disabled = details.hidden || row.hidden;
           });
         });
+        if (refreshBarForm) refreshBarForm();
       }
       productField.addEventListener('input', updateSetup);
 
@@ -635,10 +675,58 @@ const faqs = [
       }
       if (product && !productField.value) productField.value = product;
       select((params.get('type') || 'quote').toLowerCase());
-      if (!selection.hidden && hasSpecificSetup) details.open = true;
-
       var message = form.querySelector('textarea[name="message"]');
       message.addEventListener('input', function () { message.setCustomValidity(''); });
+
+      // Keep a single set of live controls. A buyer can change the prefills or
+      // add details without losing edits, even when switching inquiry types.
+      var barRow = form.querySelector('[data-setup="bar"]');
+      if (product && !barRow.hidden && !details.hidden) {
+        var column = form.closest('.ct-form-col');
+        var heading = column.querySelector('h2');
+        var lead = column.querySelector('.ct-lead');
+        var defaultHeading = heading.textContent;
+        var defaultLead = lead.textContent;
+        var editor = form.querySelector('.ct-edit');
+        var extra = form.querySelector('.ct-extra');
+        var editSummary = editor.querySelector('summary');
+        var extraSummary = extra.querySelector('summary');
+        var note = form.querySelector('.ct-hint-files');
+        var messageField = message.closest('label');
+        var messageRows = message.rows;
+        editor.open = extra.open = false;
+        // A deliberate calculator handoff always exposes the editable fields.
+        details.open = !selection.hidden && ['coverage', 'manual'].includes(params.get('setup'));
+        refreshBarForm = function () {
+          var quick = !barRow.hidden && !details.hidden;
+          var pricing = !quote.hidden;
+          if (column.classList.contains('ct-quick') !== quick) {
+            column.classList.toggle('ct-quick', quick);
+            editSummary.hidden = extraSummary.hidden = !quick;
+            message.rows = quick ? 3 : messageRows;
+            if (quick) {
+              extra.before(messageField);
+              submit.after(note);
+            } else {
+              editor.open = extra.open = true;
+              submit.before(messageField, note);
+              heading.textContent = defaultHeading;
+              lead.textContent = defaultLead;
+              message.removeAttribute('placeholder');
+            }
+          }
+          if (!quick) return;
+          heading.textContent = pricing ? 'Request a quote' : 'Help me choose';
+          lead.textContent = 'A short description is enough. You can send measurements later.';
+          editSummary.querySelector('strong').textContent = productField.value.trim() + (pricing ? ' ·\u00a0Quote' : ' ·\u00a0Selection');
+          extraSummary.textContent = pricing ? 'Company and order (optional)' : 'Company and process (optional)';
+          summary.textContent = 'Line measurements (optional)';
+          message.placeholder = pricing ? 'For example, I need a price and lead time for two bars.' : 'For example, our film sticks to a roller after unwinding.';
+        };
+        refreshBarForm();
+      } else if (!selection.hidden && hasSpecificSetup) {
+        details.open = true;
+      }
 
       function show(kind, text) {
         status.hidden = false;
@@ -697,7 +785,7 @@ const faqs = [
           // draft the visitor typed is untouched.
           var activeLabel = form.querySelector('.ct-type.is-active');
           var activeType = activeLabel && activeLabel.getAttribute('data-type');
-          submit.textContent = (activeType && BUTTON[activeType]) || original;
+          submit.textContent = BUTTON[activeType] || BUTTON.quote;
           status?.scrollIntoView({ block: 'nearest' });
         }
       });

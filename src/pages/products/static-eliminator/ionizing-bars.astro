@@ -33,7 +33,7 @@ const faqs = [
   title="Ionizing Bars for Film and Assembly Lines | Shidike"
   description="Compare ST-G, ST-E and ST-F ionizing bars by pulse type, ion balance and working distance. Calculate the span you need for a moving web or conveyor."
   heading="Ionizing Bars for Film and Assembly Lines"
-  intro="Compare three ionizing bar series for moving film and conveyor lines. Start with the web width, mounting gap and time before the next roller or transfer."
+  intro="Film clinging to rollers or parts sticking together? Compare ST-G, ST-E and ST-F ionizing bars."
   faqHeading="Ionizing bar questions"
   {faqs}
 >
@@ -59,28 +59,35 @@ const faqs = [
   </section>
   <section slot="related" class="config-section" aria-labelledby="check-fit">
     <div class="container">
-      <h2 id="check-fit">Check the fit before ordering</h2>
-      <div class="span-columns">
-        <WebCoverageCheck />
-        <div>
-          <h3 class="selection-step">How much of the cycle can the bar use?</h3>
-          <p>Time one part from the moment its charged face comes into view. A carrier can shield the face throughout a long stop. <a href="/guides/what-is-an-ionizing-bar#assembly-line">Trace the lift and transfer</a> to find the first clear position for a bar.</p>
-          <p>Suppose a conveyor indexes every two seconds. The part lifts at 1.40 s and reaches the next fixture at 1.80 s. That leaves <strong>at most 0.40 s</strong> for ionization. If the face moves out of range sooner, use the shorter interval.</p>
-          <p>Check how well the bar neutralizes static at the actual gap and cycle speed. Compare the center and both edges just before the fixture. If only one edge still sticks, check whether the carrier blocks that edge or the panel runs beyond the active span.</p>
-          <details>
-            <summary>What if the center passes but the left edge still sticks?</summary>
-            <p>Did the defect start when the web moved left? Match the time of the fault to the web guide log. On the drawing, does the left edge still sit inside the treatment zone at full travel?</p>
-            <p>If it does, a frame or sensor bracket may shield that edge. Compare both sides with approved sensors. Keep guards and protective controls in place. Have the machine owner arrange any access you need.</p>
-            <p>If the edge passes the first check, it may pick up charge at the next peel. Use these <a href="/blog/static-returns-after-ionization#three-point-map">three measurement positions</a> to find where the readings start to differ.</p>
-          </details>
+      <h2 id="check-fit">Planning the installation</h2>
+      <details class="installation-tools">
+        <summary>Check film width and line timing <span>Optional tools for engineers</span></summary>
+        <div class="span-columns">
+          <WebCoverageCheck />
+          <div>
+            <h3 class="selection-step">How much of the cycle can the bar use?</h3>
+            <p>Time one part from the moment its charged face comes into view. A carrier can shield the face throughout a long stop. <a href="/guides/what-is-an-ionizing-bar#assembly-line">Trace the lift and transfer</a> to find the first clear position for a bar.</p>
+            <p>Suppose a conveyor indexes every two seconds. The part lifts at 1.40 s and reaches the next fixture at 1.80 s. That leaves <strong>at most 0.40 s</strong> for ionization. If the face moves out of range sooner, use the shorter interval.</p>
+            <p>Check how well the bar neutralizes static at the actual gap and cycle speed. Compare the center and both edges just before the fixture. If only one edge still sticks, check whether the carrier blocks that edge or the panel runs beyond the active span.</p>
+            <details>
+              <summary>What if the center passes but the left edge still sticks?</summary>
+              <p>Did the defect start when the web moved left? Match the time of the fault to the web guide log. On the drawing, does the left edge still sit inside the treatment zone at full travel?</p>
+              <p>If it does, a frame or sensor bracket may shield that edge. Compare both sides with approved sensors. Keep guards and protective controls in place. Have the machine owner arrange any access you need.</p>
+              <p>If the edge passes the first check, it may pick up charge at the next peel. Use these <a href="/blog/static-returns-after-ionization#three-point-map">three measurement positions</a> to find where the readings start to differ.</p>
+            </details>
+            <nav class="calculators" aria-label="Related calculators">
+              <a href="/guides/what-is-an-ionizing-bar#lane-calculator">Two-lane span calculator &rarr;</a>
+              <a href="/blog/ionizing-bar-line-speed-travel-time#web-travel-time">Web travel time calculator &rarr;</a>
+            </nav>
+          </div>
         </div>
-      </div>
+      </details>
     </div>
   </section>
   <Fragment slot="selection">
     <h2 id="two-lane-layout">Assembly line ionizer bars for two lanes</h2>
     <p>Can one bar cover both lanes? A reading over the divider misses both panels. Check the inner edge, center and outer edge of each lane at production speed. If a carrier shields one edge, compare those six readings with a separate bar over each lane.</p>
-    <p>For a quote, send Shidike a front view of the loaded conveyor. Show the panel heights, divider and connector clearance. Measure <a href="/guides/what-is-an-ionizing-bar#two-lane-span">both lanes and the bracket</a> from the same rail. For a fixed mount, include the <a href="/guides/what-is-an-ionizing-bar#lane-calculator">minimum span for that centerline</a>.</p>
+    <p>You can start by telling us which lane has the problem. If you have a front view of the loaded conveyor, mark the panel heights, divider and connector clearance. Measure <a href="/guides/what-is-an-ionizing-bar#two-lane-span">both lanes and the bracket</a> from the same rail. For a fixed mount, check the <a href="/guides/what-is-an-ionizing-bar#lane-calculator">minimum span for that centerline</a>.</p>
     <p>Give both layouts the same requirements for material, top speed, ion balance and discharge time. Ask for the usable width at each gap and an itemized price for the bars, mounts, cables and any required power supply.</p>
     <div class="bar-inquiry">
       <a class="send-cta" data-cta="ion-bar-quote" href="/contact?type=quote&amp;product=Ionizing%20Bar#ct-form">Request an ionizing bar quote &rarr;</a>
@@ -89,7 +96,28 @@ const faqs = [
   </Fragment>
 </StaticCatalogPage>
 <style>
-  .span-columns { display: grid; gap: 28px 5%; margin-top: 26px; }
+  @media (max-width: 700px) and (max-height: 760px) {
+    :global(body[data-design="catalog"] #main .products-hero.equipment-hero[data-family="bars"]) {
+      --bar-photo-height: min(33vw, 18svh);
+      padding: 15px 0 var(--bar-photo-height) !important;
+    }
+    :global(body[data-design="catalog"] #main .products-hero.equipment-hero[data-family="bars"]::before) {
+      height: var(--bar-photo-height);
+    }
+  }
+  .installation-tools { margin-top: 16px; border: 1px solid #c7dae4; border-radius: 8px; background: #fff; }
+  .installation-tools > summary {
+    position: relative; padding: 18px 48px 18px 19px; cursor: pointer; list-style: none; font-size: 17px;
+    font-weight: 650; color: #0b4160; line-height: 1.35;
+  }
+  .installation-tools > summary::-webkit-details-marker { display: none; }
+  .installation-tools > summary span { display: block; margin-top: 4px; color: #476476; font-size: 14px; font-weight: 400; }
+  .installation-tools > summary::after { content: '+'; position: absolute; right: 19px; top: 50%; transform: translateY(-50%); font-size: 22px; }
+  .installation-tools[open] > summary::after { content: '−'; }
+  .installation-tools summary:focus-visible { outline: 3px solid #0276b8; outline-offset: 2px; }
+  .calculators { display: grid; margin-top: 12px; }
+  .calculators a { display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; }
+  .span-columns { display: grid; gap: 28px 5%; padding: 12px clamp(12px, 2vw, 24px) 18px; min-width: 0; }
   @media (min-width: 1050px) { .span-columns { grid-template-columns: 1.1fr 1fr; } }
   .span-columns h3 { font-size: 1.18rem; line-height: 1.35; margin: 0 0 .55em; }
   .span-columns :global(p) { color: var(--cat-muted); font-size: 16px; line-height: 1.6; }

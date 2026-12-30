@@ -52,7 +52,7 @@ const sample = webCoverage(w, l, r)!;
     <div class="request" hidden>
       <button type="button" data-coverage-request>Use my dimensions in an inquiry &rarr;</button>
       <p data-handoff></p>
-      <p data-storage-note hidden>This browser couldn’t transfer the dimensions. <a href="/contact?type=selection&amp;product=Ionizing%20Bar#ct-form">Enter them on the inquiry form</a>.</p>
+      <p data-storage-note hidden>This browser couldn’t transfer the dimensions. <a href="/contact?type=selection&amp;product=Ionizing%20Bar&amp;setup=manual#ct-form">Enter them on the inquiry form</a>.</p>
     </div>
     <noscript><p>The example above shows a 1,000 mm film moving 5 mm left and 15 mm right. For other dimensions use the formulas below.</p></noscript>
   </div>
@@ -71,6 +71,20 @@ const sample = webCoverage(w, l, r)!;
   import { saveBarRequest } from '../lib/barRequest.mjs';
   const panel = document.querySelector<HTMLElement>('#bar-coverage');
   if (panel) {
+    // Existing links from the static control and application pages target the calculator.
+    const tools = panel.closest('details');
+    if (tools) {
+      const reveal = () => {
+        if (location.hash !== '#bar-coverage' || tools.open) return;
+        tools.open = true;
+        panel.scrollIntoView({ block: 'start' });
+      };
+      reveal();
+      window.addEventListener('hashchange', reveal);
+      document.querySelectorAll('a[href="#bar-coverage"]').forEach(link => {
+        link.addEventListener('click', () => { tools.open = true; });
+      });
+    }
     const inputs = Array.from(panel.querySelectorAll('input'));
     const reset = panel.querySelector('button')!;
     const error = panel.querySelector<HTMLElement>('#coverage-error')!;
