@@ -1,0 +1,82 @@
+---
+import FieldArticle from '../../layouts/FieldArticle.astro';
+---
+
+<FieldArticle
+  seoTitle="Solder Paste Printing Defects on PCBs"
+  description="Trace a bridge, a small deposit or a shifted print to the same pads on the bare PCB. Compare bypass and cleaned boards to see whether removing fibers helped."
+  breadcrumb="Solder Paste Printing Defects"
+  lead="To trace solder paste printing defects, save the inspection image before rework. Find the same pads on the previous board. If several deposits shift together, check alignment. If a bridge keeps returning between two pads, inspect the stencil underside and compare that spot with a photo taken before printing."
+>
+  <picture class="post-figure">
+    <source media="(max-width: 600px)" srcset="/assets/img/blog/paste-print-patterns-mobile.webp" type="image/webp" width="800" height="450" />
+    <source media="(max-width: 600px)" srcset="/assets/img/blog/paste-print-patterns-mobile.jpg" type="image/jpeg" width="800" height="450" />
+    <source srcset="/assets/img/blog/paste-print-patterns.webp" type="image/webp" />
+    <img src="/assets/img/blog/paste-print-patterns.jpg" alt="Three pad pairs show a partial paste print, a paste bridge across the gap and two deposits shifted to the right." width="1440" height="810" fetchpriority="high" decoding="async" />
+  </picture>
+  <p><em>Top view before component placement. Gold shows exposed pad metal and gray shows wet paste. The drawing shows coverage and position. A top view alone cannot give you paste volume.</em></p>
+
+  <section class="py-0" id="print-pattern">
+    <h2>Which part of the print should you check first?</h2>
+    <p>Check whether the problem follows one stencil opening, a pair of pads or a whole group of deposits. Start with the solder paste inspection (SPI) image from the printer exit, before the placement machine covers the pads.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="First checks for three wet solder paste print patterns">
+      <table>
+        <thead><tr><th scope="col">Pattern</th><th scope="col">First check</th><th scope="col">What to compare</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Partial or missing print</th><td data-column="First check">Inspect the corresponding stencil opening for paste left inside. Check the intended opening size on the drawing.</td><td data-column="What to compare">If 3D SPI reports low volume, compare that opening with others of the same size and shape.</td></tr>
+          <tr><th scope="row">Paste bridge</th><td data-column="First check">Look for wet paste joining adjacent deposits. Inspect the board side of the stencil between those openings.</td><td data-column="What to compare">Does the bridge return at the same pair of pads as the print count rises after a stencil wipe?</td></tr>
+          <tr><th scope="row">Offset print</th><td data-column="First check">Compare the paste centers with their intended positions. Review the printer’s alignment marks and board orientation.</td><td data-column="What to compare">Do unrelated groups shift in the same direction, or does the offset affect only one footprint?</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Chrys Shea explains how <a href="https://www.circuitsassembly.com/ca/editorial/menu-features/296-current-articles/21609-solder-paste-inspection.html" target="_blank" rel="noopener noreferrer">SPI data can guide stencil checks</a>. Low volume can point to a clogged opening. Excess paste or smears can point to residue underneath the stencil. Save an image of the suspect area before the next scheduled wipe erases that evidence.</p>
+    <p>Record the print number since the last wipe. Comparing the first print after a wipe with the last print before one changes the stencil condition as well as the board.</p>
+  </section>
+
+  <section class="py-0" id="edge-pads">
+    <h2>Why might pads near one edge get more paste?</h2>
+    <p>Check how the fixture holds the panel near that edge. The stencil needs close contact with the board around each opening. Printers call this seal <strong>gasketing</strong>. A gap gives paste room to spread under the stencil.</p>
+    <p>In a <a href="https://www.electronics.org/system/files/technical_resource/E7%26S27_01.pdf#page=2" target="_blank" rel="noopener noreferrer">study comparing two board clamps</a>, one clamp held the stencil slightly above the board near the edge. The researchers measured more paste there than farther in. The other clamp did not show the same trend.</p>
+    <p>Compare matching apertures near the edge and toward the center of your panel. Keep the print direction the same. If the difference follows the edge across several panels, check the support layout and clamp clearance before changing the cleaning process.</p>
+    <p>Also inspect the stencil’s contact face. <a href="https://digital.pcea.net/issues/may-2024/shea/" target="_blank" rel="noopener noreferrer">Tests of stencil release and wiping</a> describe how paste left on that face can interfere with the next seal.</p>
+  </section>
+
+  <section class="py-0" id="pad-map">
+    <h2>Was the fiber there before printing?</h2>
+    <p>You need a view of the same location before the board entered the printer. A photo of a fiber in wet paste tells you where you found it. It cannot tell you when it arrived.</p>
+    <picture class="post-figure">
+      <source media="(max-width: 600px)" srcset="/assets/img/blog/spi-pad-map-mobile.webp" type="image/webp" width="800" height="960" />
+      <source media="(max-width: 600px)" srcset="/assets/img/blog/spi-pad-map-mobile.jpg" type="image/jpeg" width="800" height="960" />
+      <source srcset="/assets/img/blog/spi-pad-map.webp" type="image/webp" />
+      <img src="/assets/img/blog/spi-pad-map.jpg" alt="The bare board has a fiber across pads 1 and 2. On the same footprint after printing, paste connects pads 3 and 4." width="1440" height="810" loading="lazy" decoding="async" />
+    </picture>
+    <p><em>Illustrative example. Both observations belong to U7 on the same board, but the pad pairs differ. An entry that says only “U7” would hide that distinction.</em></p>
+    <ol>
+      <li><strong>Identify the board.</strong> Save the panel ID, the unit within the panel, the printed face and the component reference. A panel carrying four identical boards can have four locations called U7.</li>
+      <li><strong>Match the views.</strong> Use the pin 1 mark and a second feature to orient the bare-board photo and the SPI image. Check for a mirror image when viewing the stencil from below.</li>
+      <li><strong>Record the pair.</strong> Mark the two pads that flank the gap. If the earlier photo lacks the detail to resolve a fiber there, record the observation as unknown.</li>
+    </ol>
+    <p>A match gives you a location to investigate. It cannot establish cause on its own. To test the link, compare the same pad pair on other boards with and without a visible fiber. Keep the stencil wipe history beside each image.</p>
+    <p><a href="/downloads/solder-paste-defect-log.csv" download>Download the blank pad comparison log (CSV)</a>. Use one row per board and pad pair. Give a repeat inspection of the same print the same record ID so you can exclude duplicates.</p>
+  </section>
+
+  <section class="py-0" id="cleaning-trial">
+    <h2>How do you know if board cleaning helped?</h2>
+    <p>Measure two outcomes separately. Did fewer boards carry a visible fiber into the printer? Did fewer boards show a wet paste bridge at the selected gap?</p>
+    <p>Divide matched bare boards from one lot into bypass and cleaning groups. Photograph each bare board at the printer entrance after it takes its assigned route. Keep the stencil, support, paste, print settings and SPI program fixed. Match the print numbers within the wipe cycle and use the same lighting and magnification.</p>
+    <p>Count each board once for the selected pad pair. For a paired comparison, include only boards with clear images at both stages. Report how many you excluded from each group and why. If one group loses more images, check why before comparing rates.</p>
+    <p><strong>Worked example.</strong> Suppose you follow one pad pair on each board. All the photos are clear enough to score. In bypass, eight of 20 boards show a fiber and two show a bridge. In the cleaned group, one of ten shows a fiber and one shows a bridge.</p>
+    <p>The fiber rate falls from 40% to 10%. The bridge rate stays at 10% in both groups. One bridge instead of two sounds encouraging until you see that the second group had half as many boards.</p>
+    <p>In this example, you have no evidence yet that cleaning reduced bridging. Repeat with fresh boards in reverse run order and review the stencil images. Keep any printed rejects on the <a href="/blog/dry-pcb-cleaning-vs-flux-removal#paste-misprint">approved misprint rework route</a>. Never feed wet paste through the dry cleaning rollers.</p>
+  </section>
+
+  <div class="post-cta">
+    <h2>Planning a bare-board trial?</h2>
+    <p>The SMT600 can run in bypass or clean loose particles before paste printing. Share the panel drawing, permitted contact areas and a marked pad pair so we can help plan a comparison.</p>
+    <picture class="post-figure">
+      <source srcset="/assets/img/cleaning-machine/smt-cleaner.webp" type="image/webp" />
+      <img src="/assets/img/cleaning-machine/smt-cleaner.jpg" width="849" height="1132" alt="Shidike SMT600 inline bare PCB cleaner with a conveyor opening and control panel." loading="lazy" decoding="async" />
+    </picture>
+    <p><a class="send-cta" href="/products/cleaning-machine/smt-cleaner#board-trial">See the SMT600 trial steps &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=SMT600%20Inline%20PCB%20Cleaning%20Machine#ct-form">Discuss a board trial &rarr;</a></p>
+  </div>
+</FieldArticle>
