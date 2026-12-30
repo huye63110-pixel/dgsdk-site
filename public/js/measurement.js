@@ -2,6 +2,9 @@
   'use strict';
 
   const stream = 'G-1VWCSVC2C5';
+  // A preview uses the same static assets as production. Keep the consent
+  // controls testable there without sending visits or attributing test leads.
+  const production = location.origin === 'https://www.dg-sdk.com';
   const consentKey = 'dgsdk.consent.v1';
   const attributionKey = 'dgsdk.us.ionbars.v1';
   const lifetime = 180 * 86400;
@@ -31,7 +34,7 @@
     utm_source: /^google$/, utm_medium: /^cpc$/, utm_campaign: /^us_ionbars_30d$/,
     utm_content: /^\d{1,20}-\d{1,20}$/, device: /^[mct]$/, matchtype: /^[epb]$/,
     gclid: clickId, gbraid: clickId, wbraid: clickId,
-    landing_path: /^\/(?:static-eliminator-manufacturer|products\/static-eliminator(?:\/st-[gef]-series)?|contact)?$/
+    landing_path: /^\/(?:static-eliminator-manufacturer|products\/static-eliminator(?:\/(?:ionizing-bars|st-[gef]-series))?|contact)?$/
   };
 
   function read(key) {
@@ -103,7 +106,7 @@
   gtag('consent', 'default', permissions(false, false));
 
   function configureTag() {
-    const analytics = !!choice?.analytics;
+    const analytics = production && !!choice?.analytics;
     const ads = analytics && choice.ads;
     window['ga-disable-' + stream] = !analytics;
     const url = new URL(location.origin + location.pathname);
@@ -148,7 +151,7 @@
     const old = choice;
     choice = next;
     banner.hidden = !!choice;
-    if (choice?.ads) rememberCampaign();
+    if (production && choice?.ads) rememberCampaign();
     else if (old?.ads || read(attributionKey)) forgetCampaign();
     if (loaded || choice?.analytics) configureTag();
     if (!choice?.analytics) clearCookies(/^_ga(?:_|$)/);
@@ -167,7 +170,7 @@
     apply(next);
   }
   function track(name, params) {
-    if (choice?.analytics && choice.expires > Date.now()) {
+    if (production && choice?.analytics && choice.expires > Date.now()) {
       gtag('event', name, { send_to: stream, ...params });
     }
   }
@@ -200,7 +203,7 @@
   const pending = new WeakMap();
   window.dgAttribution = {
     prepare(body, location, type, product) {
-      if (!choice || choice.expires <= Date.now()) return;
+      if (!production || !choice || choice.expires <= Date.now()) return;
       const home = location === 'home';
       if (!home && (!['product','contact'].includes(location) ||
           !['quote','selection'].includes(type))) return;

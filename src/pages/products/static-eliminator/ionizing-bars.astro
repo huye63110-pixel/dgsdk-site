@@ -78,12 +78,14 @@ const faqs = [
     </div>
   </section>
   <Fragment slot="selection">
-    <h2 id="two-lane-layout">What should a quote for two conveyor lanes include?</h2>
-    <p>For assembly line ionizer bars, send Shidike a front view of the loaded conveyor. Show the panel heights, divider and connector clearance. Measure <a href="/guides/what-is-an-ionizing-bar#two-lane-span">both lanes and the bracket</a> from the same rail.</p>
-    <p>Is the mount fixed? Include the <a href="/guides/what-is-an-ionizing-bar#lane-calculator">minimum span for that centerline</a>. Ask for the usable width at each working gap.</p>
-    <p>Check the inner edge, center and outer edge of each lane at production speed. A reading between lanes misses both panels. If a carrier blocks one lane, compare those six readings with separate mounts.</p>
-    <p>Include the material and top speed. Share your limits for ion balance and discharge time.</p>
-    <p><a class="send-cta" data-cta="ion-bar-selection" href="/contact?type=selection&amp;product=Ionizing%20Bar#ct-form">Request an ionizing bar recommendation →</a></p>
+    <h2 id="two-lane-layout">Assembly line ionizer bars for two lanes</h2>
+    <p>Can one bar cover both lanes? A reading over the divider misses both panels. Check the inner edge, center and outer edge of each lane at production speed. If a carrier shields one edge, compare those six readings with a separate bar over each lane.</p>
+    <p>For a quote, send Shidike a front view of the loaded conveyor. Show the panel heights, divider and connector clearance. Measure <a href="/guides/what-is-an-ionizing-bar#two-lane-span">both lanes and the bracket</a> from the same rail. For a fixed mount, include the <a href="/guides/what-is-an-ionizing-bar#lane-calculator">minimum span for that centerline</a>.</p>
+    <p>Give both layouts the same requirements for material, top speed, ion balance and discharge time. Ask for the usable width at each gap and an itemized price for the bars, mounts, cables and any required power supply.</p>
+    <div class="bar-inquiry">
+      <a class="send-cta" data-cta="ion-bar-quote" href="/contact?type=quote&amp;product=Ionizing%20Bar#ct-form">Request an ionizing bar quote &rarr;</a>
+      <a class="bar-advice" data-cta="ion-bar-selection" href="/contact?type=selection&amp;product=Ionizing%20Bar#ct-form">Help me choose a bar &rarr;</a>
+    </div>
   </Fragment>
 </StaticCatalogPage>
 <style>
@@ -94,6 +96,12 @@ const faqs = [
   .span-columns a { color: #005d82; text-underline-offset: 3px; }
   .span-columns summary { color: #084f72; font-weight: 640; line-height: 1.5; padding: 12px 0; cursor: pointer; border-top: 1px solid var(--cat-line); }
   #two-lane-layout { scroll-margin-top: 104px; }
+  .bar-inquiry { display: flex; align-items: stretch; flex-wrap: wrap; gap: 12px; margin: 22px 0 36px; }
+  .bar-inquiry a { display: inline-flex; align-items: center; justify-content: center; margin: 0; padding: 11px 15px; min-height: 44px; border-radius: 6px; font-size: 15px; font-weight: 600; line-height: 1.3; text-decoration: none; text-align: center; }
+  .bar-inquiry .bar-advice { color: #075978; border: 1px solid #7aa7b8; }
+  .bar-inquiry .bar-advice:hover { background: #eef8fb; border-color: #075978; }
+  .bar-inquiry a:focus-visible { outline: 3px solid #0076a3; outline-offset: 3px; }
+  @media (max-width: 580px) { .bar-inquiry a { width: 100%; } }
   .bar-selection-guide { color: var(--navy1); }
   .bar-selection-guide h2 { margin: 0 0 12px; font-size: clamp(22px, 2vw, 28px); line-height: 1.2; }
   .bar-selection-guide :is(p,dd) { margin: 0; color: #354c59; font-size: 16px; line-height: 1.6; }

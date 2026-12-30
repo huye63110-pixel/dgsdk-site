@@ -48,6 +48,46 @@ function page(href = url, localStorage = storage(), sessionStorage = storage()) 
   return { choose, scripts, submit, click, commands, localStorage, sessionStorage, window };
 }
 
+test('only the canonical origin can measure visits and attach campaign details', () => {
+  for (const origin of [
+    'https://dg-sdk.vercel.app', 'https://dg-preview.vercel.app',
+    'http://localhost:4321', 'http://127.0.0.1:4321', 'https://www.dg-sdk.com.example',
+    'https://www.dg-sdk.com:4321', 'http://www.dg-sdk.com'
+  ]) {
+    const testURL = url.replace('https://www.dg-sdk.com', origin);
+    const p = page(testURL);
+    p.choose(true, true);
+    const revisit = page(testURL, p.localStorage, p.sessionStorage);
+    for (const visit of [p, revisit]) {
+      assert.deepEqual(visit.scripts, [], origin);
+      assert.equal(visit.sessionStorage.getItem('dgsdk.us.ionbars.v1'), null);
+      visit.click('mailto:test@example.com');
+      visit.submit('home', 'other').accepted();
+      const lead = visit.submit();
+      lead.accepted();
+      assert.equal(lead.body.has('lead_id'), false);
+      assert.equal(lead.body.has('gclid'), false);
+      assert.equal(visit.commands().length, 0);
+      assert.equal(visit.window['ga-disable-G-1VWCSVC2C5'], true);
+    }
+  }
+});
+
+test('the bar catalog retains only consented, approved campaign values on a selection request', () => {
+  const path = '/products/static-eliminator/ionizing-bars';
+  const landing = page(url.replace('/static-eliminator-manufacturer', path));
+  landing.choose(true, true);
+  const contact = page('https://www.dg-sdk.com/contact', landing.localStorage, landing.sessionStorage);
+  const lead = contact.submit('contact', 'selection', 'Ionizing Bar');
+  assert.equal(lead.body.get('landing_path'), path);
+  assert.equal(lead.body.get('gclid'), 'Test_123');
+  assert.equal(lead.body.has('private'), false);
+  assert.equal(lead.body.has('utm_term'), false);
+  lead.accepted();
+  assert.equal(contact.commands().length, 1);
+  assert.equal(contact.commands()[0][2].product_family, 'ionizing_bar');
+});
+
 test('optional measurements default off, with independent controls', () => {
   const p = page();
   assert.deepEqual(p.scripts, []);
