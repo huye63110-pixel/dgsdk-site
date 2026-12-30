@@ -6,6 +6,17 @@
 // The first three guides represent our main equipment families in the menu.
 export const posts = [
   {
+    slug: 'solder-paste-printing-defects',
+    category: 'Surface Cleaning',
+    title: 'Solder Paste Printing Defects — What Does the Pattern Tell You?',
+    excerpt: 'A fiber shows up near U7. A paste bridge appears at U7 too. Match the pad numbers and compare prints from the same point in the stencil wipe cycle.',
+    date: 'December 30, 2026',
+    datePublished: '2026-12-30',
+    tags: ['Solder Paste', 'SPI', 'PCB Cleaning'],
+    image: '/assets/img/blog/paste-print-patterns',
+    readTime: '5 min read',
+  },
+  {
     slug: 'carrier-tape',
     category: 'Static Control',
     title: 'Why Do Chips Leave the Carrier Tape Before Pickup?',
