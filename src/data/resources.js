@@ -6,6 +6,17 @@
 // The first three guides represent our main equipment families in the menu.
 export const posts = [
   {
+    slug: 'silvering-in-lamination',
+    category: 'Surface Cleaning',
+    title: 'Silvering in Lamination — Is It Air or Trapped Dust?',
+    excerpt: 'The haze on a dark print fades, but a bright spot stays put. Compare two photos of the same patch to decide whether to check the nip, the ink or a stray fiber.',
+    date: 'December 31, 2026',
+    datePublished: '2026-12-31',
+    tags: ['Lamination', 'Print Finishing', 'Film Cleaning'],
+    image: '/assets/img/blog/silvering-inspection',
+    readTime: '5 min read',
+  },
+  {
     slug: 'solder-paste-printing-defects',
     category: 'Surface Cleaning',
     title: 'Solder Paste Printing Defects — What Does the Pattern Tell You?',

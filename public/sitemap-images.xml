@@ -300,6 +300,18 @@
 
   <!-- ========== Blog / Tutorial Pages ========== -->
   <url>
+    <loc>https://www.dg-sdk.com/blog/silvering-in-lamination</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/silvering-inspection.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/silvering-pair.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/cleaning-machine/roll-chip-cleaner.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.dg-sdk.com/blog/solder-paste-printing-defects</loc>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/blog/paste-print-patterns.jpg</image:loc>
