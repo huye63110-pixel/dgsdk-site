@@ -7,6 +7,12 @@
   ],
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "dg-sdk\\.vercel\\.app" }],
+      "destination": "https://www.dg-sdk.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "dg-sdk\\.vercel\\.app" }],
       "destination": "https://www.dg-sdk.com/:path*",
