@@ -49,6 +49,11 @@ const sample = webCoverage(w, l, r)!;
         </div>
       </dl>
     </div>
+    <div class="request" hidden>
+      <button type="button" data-coverage-request>Use my dimensions in an inquiry &rarr;</button>
+      <p data-handoff></p>
+      <p data-storage-note hidden>This browser couldn’t transfer the dimensions. <a href="/contact?type=selection&amp;product=Ionizing%20Bar#ct-form">Enter them on the inquiry form</a>.</p>
+    </div>
     <noscript><p>The example above shows a 1,000 mm film moving 5 mm left and 15 mm right. For other dimensions use the formulas below.</p></noscript>
   </div>
   <p>These widths include sideways travel. Ask for the <strong>usable coverage at the working gap</strong>. Allow room for the housing, brackets and connections. Verify both edges on the line.</p>
@@ -63,12 +68,17 @@ const sample = webCoverage(w, l, r)!;
 
 <script>
   import { webCoverage, coverageLabel, centerLabel } from '../lib/webCoverage.mjs';
+  import { saveBarRequest } from '../lib/barRequest.mjs';
   const panel = document.querySelector<HTMLElement>('#bar-coverage');
   if (panel) {
     const inputs = Array.from(panel.querySelectorAll('input'));
     const reset = panel.querySelector('button')!;
     const error = panel.querySelector<HTMLElement>('#coverage-error')!;
     const results = panel.querySelector<HTMLElement>('.results')!;
+    const request = panel.querySelector<HTMLElement>('.request')!;
+    const edited = new Set<EventTarget>();
+    const handoff = request.querySelector<HTMLElement>('[data-handoff]')!;
+    const unavailable = request.querySelector<HTMLElement>('[data-storage-note]')!;
     const update = () => {
       const values = inputs.map(input => {
         const valid = input.validity.valid && Number.isFinite(input.valueAsNumber);
@@ -79,6 +89,8 @@ const sample = webCoverage(w, l, r)!;
       const plan = webCoverage(width, left, right);
       error.hidden = !!plan;
       results.hidden = !plan;
+      unavailable.hidden = true;
+      request.hidden = !plan || !edited.size;
       if (!plan) {
         error.textContent = 'Enter a width above zero and both travel distances from zero up to 999,999.99 mm. Use up to two decimal places.';
         return;
@@ -87,11 +99,28 @@ const sample = webCoverage(w, l, r)!;
       panel.querySelector('[data-span]')!.textContent = coverageLabel(plan.span);
       panel.querySelector('[data-fixed]')!.textContent = coverageLabel(plan.fixed);
       panel.querySelector('[data-center]')!.textContent = centerLabel(plan.offset);
+      const entered = values.map((n, i) => edited.has(inputs[i]) ? n : null);
+      handoff.textContent = (entered.includes(null) ? 'Untouched examples stay blank. ' : '')
+        + 'You can review and edit your measurements before sending.';
+      return entered;
     };
     panel.querySelector('fieldset')!.disabled = false;
     reset.hidden = false;
-    panel.addEventListener('input', update);
+    panel.addEventListener('input', event => {
+      if (event.target instanceof HTMLInputElement) edited.add(event.target);
+      update();
+    });
+    request.querySelector('button')!.addEventListener('click', () => {
+      const values = update();
+      if (!values || request.hidden) return;
+      if (!saveBarRequest(values)) {
+        unavailable.hidden = false;
+        return;
+      }
+      location.assign('/contact?type=selection&product=Ionizing%20Bar&setup=coverage#ct-form');
+    });
     reset.addEventListener('click', () => {
+      edited.clear();
       inputs.forEach(input => { input.value = input.defaultValue; });
       update();
     });
@@ -116,6 +145,12 @@ const sample = webCoverage(w, l, r)!;
   button { background: none; border: 0; color: #005d82; font: inherit; font-weight: 650; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; min-height: 38px; padding: 2px 0; }
   .results { margin: 0; border-top: 1px solid #cfdee5; padding-top: 14px; grid-template-columns: repeat(2,minmax(0,1fr)); }
   .results[hidden], #coverage-error[hidden] { display: none; }
+  .request { margin-top: 18px; }
+  .request[hidden], .request p[hidden] { display: none; }
+  .request button { background: #075978; color: white; font-size: 15px; line-height: 1.4; padding: 11px 16px; text-decoration: none; border-radius: 6px; }
+  .request button:hover { background: #033f56; }
+  .request p { color: #405866; font-size: 14px; line-height: 1.5; margin: 10px 0 0; }
+  .request a { text-decoration: underline; color: #075978; }
   .results > div + div { border-left: 1px solid #cfdee5; padding-left: 20px; }
   dd { color:#405866; font-size: 14px; margin: 0; overflow-wrap: anywhere; }
   dd strong { display: block; margin: 4px 0; font-size: clamp(21px, 3vw, 27px); line-height: 1.3; font-weight: 690; color: #075978; font-variant-numeric: tabular-nums; }
