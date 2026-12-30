@@ -17,15 +17,10 @@ const bars = barProducts.map(({ code, slug, name, img, specs, method }) => ({
       <h2 id="bar-heading">Compare the ST-G, ST-E and ST-F</h2>
       <p>Start with ST-G for tight ion balance, ST-E for a wide web or ST-F for a short exposure time.</p>
     </div>
-    <div class="bar-actions">
-      <button type="button" class="compare" aria-controls="bar-specs" aria-expanded="false">
-        <span class="open-label"><CatalogIcon name="compare" />Compare {bars.length} bars</span>
-        <span class="close-label"><CatalogIcon name="close" />Hide comparison</span>
-      </button>
-      <a class="bar-selection" data-cta="ion-bar-selection" href="/contact?type=selection&amp;product=Ionizing%20Bar#ct-form">
-        Help Me Choose an Ionizing Bar <CatalogIcon name="arrow" />
-      </a>
-    </div>
+    <button type="button" class="compare" aria-controls="bar-specs" aria-expanded="false">
+      <span class="open-label"><CatalogIcon name="compare" />Compare {bars.length} bars</span>
+      <span class="close-label"><CatalogIcon name="close" />Hide comparison</span>
+    </button>
   </div>
   <div class="fold" id="bar-specs" hidden>
     <table aria-label="Ionizing bar comparison">
@@ -57,24 +52,12 @@ const bars = barProducts.map(({ code, slug, name, img, specs, method }) => ({
   </div>
   <CatalogTools title="Plan your installation" items={[
     { icon: 'check', label: 'Mounting checklist', href: '/blog/ionizing-bar-retrofit-planning' },
-    { icon: 'calc', label: 'Two-lane span calculator', href: '/guides/what-is-an-ionizing-bar#lane-calculator' },
-    { icon: 'calc', label: 'Web travel time calculator', href: '/blog/ionizing-bar-line-speed-travel-time#web-travel-time' },
+    { icon: 'calc', label: 'Width and timing tools', href: '#bar-coverage' },
     { icon: 'drawing', label: 'Ionizing bar quote checklist', href: '/static-eliminator-manufacturer#quotation' },
   ]} />
 </section>
 <style>
-  .bar-actions { display: grid; gap: 9px; flex: none; }
-  .bar-selection {
-    display: flex; align-items: center; justify-content: center; gap: 10px;
-    min-height: 44px; padding: 10px 14px; box-sizing: border-box;
-    border: 1px solid var(--ocean); border-radius: 6px; color: var(--ocean);
-    font-size: 15px; font-weight: 600; line-height: 1.3; text-align: center; text-decoration: none;
-  }
-  .bar-selection:hover { color: white; background: var(--ocean); }
-  @media (max-width: 700px) {
-    .bar-actions { margin-top: 14px; }
-    .bar-actions button.compare { margin-top: 0; }
-  }
+  #bars { scroll-margin-top: 104px; }
   .bars-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 25px; border-block: 1px solid var(--edge); }
   .bar-model {
     display: flex; flex-direction: column; min-width: 0; padding: 8px clamp(14px,1.6vw,26px) 19px;

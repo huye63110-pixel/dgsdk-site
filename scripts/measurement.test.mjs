@@ -36,8 +36,8 @@ function page(href = url, localStorage = storage(), sessionStorage = storage()) 
     inputs['#dg-ads'].checked = ads;
     listeners.click({ target: { closest: () => ({ dataset: { consent: 'save' } }) } });
   };
-  const click = href => listeners.click({
-    target: { closest: selector => selector === 'a[href]' ? Object.assign(new URL(href), { closest: () => null, dataset: {} }) : null }
+  const click = (href, cta) => listeners.click({
+    target: { closest: selector => selector === 'a[href]' ? Object.assign(new URL(href), { closest: () => null, dataset: { cta } }) : null }
   });
   const submit = (where='contact', type='quote', product='ST-G Ionizing Bar SECRET') => {
     const body = new FormData();
@@ -141,6 +141,27 @@ test('home, support, email and WhatsApp remain distinct from quote conversions',
   assert.doesNotMatch(JSON.stringify(p.commands()), /SECRET|5550000/);
 });
 
+test('catalogue clicks respect consent and never mix with successful inquiries', () => {
+  const link = 'https://www.dg-sdk.com/contact?type=selection&product=PRIVATE#ct-form';
+  const p = page();
+  p.click(link, 'ion-blower-quote');
+  p.choose(false, true);
+  p.click(link, 'cleaner-selection');
+  assert.equal(p.commands().length, 0);
+  p.choose(true, false);
+  for (const family of ['ion-bar', 'ion-blower', 'cleaner']) {
+    for (const type of ['quote', 'selection']) p.click(link, family + '-' + type);
+  }
+  p.click(link, 'ion-bar-quote-PRIVATE');
+  p.click(link, 'generate_lead');
+  p.click(link);
+  assert.deepEqual(Array.from(p.commands(), c => c[1]), [
+    'ion_bar_quote_click', 'ion_bar_selection_click', 'ion_blower_quote_click',
+    'ion_blower_selection_click', 'cleaner_quote_click', 'cleaner_selection_click'
+  ]);
+  assert.doesNotMatch(JSON.stringify(p.commands()), /PRIVATE|generate_lead|ct-form/);
+});
+
 test('catalogue quotes and editable selection referrals emit only a fixed product family', () => {
   const p = page();
   p.choose(true, false);
@@ -166,6 +187,7 @@ test('catalogue quotes and editable selection referrals emit only a fixed produc
       'PCB, FPC and copper-clad laminate cleaning', 'SMT board cleaning and component handling'
     ],
     web_sheet_cleaner: ['Contact Web Cleaners and Panel Cleaning Machines', 'Roll and Sheet Film Cleaning'],
+    surface_cleaner: ['Dry Surface Cleaning'],
     other: ['Contact Cleaning Machine', 'PCB fixture', 'ST-G and ST1200', 'Household fan',
       'static control', 'STFK9', 'ST101A2', 'film', 'web design', 'SECRET@example.com'],
     unknown: ['', '   ', null]

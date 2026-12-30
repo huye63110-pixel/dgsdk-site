@@ -8,9 +8,9 @@ import TrialComparison from '../../components/TrialComparison.astro';
   focus="Industrial static control"
   title="What Does an Ionizer Fan Do? Ionizing Air Blower Guide"
   headline="What Does an Ionizer Fan Do at a Workbench?"
-  description="An ionizing air blower reduces charge on exposed parts. Check why plastic still sticks in a tray and compare fan discharge times with the time before pickup."
-  published="2026-12-22" updated="2026-12-27"
-  lead="An ionizing air blower carries positive and negative ions to a part to reduce static charge. If a housing sticks in its tray, check whether the air reaches the contact face before pickup. A fast reading above the tray can miss a shielded pocket."
+  description="An ionizer fan reduces static on exposed parts. Learn how to check airflow, fan speed and discharge time when plastic sticks in a tray at pickup."
+  published="2026-12-22" updated="2026-12-31"
+  lead="An industrial ionizer fan, also called an ionizing air blower, carries positive and negative ions to a part to reduce static charge. If a housing sticks in its tray, check whether the air reaches the contact face before pickup. A fast reading above the tray can miss a shielded pocket."
   heroAlt="A benchtop ionizing blower facing a gray tray of connectors with a tall divider at one end"
   caption="The end divider changes the path from the blower to the last connector. Check the part at pickup height."
   sections={[
@@ -18,11 +18,11 @@ import TrialComparison from '../../components/TrialComparison.astro';
     ['readings', 'Read the results'], ['applications', 'Choose a format'],
   ]}
   nextTitle="Planning a bench or machine installation?"
-  next="Mark the pickup points, outlet distance and available time on a side view of the loaded fixture. Include the airflow limit for the lightest part."
+  next="Start with the part that sticks. Compare mounting positions to see which gives the air a clear path to that part."
   product={{ href: '/products/static-eliminator/ionizing-air-blowers#compare', label: 'Compare four blowers by mounting position' }}
   worksheet={{ href: '/downloads/ionizing-blower-bench-check.csv', label: 'Bench check sheet (CSV)' }}
 >
-  <h2 id="principle">What is an ionizer in a fan?</h2>
+  <h2 id="principle">What is an ionizer fan and how does it work?</h2>
   <p>
     An ionizing air blower produces positive and negative ions at its emitter points. The fan carries them to the part.
     An ordinary fan can move just as much air while leaving a plastic housing charged.
@@ -106,12 +106,13 @@ import TrialComparison from '../../components/TrialComparison.astro';
     ]}
   />
   <p>The divider can block the airflow even when the distance stays the same. If the plate will not fit in the pocket, record where you put it and check the actual part separately.</p>
-  <div id="pickup-calculator">
+  <details id="pickup-calculator">
+    <summary>Compare your pickup and discharge times (optional)</summary>
     <GuideCheck kind="timing">
       The starting values combine a hypothetical cycle with the published example. Replace both readings
       with measurements at the same position, settings and voltage endpoints.
     </GuideCheck>
-  </div>
+  </details>
   <p>
     In the example, averaging the readings gives exactly 1.25 seconds and hides the slower polarity.
     A longer exposure than both readings still leaves an open question. What charge remains on the part
@@ -201,11 +202,15 @@ import TrialComparison from '../../components/TrialComparison.astro';
     has space for the meter mode, probe gap and signed reading on each part.
     If the guard blocks access, document the nearest approved measurement position and its distance from the pocket.
   </p>
-  <h3>Can a faster setting make the result worse?</h3>
+  <h3 id="fan-speed">Which ionizer fan setting should you use?</h3>
+  <p>
+    Use a setting that meets your discharge limits at the hardest pocket to reach and keeps the lightest part in place.
+    Try one approved speed at a time with the tray loaded. Record both results at each speed.
+  </p>
   <p>
     Imagine that a faster fan setting brings both discharge times within the plant’s limit at the back of the tray.
     At the front, a thin cover now slides out of its locating recess before the gripper arrives.
-    The rear reading improved, yet the fixture still misses picks. Record both results.
+    The rear reading improved, yet the fixture still misses picks.
     Counting only the successful pickups would hide the movement at the front.
   </p>
   <p>
@@ -248,6 +253,17 @@ import TrialComparison from '../../components/TrialComparison.astro';
   </p>
 </FieldGuide>
 
+<script>
+  const calculator = document.querySelector<HTMLDetailsElement>('#pickup-calculator');
+  function openTimingCheck() {
+    if (calculator && location.hash === '#pickup-calculator') calculator.open = true;
+  }
+  openTimingCheck();
+  window.addEventListener('hashchange', openTimingCheck);
+</script>
+
 <style>
   #installation, #pickup-calculator { scroll-margin-top: 12px; }
+  #pickup-calculator { margin-block: 20px; }
+  #pickup-calculator summary { padding: 14px; line-height: 1.45; font-weight: 600; color: #0a608c; background: #f4f9fc; border: 1px solid #d1e1ea; border-radius: 6px; cursor: pointer; }
 </style>

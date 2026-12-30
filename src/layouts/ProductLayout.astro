@@ -30,12 +30,12 @@ const quoteName = model && !productName.includes(model) ? productName + ' (' + m
 const quoteHref = '/contact?type=quote&product=' + encodeURIComponent(quoteName) + '#ct-form';
 const selectionHref = '/contact?type=selection&product=' + encodeURIComponent(quoteName) + '#ct-form';
 const hint = barProducts.includes(item)
-  ? 'Include the working width, line speed and distance from the bar to the surface.'
+  ? 'Where does the film or part start to cling?'
   : blowerProducts.includes(item)
-    ? 'Include the work area, distance to the farthest part and time before pickup.'
+    ? 'Which parts stick, and where on the bench or tray?'
     : item?.slug === 'roll-chip-cleaner'
-      ? 'For rolls, give the film width and line speed. For sheets, give the cut size. Which faces can touch a roller?'
-      : 'Include the material, dimensions, thickness and the particles you need to remove.';
+      ? 'What film are you running, and where do you see dust?'
+      : 'What material are you cleaning, and what is on the surface?';
 const categoryLabels: Record<string, string> = {
   'products': 'Products',
   'static-eliminator': 'Static Eliminator',
@@ -109,11 +109,14 @@ const breadcrumbItems = [
           <label>Name *<input type="text" name="name" autocomplete="name" required /></label>
           <label>Email *<input type="email" name="email" autocomplete="email" required /></label>
         </div>
-        <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel" /></label>
-        <label>Application or preferred model (optional)
+        <label>Message (optional)
           <span class="quote-hint" id="quoteHint">{hint}</span>
           <textarea name="message" rows="3" aria-describedby="quoteHint"></textarea>
         </label>
+        <details class="quote-phone">
+          <summary>Add a phone number (optional)</summary>
+          <label>Phone<input type="tel" name="phone" autocomplete="tel" /></label>
+        </details>
         <p id="quoteError" role="alert" hidden>
           Your request could not be sent. Try again or email <a href={'mailto:' + EMAIL}>{EMAIL}</a>.
         </p>
@@ -134,6 +137,8 @@ const breadcrumbItems = [
     #quoteModalTitle { font-size: 30px; margin: 0 24px 6px; }
     #quoteProduct { color: #35465a; line-height: 1.45; margin: 0 auto 18px; }
     #quoteFormProduct { display: grid; gap: 14px; padding: 0; box-shadow: none; }
+    .quote-phone summary { width: fit-content; min-height: 30px; padding-block: 5px; font-size: 14px; color: #075d82; cursor: pointer; }
+    .quote-phone[open] summary { margin-bottom: 6px; }
     .quote-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     #quoteFormProduct label { display: grid; min-width: 0; gap: 5px; color: #162b3e; font-size: 14px; font-weight: 600; }
     #quoteFormProduct input, #quoteFormProduct textarea {
@@ -171,7 +176,7 @@ const breadcrumbItems = [
       // Where focus came from, so it can go back when the dialog closes.
       let quoteOpener = null;
 
-      const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])';
+      const FOCUSABLE = 'a[href], summary, button:not([disabled]), input:not([disabled]):not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])';
 
       function openQuote(opener) {
         if (!quoteModal) return;
@@ -389,6 +394,7 @@ const breadcrumbItems = [
               alert('Message sent! We will contact you shortly.');
               closeQuote();
               quoteForm.reset();
+              quoteForm.querySelector('.quote-phone').open = false;
             } else {
               error.hidden = false;
             }
