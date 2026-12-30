@@ -189,6 +189,7 @@
       || /\b(?:pcb|fpc|ccl|circuit board|smt board|copper-clad laminate) (?:(?:4-axis|8-axis|vertical|roller|surface) )?clean(?:ing|ers?)\b/i.test(name);
     const both = /\broll and sheet film cleaning\b/i.test(name) || (web && sheet);
     const families = [];
+    if (/^dry surface cleaning\b/i.test(name)) families.push('surface_cleaner');
     if (bar) families.push('ionizing_bar');
     if (blower) families.push('ionizing_blower');
     if (pcb) families.push('pcb_cleaner');
@@ -257,8 +258,14 @@
     else if (link.protocol === 'tel:') track('phone_click', params);
     else if (['wa.me','whatsapp.com','api.whatsapp.com','web.whatsapp.com'].includes(link.hostname)) {
       track('whatsapp_click', params);
-    } else if (link.dataset.cta === 'ion-bar-quote') track('ion_bar_quote_click', params);
-    else if (link.dataset.cta === 'ion-bar-selection') track('ion_bar_selection_click', params);
+    } else {
+      // Contact intent is separate from an accepted form. Never pass link
+      // labels, destinations or arbitrary attribute values into Analytics.
+      const action = link.dataset.cta;
+      if (/^(ion-bar|ion-blower|cleaner)-(quote|selection)$/.test(action)) {
+        track(action.replaceAll('-', '_') + '_click', params);
+      }
+    }
   }, true);
 
   window.addEventListener('storage', event => {

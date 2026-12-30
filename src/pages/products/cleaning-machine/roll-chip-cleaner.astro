@@ -1,7 +1,12 @@
 ---
+import CleaningActions from '../../../components/CleaningActions.astro';
 import ProductLayout from '../../../layouts/ProductLayout.astro';
 
 const faqItems = [
+  {
+    question: 'Does this machine clean film or the rollers on a press?',
+    answer: 'It cleans the film as it travels between the unwind and rewind stands. Adhesive rollers pick up loose dust, and a built-in static eliminator helps limit reattachment. Cleaning ink from a press roller or anilox cylinder takes different equipment.'
+  },
   {
     question: 'Can one setup handle both rolls and cut sheets?',
     answer: 'A roll runs under tension. Sheets need support at both edges. Ask us which guides, supports and settings change when you switch formats.'
@@ -25,9 +30,9 @@ const faqItems = [
 ];
 ---
 
-<ProductLayout title="Web Cleaner Machine for Optical Film Rolls | Shidike"
+<ProductLayout title="Web Cleaning Machine for Film Rolls | Shidike"
   productName="Web Cleaning Machine for Optical and Protective Film"
-  description="Compare contact web cleaning before cutting with sheet cleaning after cutting. Check film width, roller contact and static control, then request a trial."
+  description="Remove loose dust from moving optical or protective film with adhesive rollers and static control. Compare roll-to-roll cleaning with cleaning after cutting."
   image="/assets/img/cleaning-machine/roll-chip-cleaner.webp">
   <section class="product-detail-page">
     <div class="container">
@@ -49,21 +54,17 @@ const faqItems = [
               <img id="mainProductImage" fetchpriority="high" loading="eager" width="630" height="362" src="/assets/img/cleaning-machine/roll-chip-cleaner.jpg" alt="Shidike contact web cleaner between two freestanding roll stations" />
             </picture>
           </div>
-          <figcaption>The cleaner sits between the unwind stand on the left and the rewind stand on the right. <a href="#quote-scope">Which units do you need?</a></figcaption>
+          <figcaption>Unwind, clean and rewind. <a href="#quote-scope">What’s included?</a></figcaption>
         </figure>
 
         <div class="product-summary">
-          <h1>Web Cleaner Machine for Optical and Protective Film</h1>
+          <h1>Web Cleaning Machine for Film Rolls</h1>
           <p class="product-short-desc">
-            Use a contact web cleaner to lift loose dust before you cut optical or protective film.
-            If only the cut edge collects dust, <a href="#film-trials">test sheet cleaning after the blade</a>.
-            Shidike combines adhesive rollers with a built-in static eliminator.
+            A roll-to-roll web cleaner lifts loose dust from moving optical or protective film.
+            Dust along the cut edge? <a href="#film-trials">Compare sheet cleaning after cutting</a>.
           </p>
 
-          <div class="product-actions">
-            <button class="quote-btn" type="button">Get a Quote</button>
-            <a href="https://api.whatsapp.com/message/5GGUQ62VROSIC1?autoload=1&app_absent=0" target="_blank" class="whatsapp-btn">WhatsApp</a>
-          </div>
+          <CleaningActions product="Web Cleaning Machine for Optical and Protective Film" label="Help me choose a web cleaner" />
 
           <div class="product-highlights">
             <div class="highlight-item">

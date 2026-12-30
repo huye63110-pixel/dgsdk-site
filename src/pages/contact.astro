@@ -201,6 +201,16 @@ const faqs = [
               <label class="ct-field"><span>Fan to part distance</span><input type="text" name="blower_distance" disabled /></label>
               <label class="ct-field"><span>Time before pickup</span><input type="text" name="time_before_pickup" disabled /></label>
             </div>
+            <div class="ct-row ct-row-3" data-setup="cleaner" hidden>
+              <label class="ct-field"><span>Format</span><input type="text" name="clean_format" placeholder="roll, sheet or board" disabled /></label>
+              <label class="ct-field"><span>Process step</span><input type="text" name="clean_stage" placeholder="e.g. before coating" disabled /></label>
+              <label class="ct-field"><span>Roller contact allowed?</span><input type="text" name="clean_contact" placeholder="e.g. back only" disabled /></label>
+            </div>
+            <div class="ct-row ct-row-3" data-setup="panel" hidden>
+              <label class="ct-field"><span>Length × width</span><input type="text" name="panel_size" placeholder="mm" disabled /></label>
+              <label class="ct-field"><span>Thickness with carrier</span><input type="text" name="panel_thickness" placeholder="mm" disabled /></label>
+              <label class="ct-field"><span>Process step</span><input type="text" name="panel_stage" placeholder="e.g. before printing" disabled /></label>
+            </div>
             <div class="ct-row ct-row-3" data-setup="bar" hidden>
               <label class="ct-field"><span>Film or part width (mm)</span><input type="text" inputmode="decimal" name="bar_width_mm" disabled /></label>
               <label class="ct-field"><span>Travel to the left (mm)</span><input type="text" inputmode="decimal" name="travel_left_mm" disabled /></label>
@@ -432,7 +442,7 @@ const faqs = [
     .ct-submit:hover { background: #22bdf3; }
     .ct-submit:disabled { opacity: .6; cursor: default; }
 
-    /* Leave the full form open for direct visits, support and other product families. */
+    /* Direct visits, support and unrecognized product names keep the full form. */
     .ct-edit, .ct-extra { min-width: 0; }
     .ct-form summary[hidden] { display: none; }
     .ct-quick .ct-lead { margin-bottom: 16px; }
@@ -603,31 +613,39 @@ const faqs = [
       var details = form.querySelector('.ct-more');
       var summary = details.querySelector('summary');
       var defaultSummary = summary.textContent;
-      var hasSpecificSetup = false;
-      var refreshBarForm;
+      var quickFamily;
+      var refreshProductForm;
 
-      // Product selection works independently of optional analytics. Preserve
-      // edits but send only the applicable fields. A bar quote can use the
-      // same measurements as a bar selection, even when the type changes.
+      // Keep family selection independent of consent and analytics. Drafts
+      // survive a change of product, but only matching inputs can be sent.
       function updateSetup() {
         var product = productField.value.trim().replace(/\s+/g, ' ').replace(/[‑–]/g, '-');
-        var blower = /\b(?:st-?(?:s200|101a|104a|1200)|(?:ioni[zs](?:ing|er)|anti[- ]?static|static eliminator) (?:air )?(?:blower|fan)s?)\b/i.test(product);
-        var web = /\b(?:web|roll[- ]to[- ]roll) clean(?:ing|ers?)\b/i.test(product) && !/\b(?:panel|sheet)\b/i.test(product);
-        var sheet = /\bcut sheet cleaning\b/i.test(product);
-        var bar = /\b(?:ioni[zs](?:ing|er) bars?|static eliminator bars?|st-[gef])\b/i.test(product) && !blower && !web && !sheet;
-        summary.textContent = blower ? 'Work area, distance and pickup time (optional)'
-          : bar ? 'Width, travel and mounting gap (optional)'
-          : web ? 'Web width, line speed and space (optional)'
-          : sheet ? 'Sheet width, feed speed and space (optional)' : defaultSummary;
-        hasSpecificSetup = blower || web || sheet || bar;
-        details.hidden = selection.hidden && (quote.hidden || !bar);
+        var bar = /\b(?:ioni[zs](?:ing|er) bars?|static eliminator bars?|st-[gef])\b/i.test(product);
+        var blower = /\b(?:(?:ioni[zs](?:ing|er)|anti[- ]?static|static eliminator) (?:air )?(?:blowers?|fans?)|st-?(?:s200|101a|104a|1200))\b/i.test(product);
+        var web = /\b(?:(?:web|roll[- ]to[- ]roll) clean(?:ing|ers?)|film cleanliness before lamination)\b/i.test(product);
+        var sheet = /\b(?:(?:sheet|panel|polarizer|lcm module|inspection stage) clean(?:ing|ers?)|optical film cleaning trial|pre-aoi surface cleaning|stfk)\b/i.test(product);
+        // PCB and film alone can also describe the workpiece for an ionizer.
+        var pcb = /\b(?:smt600|stkf|stxt|stxs|stc-640|st-dt1340|stmt750|brush and vacuum cleaning machine)\b/i.test(product)
+          || /\b(?:pcb|fpc|ccl|circuit board|smt board|copper-clad laminate) (?:(?:4-axis|8-axis|vertical|roller|surface) )?clean(?:ing|ers?)\b/i.test(product);
+        var both = /\broll and sheet film cleaning\b/i.test(product) || (web && sheet);
+        var cleaner = both || /^(?:dry surface cleaning|contact cleaning (?:machine|particle transfer))$/i.test(product);
+        quickFamily = bar && !blower ? 'bar' : blower && !bar ? 'blower'
+          : cleaner ? 'cleaner' : pcb ? 'pcb' : sheet ? 'sheet' : web ? 'web' : '';
+        var setup = quickFamily === 'pcb' || quickFamily === 'sheet' ? 'panel'
+          : quickFamily === 'web' || !quickFamily ? 'line' : quickFamily;
+        summary.textContent = setup === 'blower' ? 'Work area, distance and pickup time (optional)'
+          : setup === 'bar' ? 'Width, travel and mounting gap (optional)'
+          : setup === 'cleaner' ? 'Format and surface (optional)'
+          : setup === 'panel' ? 'Size, thickness and process (optional)'
+          : quickFamily ? 'Width, line speed and space (optional)' : defaultSummary;
+        details.hidden = selection.hidden && (quote.hidden || !quickFamily);
         details.querySelectorAll('[data-setup]').forEach(function (row) {
-          row.hidden = row.dataset.setup !== (blower ? 'blower' : bar ? 'bar' : 'line');
+          row.hidden = row.dataset.setup !== setup;
           row.querySelectorAll('input').forEach(function (field) {
             field.disabled = details.hidden || row.hidden;
           });
         });
-        if (refreshBarForm) refreshBarForm();
+        if (refreshProductForm) refreshProductForm();
       }
       productField.addEventListener('input', updateSetup);
 
@@ -680,8 +698,15 @@ const faqs = [
 
       // Keep a single set of live controls. A buyer can change the prefills or
       // add details without losing edits, even when switching inquiry types.
-      var barRow = form.querySelector('[data-setup="bar"]');
-      if (product && !barRow.hidden && !details.hidden) {
+      if (product && quickFamily && !details.hidden) {
+        var examples = {
+          bar: 'Our film sticks to a roller after unwinding.',
+          blower: 'Parts stick in the back row of our trays.',
+          web: 'Dust appears on the film just before lamination.',
+          sheet: 'Particles remain along the cut edges of our sheets.',
+          pcb: 'We see loose fibers on bare boards before solder paste printing.',
+          cleaner: 'We need to remove loose dust before coating.'
+        };
         var column = form.closest('.ct-form-col');
         var heading = column.querySelector('h2');
         var lead = column.querySelector('.ct-lead');
@@ -696,9 +721,9 @@ const faqs = [
         var messageRows = message.rows;
         editor.open = extra.open = false;
         // A deliberate calculator handoff always exposes the editable fields.
-        details.open = !selection.hidden && ['coverage', 'manual'].includes(params.get('setup'));
-        refreshBarForm = function () {
-          var quick = !barRow.hidden && !details.hidden;
+        details.open = quickFamily === 'bar' && !selection.hidden && ['coverage', 'manual'].includes(params.get('setup'));
+        refreshProductForm = function () {
+          var quick = !!quickFamily && !details.hidden;
           var pricing = !quote.hidden;
           if (column.classList.contains('ct-quick') !== quick) {
             column.classList.toggle('ct-quick', quick);
@@ -717,15 +742,16 @@ const faqs = [
           }
           if (!quick) return;
           heading.textContent = pricing ? 'Request a quote' : 'Help me choose';
-          lead.textContent = 'A short description is enough. You can send measurements later.';
+          lead.textContent = 'Measurements can come later.';
           editSummary.querySelector('strong').textContent = productField.value.trim() + (pricing ? ' ·\u00a0Quote' : ' ·\u00a0Selection');
           extraSummary.textContent = pricing ? 'Company and order (optional)' : 'Company and process (optional)';
-          summary.textContent = 'Line measurements (optional)';
-          message.placeholder = pricing ? 'For example, I need a price and lead time for two bars.' : 'For example, our film sticks to a roller after unwinding.';
+          if (quickFamily === 'bar') summary.textContent = 'Line measurements (optional)';
+          if (quickFamily === 'blower') summary.textContent = 'Workstation details (optional)';
+          message.placeholder = pricing
+            ? (quickFamily === 'bar' ? 'For example, I need a price and lead time for two bars.' : 'For example, please quote one unit with lead time.')
+            : 'For example, ' + examples[quickFamily].charAt(0).toLowerCase() + examples[quickFamily].slice(1);
         };
-        refreshBarForm();
-      } else if (!selection.hidden && hasSpecificSetup) {
-        details.open = true;
+        refreshProductForm();
       }
 
       function show(kind, text) {

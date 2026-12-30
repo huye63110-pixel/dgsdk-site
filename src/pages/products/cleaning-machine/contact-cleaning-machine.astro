@@ -1,4 +1,5 @@
 ---
+import CleaningActions from '../../../components/CleaningActions.astro';
 import ProductLayout from '../../../layouts/ProductLayout.astro';
 import CollectionStops from '../../../components/CollectionStops.astro';
 
@@ -94,18 +95,13 @@ const faqItems = [
         </div>
 
         <div class="product-summary">
-          <h1>Contact Web Cleaners and Roller Cleaners for Panels</h1>
+          <h1>Contact Web Cleaners and Panel Cleaners</h1>
           <p class="product-short-desc">
-            A cleaning roller lifts loose particles and transfers them to adhesive paper.
-            For a continuous roll, check <a href="#web-cleaning-system">web width and tension</a>.
-            For individual boards, compare <a href="#board-specifications">cleaning widths and conveyor speeds</a>.
-            A sample run will help you check for marks and <a href="#roll-planner">estimate time between stops</a>.
+            A roller picks up loose dust and transfers it to adhesive paper.
+            Compare <a href="#web-cleaning-system">tensioned film</a> with <a href="#board-specifications">individual boards on a conveyor</a>.
           </p>
 
-          <div class="product-actions">
-            <button class="quote-btn" type="button">Get a Quote</button>
-            <a href="https://api.whatsapp.com/message/5GGUQ62VROSIC1?autoload=1&app_absent=0" target="_blank" rel="noopener noreferrer" class="whatsapp-btn">WhatsApp</a>
-          </div>
+          <CleaningActions product="Contact Web Cleaners and Panel Cleaning Machines" label="Help me choose a cleaner" />
 
           <dl class="key-specs">
             <div><dt>Cleaning method</dt><dd><strong>Adhesive roller</strong> + paper roll take-up</dd></div>
@@ -135,7 +131,7 @@ const faqItems = [
         <p><strong>Paper.</strong> Count fibers before and after the cleaner. Note the meter reading each time.</p>
         <p>Suppose the paper passes at 2,000 m and fails at 2,500 m. When did pickup fall off? Check more often inside that 500 m gap on the next run.</p>
         <p><strong>Film.</strong> A roller can collect dust and still leave a visible track. Compare release, gloss and tracking with a strip from the same roll. Record the tension on the <a href="/guides/what-is-web-cleaning#validation">film trial sheet</a>.</p>
-        <p>Does the adhesive roll fill too quickly? Is the coating too delicate? <a href="/guides/what-is-web-cleaning#methods">Compare other cleaning methods</a>.</p>
+        <p>If the adhesive roll fills quickly, <a href="#roll-planner">estimate time between stops</a>. Is the coating too delicate for roller contact? <a href="/guides/what-is-web-cleaning#methods">Compare other cleaning methods</a>.</p>
       </section>
 
       <CollectionStops />

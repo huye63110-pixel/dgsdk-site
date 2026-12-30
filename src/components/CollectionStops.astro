@@ -13,73 +13,84 @@ const initial = collectionStops(length, speed, minutes, first, second)!;
 ---
 <section class="detail-block pd-section" id="roll-planner" aria-labelledby="roll-heading">
   <h2 id="roll-heading">Web cleaning downtime calculator</h2>
-  <p>How many times will the line stop for fresh adhesive? Enter the meters you ran between changes in two trials at the same speed.</p>
-  <p>The starting values are examples. Use your own results from runs that passed both the dust and finish checks.</p>
-  <noscript><p>Enable JavaScript to enter your trial data and download a comparison. The example below shows a 12,000 m job at 60 m/min with five minutes per stop.</p></noscript>
-  <div class="planner">
-    <div class="controls" hidden>
-      <div class="panel-heading">
-        <strong>Job and trial inputs</strong>
-        <button type="button" data-reset>Reset example</button>
-      </div>
-      <div class="fields">
-        {fields.map(({ field, label, unit, value, min, step }) => (
-          <label>
-            {label}
-            <span class="quantity">
-              <input name={field} type="number" inputmode={step === 1 ? 'numeric' : 'decimal'}
-                value={value} min={min} step={step} required aria-describedby="planner-help" />
-              <span>{unit}</span>
-            </span>
-          </label>
-        ))}
-      </div>
-      <small id="planner-help">Use whole metres and a positive speed. Enter only the minutes added to a stop. Use zero for a refresh that adds no time.</small>
-    </div>
-    <section class="results" aria-label="Job estimates" aria-live="polite" aria-atomic="true">
-      <div class="result-content">
-        <div class="baseline">Running time <strong data-running>{displayNumber(initial.running)} min</strong></div>
-        {initial.trials.map((trial, i) => (
-          <div class="trial">
-            <div class="trial-top">
-              <strong>Trial {i === 0 ? 'A' : 'B'}</strong>
-              <span data-count>{trial.changes} {trial.changes === 1 ? 'refresh' : 'refreshes'}</span>
-              <strong data-lost>+{trial.stopped} min</strong>
-            </div>
-            <div class="track" aria-hidden="true">
-              {Array.from({length:trial.changes}, (_, n) => <i style={'left:' + ((n+1)*trial.interval/initial.length*100) + '%'}></i>)}
-            </div>
-            <div class="trial-bottom">
-              <span data-interval>Every {displayNumber(trial.interval)} m</span>
-              <span data-total>{displayNumber(trial.elapsed)} min total</span>
-            </div>
-          </div>
-        ))}
-        <div class="result-note">
-          <span data-delta>Trial B saves 10 min of downtime for this job.</span>
-          <span data-legend>Each tick marks a refresh along the web.</span>
+  <p>Use two trial runs to estimate how often you may need to stop for fresh adhesive paper.</p>
+  <details class="estimate">
+    <summary>Estimate stops and compare runs (optional)</summary>
+    <p>Enter the meters you ran between changes in two trials at the same speed.</p>
+    <p>The starting values are examples. Use your own results from runs that passed both the dust and finish checks.</p>
+    <noscript><p>Enable JavaScript to enter your trial data and download a comparison. The example below shows a 12,000 m job at 60 m/min with five minutes per stop.</p></noscript>
+    <div class="planner">
+      <div class="controls" hidden>
+        <div class="panel-heading">
+          <strong>Job and trial inputs</strong>
+          <button type="button" data-reset>Reset example</button>
         </div>
+        <div class="fields">
+          {fields.map(({ field, label, unit, value, min, step }) => (
+            <label>
+              {label}
+              <span class="quantity">
+                <input name={field} type="number" inputmode={step === 1 ? 'numeric' : 'decimal'}
+                  value={value} min={min} step={step} required aria-describedby="planner-help" />
+                <span>{unit}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+        <small id="planner-help">Use whole metres and a positive speed. Enter only the minutes added to a stop. Use zero for a refresh that adds no time.</small>
       </div>
-      <strong class="error" hidden></strong>
-    </section>
-    <div class="actions" hidden>
-      <button type="button" data-save>Download comparison (CSV)</button>
-      <small>The calculation runs in your browser.</small>
+      <section class="results" aria-label="Job estimates" aria-live="polite" aria-atomic="true">
+        <div class="result-content">
+          <div class="baseline">Running time <strong data-running>{displayNumber(initial.running)} min</strong></div>
+          {initial.trials.map((trial, i) => (
+            <div class="trial">
+              <div class="trial-top">
+                <strong>Trial {i === 0 ? 'A' : 'B'}</strong>
+                <span data-count>{trial.changes} {trial.changes === 1 ? 'refresh' : 'refreshes'}</span>
+                <strong data-lost>+{trial.stopped} min</strong>
+              </div>
+              <div class="track" aria-hidden="true">
+                {Array.from({length:trial.changes}, (_, n) => <i style={'left:' + ((n+1)*trial.interval/initial.length*100) + '%'}></i>)}
+              </div>
+              <div class="trial-bottom">
+                <span data-interval>Every {displayNumber(trial.interval)} m</span>
+                <span data-total>{displayNumber(trial.elapsed)} min total</span>
+              </div>
+            </div>
+          ))}
+          <div class="result-note">
+            <span data-delta>Trial B saves 10 min of downtime for this job.</span>
+            <span data-legend>Each tick marks a refresh along the web.</span>
+          </div>
+        </div>
+        <strong class="error" hidden></strong>
+      </section>
+      <div class="actions" hidden>
+        <button type="button" data-save>Download comparison (CSV)</button>
+        <small>The calculation runs in your browser.</small>
+      </div>
     </div>
-  </div>
-  <details>
-    <summary>How the calculation works</summary>
-    <p>Start with a fresh surface. Divide the job length by the interval, round up to the next whole number if needed, then subtract one. A refresh due exactly at the end adds no stop to this job.</p>
-    <p>For example, a 12,000 m job with a 3,000 m interval needs refreshes at 3,000, 6,000 and 9,000 m. At 60 m/min the web runs for 200 minutes. Three five-minute stops bring the total to 215 minutes. A 6,000 m interval adds just one stop, for a total of 205 minutes.</p>
-    <p>The estimate holds speed and time per change steady. It leaves out other delays. If you slow down and ramp back up, count that lost time too.</p>
+    <details>
+      <summary>How the calculation works</summary>
+      <p>Start with a fresh surface. Divide the job length by the interval, round up to the next whole number if needed, then subtract one. A refresh due exactly at the end adds no stop to this job.</p>
+      <p>For example, a 12,000 m job with a 3,000 m interval needs refreshes at 3,000, 6,000 and 9,000 m. At 60 m/min the web runs for 200 minutes. Three five-minute stops bring the total to 215 minutes. A 6,000 m interval adds just one stop, for a total of 205 minutes.</p>
+      <p>The estimate holds speed and time per change steady. It leaves out other delays. If you slow down and ramp back up, count that lost time too.</p>
+    </details>
   </details>
-  <p>Check the <a href="/blog/cleaning-roller-adhesive-roll-particle-transfer#inspection-log">particle transfer log</a> before you extend a run. If dust returns before the next planned stop, <a href="/contact?type=selection&amp;product=Web%20Cleaning%20System%20Review#ct-form">send us the material, width, tension and line speed</a>.</p>
+  <p>Check the <a href="/blog/cleaning-roller-adhesive-roll-particle-transfer#inspection-log">particle transfer log</a> before you extend a run. If dust returns before the next planned stop, <a href="/contact?type=selection&amp;product=Web%20Cleaning%20System%20Review#ct-form">ask us to review the cleaning setup</a>.</p>
 </section>
 
 <script>
   import { collectionStops, comparisonCsv, displayNumber } from '../lib/collectionStops.mjs';
   const root = document.querySelector<HTMLElement>('#roll-planner');
   if (root) {
+    const estimate = root.querySelector<HTMLDetailsElement>('.estimate')!;
+    const openEstimate = () => { if (location.hash === '#roll-planner') estimate.open = true; };
+    openEstimate();
+    window.addEventListener('hashchange', openEstimate);
+    document.querySelectorAll('a[href="#roll-planner"]').forEach(link => {
+      link.addEventListener('click', () => { estimate.open = true; });
+    });
     const fields = Array.from(root.querySelectorAll('input'));
     const controls = root.querySelector<HTMLElement>('.controls')!;
     const save = root.querySelector<HTMLButtonElement>('[data-save]')!;
@@ -193,6 +204,8 @@ const initial = collectionStops(length, speed, minutes, first, second)!;
   .actions { padding: 15px clamp(14px, 3vw, 26px); }
   .actions button { background: #ffce41; color: #102d44; border-radius: 6px; padding: 12px 16px; }
   .actions button:disabled { opacity: .5; cursor: default; }
+  #roll-planner .estimate > summary { padding: 14px; line-height: 1.45; background: #f4f9fc; border-radius: 6px; border: 1px solid #d1e1ea; }
+  #roll-planner .estimate[open] > summary { margin-bottom: 14px; }
   #roll-planner details { margin-bottom: 15px; }
   #roll-planner summary { color: #0a608c; font-weight: 650; cursor: pointer; padding-block: 6px; }
   @media (max-width: 600px) {

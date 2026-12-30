@@ -1,0 +1,26 @@
+---
+import { WHATSAPP } from '../data/social.js';
+
+interface Props {
+  product: string;
+  label: string;
+}
+const { product, label } = Astro.props;
+const href = '/contact?type=selection&product=' + encodeURIComponent(product) + '#ct-form';
+---
+<div class="product-actions">
+  <button class="quote-btn" type="button">Get a Quote</button>
+  <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" class="whatsapp-btn">WhatsApp</a>
+  <a class="choose-cleaner" data-cta="cleaner-selection" href={href}>{label} <span aria-hidden="true">→</span></a>
+</div>
+<style>
+  .product-actions .choose-cleaner {
+    flex-basis: 100%; display: flex; gap: 8px; align-items: center;
+    color: #06628a; font-size: 15px; font-weight: 600; line-height: 1.35;
+    text-decoration: none; min-height: 44px;
+  }
+  .choose-cleaner:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 960px) {
+    .product-actions .choose-cleaner { justify-content: center; }
+  }
+</style>

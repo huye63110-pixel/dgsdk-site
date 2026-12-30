@@ -1,6 +1,6 @@
 ---
 import CatalogIcon from './CatalogIcon.astro';
-import BarInquiryStart from './BarInquiryStart.astro';
+import CatalogInquiryStart from './CatalogInquiryStart.astro';
 import { staticControl, ionizingBars, ionizingBlowers } from '../data/products.js';
 
 const sections = {
@@ -20,36 +20,26 @@ const sections = {
   blowers: {
     name: ionizingBlowers.label,
     href: ionizingBlowers.href,
-    prompt: ['Help me choose', 'an ionizing blower'],
-    options: [
-      { icon: 'compare', title: 'Check mounting space', action: 'Dimensions and weight', href: '#blowers', open: 'fan-specs' },
-      { icon: 'blower', title: 'Choose by work area', action: 'Bench, tray or enclosure', href: '#installation' },
-    ],
   },
   cleaning: {
     name: 'Industrial Cleaning Machines',
     href: '/products/cleaning-machine',
-    prompt: ['Two ways to clean', 'a surface:'],
-    options: [
-      { icon: 'roller', title: 'Loose particles on flat surfaces', action: 'Adhesive roller', href: '/products/cleaning-machine/contact-cleaning-machine' },
-      { icon: 'brush', title: 'Dry debris on PCB surfaces', action: 'Brush and vacuum', href: '/products/cleaning-machine/non-contact-cleaning-machine' },
-    ],
   },
 } as const;
 
 interface Props { category: keyof typeof sections }
 const { category } = Astro.props;
-const finder = category === 'bars' ? null : sections[category];
+const finder = sections.static;
 ---
 <div class="equipment-catalog">
   <div class="catalog-layout">
     <div id="chooser" class="chooser">
-      {finder ? (
+      {category === 'static' ? (
         <>
           <div class="prompt"><span id="choose-title">{finder.prompt[0]}<br />{' '}{finder.prompt[1]}</span></div>
           <nav class="choices" aria-labelledby="choose-title">
             {finder.options.map(option => (
-              <a class="choice" href={option.href} data-open={'open' in option ? option.open : undefined}>
+              <a class="choice" href={option.href}>
                 <CatalogIcon name={option.icon} />
                 <strong>{option.title}</strong>
                 <span class="destination">{option.action}<CatalogIcon name={option.href.startsWith('#') ? 'down' : 'open'} /></span>
@@ -57,7 +47,7 @@ const finder = category === 'bars' ? null : sections[category];
             ))}
           </nav>
         </>
-      ) : <BarInquiryStart />}
+      ) : <CatalogInquiryStart {category} />}
     </div>
     <aside class="catalog-nav">
       <h2>Browse categories</h2>

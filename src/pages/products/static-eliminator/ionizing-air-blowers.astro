@@ -54,9 +54,9 @@ const faqs = [
 <StaticCatalogPage
   section="blowers"
   title="Ionizing Air Blowers | 4 ESD Ionizer Fan Models | Shidike"
-  description="Compare four industrial ionizing air blowers for electronics assembly. Choose a bench, overhead or 24 V ESD ionizer fan by reach, airflow and charge decay time."
+  description="Compare four ESD ionizer fans for workbenches, trays and enclosures. Check air coverage, mounting space and charge decay, or ask Shidike to recommend a model."
   heading="Ionizing Air Blowers for ESD Workstations"
-  intro="An ESD ionizer fan blows positive and negative ions across parts and trays to reduce static charge. Start with the farthest part. Can the air reach it before pickup?"
+  intro="Choose an ESD ionizer fan for a bench, tray or machine enclosure."
   faqHeading="Before you order"
   {faqs}
 >
@@ -125,10 +125,26 @@ const faqs = [
 
   <Fragment slot="selection">
     <h2>Get a blower recommendation for your line</h2>
-    <p>Tell us the work area, the distance from the fan to the farthest part and the time before pickup. Include your power supply and any limits on airflow or ion balance. If a tray wall blocks the air, tell us its height.</p>
+    <p>Tell us where the part sticks or dust returns. If you know the tray height, mounting distance or time before pickup, include them. We can start with a description of the workstation.</p>
     <p><a class="send-cta" href="/contact?type=selection&amp;product=Ionizing%20Air%20Blowers#ct-form">Request a model recommendation →</a></p>
   </Fragment>
   <style>
+  @media (max-width: 700px) {
+    :global(body[data-design="catalog"] #main .products-hero.equipment-hero[data-family="blowers"]) {
+      --fan-photo: min(calc(100vw - 40px), 39svh, 410px);
+      padding-bottom: calc(var(--fan-photo) * 2 / 3 + 32px) !important;
+    }
+    :global(body[data-design="catalog"] #main .products-hero.equipment-hero[data-family="blowers"]::before) {
+      width: var(--fan-photo);
+      bottom: 16px;
+    }
+  }
+  @media (max-width: 700px) and (max-height: 760px) {
+    :global(body[data-design="catalog"] #main .products-hero.equipment-hero[data-family="blowers"]) {
+      --fan-photo: min(calc(100vw - 40px), 30svh);
+      padding-top: 15px !important;
+    }
+  }
     .model-reference { line-height: 1.6; overflow-wrap: anywhere; }
     .model-reference h2 { margin: 0 0 14px; font-size: clamp(24px, 2.1vw, 32px); letter-spacing: -.025em; }
     .stations { margin: 0; }

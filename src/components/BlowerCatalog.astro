@@ -10,17 +10,12 @@ const category = staticControl.href;
   <div class="nav-top">
     <div class="headline">
       <h2 id="blower-heading">Ionizing air blower models</h2>
-      <p>Compare coverage and airflow first. Open a model for its power supply, mounting dimensions and charge decay data.</p>
+      <p>Compare coverage and airflow, or <a href="#installation">choose by work area</a>. Open a model for mounting dimensions and charge decay data.</p>
     </div>
-    <div class="fan-actions">
-      <button type="button" class="compare" aria-controls="fan-specs" aria-expanded="false">
-        <span class="open-label"><CatalogIcon name="compare" />Compare {models.length} blowers</span>
-        <span class="close-label"><CatalogIcon name="close" />Hide comparison</span>
-      </button>
-      <a class="fan-selection" href="/contact?type=selection&amp;product=Ionizing%20Air%20Blowers#ct-form">
-        Help me choose a blower <CatalogIcon name="arrow" />
-      </a>
-    </div>
+    <button type="button" class="compare" aria-controls="fan-specs" aria-expanded="false">
+      <span class="open-label"><CatalogIcon name="compare" />Compare {models.length} blowers</span>
+      <span class="close-label"><CatalogIcon name="close" />Hide comparison</span>
+    </button>
   </div>
   <div class="fold" id="fan-specs" hidden>
     <table aria-label="Blower dimensions and weights">
@@ -125,18 +120,7 @@ const category = staticControl.href;
 </script>
 
 <style>
-  .fan-actions { display: grid; gap: 9px; flex: none; }
-  .fan-selection {
-    display: flex; align-items: center; justify-content: center; gap: 10px;
-    min-height: 44px; padding: 10px 14px; box-sizing: border-box;
-    border: 1px solid var(--ocean); border-radius: 6px; color: var(--ocean);
-    font-size: 15px; font-weight: 600; line-height: 1.3; text-align: center; text-decoration: none;
-  }
-  .fan-selection:hover { color: white; background: var(--ocean); }
-  @media (max-width: 700px) {
-    .fan-actions { margin-top: 14px; }
-    .fan-actions button.compare { margin-top: 0; }
-  }
+  #blowers { scroll-margin-top: 8px; }
   .fan-list {
     --visual: clamp(166px,15.6vw,208px);
     --gap: clamp(14px,1.7vw,26px);

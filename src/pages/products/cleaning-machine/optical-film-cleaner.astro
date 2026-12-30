@@ -1,4 +1,5 @@
 ---
+import CleaningActions from '../../../components/CleaningActions.astro';
 import ProductLayout from '../../../layouts/ProductLayout.astro';
 
 const faqItems = [
@@ -59,15 +60,11 @@ const faqItems = [
         <div class="product-summary">
           <h1>STFK Sheet Cleaning Machine for Optical Film</h1>
           <p class="product-short-desc">
-            The STFK feeds individual optical film sheets. Adhesive rollers lift loose dust from faces approved for contact.
-            <a href="#stfk-width">Check the width and sideways movement</a> of the widest sheet. If the film is still on a roll,
-            start with a <a href="/products/cleaning-machine/roll-chip-cleaner#film-trials">continuous web trial</a>.
+            Adhesive rollers lift dust from individual sheets approved for contact.
+            <a href="#stfk-width">Compare sheet widths</a> or see the <a href="/products/cleaning-machine/roll-chip-cleaner#film-trials">cleaner for continuous film</a>.
           </p>
 
-          <div class="product-actions">
-            <button class="quote-btn" type="button">Get a Quote</button>
-            <a href="https://api.whatsapp.com/message/5GGUQ62VROSIC1?autoload=1&app_absent=0" target="_blank" class="whatsapp-btn">WhatsApp</a>
-          </div>
+          <CleaningActions product="STFK Sheet Cleaning Machine for Optical Film" label="Help me choose a sheet width" />
 
           <div class="product-highlights">
             <div class="highlight-item">

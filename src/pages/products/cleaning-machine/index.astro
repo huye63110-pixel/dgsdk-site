@@ -30,7 +30,7 @@ const groups: { id: string; label: string; heading: string; intro: string; machi
   },
   {
     id: 'fpc-selection', label: 'FPC', heading: 'Flexible circuit cleaners',
-    intro: 'Enter the thickness through the rollers, including any carrier. For a stepped part, check the thinnest section and the thickest stiffener separately.',
+    intro: 'Choose a trial by how the flexible circuit feeds. For a stepped part, check the thinnest section and the thickest stiffener separately.',
     machines: sheetProducts.filter(item => item.fpcRange)
   },
   {
@@ -145,14 +145,14 @@ const faqItems = [
     }))
   })} />
   <section
-    class="products-hero equipment-hero"
+    class="products-hero equipment-hero" data-family="cleaning"
     style="background: linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.18)), url('/assets/img/cleaning-machine/web-cleaning-line.jpg') center/cover no-repeat; background-attachment: fixed; background-image: linear-gradient(rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.18)), image-set(url('/assets/img/cleaning-machine/web-cleaning-line.webp') type('image/webp'), url('/assets/img/cleaning-machine/web-cleaning-line.jpg') type('image/jpeg'));"
   >
     <div class="container products-hero-inner">
       <span class="products-hero-kicker" data-aos="fade-down" data-aos-duration="600">Dry surface cleaning</span>
-      <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">Choose a Circuit Board Cleaning Machine or Film Cleaner</h1>
+      <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">Circuit Board Cleaning Machines and Film Cleaners</h1>
       <p data-aos="fade-up" data-aos-duration="700" data-aos-delay="200">
-        Start with how the material moves. A rigid board rides on rails, a flexible circuit may need a carrier and a continuous film runs under tension. Check which surfaces can touch a roller.
+        Remove loose dust from bare PCBs, cut sheets or film on a roll.
       </p>
     </div>
   </section>
@@ -162,7 +162,7 @@ const faqItems = [
       <div class="nav-top">
         <div class="headline">
           <h2 id="cleaner-types">Industrial cleaning machines</h2>
-          <p>For bare boards before solder paste printing, check the <a href="/products/cleaning-machine/smt-cleaner#board-trial">SMT600 trial</a>. For loose particles on a panel, flexible circuit, roll or cut sheet, choose the material below.</p>
+          <p>Cleaning bare boards before solder paste printing? Start with the <a href="/products/cleaning-machine/smt-cleaner#board-trial">SMT600 trial</a>. For panels, flexible circuits, rolls or cut sheets, choose a material below.</p>
         </div>
       </div>
       <nav class="material-links" aria-label="Find machines by material">
@@ -221,10 +221,15 @@ const faqItems = [
         )}
 
         {id === 'fpc-selection' && (
-          <div class="fpc-inputs" hidden>
-            <label>Thickness (mm)<input id="fpc-mm" type="number" step="any" min="0" inputmode="decimal" placeholder="e.g. 0.10" /></label>
-            <label>Line speed (m/min)<input id="fpc-speed" type="number" step="any" min="0" inputmode="decimal" placeholder="e.g. 30" /></label>
-          </div>
+          <details class="cleaning-notes fpc-check" hidden>
+            <summary>Check thickness and line speed (optional)</summary>
+            <p>Include the carrier when measuring the thickness through the rollers.</p>
+            <div class="fpc-inputs">
+              <label>Thickness (mm)<input id="fpc-mm" type="number" step="any" min="0" inputmode="decimal" placeholder="e.g. 0.10" /></label>
+              <label>Line speed (m/min)<input id="fpc-speed" type="number" step="any" min="0" inputmode="decimal" placeholder="e.g. 30" /></label>
+            </div>
+            <p class="fpc-result" role="status" aria-live="polite" aria-atomic="true" hidden></p>
+          </details>
         )}
 
         <div class="cleaner-list">
@@ -266,7 +271,6 @@ const faqItems = [
         )}
         {id === 'fpc-selection' && (
           <div class="fpc-feedback">
-            <p class="fpc-result" role="status" aria-live="polite" aria-atomic="true" hidden></p>
             <p>These ranges narrow the choice for a sample trial. Check feed width, roller contact and release on both faces before ordering.</p>
             <div class="cleaning-actions">
               <a href="/contact?type=selection&amp;product=FPC%20Roller%20Cleaning#ct-form">Ask about a sample trial <CatalogIcon name="arrow" /></a>
@@ -402,7 +406,7 @@ const faqItems = [
         else if (matches.length === 1) result.textContent = matches[0] + ' covers both values. Test the material at the required speed.';
         else result.textContent = 'Both series cover these values. Compare particle counts and surface marks on the same lot.';
       };
-      root.querySelector('.fpc-inputs').hidden = false;
+      root.querySelector('.fpc-check').hidden = false;
       root.addEventListener('input', update);
       update();
     })();
@@ -411,6 +415,16 @@ const faqItems = [
   <style>
     .material-links, .cleaning-actions {
       display: flex; flex-wrap: wrap; align-items: center; margin-top: 20px;
+    }
+    #types { scroll-margin-top: 8px; }
+    @media (max-width: 700px) and (max-height: 760px) {
+      :global(body[data-design="catalog"] #main .products-hero.equipment-hero[data-family="cleaning"]) {
+        --clean-photo: min(35vw, 18svh);
+        padding: 15px 0 var(--clean-photo) !important;
+      }
+      :global(body[data-design="catalog"] #main .products-hero.equipment-hero[data-family="cleaning"]::before) {
+        height: var(--clean-photo);
+      }
     }
     .material-links { border-block: 1px solid var(--edge); }
     .material-links a, .cleaning-actions a {
