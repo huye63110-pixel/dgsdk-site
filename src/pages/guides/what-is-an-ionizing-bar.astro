@@ -340,7 +340,13 @@ const updated = '2026-12-27';
   </section>
 
 <style>
-    .category-info-block :is(h2, h3)[id] { scroll-margin-top: 120px; }
+    /* The sticky header already reserves space via scroll-padding on html. */
+    .category-info-block :is(h2, h3)[id] { scroll-margin-top: 16px; }
+    /* Reserve the final footprint before the three lazy photos load. */
+    .category-info-block > .container > picture > img[width="900"][height="675"] {
+      width: min(100%, calc(380px * 4 / 3)) !important;
+      aspect-ratio: 4 / 3;
+    }
     .category-info-block a.series-link { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; text-underline-offset: .18em; color: inherit; }
     .series-link::after { content: '→'; }
     .bar-guide-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 26px; }
