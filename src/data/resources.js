@@ -124,7 +124,7 @@ export const posts = [
     datePublished: '2026-12-21',
     tags: ['Assembly', 'Contact Charging', 'Static Control'],
     image: '/assets/img/guides/how-to-prevent-static',
-    readTime: '16 min read',
+    readTime: '8 min read',
   },
   {
     slug: 'ionic-contamination-pcb-testing',
@@ -410,7 +410,7 @@ export const posts = [
     datePublished: '2026-10-18',
     tags: ['Static Control', 'Film Handling', 'Humidity'],
     image: '/assets/img/blog/humidity-static-context-v1',
-    readTime: '11 min read',
+    readTime: '7 min read',
   },
   {
     slug: 'surface-particle-inspection-report',
@@ -454,7 +454,7 @@ export const posts = [
     datePublished: '2026-10-05',
     tags: ['Static Control', 'Ionizing Bars', 'Application Planning'],
     image: '/assets/img/blog/line-scenes/ionizing-bar-retrofit-planning',
-    readTime: '7 min read',
+    readTime: '5 min read',
   },
   {
     slug: 'cleaning-roller-adhesive-roll-particle-transfer',
@@ -476,7 +476,7 @@ export const posts = [
     datePublished: '2026-10-03',
     tags: ['Static Control', 'Film Handling', 'Troubleshooting'],
     image: '/assets/img/blog/line-scenes/static-returns-after-ionization',
-    readTime: '10 min read',
+    readTime: '7 min read',
   },
   {
     slug: 'coated-optical-film-cleaning-trial-samples',
@@ -509,7 +509,7 @@ export const posts = [
     datePublished: '2026-09-30',
     tags: ['PCB Cleaning', 'SMT', 'Process Selection'],
     image: '/assets/img/cleaning-machine/smt-cleaner',
-    readTime: '13 min read',
+    readTime: '8 min read',
   },
   {
     slug: 'st-g-ionizing-bar-guide',

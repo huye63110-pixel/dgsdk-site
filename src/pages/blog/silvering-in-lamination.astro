@@ -17,9 +17,9 @@ import FieldArticle from '../../layouts/FieldArticle.astro';
   <p><em>AI-generated illustration of a print inspection. Look at the fine grain below the lamp reflection. The white streak itself is glare.</em></p>
 
   <section class="py-0" id="read-the-print">
-    <h2>Why does the haze show up on dark ink?</h2>
-    <p>A dark background makes small air gaps easy to see. A white border on the same sheet can look clear even when the adhesive touches the two areas equally well. Compare one dark patch with another of the same color.</p>
-    <p>With a pressure-sensitive film, the adhesive can gradually flow into the low spots on the print. Printers call this <strong>wet-out</strong>. Raised UV ink can leave deeper gaps. <a href="https://www.drytac.com/combat-silvering-to-create-gold-star-work/" target="_blank" rel="noopener noreferrer">Drytac explains how ink texture affects wet-out</a> across different prints.</p>
+    <h2>Why is the haze easier to see on dark ink?</h2>
+    <p>Tiny air pockets scatter light. You can see that scattered light against dark ink, while a white border on the same print can hide it. Compare two patches of the same color.</p>
+    <p>As the adhesive on a pressure-sensitive film flows into the valleys between ink deposits, more of it touches the print. Printers call this <strong>wet-out</strong>. Raised UV ink can leave gaps even after the adhesive settles.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Lamination marks and what to check first">
       <table>
         <thead><tr><th scope="col">What you see</th><th scope="col">Where to look</th><th scope="col">First check</th></tr></thead>
@@ -33,12 +33,13 @@ import FieldArticle from '../../layouts/FieldArticle.astro';
   </section>
 
   <section class="py-0" id="same-patch">
-    <h2>Will the silvering go away?</h2>
-    <p>Some haze clears as the adhesive settles. A fiber trapped under the film stays there. To tell which effect you’re seeing, keep one cut sample for both inspections.</p>
+    <h2>Will lamination silvering disappear after 24 hours?</h2>
+    <p>Sometimes. <a href="https://www.drytac.com/combat-silvering-to-create-gold-star-work/" target="_blank" rel="noopener noreferrer">Drytac describes a typical wet-out period of 12 to 24 hours</a>. A smooth eco-solvent print may clear overnight. A textured UV print can still look hazy the next day.</p>
+    <p>Use the review interval for your film and ink. Keep one sample so you can see which marks fade and which stay put.</p>
     <ol>
-      <li><strong>Mark the margin.</strong> Pick a corner of the artwork as a reference. Photograph the haze and any distinct spots together. Save the time since lamination.</li>
+      <li><strong>Mark the margin.</strong> Photograph the haze and any distinct spots beside one corner of the artwork. Record the time since lamination.</li>
       <li><strong>Keep the view fixed.</strong> Mark the lamp and camera positions on the bench. Lock the exposure if you can. A small change in angle can move a reflection over the defect.</li>
-      <li><strong>Return to that corner.</strong> Follow the film supplier’s conditions and review interval for this print. Line up the artwork in the two photos. Look at the background first, then each spot.</li>
+      <li><strong>Return to that corner.</strong> Align the artwork in both photos. Compare the background first, then each spot.</li>
     </ol>
     <picture class="post-figure">
       <source media="(max-width: 600px)" srcset="/assets/img/blog/silvering-pair-mobile.webp" type="image/webp" width="736" height="1160" />
@@ -46,7 +47,7 @@ import FieldArticle from '../../layouts/FieldArticle.astro';
       <source srcset="/assets/img/blog/silvering-pair.webp" type="image/webp" />
       <img src="/assets/img/blog/silvering-pair.jpg" alt="The same print at two inspections. The fine haze fades while a curved fiber and its halo remain above the orange stripe." width="1440" height="610" loading="lazy" decoding="async" />
     </picture>
-    <p><em>Illustrated example. The corner marks line up in both views. Counting every bright point as dust in the first view would overstate the contamination.</em></p>
+    <p><em>In this illustration the haze fades, but the same curved fiber remains above the stripe. Counting every bright point in the first view would exaggerate the dust problem.</em></p>
     <p><a href="/downloads/lamination-inspection-log.csv" download>Download the two-sample inspection log (CSV)</a>. Use the two A rows for one piece. Keep B for a second piece if you change one condition.</p>
     <p>A clear print still needs to meet the job’s bond requirements. Use a separate strip for the specified peel test. <a href="https://help.arlon.com/overlaminate-silvering" target="_blank" rel="noopener noreferrer">Arlon’s guide to overlaminate silvering</a> explains why appearance alone can’t tell you how well the film adheres.</p>
   </section>
@@ -62,12 +63,12 @@ import FieldArticle from '../../layouts/FieldArticle.astro';
 
   <section class="py-0" id="fiber-check">
     <h2>When would cleaning the film help?</h2>
-    <p>Start with a distinct mark. Use a loupe to check whether the fiber sits on the outside or under the laminate. Then inspect a retained piece of unlaminated material from the same run. Look for loose fibers of the same color and shape.</p>
+    <p>Use a loupe to locate the fiber. If it sits under the laminate, look for fibers of the same color and shape on an unlaminated sample from that run.</p>
     <p>Check the exposed face after the liner comes off and again before the nip. If the marks start after a roll change, <a href="/blog/film-cleanliness-before-lamination">trace the first fibers after restart</a>. <a href="https://graphics.averydennison.com/content/dam/averydennison/lpm/na/en/doc/home/resource%20center/technical%20marketing%20bulletins/1841%20P-S%20Overlamination%20Tips%20TBv2.pdf#page=1" target="_blank" rel="noopener noreferrer">Avery Dennison’s overlamination bulletin (PDF)</a> covers debris trapped at the interface and the role of static.</p>
     <p>If dust returns after a clean point, check the next guide roller for shedding. A charged web can also <a href="/blog/what-is-electrostatic-attraction">pull loose dust back onto the film</a>. If measurements confirm charge after peel, an <a href="/products/static-eliminator/ionizing-bars">ionizing bar</a> may help there. It cannot lift a fiber out of a finished print.</p>
     <p>For a <a href="/guides/what-is-web-cleaning#validation">dry cleaning trial</a>, use a face the material supplier allows you to touch. Keep contact rollers away from exposed adhesive and uncured ink.</p>
     <p>Take two adjacent pieces from the same lane with the same artwork. Leave A untreated and clean B. Laminate both under the same conditions. Compare equal areas at the same age. Check B for new contact marks too.</p>
-    <p><strong>Did the finished print improve?</strong> If B has fewer trapped fibers but the same fine haze, repeat the comparison with the run order reversed. A repeatable drop in trapped fibers supports cleaning. The haze still needs a separate fix.</p>
+    <p><strong>Did the finished print improve?</strong> If B has fewer trapped fibers but the same fine haze, repeat the comparison with the run order reversed. If the cleaned sample wins both times, cleaning can help with the fibers. Investigate the haze separately.</p>
   </section>
 
   <div class="post-cta">
