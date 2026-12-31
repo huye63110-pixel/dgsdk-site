@@ -1,5 +1,6 @@
 ---
 import CleaningActions from '../../../components/CleaningActions.astro';
+import CleaningTrialLinks from '../../../components/CleaningTrialLinks.astro';
 import ProductLayout from '../../../layouts/ProductLayout.astro';
 import CollectionStops from '../../../components/CollectionStops.astro';
 
@@ -128,11 +129,19 @@ const faqItems = [
         <p>Mark the faces the roller must avoid. Photograph a good sample with a scale in view. Note the angle of the light. What size speck or scratch would cause you to reject a part?</p>
         <p>When you <a href="/blog/surface-roughness-particle-adhesion">compare smooth and textured film</a>, match speed, tension and dust load. Check equal areas at both edges and the center. Look again after transfer for fresh dust or marks.</p>
         <h3 id="paper-and-film">Choosing a web cleaning system for paper and film</h3>
-        <p><strong>Paper.</strong> Count fibers before and after the cleaner. Note the meter reading each time.</p>
-        <p>Suppose the paper passes at 2,000 m and fails at 2,500 m. When did pickup fall off? Check more often inside that 500 m gap on the next run.</p>
-        <p><strong>Film.</strong> A roller can collect dust and still leave a visible track. Compare release, gloss and tracking with a strip from the same roll. Record the tension on the <a href="/guides/what-is-web-cleaning#validation">film trial sheet</a>.</p>
-        <p>If the adhesive roll fills quickly, <a href="#roll-planner">estimate time between stops</a>. Is the coating too delicate for roller contact? <a href="/guides/what-is-web-cleaning#methods">Compare other cleaning methods</a>.</p>
+        <p><strong>Paper.</strong> Count loose fibers in equal areas before and after cleaning. Log the length run since the last adhesive roll change.</p>
+        <p>If a sample passes at 2,000 m and fails at 2,500 m, sample more often within that interval on the next run.</p>
+        <p><strong>Film.</strong> Check for roller marks. Compare gloss, release and tracking with a strip from the same roll. Record tension on the <a href="/guides/what-is-web-cleaning#validation">film trial sheet</a>.</p>
+        <p>If the roll fills quickly, <a href="#roll-planner">estimate time between stops</a>. For delicate coatings, <a href="/guides/what-is-web-cleaning#methods">compare other methods</a>.</p>
       </section>
+
+      <CleaningTrialLinks
+        prompt="Tell us where you see dust or fibers. We can check whether a roller suits your sample."
+        trials={[
+          { label: 'Ask about paper', product: 'Paper Web Cleaning Trial' },
+          { label: 'Ask about film', product: 'Film Web Cleaning Trial' },
+        ]}
+      />
 
       <CollectionStops />
 
@@ -163,7 +172,7 @@ const faqItems = [
 
       <div class="pd-mid-cta">
         <p>Tell us whether you feed a roll or individual panels. Include material grade, width, line speed and any face that must stay clear of rollers.</p>
-        <a href="/contact?type=selection&amp;product=Contact%20Web%20Cleaners%20and%20Panel%20Cleaning%20Machines#ct-form">Request a cleaner recommendation &rarr;</a>
+        <a data-cta="cleaner-selection" href="/contact?type=selection&amp;product=Contact%20Web%20Cleaners%20and%20Panel%20Cleaning%20Machines#ct-form">Request a cleaner recommendation &rarr;</a>
       </div>
 
       <section class="detail-block pd-section">
