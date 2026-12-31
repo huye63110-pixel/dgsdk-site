@@ -1,5 +1,6 @@
 ---
 import CleaningActions from '../../../components/CleaningActions.astro';
+import CleaningTrialLinks from '../../../components/CleaningTrialLinks.astro';
 import ProductLayout from '../../../layouts/ProductLayout.astro';
 
 const faqItems = [
@@ -30,9 +31,9 @@ const faqItems = [
 ];
 ---
 
-<ProductLayout title="Web Cleaning Machine for Film Rolls | Shidike"
+<ProductLayout title="Web Cleaning Machine for Roll-to-Roll Film | Shidike"
   productName="Web Cleaning Machine for Optical and Protective Film"
-  description="Remove loose dust from moving optical or protective film with adhesive rollers and static control. Compare roll-to-roll cleaning with cleaning after cutting."
+  description="Remove loose dust from optical and protective film before lamination. See how the contact web cleaner works and plan a roll or cut sheet trial."
   image="/assets/img/cleaning-machine/roll-chip-cleaner.webp">
   <section class="product-detail-page">
     <div class="container">
@@ -58,9 +59,9 @@ const faqItems = [
         </figure>
 
         <div class="product-summary">
-          <h1>Web Cleaning Machine for Film Rolls</h1>
+          <h1>Web Cleaning Machine for Roll-to-Roll Film</h1>
           <p class="product-short-desc">
-            A roll-to-roll web cleaner lifts loose dust from moving optical or protective film.
+            A contact roller lifts loose dust from moving optical or protective film. A built-in static eliminator helps limit dust pickup after cleaning.
             Dust along the cut edge? <a href="#film-trials">Compare sheet cleaning after cutting</a>.
           </p>
 
@@ -68,15 +69,15 @@ const faqItems = [
 
           <div class="product-highlights">
             <div class="highlight-item">
-              <strong class="highlight-label">Film feed</strong>
-              <p>Specify web tension for rolls or leading-edge support for cut sheets.</p>
+              <strong class="highlight-label">Web width</strong>
+              <p>Allow for sideways film travel when you specify the cleaning width.</p>
             </div>
             <div class="highlight-item">
-              <strong class="highlight-label">Adhesive Rollers</strong>
+              <strong class="highlight-label">Adhesive rollers</strong>
               <p>Match roller tack and contact pressure to a sample of your film.</p>
             </div>
             <div class="highlight-item">
-              <strong class="highlight-label">Maintenance Access</strong>
+              <strong class="highlight-label">Maintenance access</strong>
               <p>The access window lets operators reach the cleaning roller and paper roll.</p>
             </div>
           </div>
@@ -91,8 +92,8 @@ const faqItems = [
       </section>
 
       <section class="detail-block">
-        <h2>What do we need for a film trial?</h2>
-        <p>For contact web cleaning, mark the liner take-up and the last roller touching the bonding face. <a href="/guides/web-cleaning-machine-setup#path">Map the web path</a>.</p>
+        <h2>What do you need for a web cleaning trial?</h2>
+        <p>For a roll trial, mark where the liner comes off and identify the last roller that touches the bonding face. <a href="/guides/web-cleaning-machine-setup#path">Map the web path</a>.</p>
         <p>For cut sheets, mark the leading edge and carrier. Compare the <a href="/products/cleaning-machine/optical-film-cleaner#stfk-trial">STFK optical sheet trial</a>.</p>
         <ul class="feature-list">
           <li>Film grade, width and thickness, including any liner</li>
@@ -102,11 +103,13 @@ const faqItems = [
         </ul>
       </section>
 
-      <div class="pd-mid-cta film-trial">
-        <p>Tell us where you first see dust, the film width and which faces allow contact.</p>
-        <a href="/contact?type=selection&amp;product=Continuous%20Web%20Cleaning%20for%20Optical%20Film#ct-form">Plan a roll trial &rarr;</a>
-        <a href="/contact?type=selection&amp;product=Cut%20Sheet%20Cleaning%20for%20Optical%20Film#ct-form">Plan a sheet trial &rarr;</a>
-      </div>
+      <CleaningTrialLinks
+        prompt="Tell us where you first see dust, the film width and which faces allow contact."
+        trials={[
+          { label: 'Plan a roll trial', product: 'Continuous Web Cleaning for Optical Film' },
+          { label: 'Plan a sheet trial', product: 'Cut Sheet Cleaning for Optical Film' },
+        ]}
+      />
 
       <section class="detail-block">
         <h2>What to check on the first pass</h2>
@@ -127,7 +130,7 @@ const faqItems = [
       </section>
 
       <section class="detail-block">
-        <h2>Technical Specifications</h2>
+        <h2>Film web cleaner specifications</h2>
         <div class="spec-table-wrap">
           <table class="spec-table" aria-label="Film cleaner specifications">
             <tr><th scope="row">Feed format</th><td>Continuous rolls or cut sheets with matching supports</td></tr>
@@ -211,8 +214,8 @@ const faqItems = [
       </section>
 
       <section class="detail-block" id="quote-scope">
-        <h2>What does the quotation cover?</h2>
-        <p>Already have stands? Ask for the cleaner and its interfaces. For a separate roll-to-roll line, price both stands, support rollers and tension control separately. For sheets, specify infeed and outfeed support.</p>
+        <h2>Which web cleaning equipment does the quote include?</h2>
+        <p>If your line already unwinds and rewinds the film, ask for the cleaning head and the connections to your line. For a standalone machine, ask for separate prices for both stands, support rollers and tension control. Cut sheets need infeed and outfeed support.</p>
         <p>Mark existing equipment on the <a href="/guides/what-is-web-cleaning#integration">web cleaning system checklist</a>.</p>
       </section>
 
@@ -254,14 +257,6 @@ const faqItems = [
     .film-line { margin: 0; }
     .film-line figcaption { margin-top: 12px; color: #4c606c; font-size: 14px; line-height: 1.55; }
     .film-line a { color: #006490; text-decoration: underline; text-underline-offset: 3px; }
-    .pd-mid-cta.film-trial { display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) repeat(2, 188px); gap: 12px; }
-    .film-trial p { margin: 0; }
-    .product-detail-page .pd-mid-cta.film-trial > a { width: 100%; margin: 0; }
-    @media (max-width: 860px) {
-      .pd-mid-cta.film-trial { grid-template-columns: 1fr 1fr; }
-      .film-trial p { grid-column: 1 / -1; }
-    }
-    @media (max-width: 510px) { .pd-mid-cta.film-trial { grid-template-columns: 1fr; } }
   </style>
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org',

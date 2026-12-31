@@ -173,6 +173,7 @@ test('catalogue quotes and editable selection referrals emit only a fixed produc
     ],
     web_cleaner: [
       'Web Cleaning Application', 'Web Cleaning Machine for Optical and Protective Film',
+      'Paper Web Cleaning Trial', 'Film Web Cleaning Trial',
       'Web Cleaning System Review', 'Film converting and web cleaning', 'Contact web cleaner',
       'Roll-to-roll cleaner', 'Film Cleanliness Before Lamination', 'Continuous Web Cleaning for Optical Film'
     ],

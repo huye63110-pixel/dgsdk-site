@@ -25,9 +25,9 @@ const faqs = [
 <StaticCatalogPage
   section="static"
   title={'Industrial Static Eliminators | Bars & Blowers | Shidike'}
-  description="Choose an industrial static eliminator for moving film, conveyors or assembly benches. Compare three ionizing bars and four air blowers by application."
+  description="Which industrial static eliminator fits your line? Compare ionizing bars for moving film and conveyors with ionizing air blowers for benches and trays."
   heading="Industrial Static Eliminators"
-  intro="For industrial static control, start where parts stick or pick up dust. Choose an ionizing bar across moving film or boards, or an air blower for parts in trays and fixtures."
+  intro="Does film cling as it leaves a roller? Start with a bar across the web. For parts sticking in a tray, check whether a blower can reach each pocket."
   faqHeading="Static control questions"
   {faqs}
 >
@@ -71,7 +71,7 @@ const faqs = [
 
   <section class="station-review nextgroup" aria-labelledby="model-review">
     <h2 id="model-review">Which industrial ionizers fit each station?</h2>
-    <p>A laminator can need a bar at the liner peel and a blower at the inspection bench. To <a href="/guides/industrial-static-eliminator#bar-or-blower">choose between a bar and a blower</a>, mark the fault on a line drawing. To <a href={ionizingBars.href}>compare bars</a>, give the span and maximum speed. To <a href={ionizingBlowers.href}>compare blowers</a>, show the loaded fixture and the time before pickup.</p>
+    <p>On a lamination line, industrial static control can involve two stations. At the liner peel, compare <a href={ionizingBars.href}>ionizing bars by working distance and line speed</a>. At the inspection bench, compare <a href={ionizingBlowers.href}>benchtop and overhead ionizers</a> with the tray in place. If the tray travels on a conveyor, <a href="/guides/industrial-static-eliminator#bar-or-blower">follow one part through a cycle</a> to see which approach fits.</p>
     <p>On an equipment drawing, separate the <a href="/guides/what-is-an-ionizing-bar#voltage-ratings">supply and emitter voltages</a> from the acceptance test on the workpiece. Ask for a measured result at the slowest point on your fixture, with the line running at the intended speed.</p>
     <h3 class="selection-step">Where should the first trial go?</h3>
     <p>Mark two places on a sketch. Put an X where the defect costs you a part. Then follow the material back to the last place where two surfaces separated. A static eliminator can only reach a face while that face is exposed. Start with the open space between those marks.</p>
@@ -170,7 +170,7 @@ const faqs = [
     .position-checks { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
     .position-checks > div { display: grid; grid-template-rows: subgrid; grid-row: span 7; gap: 0; border: 1px solid var(--hairline); border-radius: 6px; }
     .position-checks h3 { margin: 0; font-size: 16px; line-height: 1.4; }
-    .position-checks [id] { scroll-margin-top: 115px; }
+    .position-checks [id] { scroll-margin-top: 16px; }
     .position-checks h3 a { display: block; border-radius: 5px 5px 0 0; overflow: hidden; color: white; text-decoration: none; }
     .position-checks img { display: block; width: 100%; height: clamp(136px, 13vw, 196px); object-fit: contain; background: white; }
     #bars img { object-fit: cover; }

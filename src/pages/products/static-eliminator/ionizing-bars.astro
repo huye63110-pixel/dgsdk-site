@@ -10,8 +10,8 @@ const faqs = [
     answer: 'A row of emitter pins releases positive and negative ions along the bar. These ions neutralize charge on the exposed face of a film or part. The film can pick up charge again as it leaves the next roller.'
   },
   {
-    question: 'What length should I order for an ionizing bar static eliminator?',
-    answer: 'Use the distance between the two outermost web positions, including sideways travel. Ask for the active span at your mounting gap and the overall housing length. You need the first to cover the film and the second to fit the machine.'
+    question: 'What length of ionizing bar should I order?',
+    answer: 'Measure the full width the film can occupy as it moves sideways. On a two-lane conveyor, include both lanes and the gap between them. Ask us to confirm the active span at your mounting distance. The overall bar length tells you whether it fits between the machine frames.'
   },
   {
     question: 'What does the 6.5 kV rating mean?',
@@ -31,16 +31,16 @@ const faqs = [
 <StaticCatalogPage
   section="bars"
   title="Ionizing Bars for Film and Assembly Lines | Shidike"
-  description="Compare ST-G, ST-E and ST-F ionizing bars by pulse type, ion balance and working distance. Calculate the span you need for a moving web or conveyor."
+  description="Compare ST-G, ST-E and ST-F assembly line ionizer bars for conveyors and film. Check ion balance, working distance and custom lengths from 300 mm to 3 m."
   heading="Ionizing Bars for Film and Assembly Lines"
-  intro="Film clinging to rollers or parts sticking together? Compare ST-G, ST-E and ST-F ionizing bars."
+  intro="We make bars from 300 mm to 3 m. Choose a model for your line speed and mounting gap."
   faqHeading="Ionizing bar questions"
   {faqs}
 >
   <BarCatalog />
   <section class="bar-selection-guide nextgroup" aria-labelledby="series-choice">
     <h2 id="series-choice">Which bar should you test first?</h2>
-    <p><a href="/about">Shidike</a> manufactures all three series in Dongguan, China. Choose a starting model by the most demanding part of your process.</p>
+    <p><a href="/about">Shidike</a> makes all three series in Dongguan, China. For a retrofit, check the distance from the proposed mount to the material first. All three series list a working range of 30–1000 mm. Test at the actual gap and line speed.</p>
     <dl>
       <div>
         <dt>Ion balance</dt>
@@ -86,7 +86,7 @@ const faqs = [
   </section>
   <Fragment slot="selection">
     <h2 id="two-lane-layout">Assembly line ionizer bars for two lanes</h2>
-    <p>Can one bar cover both lanes? A reading over the divider misses both panels. Check the inner edge, center and outer edge of each lane at production speed. If a carrier shields one edge, compare those six readings with a separate bar over each lane.</p>
+    <p>One bar can span two lanes if both panels sit within its active width and the divider leaves both faces exposed. Check the inner edge, center and outer edge of each lane at production speed. If one edge stays charged behind a carrier, repeat the six checks with one bar over each lane.</p>
     <p>You can start by telling us which lane has the problem. If you have a front view of the loaded conveyor, mark the panel heights, divider and connector clearance. Measure <a href="/guides/what-is-an-ionizing-bar#two-lane-span">both lanes and the bracket</a> from the same rail. For a fixed mount, check the <a href="/guides/what-is-an-ionizing-bar#lane-calculator">minimum span for that centerline</a>.</p>
     <p>Give both layouts the same requirements for material, top speed, ion balance and discharge time. Ask for the usable width at each gap and an itemized price for the bars, mounts, cables and any required power supply.</p>
     <div class="bar-inquiry">
@@ -123,7 +123,7 @@ const faqs = [
   .span-columns :global(p) { color: var(--cat-muted); font-size: 16px; line-height: 1.6; }
   .span-columns a { color: #005d82; text-underline-offset: 3px; }
   .span-columns summary { color: #084f72; font-weight: 640; line-height: 1.5; padding: 12px 0; cursor: pointer; border-top: 1px solid var(--cat-line); }
-  #two-lane-layout { scroll-margin-top: 104px; }
+  #two-lane-layout { scroll-margin-top: 16px; }
   .bar-inquiry { display: flex; align-items: stretch; flex-wrap: wrap; gap: 12px; margin: 22px 0 36px; }
   .bar-inquiry a { display: inline-flex; align-items: center; justify-content: center; margin: 0; padding: 11px 15px; min-height: 44px; border-radius: 6px; font-size: 15px; font-weight: 600; line-height: 1.3; text-decoration: none; text-align: center; }
   .bar-inquiry .bar-advice { color: #075978; border: 1px solid #7aa7b8; }

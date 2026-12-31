@@ -1,0 +1,31 @@
+---
+interface Props {
+  prompt: string;
+  trials: { label: string; product: string }[];
+}
+const { prompt, trials } = Astro.props;
+---
+<div class="pd-mid-cta film-trial">
+  <p>{prompt}</p>
+  {trials.map(({ product, label }) => (
+    <a data-cta="cleaner-selection" href={'/contact?type=selection&product=' + encodeURIComponent(product) + '#ct-form'}>
+      {label} <span aria-hidden="true">→</span>
+    </a>
+  ))}
+</div>
+
+<style>
+  .pd-mid-cta.film-trial {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) repeat(2, 196px);
+    gap: 12px;
+  }
+  .film-trial p { margin: 0; }
+  .pd-mid-cta.film-trial > a { width: 100%; margin: 0; text-align: center; }
+  @media (max-width: 860px) {
+    .pd-mid-cta.film-trial { grid-template-columns: 1fr 1fr; }
+    .film-trial p { grid-column: 1 / -1; }
+  }
+  @media (max-width: 510px) { .pd-mid-cta.film-trial { grid-template-columns: 1fr; } }
+</style>

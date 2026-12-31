@@ -747,9 +747,12 @@ const faqs = [
           extraSummary.textContent = pricing ? 'Company and order (optional)' : 'Company and process (optional)';
           if (quickFamily === 'bar') summary.textContent = 'Line measurements (optional)';
           if (quickFamily === 'blower') summary.textContent = 'Workstation details (optional)';
+          var example = quickFamily === 'web' && /\bpaper\b/i.test(productField.value)
+            ? 'Loose fibers collect on the paper before printing.'
+            : examples[quickFamily];
           message.placeholder = pricing
             ? (quickFamily === 'bar' ? 'For example, I need a price and lead time for two bars.' : 'For example, please quote one unit with lead time.')
-            : 'For example, ' + examples[quickFamily].charAt(0).toLowerCase() + examples[quickFamily].slice(1);
+            : 'For example, ' + example.charAt(0).toLowerCase() + example.slice(1);
         };
         refreshProductForm();
       }
