@@ -4,8 +4,10 @@ import Layout from '../../layouts/Layout.astro';
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/what-is-corona-treatment';
 const title = 'What Is Corona Treatment, and Why Does Dust Still Stick?';
-const seoTitle = 'What Is Corona Treatment? Film Wetting and Static';
-const description = 'Why does film still attract dust after corona treatment? Check ink wetting, then compare electric field readings and particle counts before printing.';
+const seoTitle = 'What Is Corona Treatment on Plastic Film?';
+const description = 'See how corona treatment helps ink spread on plastic film. If a roll passes its dyne test but still attracts dust, find out where to check for static.';
+const updated = '2027-01-01';
+const updatedLabel = new Date(updated).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
@@ -23,7 +25,7 @@ const description = 'Why does film still attract dust after corona treatment? Ch
     image: base + '/assets/img/blog/clear-film-roller.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-12-15', dateModified: '2026-12-15', mainEntityOfPage: url
+    datePublished: '2026-12-15', dateModified: updated, mainEntityOfPage: url
   })} />
 
   <article class="post">
@@ -32,8 +34,8 @@ const description = 'Why does film still attract dust after corona treatment? Ch
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Corona Treatment on Film</div>
         <div class="post-tags"><span class="blog-tag">Film Converting</span><span class="blog-tag">Corona Treatment</span><span class="blog-tag">Static Control</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">Corona treatment uses an electrical discharge to help ink spread on plastic film. The film can still acquire static charge as it unwinds. If a roll passes its dyne test but collects dust, measure the electric field and count particles where the dust first appears.</p>
-        <div class="post-info"><span>December 15, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
+        <p class="post-lead">Corona treatment uses an electrical discharge to raise the surface energy of plastic film so ink spreads more evenly. If ink beads up, <a href="#film-tests">check wetting</a> on the print face. If a roll passes its dyne test but still attracts particles, <a href="#dust-pickup">trace the dust</a> from the unwind to the first guide roller.</p>
+        <div class="post-info"><span>December 15, 2026</span><span>Updated <time datetime={updated}>{updatedLabel}</time></span><span>Shidike Technical Team</span><span>3 min read</span></div>
       </div>
     </header>
     <div class="container post-col post-body">
@@ -117,6 +119,10 @@ const description = 'Why does film still attract dust after corona treatment? Ch
       letter-spacing: -.02em; color: var(--navy); margin: 0 0 14px;
     }
     .post-lead { font-size: 1.05rem; line-height: 1.75; color: #46545f; margin: 0 0 18px; }
+    .post-lead a {
+      display: inline-block; color: #006b98; text-decoration: underline; text-underline-offset: .17em;
+    }
+    .post-lead a:hover, .post-lead a:focus-visible { color: var(--navy); }
     .post-info { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: #8a99a4; }
 
     .post-body { padding: 34px 0 70px; }

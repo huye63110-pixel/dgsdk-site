@@ -5,8 +5,8 @@ import Layout from '../../layouts/Layout.astro';
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/charge-relaxation-time-ionizer-decay';
 const title = 'Can Charge Relaxation Time Predict Ionizer Performance?';
-const seoTitle = 'Charge Relaxation Time vs Ionizer Decay Time';
-const description = 'Calculate charge relaxation time, compare film and ionizer decay tests, and check whether the first lab reading comes too late for your laminator.';
+const seoTitle = 'Charge Relaxation Time Formula and Calculator';
+const description = 'Calculate τ = ε/σ and the time for free charge density to fall to 10% in a uniform material. See why film and ionizer decay tests can give different results.';
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
@@ -147,6 +147,12 @@ const description = 'Calculate charge relaxation time, compare film and ionizer 
     }
     .post-body p { font-size: 16px; line-height: 1.78; color: #3d4a54; margin: 0 0 15px; }
     .post-body a { color: var(--brand-deep); }
+    .post-body :global(a[href^="#"]) {
+      display: inline-block;
+      max-width: 100%;
+      text-decoration: underline;
+      text-underline-offset: .17em;
+    }
     .post-body h3 {
       font-size: 1.12rem; font-weight: 700; color: var(--navy); margin: 26px 0 10px;
     }
