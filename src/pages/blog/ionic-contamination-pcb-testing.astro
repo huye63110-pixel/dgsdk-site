@@ -23,7 +23,7 @@ const description = 'Read a PCB ionic contamination report. Learn what ROSE, ion
     image: base + '/assets/img/blog/pcb-ionic-test-map.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base + '/about' },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-12-20', dateModified: '2026-12-26', mainEntityOfPage: url
+    datePublished: '2026-12-20', dateModified: '2026-12-31', mainEntityOfPage: url
   })} />
 
   <article class="post">
@@ -33,7 +33,7 @@ const description = 'Read a PCB ionic contamination report. Learn what ROSE, ion
         <div class="post-tags"><span class="blog-tag">PCB Manufacturing</span> <span class="blog-tag">Residues</span> <span class="blog-tag">Quality Control</span></div>
         <h1>{title}</h1>
         <p class="post-lead">A printed circuit board can look spotless and still carry ionic contamination. If your drawing sets a chloride limit, look for chloride on the lab report. A ROSE test gives a salt equivalent. Both results can appear in µg/cm², but only the chloride measurement tells you how much chloride the lab recovered.</p>
-        <div class="post-info"><span>December 20, 2026</span><span>Updated <time datetime="2026-12-26">December 26, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a>, manufacturer of dry PCB cleaners</span><span>5 min read</span></div>
+        <div class="post-info"><span>December 20, 2026</span><span>Updated <time datetime="2026-12-31">December 31, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a>, manufacturer of dry PCB cleaners</span><span>5 min read</span></div>
       </div>
     </header>
     <div class="container post-col post-body">
@@ -45,11 +45,11 @@ const description = 'Read a PCB ionic contamination report. Learn what ROSE, ion
       </picture>
       <p><em>Choose a method by the question you need to answer. The probe, peaks and comb pattern are schematic.</em></p>
       <section class="py-0" id="risk">
-        <h2>Why can a clean-looking board develop leakage?</h2>
+        <h2>How can ionic contamination affect PCB performance and reliability?</h2>
         <p>A thin layer of moisture can dissolve residues between neighboring conductors. Some residues release ions into that layer. With voltage across the gap, the liquid can carry current. The UK National Physical Laboratory describes this combination of <a href="https://www.npl.co.uk/products-services/electronics-reliability/condensation-testing-of-electronic-assemblies" target="_blank" rel="noopener noreferrer">contamination, moisture and electrical bias</a>.</p>
         <p>With moisture and a DC bias, metal ions can move through the liquid and deposit at the opposite electrode. In this form of <a href="https://www.electronics.org/system/files/technical_resource/E8%26S14_02.pdf#page=1" target="_blank" rel="noopener noreferrer">electrochemical migration</a>, branching metal deposits can bridge the gap. A chloride result by itself cannot confirm dendritic growth on a failed board.</p>
-        <p>To separate the effects of PCB fabrication and assembly, reserve boards from the same lot for ionic contamination testing. Sample one group after the final fabrication rinse. Let the second group go through assembly. Label the last step for each group and ask the lab to use the same method and area convention.</p>
-        <p>If the reading rises after assembly, flux residue is one possible source. Check the handling and wash records too. A result for the finished board alone cannot tell you which step contributed the ions.</p>
+        <p>To locate the source, split one lot before assembly. Sample one group after the final fabrication rinse and the other after assembly. Ask the lab to match extraction conditions and sampled areas.</p>
+        <p>A rise after assembly warrants a review of flux, handling and wash records. A finished-board result alone cannot identify the source.</p>
       </section>
       <section class="py-0" id="choose-a-test">
         <h2>Which PCB cleanliness test answers your question?</h2>
@@ -90,9 +90,9 @@ const description = 'Read a PCB ionic contamination report. Learn what ROSE, ion
           <li><strong>Keep samples in reserve.</strong> If a retest is likely, agree on matched specimens with the lab. Extraction can change the board and deplete the residue you wanted to measure.</li>
         </ul>
         <p>Suppose last month’s report listed chloride below 0.10 µg/cm². This month’s result is 0.05 µg/cm². The earlier value could have been 0.03 or 0.08. The two reports leave the direction of change unresolved.</p>
-        <h3 id="acceptance-limit">Does the lab report show that this lot passes?</h3>
-        <p>If a drawing says only “meet industry standards,” ask the customer to identify the specification, revision and acceptance limit. Match the board stage, test method and units on the report to that requirement.</p>
-        <p>Suppose the customer sets a chloride limit for the bare board, but the supplier sends a ROSE result for the finished assembly. Two things changed. The lab tested a different specimen and reported total NaCl equivalent. Ask for the chloride result on the bare board before releasing the lot against that limit.</p>
+        <h3 id="acceptance-limit">Which PCB cleanliness standards apply to this lot?</h3>
+        <p>Find the customer’s specification number and revision on the drawing. Match the specimen, method, units and acceptance limit to that revision. Ask for clarification if the drawing only says “meet industry standards.”</p>
+        <p>For example, a ROSE result on the finished assembly leaves a bare-board chloride limit unresolved. Request the chloride result for the bare board from the same lot.</p>
         <h3 id="before-coating">What changes if the board gets a conformal coating?</h3>
         <p>Mark the sampling point on the manufacturing process sheet. To compare two cleaning processes, reserve matched boards from the same soldering lot. Take the ionic samples after cleaning and drying, before coating. Keep a second set for coating trials so extraction leaves those surfaces untouched.</p>
         <p>In an <a href="https://www.ipc.org/system/files/technical_resource/E40%26S20_03%20-%20Gustavo%20Arredondo_Mike%20Bixenman.pdf" target="_blank" rel="noopener noreferrer">IPC paper on cleaning before conformal coating</a>, the researchers observed adhesion problems on uncleaned assemblies. A chloride result alone cannot establish long-term reliability. Check adhesion and electrical behavior with the flux, coating and exposure conditions used for your product.</p>

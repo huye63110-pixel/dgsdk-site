@@ -10,15 +10,15 @@ const description = 'One lane sticks on a slitter rewinder. Compare both strips 
 const faqItems = [
   {
     q: 'Why does static come back after the ionizing bar?',
-    a: 'The film can pick up charge as it leaves the next roller. If both lanes pass the check just after the bar, compare them at the first point where their paths differ. Keep the meter gap and backing the same.'
+    a: 'Contact with another roller can recharge the film. Compare the two lanes where their paths first diverge, using the same probe gap and backing.'
   },
   {
     q: 'Why does the meter read near zero over the roller?',
-    a: 'The metal behind the film can weaken the field at the sensor. Compare the same face on two similar free spans before deciding whether the charge has dropped.'
+    a: 'Metal behind the film can suppress the field at the probe. Check both lanes on comparable open spans.'
   },
   {
     q: 'What voltage should I aim for before rewind?',
-    a: 'Use the limit set for your film, test position and meter. The offset voltage on a test plate describes the ionizer. Ask the line owner which reading goes with a good roll and where to take it. Agree on a film limit for that point.'
+    a: 'Use the film limit agreed for that station and instrument. Offset voltage on a test plate measures ionizer balance.'
   }
 ];
 const logFields = [
@@ -52,7 +52,7 @@ const logFields = [
     image: base + '/assets/img/blog/line-scenes/static-returns-after-ionization.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base + '/about' },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-10-03', dateModified: '2026-12-26', mainEntityOfPage: url
+    datePublished: '2026-10-03', dateModified: '2026-12-31', mainEntityOfPage: url
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -66,8 +66,8 @@ const logFields = [
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Static After Ionization</div>
         <div class="post-tags"><span class="blog-tag">Static Control</span><span class="blog-tag">Film Handling</span><span class="blog-tag">Troubleshooting</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">One lane of a slitter rewinder can cling because its film picks up static charge after the ionizing bar. Look for an additional idler that the adjacent lane skips. Compare the field on both strips just before and after that roller.</p>
-        <div class="post-info"><span>October 3, 2026</span><span>Updated <time datetime="2026-12-26">December 26, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>10 min read</span></div>
+        <p class="post-lead">If film clings in only one lane of a slitter rewinder, compare the paths after the ionizing bar. An extra idler can recharge one strip. Check the field on both strips before and after that contact.</p>
+        <div class="post-info"><span>October 3, 2026</span><span>Updated <time datetime="2026-12-31">December 31, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>7 min read</span></div>
       </div>
     </header>
 
@@ -86,68 +86,67 @@ const logFields = [
       </picture>
       <p><em>In this AI illustration, the lower strip ripples near the small guide roller. Where do the paths diverge on your line?</em></p>
 
-
       <section id="why-charge-can-return">
         <h2>How can a guide roller recharge the film?</h2>
-        <p>As two surfaces separate, one can carry away part of the charge from the other. A freshly neutralized film can pick up charge again at the next peel. <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/">ESDA explains this contact-and-separation effect</a>. A smooth roller can be involved even when you see no rubbing.</p>
+        <p>Contact and separation transfer electrostatic charge. Film that was neutral after the bar can leave the next idler positively or negatively charged. <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/">ESDA explains this contact-and-separation effect</a>.</p>
         <figure class="process-photo">
           <img src="/assets/home/film-jam.webp" width="960" height="540" alt="Clear film creasing over a roller on a web line" loading="lazy" decoding="async" />
-          <figcaption>Use the first crease to identify the affected section. Check winding tension, alignment and static electricity one at a time.</figcaption>
+          <figcaption>Locate the first crease. Compare static electricity, winding tension and alignment separately.</figcaption>
         </figure>
         <h3>Trace both lanes of the slitter rewinder</h3>
-        <p>On duplex slitter rewinders, adjacent strips may alternate between upper and lower rewind shafts. <a href="https://convertingquarterly.com/basic-parameters-to-match-best-slitter-to-the-application/" target="_blank" rel="noopener noreferrer">Converting Quarterly illustrates the two web paths</a>. On the threading diagram, mark both shafts, the operator and drive sides, and each strip’s position on the master roll. Match the lane IDs to the finished rolls.</p>
-        <p>Which face wraps around the extra idler? Mark where the film leaves it. On turret slitter rewinders, record the active shaft and whether the fault began at a roll change.</p>
-        <p>Match the material type, operating speed and meter setup. If the two readings already differ at the last shared roller, look upstream. If they diverge just past the extra idler, check where the film lifts away.</p>
-        <h3>Did the fault follow a change in the slit pattern?</h3>
-        <p><strong>Why did a fault in lane 3 show up in lane 4?</strong> Changing web widths on a slitting rewinding machine moves the boundaries between lanes. The fault can stay at the same spot on a guide.</p>
-        <p>Number the lanes from the same trimmed edge. Suppose the film catches 350 mm from that edge.</p>
+        <p>Adjacent strips can travel to different rewind shafts. <a href="https://convertingquarterly.com/basic-parameters-to-match-best-slitter-to-the-application/" target="_blank" rel="noopener noreferrer">Converting Quarterly illustrates the two web paths</a>. Label each finished roll by lane and shaft.</p>
+        <p>Mark the contacting face and separation point. For a turret slitter, record the active shaft at the roll change.</p>
+        <p>Match material type, speed and meter setup. If static levels diverge before the last shared roller, investigate upstream.</p>
+        <h3>Did the fault change lanes after a width change?</h3>
+        <p>A mark 350 mm from the same trimmed edge can change lanes without moving across the production line.</p>
+
         <ul>
-          <li><strong>150 mm strips.</strong> Lane 3 spans 300 to 450 mm. It includes the catch.</li>
-          <li><strong>100 mm strips.</strong> Lane 4 spans 300 to 400 mm. It now includes the same spot.</li>
+          <li><strong>150 mm strips.</strong> Lane 3 covers 300–450 mm.</li>
+          <li><strong>100 mm strips.</strong> Lane 4 covers 300–400 mm.</li>
         </ul>
-        <p><strong>Which guide should you check?</strong> Compare both job drawings at 350 mm. When you slit and rewind at high speeds, review a recording to find the first guide where the film catches at that mark.</p>
-        <p>When comparing slitter rewinder machines, mark the last contact on each drawing. On a <a href="https://parkinsontechnologies.com/products/dusenbery/core-cutters/center-surface-slitter-rewinder" target="_blank" rel="noopener noreferrer">center-surface winder</a>, note whether the roll touches the surface drum or runs with a gap. If the jobs use different slitting methods, record that change too. A raised cut edge and a charged strip can both catch during unwinding.</p>
-        <h3 id="acceptance-run">What if a trial roll slits cleanly at the factory but sticks at your plant?</h3>
-        <p>For newly manufactured slitter rewinders, ask the machine builder to record both film paths during the factory acceptance test. Save the slit pattern and mark the last roller each strip touches after the ionizing bar.</p>
-        <p>At your plant, match the film lot, line speed and rewind diameter. Did the lower strip pass over an extra guide after installation? Use the approved test points on each side of that guide. Does the field rise as the film leaves it?</p>
+        <p>Use an approved recording to locate the first contact at that offset.</p>
+        <p>When comparing slitter rewinder machines, check for differences in the production process. On a <a href="https://parkinsontechnologies.com/products/dusenbery/core-cutters/center-surface-slitter-rewinder" target="_blank" rel="noopener noreferrer">center-surface winder</a>, record whether the roll contacts the drum. Note any change in slitting method or edge finish.</p>
+        <h3 id="acceptance-run">Why did the roll run cleanly at factory acceptance?</h3>
+        <p>Compare both threading diagrams, including any guides added at installation. Repeat under matched film, speed and diameter conditions.</p>
+
         <p><a class="process-download" href="/downloads/slitter-acceptance-check.csv" download>Compare the factory and production runs (CSV)</a></p>
-        <h3 id="paper-film-foil">Would the same setting work for paper, film or foil?</h3>
-        <p>On a winder for paper, a short crease near the core can point to layers slipping over each other. <a href="https://www.valmet.com/insights/articles/up-and-running/performance/AvoidWindingDefects/">Valmet describes these crepe wrinkles</a> in paper rolls. If the crease stays in the sheet as you unwind it, mark its distance from the core.</p>
-        <p>Does the film stick to a guide and then lie flat? Check the field at release before changing the winding tension.</p>
-        <p>Use a separate log for each material. Photograph the edge and the center at the same roll diameter. What do you see when the layers part?</p>
+        <h3 id="paper-film-foil">What changes for paper, film or foil?</h3>
+        <p>A permanent crease near a paper core can indicate layer slippage. <a href="https://www.valmet.com/insights/articles/up-and-running/performance/AvoidWindingDefects/">Valmet describes these crepe wrinkles</a>. A film strip that lies flat after release calls for a different check.</p>
+
+        <p>Compare the same roll diameter on both lanes.</p>
         <ul>
-          <li><strong>Paper.</strong> Compare loose fibers along the fresh cut with the center of the strip.</li>
-          <li><strong>Film.</strong> Mark which face lifts from the last idler. Check that face on both lanes.</li>
-          <li><strong>Laminated foil.</strong> Is the probe facing bare metal or a plastic layer? The plastic can hold charge even when the metal has a path to ground.</li>
+          <li><strong>Paper.</strong> Compare loose fibers at the cut edge and center.</li>
+          <li><strong>Film.</strong> Measure the face separating from the last idler.</li>
+          <li><strong>Laminated foil.</strong> Identify the exposed layer. Plastic can retain charge above grounded metal.</li>
         </ul>
-        <p>Does the defect follow the cut edge while the field readings stay the same? Check <a href="/guides/what-is-web-cleaning#cut-position">where the dust first appears</a> before moving the bar.</p>
-        <h3>Does the web tension reading describe one strip or the whole shaft?</h3>
-        <p>Read the label on the tension control system first. A setpoint tells you what the controller is trying to hold. If the line uses load cells, look for the <a href="https://dfe.com/applications/web-tension-control/" target="_blank" rel="noopener noreferrer">measured tension</a> as well. Check which strips share the sensing roller.</p>
-        <p>Compare the two lanes at similar rewind diameters. If the display gives one value for the whole shaft, record it once in the <a href="#observation-log">test log</a>. Write the shaft ID in the tension scope column. Leave individual lane readings marked “not measured” unless the machine measures them separately.</p>
-        <p>Suppose two strips carry a total of 40 N of tension. Each could carry 20 N. One could also carry 15 N and the other 25 N. You cannot tell which split applies from the total.</p>
-        <p>A thicker strip builds a larger roll over the same length of film. With <a href="https://parkinsontechnologies.com/blog/differential-vs-locked-core-rewinding" target="_blank" rel="noopener noreferrer">differential winding</a>, two rolls can turn at different speeds on the same shaft. Note the winding method and both roll diameters when the film first sticks.</p>
-        <p>If the field readings agree but only one strip wrinkles, check web tension in that lane. Look at tracking and the roller cover before changing the bar setting.</p>
-        <p><a href="https://www.simco-ion.com/applications/web-handling-converting">Simco-Ion’s web handling examples</a> show how a pinning bar uses charge to hold the film in place. Check for pinning on your line. An ionizing bar there could undo it.</p>
+        <p>If debris follows the cut edge, check <a href="/guides/what-is-web-cleaning#cut-position">where the dust first appears</a>.</p>
+        <h3>Is the tension reading for one strip or both?</h3>
+        <p>Check which strips share a sensing roller. Distinguish the setpoint from <a href="https://dfe.com/applications/web-tension-control/" target="_blank" rel="noopener noreferrer">measured tension</a>.</p>
+        <p>Enter a shared value once in the <a href="#observation-log">test log</a> under the shaft ID.</p>
+        <p>A 40 N total could mean 20 N per strip or a 15 N and 25 N split. Mark individual tension as unknown unless measured separately.</p>
+        <p>With <a href="https://parkinsontechnologies.com/blog/differential-vs-locked-core-rewinding" target="_blank" rel="noopener noreferrer">differential winding</a>, two rolls can turn at different speeds on the same shaft. Record both diameters at the first fault.</p>
+        <p>If fields agree but one strip wrinkles, inspect that lane’s tracking, tension and roller cover.</p>
+        <p><a href="https://www.simco-ion.com/applications/web-handling-converting">Simco-Ion’s web handling examples</a> show how electrostatic pinning holds film in place. Neutralizing intentional pinning can disrupt transport.</p>
       </section>
 
       <section id="measurement-effects">
         <h2>Was one reading taken over a metal roller?</h2>
-        <p>Grounded metal behind the film can suppress a field reading. See page 34 of <a href="https://www.esda.org/pubs/threshold/2026/jan-feb-2026/index.html">ESDA’s Threshold (Jan–Feb 2026)</a>. Mark the backing, meter angle and gap at each point before comparing results.</p>
+        <p>Nearby metal can suppress the measured field. See page 34 of <a href="https://www.esda.org/pubs/threshold/2026/jan-feb-2026/index.html">ESDA’s Threshold (Jan–Feb 2026)</a>.</p>
         <picture class="post-figure">
           <source media="(max-width: 600px)" srcset="/assets/img/blog/static-returns-observation-map-v1-mobile.webp" type="image/webp" width="800" height="1200" />
           <source media="(max-width: 600px)" srcset="/assets/img/blog/static-returns-observation-map-v1-mobile.jpg" type="image/jpeg" width="800" height="1200" />
           <source srcset="/assets/img/blog/static-returns-observation-map-v1.webp" type="image/webp" />
           <img src="/assets/img/blog/static-returns-observation-map-v1.jpg" alt="Observation sequence: A after ionization, then contact and separation, B after separation, and C before the affected process" width="1600" height="1000" loading="lazy" decoding="async" />
         </picture>
-        <p><em>Mark A after the bar, B after the suspect contact and C just before rewind. Choose approved observation points on your own machine.</em></p>
-        <p><strong>Try two open spans with similar backing.</strong> Compare the same face in the same meter mode. Use the gap in the manual and write down the units you see on the display. If the setups differ, say how.</p>
-        <p>Agree on a film limit with the line owner. ESDA’s example concerns sensitive items.</p>
+        <p><em>Example positions. Verify safe observation points on the actual line.</em></p>
+        <p>Measure the same face on comparable open spans. Match the specified gap, probe angle, backing, meter mode and units.</p>
+
       </section>
 
       <section id="three-point-map">
-        <h2>Where should you check static on each strip?</h2>
-        <p>To trace static control problems on a slitter rewinder, mark each sensor and the last shared roller on your sketch.</p>
-        <p>Use only approved sensors or observation points. Keep guards in place and stay clear of moving film. If you lack a safe view, leave that spot blank and flag it for the engineer.</p>
+        <h2>Where do static control problems start on a slitter rewinder?</h2>
+        <p>Log polarity separately. Opposite static charges can cancel in a cross-web average.</p>
+        <p>Use approved observation points only. Keep guards in place and stay clear of moving film. Flag inaccessible measurements for the engineer.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Three observation roles for recurring static">
           <table>
             <thead><tr><th scope="col">Point</th><th scope="col">Where to look</th><th scope="col">What to check</th></tr></thead>
@@ -158,23 +157,23 @@ const logFields = [
             </tbody>
           </table>
         </div>
-        <p>Use one station when B and C coincide. On a longer path, document each intervening contact. If you use two runs, keep the run ID and settings with each reading.</p>
+        <p>When B and C coincide, use one station. Otherwise record the contacts between them.</p>
         <h3>Pair the observations by web travel</h3>
-        <p>Suppose sensors A and B sit 1.2 m apart along the affected web path. At a steady 120 m/min, the strip travels 2 m/s. With no slip, a section passing A at 10.00 s reaches B at <strong>10.60 s</strong>. A simultaneous pair of readings would describe two different sections of film.</p>
-        <p>Use the actual path length for each lane, including the wrap around the extra idler. As the line speeds up, use the recorded length of film that passed each point. Check the clocks on both meters. Can both meters record a change that fast?</p>
+        <p>At 120 m/min, film travels 2 m/s. For stations 1.2 m apart with no slip, pair A at 10.00 s with <strong>B at 10.60 s</strong>. Simultaneous readings sample different material.</p>
+        <p>Include the idler wrap in each path length. During acceleration use recorded web travel. Check clock alignment and sampling intervals.</p>
       </section>
 
       <section id="repeatable-comparison">
         <h2>How to repeat the test at production speed</h2>
-        <div class="step-block"><div class="step-num">Step 1</div><h3>Log the film and bar settings</h3><p>Record the grade, batch, exposed face and liner condition. Check the setup against the bar manual. Document the bar model, settings, maintenance and alarms separately from the film measurements.</p></div>
-        <div class="step-block"><div class="step-num">Step 2</div><h3>Match the meter gap and angle</h3><p>Sketch the meter position, gap, angle and nearby metal. For each lane, log the sign and range, line speed and whether the line was starting up or running steadily.</p></div>
-        <div class="step-block"><div class="step-num">Step 3</div><h3>Count sticking events at rewind</h3><p>Ask the line owner how many meters to run and what counts as a fault. Count how often each strip follows a roller past its normal release point. Repeat for the same length after one approved change. Keep all protective controls active.</p></div>
-        <p>When you <a href="/blog/comparing-ionizer-datasheets">compare ionizer data sheets</a>, check the gap each supplier used. Decay time and ion balance tell you how the bar performed on a test plate. Log the film readings separately.</p>
+        <div class="step-block"><div class="step-num">Step 1</div><h3>Log the film and bar settings</h3><p>Record material grade, batch, face and liner condition alongside the bar model, settings, maintenance and alarms.</p></div>
+        <div class="step-block"><div class="step-num">Step 2</div><h3>Match the meter gap and angle</h3><p>Document probe geometry and nearby metal. Log signed readings, speed and operating state for each lane.</p></div>
+        <div class="step-block"><div class="step-num">Step 3</div><h3>Count sticking events at rewind</h3><p>Agree on a fault definition and run length. Repeat after one approved adjustment with all protective controls active.</p></div>
+        <p>When you <a href="/blog/comparing-ionizer-datasheets">compare ionizer data sheets</a>, match the test gap. Keep plate decay and ion balance separate from film readings.</p>
       </section>
 
       <section id="interpret-the-pattern">
         <h2>Use the pattern to choose the next check</h2>
-        <p>Read across the row that matches your line. At each point, use the limit agreed for that station.</p>
+        <p>Apply the agreed film limit at each station.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Recurring static observation patterns">
           <table>
             <thead><tr><th scope="col">Observed pattern</th><th scope="col">Useful next check</th><th scope="col">Avoid this conclusion</th></tr></thead>
@@ -190,35 +189,36 @@ const logFields = [
 
       <section id="grounding-and-film">
         <h2>Why can film stay charged over a grounded roller?</h2>
-        <p><a href="https://www.esda.org/esd-overview/esd-fundamentals/part-2-principles-of-esd-control/">ESDA’s guide to static control</a> explains why grounding works for a metal frame. An insulating film can still hold charge and attract dust. Check both strips in open spans with similar backing.</p>
-        <p>Does the film have a metal layer or a coating that can carry charge? Ask the film supplier which face conducts and check what it touches. A buried layer may have no path to ground. Keep required grounding in place throughout any ionizer trial.</p>
+        <p><a href="https://www.esda.org/esd-overview/esd-fundamentals/part-2-principles-of-esd-control/">ESDA’s guide to static control</a> describes grounding for conductive materials. Insulating film can retain charge even when the roller has a verified ground.</p>
+        <p>Check which face conducts. A buried metal layer may lack a ground path. Maintain required grounding throughout the trial.</p>
+        <p>Follow site procedures for any reported static discharge. Field readings cannot establish whether electrostatic discharges occurred.</p>
       </section>
 
       <section id="which-station">
         <h2>Move the bar, add a bar or investigate the roller?</h2>
-        <p>If both lanes change together, check the web before the split. Does one strip pick up charge and cling after the same guide on every run? Ask the engineer to test a bar at an approved point just downstream.</p>
-        <p>Does the first bar prevent an upstream defect? Keep it in place and trial a second bar. Otherwise, ask the line owner whether you can move the existing bar.</p>
-        <p>For a wide open span, check <a href="/blog/st-g-ionizing-bar-guide">ST-G active coverage and power requirements</a> against the layout. For a fault that appears only when the line speeds up, compare the <a href="/blog/ionizing-bar-line-speed-travel-time">travel time at both speeds</a>. Record how often the strip clings at rewind after each approved change.</p>
+        <p>If both lanes change together, inspect the web before slitting. If charge repeatedly returns at one guide, evaluate an approved bar position downstream.</p>
+        <p>Keep the first bar if it prevents an upstream fault. Otherwise, ask the line owner about relocating it.</p>
+        <p>Check <a href="/blog/st-g-ionizing-bar-guide">ST-G active coverage and power requirements</a>. For speed-dependent cling, compare <a href="/blog/ionizing-bar-line-speed-travel-time">travel time at both speeds</a>.</p>
       </section>
 
       <section id="production-loss">
-        <h2>Would a second bar be cost-effective on a high-volume job?</h2>
-        <p>Suppose eight stops cost 16 minutes over 20,000 m. With the extra bar, five stops cost 20 minutes over 25,000 m. Stops per kilometer fell by half, yet downtime stayed at <strong>0.8 minutes per 1,000 m</strong> in both runs.</p>
-        <p>Why did each stop take longer? Check for rethreading and rejected rolls. Compare scrap and downtime at the same speed and roll diameter before buying a second bar.</p>
+        <h2>Did a second bar reduce downtime?</h2>
+        <p>Eight stops in 20,000 m cost 16 minutes. Five stops in 25,000 m cost 20 minutes. Stops per kilometer halved, but both runs lost <strong>0.8 minutes per 1,000 m</strong>.</p>
+        <p>Compare recovery time, rethreading and rejected rolls under matched conditions.</p>
       </section>
 
       <section id="observation-log">
         <h2>Download the slitter rewinder test log</h2>
-        <p><a href="/about">Shidike</a> makes ionizing bars for film lines. Use our worksheet to trace where charge returns on your line.</p>
+        <p>Use this <a href="/about">Shidike</a> worksheet for paired lane trials.</p>
         <p><a class="process-download" href="/downloads/static-at-rewind.csv" download>Download the roll-to-roll static log (CSV)</a></p>
-        <p>Use one set of A, B and C rows per lane. Give both lanes the same run ID for a paired trial. If a reading is missing, enter “not recorded.” If you compare shifts, <a href="/blog/relative-humidity-static-plastic-film#paired-records">record humidity and temperature at the same station</a>.</p>
+        <p>Use one run ID and separate A, B and C readings per lane. Mark gaps explicitly. Across shifts, <a href="/blog/relative-humidity-static-plastic-film#paired-records">record humidity and temperature at the same station</a>.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Blank recurring static observation log">
           <table>
             <thead><tr><th scope="col">Record</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead>
             <tbody>{logFields.map(field => <tr><th scope="row">{field}</th><td data-column="A">______</td><td data-column="B">______</td><td data-column="C">______</td></tr>)}</tbody>
           </table>
         </div>
-        <p>For the next shift, state where the strip stuck, what might explain it and which check to repeat. Include the lane ID and the roll diameter at the first fault.</p>
+        <p>Flag the first sticking point, the lane, roll diameter and next check for the incoming shift.</p>
       </section>
 
       <section id="faq"><h2>Frequently asked questions</h2><div class="faq-list">{faqItems.map(item => <details class="faq-item"><summary>{item.q}</summary><p>{item.a}</p></details>)}</div></section>

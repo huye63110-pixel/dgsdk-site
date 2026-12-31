@@ -25,7 +25,7 @@ const description = 'Trace triboelectric charging from the tray to the pickup pa
     image: base + '/assets/img/guides/how-to-prevent-static.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base + '/about' },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-12-21', dateModified: '2026-12-26', mainEntityOfPage: url
+    datePublished: '2026-12-21', dateModified: '2026-12-31', mainEntityOfPage: url
   })} />
 
   <article class="post">
@@ -34,8 +34,8 @@ const description = 'Trace triboelectric charging from the tray to the pickup pa
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Triboelectric Charging</div>
         <div class="post-tags"><span class="blog-tag">Assembly</span> <span class="blog-tag">Contact Charging</span> <span class="blog-tag">Static Control</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">If a plastic cover rides back on the pickup pad, check the vacuum trace first. Did suction fall before the head returned? If it did, compare the tray liner and the pad one at a time. An ESD ionizer can help only where ions reach the charged face in time.</p>
-        <div class="post-info"><span>December 21, 2026</span><span>Updated <time datetime="2026-12-26">December 26, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a>, manufacturer of ionizing bars and blowers</span><span>16 min read</span></div>
+        <p class="post-lead">If a plastic cover rides back on a pickup pad, check the vacuum trace first. If suction fell on time, compare the tray liner and the pad separately. Check charge at placement even when every cover drops on cue.</p>
+        <div class="post-info"><span>December 21, 2026</span><span>Updated <time datetime="2026-12-31">December 31, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a>, manufacturer of ionizing bars and blowers</span><span>8 min read</span></div>
       </div>
     </header>
     <div class="container post-col post-body">
@@ -53,45 +53,42 @@ const description = 'Trace triboelectric charging from the tray to the pickup pa
         <source srcset="/assets/img/guides/how-to-prevent-static.webp" type="image/webp" width="900" height="675" />
         <img src="/assets/img/guides/how-to-prevent-static.jpg" alt="A gloved operator handles parts between a tray and a work surface beneath an ionizing air blower." width="900" height="675" fetchpriority="high" decoding="async" />
       </picture>
-      <p><em>A manual transfer makes the contact points easy to see. Trace what touches the underside of the part and what lets go of the top.</em></p>
+      <p><em>Follow the feet that rest in the tray and the ring where the pad seals.</em></p>
       <section class="py-0" id="touch-and-release">
-        <h2>How can a simple touch leave a triboelectric charge?</h2>
-        <p>Triboelectric charging can occur when the cover lifts out of its tray and again when the pickup pad lets go. During contact electrification, two surfaces exchange charge. As they separate, they can retain opposite electrical charges. On insulating plastic, charge can persist close to the original contact area.</p>
-        <p>Consider a molded cover with four raised feet. Each foot contacts a small area of the tray liner, while a compliant pickup pad forms a wider ring against the upper surface. These contact patterns occupy different faces and separate at different points in the cycle.</p>
-        <p>In a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5802787/" target="_blank" rel="noopener noreferrer">laboratory study of polymer and metal surfaces</a>, researchers repeatedly tapped the surfaces together. They saw one signal on contact and another on separation. A straight lift is worth investigating even when you see no scuff marks.</p>
-        <p>One way to picture this is to follow the electrons. If they move from the liner to the cover, the cover becomes negative and the liner positive. The materials’ electron affinities can help explain the direction of transfer in this model.</p>
-        <p>A field reading on an insulating part cannot tell you which charge carriers moved. To trace the source on your line, list the surfaces you can change one at a time.</p>
+        <h2>Where does static electricity come from during pickup?</h2>
+        <p>The four feet of a molded cover touch the tray liner. A soft pad grips the top. At each contact the two surfaces can exchange charge. As they separate, the charge left behind can make the cover cling.</p>
+
+        <p>In a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5802787/" target="_blank" rel="noopener noreferrer">laboratory study of polymer and metal surfaces</a>, researchers detected signals on contact and separation. A straight lift can cause triboelectric charging even without visible rubbing.</p>
+
       </section>
       <section class="py-0" id="pairs">
-        <h2>Which contact creates the static charge?</h2>
-        <p>First, look at what the feet touch in each tray pocket. Then check which part of the pad meets the cover. The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/" target="_blank" rel="noopener noreferrer">EOS/ESD Association explains contact charging</a> between similar and dissimilar materials. Even when two trays carry the same resin label, record which surface actually meets the part.</p>
+        <h2>Does the fault follow a pocket or a head?</h2>
+        <p>The <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/" target="_blank" rel="noopener noreferrer">EOS/ESD Association explains contact charging</a> between similar and dissimilar materials. Record the actual liner and pad coating, even if two trays carry the same resin label.</p>
         <picture class="post-figure">
           <source media="(max-width: 600px)" srcset="/assets/img/blog/pickup-contact-pair-mobile.webp" type="image/webp" width="800" height="1550" />
           <source media="(max-width: 600px)" srcset="/assets/img/blog/pickup-contact-pair-mobile.jpg" type="image/jpeg" width="800" height="1550" />
           <source srcset="/assets/img/blog/pickup-contact-pair.webp" type="image/webp" />
           <img src="/assets/img/blog/pickup-contact-pair.jpg" alt="A pickup pad contacts the top of a part, lifts it off a tray and releases it onto a support. Dashed lines identify the two separations." width="1440" height="860" loading="lazy" decoding="async" />
         </picture>
-        <p><em>The underside separates from the tray first. At the destination, the pad separates from the upper face. The receiving support adds another contact.</em></p>
-        <p>Record the liner lot, pad coating and maintenance history. When a new liner and a replacement pad enter production on the same shift, the timing of the change matters.</p>
-        <p>Suppose head A handles the left row of tray pockets and head B handles the right. A release fault confined to the left row implicates both the pickup head and the tray position.</p>
-        <p>Where production procedures allow, run fresh covers from both rows through each head. Record the pocket number, pickup head and release result for each transfer.</p>
-        <p>If the fault follows head A across both rows, inspect the head. If it stays with one row regardless of the head, inspect the tray and its position.</p>
-        <p>A cluster of failures in a single pocket warrants a closer look at liner folds or marks beneath the contact points.</p>
-        <p>At the destination, document the contact with the receiving fixture before anyone handles the cover. Lifting it for inspection introduces another separation event.</p>
+        <p><em>The feet leave the tray first. The top face separates from the pad at the destination.</em></p>
+
+        <p>Suppose head A picks the left row and head B picks the right. If only the left row fails, either the pocket or the head could explain it.</p>
+        <p>Where approved, run fresh covers from both rows through each head. If the fault follows A, inspect its pad. If it stays on the left, look for a folded liner or a high pocket.</p>
+
+        <p>Photograph the seated cover before lifting it. Another lift can change the charge.</p>
       </section>
       <section class="py-0" id="comparison">
-        <h2>How do you isolate the tray from the pickup pad?</h2>
-        <p>Compare the normal transfer with two controlled trials. Substitute only the tray liner in the first trial and only the pickup pad in the second. Keep the same receiving fixture. Use only materials approved for the job.</p>
-        <h3>Define a repeatable result</h3>
-        <p>Set a deadline for a normal release. Use the start of the return stroke as a second checkpoint.</p>
-        <p>In this example, a cover that drops between those two events is late. If it rises with the pad as the return begins, the pad retained it. Count each attempt once.</p>
-        <p>For released parts, measure the field over the same face after a fixed delay. Record the polarity and units. Leave the measurement blank when a part never reaches the instrument.</p>
-        <p>Consider two runs of 50 transfers with no delayed drops. The first pad releases 49 covers and the second releases 40. A downstream instrument therefore samples 49 covers in the first run and only 40 in the second.</p>
-        <p>Suppose the second set of readings is lower. Failed releases still rose from <strong>1 in 50 to 10 in 50</strong>. What if the covers that stuck carried the most charge?</p>
-        <p>Keep three counts together in the log. In the second run you have 50 attempts, 10 failures and 40 valid readings.</p>
-        <p>Keep the meter distance, angle and surroundings fixed. A <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-4-training-and-auditing/" target="_blank" rel="noopener noreferrer">field meter</a> gives a reading for the area it sees. A reading over the top face cannot isolate the charge on a single foot underneath.</p>
+        <h2>How do you test the liner and pad separately?</h2>
+        <p>Use fresh covers from one lot. Keep force, contact time, speed, humidity, fixture and required static controls the same.</p>
+        <h3>Count every pickup attempt</h3>
+        <p>Set a release deadline before the return stroke. Count a drop after that deadline but before return as late. If the cover rises with the pad, count it as held.</p>
+
+        <p>Read the same face after a fixed delay. Record units and polarity. Leave the field blank if the part misses the meter.</p>
+        <p>For example, two pads each make 50 pickups. One releases 49 covers and the other releases 40, with no late drops. Even if the second group shows a lower field, ten covers never reached the meter.</p>
+
+        <p>Keep the <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-4-training-and-auditing/" target="_blank" rel="noopener noreferrer">field meter</a> at a fixed angle and distance. A reading above the cover cannot isolate one foot underneath.</p>
         <h3>Change one surface at a time</h3>
-        <p>Enter failed releases first and all attempted transfers second. In the second run above, enter <strong>10 / 50</strong>. The 40 meter readings cover only the parts that reached the instrument.</p>
+        <p>Enter held covers over total attempts. In the second run that is 10/50, with 40 valid field readings.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Proposed comparison of two contact surfaces in a transfer cycle">
           <table>
             <thead><tr><th scope="col">Trial</th><th scope="col">Tray liner</th><th scope="col">Pickup pad</th><th scope="col">Failed / attempted</th></tr></thead>
@@ -103,18 +100,18 @@ const description = 'Trace triboelectric charging from the tray to the pickup pa
             </tbody>
           </table>
         </div>
-        <p>Use fresh parts from a single production lot. Hold contact time, pickup force, lift speed and environmental conditions constant. Maintain all required static controls. Restore the original liner before comparing pickup pads.</p>
-        <p>Repeating the baseline reveals changes during the trial. If failures rise from one in 50 attempts to nine in 50 with the same configuration, inspect the pad for contamination.</p>
-        <p>A late liner substitution could coincide with that drift. Repeat the comparison in a different order after checking the pad and the incoming parts.</p>
+
+        <p>Repeat the original setup. If the failure count jumps from one to nine in 50 attempts, check for pad wear or dirt. Repeat in a different order before blaming the liner.</p>
+
       </section>
       <section class="py-0" id="transfer-log">
-        <h2>How to trace a missed release back to one pocket</h2>
-        <p>In the second run, ten covers stayed on the pad. The technician sees ten faults in the log. The quality team sees forty clean parts with good readings.</p>
-        <p>Both reports can be accurate. Match the readings to the machine log by attempt number. Which covers never reached the meter?</p>
+        <h2>How to trace a missed release</h2>
+        <p>Match the meter record to the machine log by attempt number.</p>
+
         <p><a class="process-download" href="/downloads/pickup-release-trial.csv" download>Download the tray and pad comparison sheet (CSV)</a></p>
-        <p>Use one row per pocket and pickup head for each run. Duplicate a row when a head serves several pockets. Keep the sequence or event file with the summary so you can go back to a particular attempt.</p>
-        <h3>Do failures stay on one side of the tray?</h3>
-        <p>Here is one possible breakdown of the 50 attempts. In this example each on-time release produced one valid downstream reading. No cover dropped late.</p>
+        <p>Use one row per pocket and head for each run. Keep the event file with the sheet.</p>
+        <h3>Is the tray stop involved?</h3>
+        <p>Here is one possible breakdown of that second run. Every released cover yielded a reading.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Illustrative breakdown of fifty attempts by tray location">
           <table>
             <thead><tr><th scope="col">Tray area</th><th scope="col">Held / attempts</th><th scope="col">Valid readings</th></tr></thead>
@@ -125,26 +122,26 @@ const description = 'Trace triboelectric charging from the tray to the pickup pa
             </tbody>
           </table>
         </div>
-        <p>Seven of the ten failures occurred near the stop. Only three readings came from that area. Even if those three values look good, they tell you nothing about the seven covers that stayed on the pad. Keep “no reading” distinct from a measured zero.</p>
-        <p>The near group failed on 7 of 10 attempts. The other pockets failed on 3 of 40. If the same head always picks from the near group, the tray position and the head still vary together. You need another comparison to distinguish them.</p>
-        <h3>What can a second tray tell you?</h3>
-        <p>Compare two approved trays of the same design. Identify each tray and mark pocket numbers on a copy of its drawing. Keep the pickup sequence unchanged. Use the machine log to identify which head served each pocket.</p>
+        <p>Near the stop, seven covers stuck and only three reached the meter. Three good readings cannot clear that area.</p>
+
+        <h3>Repeat with a second tray</h3>
+        <p>Use the same tray design and pickup sequence. Mark the pockets on a drawing.</p>
         <ul>
-          <li><strong>Only one tray repeats the fault.</strong> Compare the marked pockets with the same locations on the other tray. Check for a raised liner edge, wear or a difference in the seating height.</li>
-          <li><strong>Both trays fail at the same machine position.</strong> Look at the fixture stop, the head assigned to that position and the air path. If an existing approved recipe uses a different head there, compare its logs.</li>
-          <li><strong>The fault follows one head across positions.</strong> Match the vacuum trace and release command to the failed attempts. Check which pad was fitted and when it last changed.</li>
+          <li><strong>One tray fails.</strong> Compare liner edges and pocket heights.</li>
+          <li><strong>Both fail at one position.</strong> Inspect the stop, head assignment and air path.</li>
+          <li><strong>One head fails across positions.</strong> Match pad changes to the vacuum trace.</li>
         </ul>
-        <p>If the machine always pairs one head with one pocket, report that limitation. That test cannot tell you which one caused the fault. Keep the pair together in the log until the line owner can vary one at a time.</p>
-        <h3>What belongs in the shift handover?</h3>
-        <p>Give the next operator the tray ID, pocket, head, part lot and first failing cycle. Link one normal cycle and one failing cycle from the same run. Use the same event as time zero in both traces. The start of the return stroke is useful when the fault is a cover rising with the pad.</p>
+        <p>If each pocket always uses one head, the test cannot separate their effects.</p>
+        <h3>What does the next shift need?</h3>
+        <p>Give the operator the tray ID, pocket, head, part lot and first failed cycle. Attach one normal trace and one failed trace.</p>
         <ReleaseCountCheck />
-        <p>Compare the 50 attempts above with the <a href="/guides/esd-control-products#pickup-trial">100-attempt trial in the ESD guide</a>. In the second example, 97 covers drop and the meter records 91 valid readings. Even if it missed all four late drops, at least two on-time drops also lack a reading. Check the trigger and meter records for those cycles before changing the ionizer settings.</p>
+        <p>In the <a href="/guides/esd-control-products#pickup-trial">100-attempt trial in the ESD guide</a>, 97 covers dropped and only 91 produced readings. Even if the meter missed all four late drops, at least two on-time drops lack readings. Check the trigger.</p>
       </section>
       <section class="py-0" id="failed-cycle">
-        <h2>Which signal changed first on a failed pickup?</h2>
-        <p>Ask the controls engineer for two traces from the same pocket. Compare a normal cycle with a failure using the same head, pad and recipe. A photo shows the stuck cover. The trace tells you whether suction fell in time.</p>
-        <h3>Read the traces against one machine event</h3>
-        <p>In this example, zero is the command to release the cover. The machine uses a pressure sensor near the head and a separate check for a seated cover. The times below illustrate how to read the log. Use the events and limits from your own machine.</p>
+        <h2>Did the vacuum release on time?</h2>
+        <p>Compare the same pocket, head and recipe. Line up both traces at the release command.</p>
+
+        <p>These example times assume a pressure sensor near the head and a separate seat sensor.</p>
         <div class="table-wrap" role="region" tabindex="0" aria-label="Example of two pickup cycles measured from the release command">
           <table>
             <thead><tr><th scope="col">Recorded event</th><th scope="col">Normal cycle</th><th scope="col">Failed cycle</th></tr></thead>
@@ -156,53 +153,51 @@ const description = 'Trace triboelectric charging from the tray to the pickup pa
             </tbody>
           </table>
         </div>
-        <p>In the normal cycle, the pressure reached the release band 42 ms before the return. In the failed cycle it reached the band 16 ms after the return began. The two commands look identical, but the pressure responses differ by 58 ms. Give that trace to the technician responsible for the vacuum circuit.</p>
-        <p>Check where the sensor sits. A reading at a shared manifold may describe several heads. If the log shows only the valve command, mark the release pressure as unknown.</p>
-        <p>When the seat signal is missing, check an approved camera view of the fixture. Did the cover rise with the head or land outside the sensor’s field?</p>
-        <h3>Can the log resolve the difference?</h3>
-        <p>Suppose the machine saves a pressure value every 50 ms. The last sample outside the release band is at 50 ms and the first inside it is at 100 ms. With those samples, the crossing could fall on either side of the 60 ms return. You cannot report a crossing at 76 ms from that file.</p>
-        <p>Check the time base of any camera record as well. A camera may start a fresh clock at every trigger. Match a visible machine event to a logged event before comparing timestamps. Keep the source files so another shift can check the alignment.</p>
+        <p>Pressure reached the release band 42 ms before return in the normal cycle and 16 ms after return in the failed cycle. Residual suction could explain the missed release.</p>
+        <p>A shared manifold may serve several heads. A valve command alone tells you when the controller asked for release.</p>
+        <p>If the seat signal is missing, check the camera. Did the cover rise or land outside the sensor area?</p>
+        <h3>Can the log resolve a 16 ms delay?</h3>
+        <p>A sample outside the band at 50 ms and one inside at 100 ms cannot tell you whether pressure crossed before the 60 ms return.</p>
+        <p>Synchronize the camera and machine clocks against a shared event.</p>
       </section>
 
       <section class="py-0" id="release">
-        <h2>Does a better release prove that static caused the sticking?</h2>
-        <p>No. Changing the pickup pad can alter adhesion, seal geometry and the contact area. Compare the vacuum release command with the measured pressure response. Residual suction can retain the cover even after the controller commands release.</p>
-        <p>Air can push a light cover sideways while the meter barely changes. Log where the cover lands and what the meter reads. To evaluate an ESD ionizer, <a href="/guides/what-is-an-ionizing-air-blower#timing">time the exposed part of the cycle</a>.</p>
-        <h3>What should your ESD control system verify?</h3>
-        <p>A clean release tells you the part moved on time. Could a stored charge still discharge into a sensitive device? Review <a href="/guides/esd-control-products">ESD control for electronics assembly</a> where the parts first touch.</p>
-        <p><a href="https://www.esda.org/esd-overview/esd-fundamentals/part-2-principles-of-esd-control/" target="_blank" rel="noopener noreferrer">Air ionization</a> supplies positive and negative ions. They can neutralize charge on the exposed face of an insulator. Keep the required personnel and equipment grounds in place. Use the site’s electrostatic discharge (ESD) plan to check ionizer balance and discharge time.</p>
-        <h3>Which checks belong to the operator and which to the part?</h3>
-        <p>At a manual loading bench, a wrist strap test checks the operator’s path to ground. Check the work surface separately.</p>
-        <p>A plastic tray can still hold charge when both checks pass. See the <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/">EOS/ESD Association guidance on personnel grounding</a>.</p>
-        <p>Enter the loading bench ground check and the fixture ionizer test under the same run ID. Add the number of failed releases and total attempts. The next shift can then check which result changed.</p>
-        <p>In the earlier example, the first pad released nine more covers in 50 attempts. Evidence of effective ESD control has to come from the same setup. If the electrical checks used another tray or blower setting, repeat them before deciding which pad to use.</p>
-        <p>If the release improves while the field remains unchanged, check pad adhesion and vacuum timing. Did the field fall while the cover still stuck? Check the seal and the release mechanism.</p>
-        <p>Confirm any improvement at the expected production speed and humidity. A <a href="/blog/triboelectric-series-plastic-film">triboelectric series</a> can help select material pairs for comparison, but cannot account for pad wear or surface treatments.</p>
+        <h2>Does a better release prove that static caused the fault?</h2>
+        <p>No. A new pad can also change the seal or adhesion. A missed release alone cannot confirm an ESD event.</p>
+        <p>Airflow can move a light cover sideways. Record its landing position and field reading separately. To assess an ESD ionizer, <a href="/guides/what-is-an-ionizing-air-blower#timing">time the exposed part of the cycle</a>.</p>
+        <h3>What should ESD programs verify?</h3>
+        <p>Check <a href="/guides/esd-control-products">ESD control for electronics assembly</a> at the first point where charge accumulated on the cover could affect a sensitive device.</p>
+        <p><a href="https://www.esda.org/esd-overview/esd-fundamentals/part-2-principles-of-esd-control/" target="_blank" rel="noopener noreferrer">Air ionization</a> supplies positive and negative ions to exposed surfaces. Keep personnel and equipment grounds in place. Verify ionizer balance and discharge time under the site’s electrostatic discharge (ESD) control plan.</p>
+
+        <p>A wrist strap check tests the operator’s path to ground. Check the work surface separately.</p>
+        <p>Both can pass while the tray holds charge. See the <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/">EOS/ESD Association guidance on personnel grounding</a>.</p>
+
+        <p>If the field falls but the cover sticks, check the seal and release timing.</p>
+        <p>A <a href="/blog/triboelectric-series-plastic-film">triboelectric series</a> can suggest material pairs. Confirm performance with the actual pad finish, line speed and humidity.</p>
       </section>
       <section class="py-0" id="control-review">
-        <h2>What changes when an ESD-sensitive component enters the cell?</h2>
-        <p>A feeder may handle an empty plastic cover long before it meets a populated board. Trace the cover through placement. Mark the boundary of the ESD protected area on the drawing. Show what supports the board and which surfaces touch first.</p>
-        <h3>Separate the checks at three positions</h3>
+        <h2>Where is the board exposed?</h2>
+        <p>Map the work area from tray opening to placement. Mark the boundary of the ESD protected area.</p>
+
         <ol>
-          <li><strong>At the load point.</strong> Log the package, tray, liner and opening time. Where does the part sit during a pause? Check its protection against the site plan for packaging and personnel grounding.</li>
-          <li><strong>At the pickup head.</strong> Label the pad material, holder and head number. Ask your ESD coordinator which conductive parts to test. A ground check on a metal holder tells you little about a replaceable insulating pad at its tip.</li>
-          <li><strong>At placement.</strong> Mark the last exposed span before the cover approaches the board. Check whether the gripper or a tall component blocks the air path at that instant. Record where the receiving fixture sits during the electrical check.</li>
+          <li><strong>Loading.</strong> Record packaging, liner and opening time. Check protection during pauses.</li>
+          <li><strong>Pickup.</strong> A grounded metal holder tells you little about the plastic part. Identify the pad and head.</li>
+          <li><strong>Placement.</strong> Look for tooling that blocks airflow just before the cover reaches the board.</li>
         </ol>
-        <p>Discuss the drawing with the person who owns the ESD control plan. Ask which approved method applies to each item, who performs the check and what result calls for action. A field reading on the cover cannot establish the discharge tolerance of an electronic device on the board.</p>
-        <h3>Can the proposed test see the surface that matters?</h3>
-        <p>A charged plate may fit in front of the fixture while the real cover sits below the rim. Log the plate result, distance, orientation and fan setting. Record what happens in the loaded fixture separately. Mark any position you cannot check and ask the ESD team for an approved way to measure it.</p>
-        <p>For a bench trial, compare the <a href="/blog/ion-transport-recombination-static-eliminators">open and shielded air paths</a> with the tooling in place. For a moving strip of covers, a <a href="/guides/what-is-an-ionizing-bar#assembly-line">bar across the transfer path</a> may be easier to position. Either option needs a clear path to the charged face before the critical contact.</p>
-        <h3>What happens when the machine retries a pickup?</h3>
-        <p>Keep the part ID and attempt number together. In a separate example, 48 covers leave the station after 50 attempts. Two covers each needed one retry and all 48 ultimately passed the seat check. The machine made 46 successful first attempts and two successful retries.</p>
-        <p>The log shows 48 of 48 delivered, 46 of 48 seated on the first try and 50 pickup cycles. Counting only finished covers hides both interruptions.</p>
-        <p>Flag the two retries in the electrical comparison. Those covers touched the pad twice.</p>
-        <p>Ask the quality team how to handle a failed electrical check or an unverified retry under the site procedure. Keep the affected part IDs with the original test record. A later successful transfer cannot reconstruct the conditions of the first attempt.</p>
+
+        <h3>Does the test reach the part?</h3>
+        <p>A charged plate in front of a fixture may miss conditions below its rim. Record the test position, orientation and fan setting. Flag any surface you cannot check.</p>
+        <p>Compare <a href="/blog/ion-transport-recombination-static-eliminators">open and shielded air paths</a> with the tooling installed. For a moving strip, test a <a href="/guides/what-is-an-ionizing-bar#assembly-line">bar across the transfer path</a>.</p>
+        <h3>Track retries by part ID</h3>
+        <p>Suppose 48 covers take 50 attempts. Two need a second pickup. All 48 arrive, but only 46 seated on the first try.</p>
+
+        <p>Flag the two extra pad contacts. Route any unverified parts to the quality team under the site plan.</p>
       </section>
 
       <section class="py-0" id="first-contact">
-        <h2>How long can ionized air reach the cover before placement?</h2>
-        <p>Ask the technician for a side view of the pickup. Follow one foot on the underside of the cover. Stop the replay when that foot clears the tray, then again when it passes behind the fixture wall. At what point can air from the blower reach it?</p>
-        <p>In this example, the clock starts at the beginning of the lift. All four times come from the same replay. The vacuum trace above uses a different starting event.</p>
+        <h2>How long can ionized air reach the cover?</h2>
+        <p>Track one foot in a side view. This example starts the clock at lift, unlike the vacuum trace above.</p>
+
         <div class="table-wrap" tabindex="0" role="region" aria-label="Illustrative pickup sequence timed from the start of lift">
           <table>
             <thead><tr><th scope="col">Time</th><th scope="col">What the camera shows</th></tr></thead>
@@ -214,33 +209,33 @@ const description = 'Trace triboelectric charging from the tray to the pickup pa
             </tbody>
           </table>
         </div>
-        <p>The cover travels for 150 ms after it clears the tray. For the foot you marked, the direct path is open for just <strong>185 − 115 = 70 ms</strong>. The divider accounts for the first 35 ms and the wall for the last 45 ms. If you slow the head only after it passes the wall, the transfer takes longer but that 70 ms stays the same.</p>
-        <p>The video shows the opening. It cannot measure how many ions reach the foot.</p>
-        <p>Use the approved test for both polarities at that point. Compare the results with the <a href="/guides/what-is-an-ionizing-air-blower#timing">available exposure time</a> and check the cover itself before contact. If the probe cannot reach that spot, note the gap in the record.</p>
-        <h3>Which face is still hidden?</h3>
-        <p>Now follow the ring where the pad seals against the top of the cover. The pad shields that ring throughout the lift.</p>
-        <p>Air that reaches the ring after the pad lifts may help limit dust pickup. It arrives too late to free a stuck cover. Check the release trace and the pad surface first.</p>
+        <p>The foot travels for 150 ms after leaving the tray. The direct air path opens at 115 ms and closes at 185 ms. That leaves 70 ms.</p>
+        <p>The video shows clearance. It cannot measure ion delivery.</p>
+        <p>Test both polarities by the approved method. Compare discharge time with the <a href="/guides/what-is-an-ionizing-air-blower#timing">available exposure time</a> and check the cover before contact.</p>
+        <h3>What about the top face?</h3>
+        <p>The pad shields its contact ring throughout the lift. Air reaching the ring after release may limit dust pickup but arrives too late to free a stuck cover.</p>
+
       </section>
 
       <section class="py-0" id="after-a-stop">
-        <h2>Why check the first part after a line stop?</h2>
-        <p>A missed pick can send a board to a manual station that the normal cycle skips. Before restarting, follow your site's recovery procedure. Trace the board ID through the exception log. Did the board stay in its nest, move to a temporary carrier or leave the protected area?</p>
-        <h3>Follow one board through the recovery route</h3>
-        <p>Suppose the automatic log ends at tray 6, pocket 12. The next entry starts at pocket 13. A technician seated the cover from pocket 12 by hand at a separate bench. The line counter shows a completed unit, but the automatic station's test record covers only its own handling steps.</p>
+        <h2>What happens after a line stop?</h2>
+        <p>A manual recovery can add a contact that the machine never logs.</p>
+
+        <p>For example, a technician seats the cover from pocket 12 by hand. The machine resumes at pocket 13. Follow the board ID through the recovery route.</p>
         <ol>
-          <li><strong>Leaving the cell.</strong> Identify the temporary carrier and the surfaces it contacted. If the route leaves the protected area, check the <a href="/blog/what-is-an-anti-static-bag#shielding">packaging and shielding requirements</a> before the move.</li>
-          <li><strong>At the bench.</strong> Link that workstation's personnel and surface checks to the board record. Identify any liner peeled off or replaced there. A new peel creates another opportunity for charging.</li>
-          <li><strong>Back on the line.</strong> Record the manual placement separately. Identify the first fully automatic transfer after restart. Compare it with the last normal transfer using the same head, pad and tray position where possible.</li>
+          <li><strong>Leaving the cell.</strong> Check the carrier and <a href="/blog/what-is-an-anti-static-bag#shielding">packaging and shielding requirements</a> before leaving the protected area.</li>
+          <li><strong>At the bench.</strong> Record personnel and surface checks and any fresh liner peel.</li>
+          <li><strong>Back on the line.</strong> Log manual placement separately. Compare the first automatic transfer with the last normal cycle.</li>
         </ol>
-        <p>Ten manual recoveries can yield ten seated covers and no automatic release measurements. Include the recovery count in the yield review.</p>
-        <p>Is a required check missing? Send the board IDs and the gap in the record to the quality team. The team can then apply the site’s ESD plan to those boards.</p>
-        <p>The <a href="/guides/esd-control-products#assembly-route">electronics assembly control guide</a> maps the controls at each station. Use that map to add the recovery bench and the trip back to the line to your review.</p>
+
+        <p>Send missing checks and affected board IDs to the quality team.</p>
+        <p>Use the <a href="/guides/esd-control-products#assembly-route">electronics assembly control guide</a> to include the recovery bench in the site review.</p>
       </section>
 
       <div class="post-cta">
         <h2>Where could ionized air reach the part?</h2>
-        <p>Planning electronics static elimination at a pickup station? Send us a side view with the tray, divider and fixture in place.</p>
-        <p>Mark the face that sticks. Show when it clears the divider, when the fixture blocks it and where it first touches a sensitive part.</p>
+        <p>For a blower review, send a side view of the tray, divider and fixture.</p>
+        <p>Mark the face that sticks and its last clear air path before contact.</p>
         <p><a class="send-cta" href="/products/static-eliminator/ionizing-air-blowers#installation">Choose a blower for your tray &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Ionizing%20Air%20Blowers#ct-form">Review a transfer sequence &rarr;</a></p>
       </div>
     </div>

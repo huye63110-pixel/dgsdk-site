@@ -49,7 +49,7 @@ const handoverFields = [
     image: base + '/assets/img/blog/lamination-fiber-inspection.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base + '/about' },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-10-06', dateModified: '2026-12-23', mainEntityOfPage: url
+    datePublished: '2026-10-06', dateModified: '2026-12-31', mainEntityOfPage: url
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -64,7 +64,7 @@ const handoverFields = [
         <div class="post-tags"><span class="blog-tag">Surface Cleaning</span><span class="blog-tag">Film Lamination</span><span class="blog-tag">Process Records</span></div>
         <h1>{title}</h1>
         <p class="post-lead">A fiber appears in the laminate just after restart. Did it land on the web while the line stood still? Check the distance between the lamination nip and the inspection camera first. The first material the camera sees may already have passed through the nip before the stop.</p>
-        <div class="post-info"><span>October 6, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>6 min read</span></div>
+        <div class="post-info"><span>October 6, 2026</span><span>Updated <time datetime="2026-12-31">December 31, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>6 min read</span></div>
       </div>
     </header>
 
@@ -77,7 +77,7 @@ const handoverFields = [
 
 
       <section id="interruption-record">
-        <h2>Where was the affected film during the stop?</h2>
+        <h2>Where did the lamination process pause?</h2>
         <p>On a side view of the lamination machine, follow each film from the last cleaner to the nip. Mark the liner peel, the first exposed span and the inspection point. If two films meet at the nip, draw both paths.</p>
         <p>Different types of lamination leave different faces exposed. A pressure-sensitive film may keep its liner until just before the nip. A coating applied on the line may travel uncovered from the coating head. For each path, measure the length that sat open during the stop. Use the peel point or coating head as the start of that measurement.</p>
         <p>On a plastic film with a soft-touch finish, keep a strip from the same roll that never went through the nip. Mark the coated face. Compare the strip with the defect under the same light and at the same angle. A mark already present on the strip puts the incoming film on your list of suspects.</p>
@@ -96,7 +96,7 @@ const handoverFields = [
         </ul>
         <p>If the incoming surface is clean, check the liner peel. Separation can charge the newly exposed face and attract loose fibers. Compare <a href="/blog/static-returns-after-ionization">field readings around the peel</a> with the fiber count just before the nip. A visible particle inside an adhesive layer needs a separate review with the coating supplier.</p>
 
-        <p><a href="https://www.iso.org/standard/88599.html" target="_blank" rel="noopener noreferrer">ISO 14644-5:2025</a> includes transfers, personnel practices and monitoring within cleanroom operations. We adapted the log below for film handling. ISO does not prescribe this form.</p>
+        <p><a href="https://www.iso.org/standard/14644-5" target="_blank" rel="noopener noreferrer">ISO 14644-5:2025</a> includes transfers, personnel practices and monitoring within cleanroom operations. We adapted the log below for film handling. ISO does not prescribe this form.</p>
       </section>
 
       <section id="section-traceability">
@@ -134,9 +134,10 @@ const handoverFields = [
 
       <section id="film-trial">
         <h2>Would a web cleaning system catch these fibers?</h2>
-        <p>Would contact cleaning intercept the fibers before the nip? Compare particle counts at the proposed inlet and outlet of the <a href="https://www.teknek.com/products/web-cleaning-machines/">web cleaner</a>. For a <a href="/products/cleaning-machine/contact-cleaning-machine#web-cleaning-system">Shidike contact cleaner trial</a>, confirm roller compatibility on a representative sample and inspect for coating marks.</p>
+        <p>Web cleaners can intercept loose fibers that arrive at the cleaning head. Check the same lane at three points during the lamination process. Count fibers at the <a href="https://www.teknek.com/products/web-cleaning-machines/">web cleaner</a> inlet, at its outlet and just before the nip. If the outlet is clean and the count rises again before the nip, inspect that last span first.</p>
+        <p>For a <a href="/products/cleaning-machine/contact-cleaning-machine#web-cleaning-system">Shidike contact cleaning trial</a>, confirm roller compatibility on a sample and check the coating for contact marks.</p>
         <h3>Did the specks follow a change in tracking?</h3>
-        <p>Compare the lateral position of the affected edge during acceleration with its position at steady speed. Did the <a href="/guides/web-cleaning-machine-setup#width">cleaning head cover the full excursion</a>? A narrow lane can escape cleaning during restart and return to the contact area as the web recenters.</p>
+        <p>On a narrow web, even a small shift can move the affected edge outside the cleaning area. Compare the edge position during acceleration with its position at steady speed. Did the <a href="/guides/web-cleaning-machine-setup#width">cleaning head cover the full excursion</a>?</p>
         <p>If the film stays clean until the liner peels away, identify the newly exposed face and check its charge separately. Record the face, inspection point and particle count in the restart log. Keep the cause open until a repeat run supports it.</p>
       </section>
 
