@@ -129,7 +129,7 @@ html{scroll-behavior:smooth;scroll-padding-top:96px}
 }
 .site-header .search-dropdown.active .search-box { display: block; }
 .site-header .search-box input {
-  width: 100%; padding: 9px 11px; font-size: 13px; color: var(--v12-ink);
+  box-sizing: border-box; width: 100%; padding: 9px 11px; font-size: 13px; color: var(--v12-ink);
   background: #f4f8fa; border: 1px solid var(--v12-line); border-radius: 8px;
 }
 .site-header .search-box input:focus { outline: 2px solid var(--v12-blue); outline-offset: 1px; }
@@ -160,6 +160,7 @@ html{scroll-behavior:smooth;scroll-padding-top:96px}
     border: 0; box-shadow: none;
   }
   .site-header .search-dropdown .search-box { display: block; }
+  .site-header .search-box input { font-size: 16px; }
 }
 
 /* The global Bootstrap stylesheet sets `a { text-decoration: underline }`.

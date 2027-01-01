@@ -40,7 +40,10 @@ import StaticBreadcrumb from '../../../components/StaticBreadcrumb.astro';
         </div>
 
         <div class="product-summary">
-          <h1>ST-G Intelligent Ionizing Bar <span class="stg-tip-spec">Electrode material · Tungsten alloy</span></h1>
+          <hgroup class="stg-title">
+            <h1>ST-G Intelligent Ionizing Bar</h1>
+            <p class="stg-tip-spec">Electrode material · Tungsten alloy</p>
+          </hgroup>
           <p class="product-short-desc">
             The ST-G static eliminator bar alternates positive and negative pulses at each emitter.
             A 24 V DC supply powers the 12 W unit. Its rated pulse output is 6.5 kV and its specified ion balance is ±50 V.
@@ -429,9 +432,13 @@ import StaticBreadcrumb from '../../../components/StaticBreadcrumb.astro';
   </section>
 
   <style>
-    .product-summary h1 .stg-tip-spec {
-      display: block;
-      margin-top: .55rem;
+    .product-summary .stg-title { margin: 0 0 14px; }
+    .product-summary .stg-title h1 { margin: 0; }
+    @media (max-width: 960px) {
+      .product-summary .stg-title { order: -1; margin: 0; }
+    }
+    .product-summary .stg-title .stg-tip-spec {
+      margin: .55rem 0 0;
       color: #315264;
       font-size: 1rem;
       font-weight: 550;

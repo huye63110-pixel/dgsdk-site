@@ -55,3 +55,37 @@ test('assembly lines, bench fans and board models have distinct destinations', (
     assert.equal(searchFor(term).destination, '/products/' + path, term);
   }
 });
+
+test('a buyer can paste the brand and model from a label or quotation', () => {
+  for (const [query, expected] of [
+    ['Shidike ST-G', 'static-eliminator/st-g-series'],
+    ['Shidike ST‑G ionizing bar', 'static-eliminator/st-g-series'],
+    ['ST G Series', 'static-eliminator/st-g-series'],
+    ['Shidike ST-G specifications', 'static-eliminator/st-g-series'],
+    ['ST-101A Shidike', 'static-eliminator/st-101a'],
+    ['DGSDK ST104A', 'static-eliminator/st-104a'],
+    ['dg-sdk.com ST S200', 'static-eliminator/st-s200'],
+    ['compact fan ionizer', 'static-eliminator/st-s200'],
+    ['Shidike anti-static ionizers', 'static-eliminator'],
+    ['史帝克 ST-G', 'static-eliminator/st-g-series'],
+    ['Shidike   SMT-600', 'cleaning-machine/smt-cleaner'],
+    ['Shidike STKF', 'cleaning-machine/pcb-cleaner'],
+    ['Shidike web cleaner', 'cleaning-machine/roll-chip-cleaner'],
+    ['Shidike contact web cleaners', 'cleaning-machine/contact-cleaning-machine']
+  ]) {
+    assert.equal(searchFor(query).destination, '/products/' + expected, query);
+  }
+});
+
+test('brand and support queries offer destinations without hijacking product searches', () => {
+  for (const [query, path] of [
+    ['SHIDIKE', '/'], ['www.dg-sdk.com', '/'], ['DGSDK', '/'],
+    ['Shidike contact', '/contact'], ['contact shidike', '/contact'],
+    ['Shidike guides', '/resources'], ['Shidike manual', '/contact'], ['about DGSDK', '/about'],
+    ['contact cleaner', contact]
+  ]) assert.equal(searchFor(query).destination, path, query);
+  for (const query of ['   ', 'Shidike ST-99999', 'fakeShidike ST-G', 'Shidike <img>']) {
+    assert.equal(searchFor(query).destination, undefined, query);
+  }
+  assert.equal(searchFor('cleaning').links.length, 8);
+});

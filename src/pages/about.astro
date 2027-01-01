@@ -26,8 +26,8 @@
 //    null returns the module to the single dark panel it rendered as while
 //    no photograph existed.
 //
-// 4. Title, meta description and the /about URL are the ones this page already
-//    published, kept deliberately: the page is indexed on them.
+// 4. Keep the established page title and URL. The short description also
+//    points returning buyers to the model links below the banner.
 import Layout from '../layouts/Layout.astro';
 
 // The portrait the owner supplied, renamed off "CEO James Hu.jpg" - spaces in
@@ -37,7 +37,7 @@ const CEO_PORTRAIT = '/assets/img/about/james-hu-ceo-shidike';
 
 const facts = [
   ['25+ years', "Industry experience across our team's business history"],
-  ['2013', 'Shidike established in Dongguan'],
+  ['2013', 'Shidike established'],
   ['Own brand', 'Static control & surface-cleaning equipment'],
 ];
 
@@ -61,7 +61,7 @@ const timeline = [
   {
     period: '2013',
     title: 'Shidike established',
-    body: 'Shidike was established in Dongguan, China, as a manufacturer of industrial equipment.',
+    body: 'Shidike was established in China as a manufacturer of industrial equipment.',
   },
   {
     period: 'Today',
@@ -78,7 +78,7 @@ const steps = [
 ];
 
 const explore = [
-  ['Equipment', 'Ionizing bars, air blowers and surface-cleaning systems.', '/products/static-eliminator'],
+  ['Equipment', 'Ionizing bars, air blowers and surface-cleaning systems.', '#equipment'],
   ['Applications', 'Where charge is generated, by industry and process.', '/applications'],
   ['Resources', 'Guides and articles on static control and cleaning.', '/resources'],
 ];
@@ -86,7 +86,7 @@ const explore = [
 
 <Layout
   title="About Shidike | China Static Eliminator & Cleaning Machine Manufacturer"
-  description="About Shidike, a China manufacturer focused on industrial static eliminators and ionizing bars, followed by precision cleaning machines for global production lines."
+  description="Find Shidike ionizing bars, air blowers and web cleaners by model. See where we build and test the equipment in Dongguan, China, or contact our team."
 >
   <section
     class="ab-banner"
@@ -94,8 +94,11 @@ const explore = [
     <div class="container ab-banner-inner">
       <p class="ab-eyebrow">About Shidike &middot; Dongguan, China</p>
       <h1>The team behind your equipment.</h1>
-      <p class="ab-banner-lead">Static control and web cleaning equipment. Our own brand. Manufactured in China.</p>
-      <a class="ab-btn" href="#our-story">Discover our story <span aria-hidden="true">&#8595;</span></a>
+      <p class="ab-banner-lead">We build and test Shidike ionizing bars, air blowers and dry cleaning machines for film, sheets and bare circuit boards.</p>
+      <div class="ab-actions">
+        <a class="ab-btn" href="#equipment">Find equipment <span aria-hidden="true">&#8595;</span></a>
+        <a class="ab-btn ab-btn-story" href="#our-story">Our story <span aria-hidden="true">&#8595;</span></a>
+      </div>
     </div>
   </section>
 
@@ -110,13 +113,12 @@ const explore = [
     </div>
   </section>
 
-  <section class="ab-intro">
+  <section class="ab-intro" id="equipment">
     <div class="container ab-intro-grid">
       <h2>Built in Dongguan.<br />Built around your process.</h2>
       <div class="ab-intro-copy">
-        <p>Shidike is a manufacturer of ionizing bars, ionizing air blowers and surface-cleaning systems in Dongguan, China.</p>
-        <p>We manufacture equipment under our own brand, with design, assembly and testing as part of our work. Our products support static control and particle removal in film, sheet and electronics production.</p>
-        <p>From the material you handle to the space on your line, we discuss the application before recommending a configuration.</p>
+        <p>Our team in Dongguan designs, assembles and tests static control and surface cleaning equipment. To recommend a model, we look at what you run, where the problem starts and how much room you have on the line.</p>
+        <p>Have a model number on a quote or nameplate? Go straight to the <a href="/products/static-eliminator/st-g-series">ST-G ionizing bar</a>, <a href="/products/static-eliminator/st-101a">ST101A bench blower</a> or <a href="/products/cleaning-machine/smt-cleaner">SMT600 PCB cleaner</a>. For another model, <a href="/contact">contact Shidike</a> with the code on the label.</p>
 
         <ul class="ab-cats">
           {categories.map(([label, href]) => (
@@ -304,6 +306,7 @@ const explore = [
     font-size: 13px; font-weight: 650; line-height: 1.4; text-decoration: none;
   }
   .ab-btn:hover { background: #22bdf3; }
+  #equipment, #our-story { scroll-margin-top: 8px; }
 
   /* B — facts */
   .ab-facts { padding-block: 0; background: #0f1d26; }
@@ -331,6 +334,7 @@ const explore = [
   }
   .ab-intro-copy p { margin: 0 0 18px; font-size: 14.5px; line-height: 1.8; color: #4d5f6b; }
   .ab-intro-copy p:last-of-type { margin-bottom: 30px; }
+  .ab-intro-copy p a { color: #006994; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .ab-cats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
   .ab-cats a {
     display: inline-flex; align-items: center; gap: 9px;
