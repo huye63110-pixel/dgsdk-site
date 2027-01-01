@@ -78,7 +78,7 @@ const faqItems = [
       </p>
       <div class="mf-actions">
         <a class="send-cta" data-cta="ion-bar-quote" href="/contact?type=quote&amp;product=Ionizing%20Bar#ct-form">Request an Ionizing Bar Quote <span aria-hidden="true">→</span></a>
-        <a class="mf-jump" href="/contact?type=quote&amp;product=Ionizing%20Air%20Blowers#ct-form">Request a Blower Quote <span aria-hidden="true">→</span></a>
+        <a class="mf-jump" data-cta="ion-blower-quote" href="/contact?type=quote&amp;product=Ionizing%20Air%20Blowers#ct-form">Request a Blower Quote <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -88,7 +88,7 @@ const faqItems = [
       <div class="breadcrumb"><a href="/">Home</a><span>/</span><span>Manufacturer</span></div>
       <h2>What does Shidike make in Dongguan?</h2>
       <p>
-        <a href="/about">Shidike</a> started in Dongguan in 2013. We design, assemble and test static control equipment in Zhangmutou.
+        We established <a href="/about">Shidike</a> in 2013. Today we design, assemble and test static control equipment in Zhangmutou, Dongguan.
         We also build dry surface cleaners for film, sheets and circuit boards.
       </p>
       <div class="mf-photos">
@@ -115,7 +115,7 @@ const faqItems = [
       <h2>Which equipment should you request?</h2>
       <p>
         A sheet that sticks at the stacker may pick up charge several rollers upstream.
-        Mark both locations on your layout. For a film line, start with this <a href="#quotation">sample quote request</a>.
+        Mark both locations on your layout. Pick the sample request for a <a href="#quotation">film line</a> or a <a href="#blower-quote">workbench</a>.
       </p>
       <div class="table-wrap" role="region" aria-label="Equipment and drawing requirements" tabindex="0">
         <table class="mf-pair">
@@ -178,25 +178,38 @@ const faqItems = [
         Check the residual voltage at the center and both edges during a <a href="/guides/what-is-an-ionizing-bar#moving-film-check">full-speed trial</a>.
       </p>
 
+      <h2 id="blower-quote">What should an ionizing blower quote include?</h2>
+      <p>Show the supplier the tray with parts in it. A tall divider can shield the last pocket even when the tray fits inside the listed coverage area.</p>
+      <blockquote class="mf-example">
+        <p>“We have a 600 × 400 mm tray with 80 mm dividers. The robot picks the first part after three seconds. We have 900 mm of clearance above the bench and a 110 V, 60 Hz supply. Can you compare side and overhead mounting and include the brackets in each price?”</p>
+      </blockquote>
+      <p>
+        Mark the pickup order on the photo. For components sensitive to electrostatic discharge, include the limits from your ESD control plan. Ask for both positive and negative decay times at the first pocket and the most sheltered one.
+        Compare each result with the time that part actually spends in the airflow.
+        Use this <a href="/blog/ion-transport-recombination-static-eliminators#bench-check">tray diagram</a> to mark a clear pocket and a sheltered one at the same distance.
+      </p>
+      <p><a class="send-cta" data-cta="ion-blower-quote" href="/contact?type=quote&amp;product=Ionizing%20Air%20Blowers#ct-form">Request a blower quote for your bench &rarr;</a></p>
+
       <h2 id="compare-bids">How to compare static charge eliminator suppliers</h2>
       <p>
-        When you ask static eliminator manufacturers for prices, give each one the same drawing.
+        When you ask static eliminator manufacturers for prices, give each one the same drawing and acceptance criteria.
         One offer may cover a bare bar while another includes power, cables and installation.
         Compare the cost of getting each station running.
       </p>
-      <div class="table-wrap" role="region" tabindex="0" aria-label="What to verify on an ionizing bar quotation">
+      <div class="table-wrap" role="region" tabindex="0" aria-label="What to verify on a static eliminator quotation">
         <table>
           <thead><tr><th scope="col">Quote item</th><th scope="col">Question for the supplier</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Mounting</th><td>Do the brackets fit our holes? Can we reach the emitters with the guards in place?</td></tr>
+            <tr><th scope="row">Mounting</th><td>Will the anti-static bar fit our bracket spacing? Is there clearance for emitter maintenance?</td></tr>
             <tr><th scope="row">Power and controls</th><td>Which supply, cables and alarm signals do we get? Can both bars share a controller?</td></tr>
             <tr><th scope="row">Compressed air</th><td>Does this setup need air? If so, how much does each bar use at the quoted pressure?</td></tr>
-            <tr><th scope="row">Delivery and startup</th><td>What does shipping to our plant cost? Who checks the first roll at full speed?</td></tr>
+            <tr><th scope="row">Acceptance test</th><td>Who checks the film edges at full speed or the tray pockets with the fixture in place? Will we get the readings?</td></tr>
+            <tr><th scope="row">Delivery and startup</th><td>What does shipping to our plant cost? Does the quote include installation and startup?</td></tr>
           </tbody>
         </table>
       </div>
       <p>
-        Enter each offer in the <a href="/downloads/ionizing-bar-bid-sheet.csv" download>three-supplier comparison sheet (CSV)</a>.
+        For bars, check the <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">test conditions</a> and enter each offer in the <a href="/downloads/ionizing-bar-bid-sheet.csv" download>three-supplier comparison sheet (CSV)</a>.
         Use one currency and the same delivery terms. Leave missing prices blank until the supplier confirms them.
       </p>
 
@@ -231,9 +244,6 @@ const faqItems = [
         Run the same roll at low speed, then high speed, then low speed again. Keep the film face and meter position fixed.
         Record the voltage readings and speck counts on the <a href="/downloads/coater-two-speeds.csv" download>two-speed trial sheet (CSV)</a>.
         If the voltage falls but the speck count stays high, check how the line removes particles.
-      </p>
-      <p>
-        For a blower, the <a href="/blog/comparing-ionizer-datasheets#comparison-worksheet">test report checklist</a> helps you spot differences in fan speed and distance.
       </p>
       <h2>Common questions</h2>
       <div class="faq-list">
@@ -287,7 +297,7 @@ const faqItems = [
     .mf-body .breadcrumb { font-size: 13px; color: var(--ink-muted); margin-bottom: 22px; }
     .mf-body .breadcrumb a { color: var(--brand-deep); text-decoration: none; }
     .mf-body .breadcrumb span { margin: 0 8px; }
-    #quotation { scroll-margin-top: 110px; }
+    #quotation, #blower-quote { scroll-margin-top: 110px; }
     .mf-body h2 { font-size: 1.42rem; font-weight: 700; color: var(--navy); margin: 32px 0 12px; letter-spacing: -.01em; }
     #compare-bids { scroll-margin-top: 110px; }
     .mf-body h3:not(.faq-question) { font-size: 1.13rem; line-height: 1.4; color: var(--navy); margin: 24px 0 10px; }

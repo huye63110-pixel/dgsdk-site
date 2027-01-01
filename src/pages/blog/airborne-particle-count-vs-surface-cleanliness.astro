@@ -33,7 +33,7 @@ const faqItems = [
     image: base + '/assets/img/blog/line-scenes/airborne-particle-count-vs-surface-cleanliness.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-10-26', dateModified: '2026-12-17', mainEntityOfPage: url
+    datePublished: '2026-10-26', dateModified: '2027-01-01', mainEntityOfPage: url
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -47,8 +47,8 @@ const faqItems = [
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Air and Surface Particle Results</div>
         <div class="post-tags"><span class="blog-tag">Surface Cleaning</span><span class="blog-tag">Particle Assessment</span><span class="blog-tag">Cleanroom Reports</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">The cleanroom passes its air test, yet the laminator keeps trapping flecks under clear film. The particle counter samples a volume of air. It cannot tell you what touched the bonding face. Start with two photographs of that face, one after peeling and one just before bonding.</p>
-        <div class="post-info"><span>October 26, 2026</span><span>Updated December 17, 2026</span><span>Shidike Technical Team</span><span>3 min read</span></div>
+        <p class="post-lead">A cleanroom can pass its air test while clear film picks up fibers from a tray. To check surface cleanliness before lamination, count particles on the same patch of film twice. Photograph the bonding face just after you peel the liner and again before the film enters the nip.</p>
+        <div class="post-info"><span>October 26, 2026</span><span>Updated January 1, 2027</span><span>Shidike Technical Team</span><span>3 min read</span></div>
       </div>
     </header>
 
@@ -57,19 +57,20 @@ const faqItems = [
         <source srcset="/assets/img/blog/line-scenes/airborne-particle-count-vs-surface-cleanliness.webp" type="image/webp" />
         <img src="/assets/img/blog/line-scenes/airborne-particle-count-vs-surface-cleanliness.jpg" width="1536" height="1024" alt="A curled separator exposes a clear sheet with dark specks and a fine fiber in a transfer tray." fetchpriority="high" decoding="async" />
       </picture>
-      <p><em>AI illustration. Inspect the same area of film at unpacking and after the wait before lamination. An air sample alone cannot locate the source of a speck.</em></p>
+      <p><em>In this AI illustration, check the liner and the exposed film separately for fibers.</em></p>
 
 
       <section id="different-samples">
-        <h2>What does the cleanroom air report cover?</h2>
-        <p><a href="https://www.iso.org/standard/53394.html" target="_blank" rel="noopener noreferrer">ISO 14644-1:2015</a> classifies air by airborne particle concentration. Check the size thresholds, sampling locations and operating state on your report.</p>
-        <p><a href="https://www.iso.org/standard/76889.html" target="_blank" rel="noopener noreferrer">ISO 14644-9:2022</a> covers surface cleanliness by particle concentration on solid surfaces, including products. Your process team still sets the limit for the film.</p>
-        <p>The <a href="https://handbook.ashrae.org/Handbooks/A23/SI/a23_ch19/a23_ch19_si.aspx" target="_blank" rel="noopener noreferrer">ASHRAE Handbook's Clean Spaces chapter</a> explains why deposition on a product merits a separate check. In a cleanroom contamination investigation, include the tray, liner and guides in the review.</p>
+        <h2>What does surface cleanliness mean for this film?</h2>
+        <p>Count particles above an agreed size in a defined area. Film that meets a particle limit can still carry oil. If a coating pulls away, check <a href="/blog/water-break-test-contact-angle-particle-cleanliness#water-break">how the surface wets</a> with a method approved for the material.</p>
+        <p><a href="https://www.iest.org/Standards-RPs/ISO-Standards/ISO-14644-Series/ISO-14644-1" target="_blank" rel="noopener noreferrer">ISO 14644-1:2015</a> classifies air by airborne particle concentration. Check the size thresholds, sampling locations and operating state on your report.</p>
+        <p><a href="https://www.iest.org/Standards-RPs/ISO-Standards/ISO-14644-Series/ISO-14644-9" target="_blank" rel="noopener noreferrer">ISO 14644-9:2022</a> covers surface cleanliness by particle concentration on solid surfaces, including products. Your process team still sets the limit for the film.</p>
+        <p>If you suspect fallout during a wait, consider a separate <a href="https://www.iest.org/Standards-RPs/ISO-Standards/ISO-14644-Series/ISO-14644-17" target="_blank" rel="noopener noreferrer">particle deposition rate</a> measurement. That still leaves transfer from trays and guides to check.</p>
       </section>
 
       <section id="report-comparison">
         <h2>Why particles per cubic meter cannot predict specks per sheet</h2>
-        <p>Look for the unit next to the count. A report per cubic meter and one per square centimeter describe different samples.</p>
+        <p>Start with the sampling unit and location. The same count can refer to a cubic meter of air or a small patch of film.</p>
         <picture class="post-figure">
           <source media="(max-width: 600px)" srcset="/assets/img/blog/air-surface-particle-samples-v1-mobile.webp" type="image/webp" width="800" height="1400" />
           <source media="(max-width: 600px)" srcset="/assets/img/blog/air-surface-particle-samples-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
@@ -86,19 +87,22 @@ const faqItems = [
             </tbody>
           </table>
         </div>
-        <p>Two sheets crossing the same room can spend different times exposed and touch different guides. Neither the room volume nor a sheet dimension tells you how many particles settled or transferred onto a face. Compare <a href="/blog/surface-particle-inspection-report">counts at the same size threshold and area</a> on the sheets themselves.</p>
+        <p>Two sheets can share an air report and touch different guides. For fibers, check <a href="/blog/surface-particle-inspection-report#size-descriptor">how the inspector measures particle size</a>. A long, thin fiber can fall into a different size band if the software uses its area instead of its length.</p>
       </section>
 
       <section id="two-reports">
         <h2>Was the fiber already on the film at the peel station?</h2>
-        <p>Find the fleck on the inspection photo and measure its distance from a known edge. Mark that edge, the bonding face and the direction of travel on the sample sleeve. Look for the same spot in the earlier images.</p>
-        <p>A fiber on the discarded liner can be a useful clue. Count it separately from particles on the film that goes into the laminate.</p>
+        <p>Mark the reference edge, bonding face and direction of travel on the sample sleeve. Measure from the same corner in both photos.</p>
+        <p>Keep a separate count for the discarded liner.</p>
         <figure class="process-photo">
           <img src="/assets/img/applications/display-optical-film.webp" width="960" height="540" alt="A transparent sheet crossing a green conveyor beneath a cleaning station." loading="lazy" decoding="async" />
           <figcaption>Trace the exposed face from the station exit to the laminator. Record which guides touch the sheet, how long it waits and whether it gets stacked.</figcaption>
         </figure>
+        <h3 id="patch-check">Which spots appeared during transfer?</h3>
+        <p>Suppose a 10 × 10 cm patch near the tray edge shows two specks after peeling and eight before bonding. Match the original pair first. If one disappeared, seven spots in the second photo still need checking.</p>
+        <p>Look just outside the patch for a fiber that moved across the boundary. Compare an equal area near the center to see if the change follows the edge.</p>
         <h3>Compare immediate transfer with a wait in the buffer</h3>
-        <p>Choose matched sheets from one lot. Compare sheets that went straight to the laminator with sheets that spent time in the usual buffer. Inspect equal areas under the same light at both stages. Record wait times and any extra contact with trays or guides.</p>
+        <p>Choose matched sheets from one lot. Send one straight to the laminator and let the other wait in the usual buffer. Keep the lighting, magnification and size threshold fixed. Record the wait and every extra handoff.</p>
         <ul>
           <li><strong>Both groups start dirty.</strong> Check incoming stock, liner debris and the peel station before changing room filtration.</li>
           <li><strong>Only buffered sheets gain specks.</strong> Compare covered and exposed handling where the process permits. Include extra handoffs and tray contact in the review.</li>
@@ -108,18 +112,18 @@ const faqItems = [
 
       <section id="cleaning-discussion">
         <h2>How to check whether static contributes to fresh pickup</h2>
-        <p>When liner and film separate, the film can carry charge that attracts airborne dust. <a href="https://www.simco-ion.com/Portals/0/Documents/simco-ion-2019-catalog.pdf#page=22">Simco-Ion’s static basics</a> lists laminate peeling among common charging events. Log field readings under comparable geometry after the peel and before bonding, alongside the particle counts.</p>
+        <p>Peeling a liner can leave the film charged. The ESD Association explains how <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/">contact and separation generate static charge</a>. Take field readings after peeling and before bonding. Keep the meter distance and backing the same and record the particle count at each point.</p>
         <p>If charge and particle pickup rise together, ask the line team to evaluate <a href="/products/static-eliminator">ionization</a> after the separation point. Repeat the inspection through the same buffer.</p>
         <p>Where loose particles already cover an approved contact face, test an <a href="/products/cleaning-machine/optical-film-cleaner#stfk-trial">STFK sheet cleaner</a> and inspect the finish as well. Leave exposed adhesive out of the roller trial.</p>
-        <p>Use the <a href="/blog/film-cleanliness-before-lamination">film handover guide</a> to record each wait and transfer. Verify the particle limit on the film before releasing it for bonding.</p>
+        <p>Use the <a href="/downloads/optical-film-comparison.csv" download>optical film trial sheet (CSV)</a> to compare handling alone with handling plus cleaning. After a line stop, use the <a href="/blog/film-cleanliness-before-lamination#handover-log">restart log</a> to identify sheets that sat exposed.</p>
       </section>
 
       <section id="faq"><h2>Frequently asked questions</h2><div class="faq-list">{faqItems.map(item => <details class="faq-item"><summary>{item.q}</summary><p>{item.a}</p></details>)}</div></section>
 
       <div class="post-cta">
-        <h2>Discuss the surface-cleaning requirement</h2>
-        <p>Send a photo of the affected face and the wait time before bonding. Include particle counts just after liner removal and at the laminator, if available.</p>
-        <p><a class="send-cta" href="/products/cleaning-machine">Explore Cleaning Equipment &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Air%20and%20Surface%20Particle%20Review">Discuss your particle reports &rarr;</a></p>
+        <h2>Could a sheet cleaner help before lamination?</h2>
+        <p>Send the sheet size, a photo of the affected face and the time it waits before bonding. Tell us which surfaces a roller may touch.</p>
+        <p><a class="send-cta" href="/products/cleaning-machine/optical-film-cleaner#stfk-trial">See the STFK trial steps &rarr;</a><a class="send-alt" data-cta="cleaner-selection" href="/contact?type=selection&amp;product=Optical%20Film%20Cleaning%20Trial#ct-form">Discuss a cut-film trial &rarr;</a></p>
       </div>
     </div>
   </article>

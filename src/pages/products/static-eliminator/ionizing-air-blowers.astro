@@ -30,7 +30,7 @@ const faqs = [
   },
   {
     question: 'Which power supply should I specify?',
-    answer: 'The ST-S200 uses 24 V DC. The other three models come in 110 V at 60 Hz or 220 V at 50 Hz. Have a different supply? Send us the voltage and frequency so we can check the options.'
+    answer: 'The ST-S200 runs on 24 V DC. Its adapter accepts 100–240 V AC at 50 or 60 Hz. The other three models come in 110 V at 60 Hz or 220 V at 50 Hz. Have a different supply? Send us the voltage and frequency so we can check the options.'
   },
   {
     question: 'Can I put the ST101A 60 cm from the tray?',
@@ -39,6 +39,10 @@ const faqs = [
   {
     question: 'What if the airflow moves lightweight parts?',
     answer: 'Turn the fan down until the lightest part stays in place. At that same speed, check whether the farthest part loses enough charge before pickup.'
+  },
+  {
+    question: 'Will an anti-static blower collect dust from a tray?',
+    answer: 'No. Reducing static electricity can help keep fresh dust off a part. The airflow can also move a loose fiber into the next pocket. If the tray has a particle limit, inspect the pockets after the trial and check where the dust goes.'
   },
   {
     question: 'Which blower offers an ion balance alarm?',
@@ -56,7 +60,7 @@ const faqs = [
   title="Ionizing Air Blowers | 4 ESD Ionizer Fan Models | Shidike"
   description="Compare four ESD ionizer fans by air coverage, mounting space and charge decay. See benchtop and overhead blowers plus a compact 24 V model for machines."
   heading="Ionizing Air Blowers for ESD Workstations"
-  intro="A side fan can miss parts behind a tray wall. Compare benchtop, overhead and compact ESD ionizer fans."
+  intro="An ESD ionizer fan delivers positive and negative ions to reduce static charge. Compare four models for workbenches, trays and machines."
   faqHeading="Before you order"
   {faqs}
 >
@@ -91,7 +95,7 @@ const faqs = [
 
   <section class="model-reference nextgroup" id="compare" aria-labelledby="compare-heading">
     <h2 id="compare-heading">Ionizing air blower specifications</h2>
-    <p id="coverage-note">Use the air coverage figures to shortlist models. Check that the housing fits, then test charge decay at the farthest pickup point. <a href="/about">Shidike</a> makes these industrial ionizers in Dongguan, China.</p>
+    <p id="coverage-note">Use air coverage and mounting space to shortlist models. For parts sensitive to electrostatic discharge (ESD), check decay time and offset voltage at the pickup points against your ESD control plan. <a href="/about">Shidike</a> makes these industrial ionizers in Dongguan, China.</p>
     <p class="small">Scroll across to compare all four models.</p>
     <div class="spec-table-wrap table-responsive" role="region" aria-label="Ionizing blower specifications" tabindex="0">
       <table class="spec-table" aria-describedby="coverage-note">
@@ -125,7 +129,7 @@ const faqs = [
 
   <Fragment slot="selection">
     <h2>Get a blower recommendation for your line</h2>
-    <p>Tell us where the part sticks or dust returns. If you know the tray height, mounting distance or time before pickup, include them. We can start with a description of the workstation.</p>
+    <p>Tell us where the part sticks or dust returns. Include the tray height, mounting distance and time before pickup if you know them. For a price comparison, see this <a href="/static-eliminator-manufacturer#blower-quote">sample blower quote request</a>.</p>
     <p><a class="send-cta" data-cta="ion-blower-selection" href="/contact?type=selection&amp;product=Ionizing%20Air%20Blowers#ct-form">Request a model recommendation →</a></p>
   </Fragment>
   <style>

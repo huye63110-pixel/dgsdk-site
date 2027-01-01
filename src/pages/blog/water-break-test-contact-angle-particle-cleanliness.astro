@@ -13,7 +13,7 @@ const faqItems = [
   },
   {
     q: 'Does a contact-angle change identify the contamination?',
-    a: 'No. Identifying the substance behind a change in angle requires separate chemical analysis.'
+    a: 'No. A lab needs a separate chemical test to identify the substance.'
   },
   {
     q: 'Which result should support a dry particle-cleaning review?',
@@ -37,7 +37,7 @@ const faqItems = [
     image: base + '/assets/img/blog/line-scenes/water-break-test-contact-angle-particle-cleanliness.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-10-20', dateModified: '2026-12-22', mainEntityOfPage: url
+    datePublished: '2026-10-20', dateModified: '2027-01-01', mainEntityOfPage: url
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -51,8 +51,8 @@ const faqItems = [
         <div class="breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span>Wetting and Particle Evidence</div>
         <div class="post-tags"><span class="blog-tag">Surface Cleaning</span><span class="blog-tag">Report Reading</span><span class="blog-tag">Wettability</span></div>
         <h1>{title}</h1>
-        <p class="post-lead">Water forms a continuous sheet on the metal coupon. Can the team release the lot as dust-free? No. The test shows how the coupon wets. If raised spots appear along one edge after coating, inspect that edge on a dry production panel before it enters the coater.</p>
-        <div class="post-info"><span>October 20, 2026</span><span>Updated December 17, 2026</span><span>Shidike Technical Team</span><span>4 min read</span></div>
+        <p class="post-lead">No. A panel can pass a water break test and still carry dust. The test shows whether water stays in a continuous film across the area you check. If raised spots run along one edge after coating, inspect that edge on a dry panel just before it enters the coater.</p>
+        <div class="post-info"><span>October 20, 2026</span><span>Updated January 1, 2027</span><span>Shidike Technical Team</span><span>4 min read</span></div>
       </div>
     </header>
 
@@ -61,19 +61,21 @@ const faqItems = [
         <source srcset="/assets/img/blog/line-scenes/water-break-test-contact-angle-particle-cleanliness.webp" type="image/webp" />
         <img src="/assets/img/blog/line-scenes/water-break-test-contact-angle-particle-cleanliness.jpg" width="1536" height="1024" alt="Side view of a water droplet on a brushed metal coupon at an optical inspection station." fetchpriority="high" decoding="async" />
       </picture>
-      <p><em>AI illustration. This drop shows local wetting. Check the affected panel edge separately for particles.</em></p>
+      <p><em>The single drop in this AI illustration shows local wetting. The water film in a water break test covers a larger area.</em></p>
 
 
       <section id="water-break">
         <h2>What does a water break test detect?</h2>
-        <p>In a water-break assessment, the inspector looks for breaks in the water film. <a href="https://store.astm.org/f0022-21.html" target="_blank" rel="noopener noreferrer">ASTM F22-21</a> describes a qualitative check for hydrophobic surface films, often used on metal before treatments such as bonding or coating. The result can support a pass or fail decision about wetting under the agreed method.</p>
-        <p>Check the coupon history. Did it follow the same preparation, storage and handling as the production panel? A coupon taken before a dusty transfer tells you little about particles picked up later.</p>
-        <p>Keep a separate dry sample for particle inspection. Use only approved materials and methods for wet testing. Coated films and assembled boards may require other checks.</p>
+        <p>On a properly prepared metal coupon, a patch where water pulls back or beads can point to a water-repellent film. <a href="https://store.astm.org/f0022-21.html" target="_blank" rel="noopener noreferrer">ASTM F22-21</a> describes this qualitative check for hydrophobic films. It cannot tell you which oil or other substance is present.</p>
+        <h3>What counts as a pass in a water break free test?</h3>
+        <p>A “water-break-free” result means that the water stayed in a continuous sheet over the specified area for the required time. If dry islands appear, record where and when. Use the observation period for that finish and process.</p>
+        <p>Follow the coupon back to the line. Did it go through the same preparation, storage and transfer as the panel? A coupon set aside before a dusty handoff missed that exposure.</p>
+        <p>For a surface cleanliness check that includes particles, keep a matched dry sample. Water can disturb loose dust. Use a wet test only where the material and process allow it. Coated films and assembled boards may need different checks.</p>
       </section>
 
       <section id="contact-angle">
         <h2>Can a contact angle measurement explain an edge defect?</h2>
-        <p>An angle quantifies how a particular liquid wets a local area. <a href="https://store.astm.org/d7334-08r22.html" target="_blank" rel="noopener noreferrer">ASTM D7334-08(2022)</a> addresses advancing contact angles. Keep the liquid, type of angle and test location with the value. Identifying the chemical groups behind a difference requires additional analysis.</p>
+        <p>A contact angle describes how one liquid wets a small patch. <a href="https://store.astm.org/d7334-08r22.html" target="_blank" rel="noopener noreferrer">ASTM D7334-08(2022)</a> covers advancing contact angles. Check which angle the lab measured and where it placed the drop.</p>
         <picture class="post-figure">
           <source media="(max-width: 600px)" srcset="/assets/img/blog/wetting-particle-evidence-v1-mobile.webp" type="image/webp" width="800" height="1400" />
           <source media="(max-width: 600px)" srcset="/assets/img/blog/wetting-particle-evidence-v1-mobile.jpg" type="image/jpeg" width="800" height="1400" />
@@ -112,16 +114,17 @@ const faqItems = [
             </tbody>
           </table>
         </div>
-        <p>For the counting details, see <a href="/blog/surface-particle-inspection-report">reading a surface particle inspection report</a>. Match the size limit to the defect that led to rejection.</p>
+        <p>For a fiber, check <a href="/blog/surface-particle-inspection-report#size-descriptor">whether the lab used length or area to report size</a>. For a row of dots, <a href="/blog/airborne-particle-count-vs-surface-cleanliness#patch-check">match individual spots in two dry photos</a> to see which appeared during transfer.</p>
       </section>
 
       <section id="review-questions">
         <h2>How to trace raised spots back through the coating line</h2>
+        <p>Imagine every reject has a row of raised spots along the left rail. A coupon from the middle of the line missed that rail. Check the contact strip and the same strip on the opposite edge.</p>
         <ol>
           <li><strong>Map the rejects.</strong> Note the affected face, edge and direction of travel. Compare the defect image with a retained panel from the same lot.</li>
           <li><strong>Compare the same edge before and after transfer.</strong> Align the images by panel corner and direction of travel. Keep the lighting and scale fixed. A new stripe of specks next to a guide warrants a check of that guide and the carrier.</li>
           <li><strong>Find the first visible spot.</strong> Compare the last dry image with the coated panel. If the spot appears in both, check for loose particles, embedded debris or surface damage. If it appears only after coating, review the coating step and the sensitivity of the dry inspection.</li>
-          <li><strong>Choose a trial that fits the finding.</strong> For loose dust on film approved for contact, compare particle counts and new marks during a <a href="/products/cleaning-machine/optical-film-cleaner#stfk-trial">Shidike STFK trial on cut film</a>. Where wetting changed without visible debris, review preparation and residue analysis with the coating team first.</li>
+          <li><strong>Choose the next check.</strong> If water pulls back in the rail track and the dry photos show no new particles, check the rail for residue transfer. If loose dust appears on cut film approved for contact, compare particle counts and new marks in a <a href="/products/cleaning-machine/optical-film-cleaner#stfk-trial">Shidike STFK trial</a>.</li>
         </ol>
         <p>Use the <a href="/blog/coated-optical-film-cleaning-trial-samples">coated-film sample guide</a> to preserve face and lot identity. For assemblies with suspected soldering residues, see <a href="/blog/dry-pcb-cleaning-vs-flux-removal">dry PCB cleaning versus flux removal</a>.</p>
       </section>
@@ -131,7 +134,7 @@ const faqItems = [
       <div class="post-cta">
         <h2>Review a rejected panel with the cleaning team</h2>
         <p>Send the coupon ID and a marked photo of the rejected panel. Include the process step where raised spots first appeared and the permitted contact areas.</p>
-        <p><a class="send-cta" href="/products/cleaning-machine">Explore Surface Cleaning Equipment &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Wetting%20and%20Particle%20Evidence%20Review">Discuss your cleaning evidence &rarr;</a></p>
+        <p><a class="send-cta" href="/products/cleaning-machine#sheet">Compare sheet cleaners &rarr;</a><a class="send-alt" data-cta="cleaner-selection" href="/contact?type=selection&amp;product=Panel%20Cleaning%20Trial#ct-form">Discuss a panel cleaning trial &rarr;</a></p>
       </div>
     </div>
   </article>

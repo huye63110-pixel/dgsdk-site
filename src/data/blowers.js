@@ -2,8 +2,8 @@
 export const models = [
   { name: 'ST-S200', slug: 'st-s200', type: 'Compact ionizing blower', imageWidth: 1200, imageHeight: 900,
     use: 'A compact machine installation or a small work area with limited mounting space.',
-    area: '450 × 450 mm', airflow: '≤48.2 CFM; three speeds', dimensions: '128 × 53.5 × 180 mm',
-    weight: '400 g net', supply: 'DC 24 V', power: 'Fan 12 W + ion generator 5 W',
+    area: '45 × 45 cm', airflow: '≤48.2 CFM; three speeds', dimensions: '128 × 53.5 × 180 mm',
+    weight: '400 g net', supply: '24 V DC', power: 'Fan 12 W + ion generator 5 W',
     balance: 'Offset voltage not specified; confirm before selection' },
   { name: 'ST101A', slug: 'st-101a', type: 'Benchtop ionizer', imageWidth: 1136, imageHeight: 855,
     use: 'One operator position, an inspection table or a rework bench.',

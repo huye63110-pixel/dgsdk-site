@@ -10,7 +10,7 @@ const category = staticControl.href;
   <div class="nav-top">
     <div class="headline">
       <h2 id="blower-heading">Ionizing air blower models</h2>
-      <p>Compare coverage and airflow, or <a href="#installation">choose by work area</a>. Open a model for mounting dimensions and charge decay data.</p>
+      <p><a href="#installation">Choose by work area</a> or compare the housing, power supply and weight. Open a model for its charge decay data.</p>
     </div>
     <button type="button" class="compare" aria-controls="fan-specs" aria-expanded="false">
       <span class="open-label"><CatalogIcon name="compare" />Compare {models.length} blowers</span>
@@ -18,15 +18,19 @@ const category = staticControl.href;
     </button>
   </div>
   <div class="fold" id="fan-specs" hidden>
-    <table aria-label="Blower dimensions and weights">
-      <thead><tr><th scope="col">Model</th><th scope="col">L × W × H (mm)</th><th scope="col">Weight</th></tr></thead>
+    <table aria-label="Blower dimensions, power supplies and weights">
+      <thead><tr><th scope="col">Model</th><th scope="col">L × W × H (mm)<br />Power supply</th><th scope="col">Weight</th></tr></thead>
       <tbody>
         {models.map(model => (
-          <tr><th scope="row">{model.name}</th><td>{model.dimensions.replace(/ mm$/, '')}</td><td>{model.weight}</td></tr>
+          <tr>
+            <th scope="row"><a href={`${category}/${model.slug}`}>{model.name}</a></th>
+            <td>{model.dimensions.replace(/ mm$/, '')}<span class="fan-supply">{model.supply}</span></td>
+            <td>{model.weight}</td>
+          </tr>
         ))}
       </tbody>
     </table>
-    <p>Allow extra space for the bracket, air inlet and cables. The dimensions above describe the housing.</p>
+    <p>Allow space around the housing for the bracket, air inlet and cables. For AC models, specify the voltage and frequency when ordering.</p>
     <a class="more" href="#compare">Full specifications and test conditions <CatalogIcon name="down" /></a>
   </div>
 
@@ -121,6 +125,8 @@ const category = staticControl.href;
 
 <style>
   #blowers { scroll-margin-top: 8px; }
+  #fan-specs th a { color: var(--ocean); text-decoration: underline; text-underline-offset: 3px; }
+  .fan-supply { display: block; margin-top: 3px; color: var(--hint); font-size: .94em; text-wrap: balance; }
   .fan-list {
     --visual: clamp(166px,15.6vw,208px);
     --gap: clamp(14px,1.7vw,26px);
