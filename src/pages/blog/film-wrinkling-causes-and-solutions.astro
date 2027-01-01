@@ -1,0 +1,103 @@
+---
+import FieldArticle from '../../layouts/FieldArticle.astro';
+---
+
+<FieldArticle
+  seoTitle="Film Wrinkling Causes and Solutions on a Moving Web"
+  description="Trace the first ripple on a slitter, laminator or packaging line. Compare two views of the film edge to narrow down the cause. Includes a fillable PDF."
+  breadcrumb="Film Wrinkles"
+  lead="A crease runs down one side of a laminated roll. Before you change the nip pressure, look at the film going in. The rollers may have pressed an existing ripple into a fold. Find the last roller where the film lay flat and the first place it lifted."
+>
+  <picture class="post-figure">
+    <source media="(max-width: 600px)" srcset="/assets/img/blog/film-wrinkle-span-mobile.webp" type="image/webp" width="780" height="520" />
+    <source media="(max-width: 600px)" srcset="/assets/img/blog/film-wrinkle-span-mobile.jpg" type="image/jpeg" width="780" height="520" />
+    <source srcset="/assets/img/blog/film-wrinkle-span.webp" type="image/webp" />
+    <img src="/assets/img/blog/film-wrinkle-span.jpg" alt="A diagonal wrinkle in clear plastic film bends a light reflection near a steel roller." width="1440" height="960" fetchpriority="high" decoding="async" />
+  </picture>
+  <p><em>AI-generated illustration. Follow the white reflection across the film. It bends where the film lifts, before the ridge reaches the steel roller.</em></p>
+  <p><a href="/downloads/film-wrinkle-checksheet.pdf" download><strong>Download the film wrinkle check sheet (one-page fillable PDF)</strong></a>. Use it to compare two camera views and record what changed on the next roll.</p>
+
+  <section class="py-0" id="first-ripple">
+    <h2>Where does the film first wrinkle?</h2>
+    <p>Use saved footage and samples from the job. Keep <a href="https://www.law.cornell.edu/cfr/text/29/1910.212" target="_blank" rel="noopener noreferrer">machine guards</a> in place. Never reach into a running line. Only trained staff should inspect the rollers. They must follow the plant’s <a href="https://www.law.cornell.edu/cfr/text/29/1910.147" target="_blank" rel="noopener noreferrer">energy isolation procedures</a>.</p>
+    <p>The moving strip of film is the <strong>web</strong>. The gap it crosses between rollers is a span. Look for three different shapes as you trace the web back from the bad roll.</p>
+    <ul>
+      <li><strong>A wave in a free span.</strong> The film bows out of its normal path. The wave can fade as the film wraps around a roller.</li>
+      <li><strong>A ridge on a roller.</strong> Part of the film stands up where the rest lies against the roller face. Mark that spot on a still frame.</li>
+      <li><strong>A crease in the sample.</strong> A narrow fold line remains when the film lies loose on a bench. Look upstream for the first wave that fed into the nip, where two rollers press together.</li>
+    </ul>
+    <p>The <a href="https://library.rolltoroll.org/content/files/2024/10/Web-Handling-Testing-Best-Practices---Version-1.0.pdf#page=63" target="_blank" rel="noopener noreferrer">Association for Roll-to-Roll Converters</a> calls the first shape a trough. It can come and go. A crease can spoil a label or run right through a pouch seal.</p>
+  </section>
+
+  <section class="py-0" id="compare">
+    <h2>Does the wrinkle move with the film or stay with the machine?</h2>
+    <p>Find two clips from the same fixed camera where the film edge naturally ran in slightly different places. Match the film grade, width, speed and web path. Never steer the film sideways to make this test.</p>
+    <p>Pause both clips at the same roller. Pick a line across the picture just before the film touches the roller. Use a fixed mark beyond the near edge as zero.</p>
+    <p>Read the edge and ridge positions along that line, starting from zero each time. Use millimeters only if you have a scale in the plane of the film. Otherwise, compare pixels at the same zoom.</p>
+    <h3>Example from two camera views</h3>
+    <p>Imagine the edge sits at 40 mm and the ridge at 115 mm. In the next view, the edge sits at 52 mm. It has moved 12 mm. Where is the ridge now?</p>
+    <ul>
+      <li><strong>At 127 mm.</strong> The ridge moved 12 mm too. It stayed 75 mm from the film edge in both views. Compare that strip of film with a sample from the incoming roll.</li>
+      <li><strong>Still at 115 mm.</strong> The ridge now sits 63 mm from the edge. Ask maintenance to check the same spot on the roller and the path leading to it.</li>
+    </ul>
+    <p>If the edge hardly moved, both explanations fit. Record the result as unclear. The same applies if the camera moved or you cannot tell which edge you see. A clear match gives you a lead to check on the next roll.</p>
+  </section>
+
+  <section class="py-0" id="causes">
+    <h2>What causes wrinkles in plastic film?</h2>
+    <p>Film can run tight down the middle and loose along one side. The slack strip has room to buckle even when the line shows normal tension. Use the first change you saw to choose one check.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Film wrinkle patterns, possible causes and next steps">
+      <table>
+        <thead><tr><th scope="col">First sign</th><th scope="col">Possible cause</th><th scope="col">What to do next</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">One wavy edge at unwind</th><td data-column="Possible cause">That edge may be longer than the center.</td><td data-column="What to do next">Lay samples from the suspect roll and a good roll side by side. Save both roll IDs.</td></tr>
+          <tr><th scope="row">A diagonal fold at one roller</th><td data-column="Possible cause">A skewed roller can give one side a longer path.</td><td data-column="What to do next">Have maintenance check for buildup and realign the roller if it falls outside the maker’s tolerance.</td></tr>
+          <tr><th scope="row">Waves as the slitter speeds up</th><td data-column="Possible cause">The unwind may lag or an idler may drag.</td><td data-column="What to do next">Match the first wave to the speed and tension logs for that span. Review the ramp with the drive team.</td></tr>
+          <tr><th scope="row">A fold where two films meet</th><td data-column="Possible cause">One web arrives slack, or the nip closes unevenly.</td><td data-column="What to do next">Check each incoming web separately. If both lie flat, have the team check and correct uneven nip loading.</td></tr>
+          <tr><th scope="row">A crease on one side of a bag</th><td data-column="Possible cause">The film may pull harder on one side as it wraps around the forming collar.</td><td data-column="What to do next">Compare the left and right sides at the collar. Have the crew check belt contact on both sides of the forming tube.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Why does the edge lift on a flat table?</h3>
+    <p>Lay a retained sample flat without pulling it taut. A <a href="https://www.converteraccessory.com/tips/tip_display.php?tip_id=49" target="_blank" rel="noopener noreferrer">baggy edge</a> has extra length along the web. It can settle into small waves while the middle lies flat.</p>
+    <p>Compare samples of the same length cut in the same direction. A bent corner from handling tells you little.</p>
+    <picture class="post-figure">
+      <source media="(max-width: 600px)" srcset="/assets/img/blog/film-wavy-edge-mobile.webp" type="image/webp" width="780" height="520" />
+      <source media="(max-width: 600px)" srcset="/assets/img/blog/film-wavy-edge-mobile.jpg" type="image/jpeg" width="780" height="520" />
+      <source srcset="/assets/img/blog/film-wavy-edge.webp" type="image/webp" />
+      <img src="/assets/img/blog/film-wavy-edge.jpg" alt="Small waves along one edge of a clear film sample cast shadows on a blue bench while the center lies flat." width="1440" height="960" loading="lazy" decoding="async" />
+    </picture>
+    <p><em>AI-generated illustration. The shadows show where the edge lifts off the bench. Compare the same edge on a second sample.</em></p>
+    <p>If the waves appear on just one roll, save a full-width sample with its label. Ask the supplier to compare the length of the edge and center strips. Note whether the fault began on the outer wraps or near the core.</p>
+    <h3>Will more web tension smooth out the film?</h3>
+    <p>More tension can reduce slack. Too much pull can stretch thin film or bend a roller under load. The <a href="https://www.maxcessintl.com/blog/the-top-seven-causes-of-web-wrinkling/" target="_blank" rel="noopener noreferrer">Maxcess guide to web wrinkling</a> covers both high and low tension.</p>
+    <p>Check the tension log against the recipe for that film grade, thickness and width. If the web stays flat at full speed but folds during a speed change, study those few seconds. A higher setting for the whole run could stretch good film.</p>
+    <p>If the web stays flat all the way to rewind and the finished roll shows repeating dents, check for <a href="/blog/roll-winding-defects">marks pressed through several wraps</a>.</p>
+  </section>
+
+  <section class="py-0" id="verify">
+    <h2>How do you know the fix worked?</h2>
+    <p>Suppose a slitter creases film just after a roll change. The next roll runs flat. The first roll looks suspect, but the crew also threaded the film again. Did they correct the path at the same time?</p>
+    <p>Check both paths on the footage. If they match, compare retained samples. If one sample has a loose edge, set that roll aside for a quality review.</p>
+    <p>If the first web skipped an idler, compare the second path with the threading chart. Have the crew confirm the correct route. You still need a fresh comparison before blaming the film.</p>
+    <p>After one correction, compare equal lengths at the speed that produced the fault. Check the first span and the finished roll. If the fault appeared only at startup, compare two starts. A clean run at steady speed misses the problem.</p>
+  </section>
+
+  <section class="py-0" id="cling">
+    <h2>Can static make film cling to a roller?</h2>
+    <p>Yes. As plastic film <a href="https://www.tappi.org/content/pdf/member_groups/Packaging/PLC9893.pdf" target="_blank" rel="noopener noreferrer">peels away from a roller</a>, it can pick up charge. Watch for one edge that hugs the roller past the point where the rest of the web leaves it. A diagonal line alone tells you little about static.</p>
+    <p>Have a trained technician <a href="/blog/static-returns-after-ionization#three-point-map">compare field readings along the web path</a>. Use the same meter distance, film face and backing at each check. Compare the affected strip with a flat strip beside it. On a <a href="/applications/web-converting">slitting line</a>, those strips may touch different rollers.</p>
+    <p>An ionizing bar supplies ions that can reduce the charge on the film.</p>
+    <p>During an approved trial, keep the film, speed and tension the same. Record the field reading and where the film leaves the roller. Count creases over equal lengths of film.</p>
+    <p>If the reading falls and the film lets go cleanly but the crease stays, return to the first ripple. An ionizing bar cannot straighten a roller or shorten a loose edge.</p>
+  </section>
+
+  <div class="post-cta">
+    <h2>Does one edge still cling at the release point?</h2>
+    <p>Send a side view of the web path, the film width, line speed and field readings from both edges. Our team can review where a Shidike ST-G ionizing bar could reach the charged face.</p>
+    <picture class="post-figure">
+      <img src="/assets/img/static-eliminator/st-g2.webp" width="800" height="600" alt="Two Shidike ST-G ionizing bars with small black fittings arranged beside them." loading="lazy" decoding="async" />
+    </picture>
+    <p><a class="send-cta" href="/products/static-eliminator/st-g-series#specifications">Check ST-G specifications &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=ST-G%20Pulsed%20AC%20Ionizing%20Bar#ct-form">Discuss film cling &rarr;</a></p>
+  </div>
+</FieldArticle>

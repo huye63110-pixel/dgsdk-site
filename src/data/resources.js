@@ -6,6 +6,17 @@
 // The first three guides represent our main equipment families in the menu.
 export const posts = [
   {
+    slug: 'film-wrinkling-causes-and-solutions',
+    category: 'Static Control',
+    title: 'Film Wrinkling Causes and Solutions on a Moving Web',
+    excerpt: 'A crease appears at the nip. Compare two views of the film edge to decide whether to check the incoming roll, the roller or the way the film releases.',
+    date: 'January 2, 2027',
+    datePublished: '2027-01-02',
+    tags: ['Film Converting', 'Web Tension', 'Static Cling'],
+    image: '/assets/img/blog/film-wrinkle-span',
+    readTime: '6 min read',
+  },
+  {
     slug: 'flexo-printing-troubleshooting',
     category: 'Surface Cleaning',
     title: 'Flexo Printing Troubleshooting Guide for Repeating Spots',
