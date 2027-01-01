@@ -86,8 +86,8 @@ const faqItems = [
   },
 
   {
-    question: 'What are the consumables and how often do they change?',
-    answer: 'The cleaning roller and adhesive paper are the main consumables on a roller machine. Inspect the paper for particle loading and the roller for wear or loss of pickup. Set the change interval from the point at which your sample checks show a drop in cleaning performance. Confirm the roll dimensions for your machine.'
+    question: 'How do I estimate adhesive paper use before buying a cleaner?',
+    answer: 'During a trial, record the meters of film or number of panels cleaned between fresh adhesive layers. Count the layers used over a typical job and confirm how many usable layers the specified roll provides. Track cleaning roller wear separately. A paper change does not mean you need a new roller.'
   },
   {
     question: 'What material thickness and width can be cleaned?',
@@ -313,10 +313,16 @@ const faqItems = [
             <li><strong>Solid silicone</strong></li>
             <li><strong>Rubber</strong></li>
           </ul>
-          <p class="config-note">Graded by tack. Too little and fine particles stay on the material;
-            too much and the roller pulls at the surface. Matched to your sample, not to a datasheet.</p>
+          <p class="config-note">Too little tack leaves particles behind. Too much can lift the coating.
+            See <a href="/products/cleaning-machine/contact-cleaning-machine#roller-selection">how we test roller grades</a> on your sample.</p>
         </div>
       </div>
+      <aside class="owner-supplies" id="owner-supplies" aria-labelledby="owner-supplies-title">
+        <h3 id="owner-supplies-title">Already own a Shidike cleaning machine?</h3>
+        <p>We supply replacement cleaning rollers and adhesive paper rolls only to customers who bought a Shidike cleaner.
+          Send the machine model, your order or serial number and the part you need. For a double-sided machine, specify the upper or lower position.</p>
+        <a class="send-cta" href="/contact?type=support&amp;product=Cleaning%20machine%20consumables#ct-form">Contact after-sales support &rarr;</a>
+      </aside>
     </div>
   </section>
 
@@ -517,6 +523,9 @@ const faqItems = [
     .config-card ul { margin: 0 0 14px; padding-left: 20px; }
     .config-card li { margin-bottom: 8px; line-height: 1.6; }
     .config-note { margin: 0; font-size: 14px; color: var(--ink-muted); line-height: 1.65; }
+    .owner-supplies { margin-top: 20px; padding: 24px; background: var(--mist); border-radius: 10px; scroll-margin-top: 120px; }
+    .owner-supplies h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    .owner-supplies p { margin: 0 0 16px; max-width: 78ch; line-height: 1.6; }
     @media (max-width: 720px) { .config-grid { grid-template-columns: 1fr; } }
 
     .related-categories-section { padding: 64px 0 !important; background: #f7f8fa !important; }
