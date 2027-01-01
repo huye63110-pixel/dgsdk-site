@@ -4,8 +4,8 @@ import Layout from '../../layouts/Layout.astro';
 const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/how-to-measure-static-electricity';
 const title = 'How to Use a Static Field Meter on Moving Film';
-const seoTitle = 'How to Use a Static Field Meter on Moving Film';
-const description = 'Use a static field meter on moving film. Reverse the reading order to check whether a peak follows the same edge or changes with time.';
+const seoTitle = 'How to Measure Static Electricity on Moving Film';
+const description = 'Use a static field meter at three points on moving film. Reverse the order to see if the peak stays at one edge or changes over time. Download the CSV log.';
 ---
 
 <Layout title={seoTitle + ' | Shidike'} description={description} canonical={url}
@@ -68,7 +68,7 @@ const description = 'Use a static field meter on moving film. Reverse the readin
         </picture>
         <p><em>Example survey plan viewed from above. The arrows show the order of readings. The web continues to run in its usual direction.</em></p>
         <p>Record lateral displacement during each pass. If the film shifts 15 mm toward the operator, a stationary sensor initially 100 mm from that edge now samples a position 115 mm in. A narrow contamination band could move outside the measurement area.</p>
-        <p>Log each point with its time and actual offset from the edge. Use the <a href="/downloads/film-resistance-and-voltage.csv" download>film measurement sheet (CSV)</a> to record the station, face, probe distance, speed and backing.</p>
+        <p>Log each point with its time and actual offset from the edge. Use the <a href="/downloads/film-static-field-log.csv" download>film measurement sheet (CSV)</a> to record the station, face, probe distance, speed and backing.</p>
         <h3>How much film passes between readings?</h3>
         <p>Suppose a fixed sensor logs one value every 20 milliseconds on a line running at 120 m/min. At 2 m/s, the film advances <strong>2 m/s × 0.020 s = 0.040 m, or 40 mm</strong>, between entries. A 10 mm patch passes that station in 5 milliseconds. The log can miss its peak even when the probe sits directly over the correct lane.</p>
         <p>Check the instrument response time, averaging settings and acquisition interval separately. Saving more samples cannot recover a peak that the instrument already averaged out. Record these settings before comparing two shifts.</p>

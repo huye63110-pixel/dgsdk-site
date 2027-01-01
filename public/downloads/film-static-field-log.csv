@@ -1,0 +1,7 @@
+Order,Pass,Point,Elapsed time (s),Edge offset (mm),Signed field (kV/m),Signed surface voltage (kV),Speed (m/min),Probe gap (mm),Backing,Film face,Reference edge,Station,Run ID,Roll ID,Start date and time,Channel,Meter ID,Meter mode,Range and unit,Probe angle (deg),Temperature (deg C),Relative humidity (%),Flags or notes
+1,First,A,,,,,,,,,,,,,,,,,,,,,
+2,First,B,,,,,,,,,,,,,,,,,,,,,
+3,First,C,,,,,,,,,,,,,,,,,,,,,
+4,Return,C,,,,,,,,,,,,,,,,,,,,,
+5,Return,B,,,,,,,,,,,,,,,,,,,,,
+6,Return,A,,,,,,,,,,,,,,,,,,,,,

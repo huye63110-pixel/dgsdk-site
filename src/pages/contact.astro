@@ -37,6 +37,22 @@
 //    meta description and the /contact URL are unchanged.
 import Layout from '../layouts/Layout.astro';
 import { WHATSAPP, EMAIL, social } from '../data/social.js';
+import { industries } from '../data/applications.ts';
+
+// These links identify a process or inspection, without specifying a machine.
+// Keep a free-text product name or a direct visit on the full form.
+const selectionTopics = [
+  ...industries.map(item => item.inquiry),
+  'Production Line', 'Film Static Control', 'Film Static Measurement Review',
+  'Film Material Pair Review', 'Film Humidity and Static Review', 'Film and Nearby Metal Review',
+  'Static Voltage Application Review', 'Material Charge Measurement Review',
+  'Charge Relaxation Application Review', 'Contact Material Static Review',
+  'Ion Transport Application Review', 'Ionizer Maintenance Record Review',
+  'Air-Jet Cleaning Review', 'Cleaning Filtration Review', 'Dust Collector Airflow Review',
+  'Surface Cleaning Air Quality Review', 'Textured Surface Cleaning Review',
+  'Particle Inspection Cleaning Review', 'Particle Size Report Review',
+  'Surface Particle Inspection Review', 'Surface Particle Sampling Review',
+];
 
 const PHONE = '+86 13602342003';
 const PHONE_HREF = 'tel:+8613602342003';
@@ -598,7 +614,7 @@ const faqs = [
       }
     }
   </script>
-  <script is:inline>
+  <script define:vars={{ selectionTopics }}>
     (function () {
       var form = document.getElementById('ct-form');
       if (!form) return;
@@ -698,7 +714,11 @@ const faqs = [
 
       // Keep a single set of live controls. A buyer can change the prefills or
       // add details without losing edits, even when switching inquiry types.
-      if (product && quickFamily && !details.hidden) {
+      var knownTopic = selectionTopics.includes(product);
+      function isSelectionTopic() {
+        return knownTopic && !selection.hidden && productField.value.trim() === product;
+      }
+      if (product && (quickFamily || isSelectionTopic()) && !details.hidden) {
         var examples = {
           bar: 'Our film sticks to a roller after unwinding.',
           blower: 'Parts stick in the back row of our trays.',
@@ -723,7 +743,7 @@ const faqs = [
         // A deliberate calculator handoff always exposes the editable fields.
         details.open = quickFamily === 'bar' && !selection.hidden && ['coverage', 'manual'].includes(params.get('setup'));
         refreshProductForm = function () {
-          var quick = !!quickFamily && !details.hidden;
+          var quick = (!!quickFamily || isSelectionTopic()) && !details.hidden;
           var pricing = !quote.hidden;
           if (column.classList.contains('ct-quick') !== quick) {
             column.classList.toggle('ct-quick', quick);
@@ -743,10 +763,16 @@ const faqs = [
           if (!quick) return;
           heading.textContent = pricing ? 'Request a quote' : 'Help me choose';
           lead.textContent = 'Measurements can come later.';
-          editSummary.querySelector('strong').textContent = productField.value.trim() + (pricing ? ' ·\u00a0Quote' : ' ·\u00a0Selection');
+          var suffix = pricing ? ' ·\u00a0Quote' : quickFamily ? ' ·\u00a0Selection' : '';
+          editSummary.querySelector('strong').textContent = productField.value.trim() + suffix;
           extraSummary.textContent = pricing ? 'Company and order (optional)' : 'Company and process (optional)';
           if (quickFamily === 'bar') summary.textContent = 'Line measurements (optional)';
           if (quickFamily === 'blower') summary.textContent = 'Workstation details (optional)';
+          if (!quickFamily) {
+            summary.textContent = 'Line details (optional)';
+            message.placeholder = 'Which material or part is affected? Where does the problem first appear?';
+            return;
+          }
           var example = quickFamily === 'web' && /\bpaper\b/i.test(productField.value)
             ? 'Loose fibers collect on the paper before printing.'
             : examples[quickFamily];
@@ -755,6 +781,14 @@ const faqs = [
             : 'For example, ' + example.charAt(0).toLowerCase() + example.slice(1);
         };
         refreshProductForm();
+
+        // Some older, preselected links predate #ct-form. Leave explicit
+        // destinations, reloads and restored history positions to the browser.
+        var navigation = window.performance?.getEntriesByType?.('navigation')[0];
+        if (!selection.hidden && !location.hash && navigation?.type === 'navigate' &&
+            !window.scrollY && document.activeElement === document.body) {
+          form.scrollIntoView({ block: 'start', behavior: 'instant' });
+        }
       }
 
       function show(kind, text) {
