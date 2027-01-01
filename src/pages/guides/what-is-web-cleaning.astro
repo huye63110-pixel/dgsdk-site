@@ -44,13 +44,14 @@ const structuredData = {
       <nav class="guide-jumps" aria-label="Web cleaning guide sections">
         <a href="#methods">Compare web cleaners</a>
         <a href="#cut-position">Place the cleaner</a>
+        <a href="#roller-applications">Check roller fit</a>
         <a href="#corrugated">Corrugated board</a>
         <a href="#integration">Trace dust on the line</a>
         <a href="#validation">Get the trial sheet</a>
       </nav>
 
       <figure style="margin:24px auto;max-width:630px;">
-        <picture>
+        <picture style="display:block;aspect-ratio:630/362;">
           <source srcset="/assets/img/cleaning-machine/roll-chip-cleaner.webp" type="image/webp" />
           <img src="/assets/img/cleaning-machine/roll-chip-cleaner.jpg" alt="Unwind stand on the left, Shidike roller cleaner in the center and rewind stand on the right" width="630" height="362" style="width:100%;height:auto;display:block;" loading="lazy" />
         </picture>
@@ -85,14 +86,14 @@ const structuredData = {
       <h3>What if the film moves sideways?</h3>
       <p>Mark both extreme edge positions on the drawing. A roller as wide as the nominal web can miss a narrow strip during startup. The <a href="/guides/web-cleaning-machine-setup#width">web cleaning machine setup guide</a> shows how to calculate the required active width for a fixed centerline and how to check a missed edge.</p>
       <figure style="margin:24px auto;max-width:630px;">
-        <picture>
+        <picture style="display:block;aspect-ratio:1400/895;">
           <source srcset="/assets/img/cleaning-machine/contact-cleaning-machine.webp" type="image/webp" />
           <img src="/assets/img/cleaning-machine/contact-cleaning-machine.jpg" width="1400" height="895" alt="Shidike contact cleaning unit with a flat green conveyor supporting individual panels" loading="lazy" decoding="async" />
         </picture>
         <figcaption>The conveyor on this <a href="/products/cleaning-machine/contact-cleaning-machine">sheet and panel cleaner</a> supports a free leading edge. A web under tension needs a different support arrangement.</figcaption>
       </figure>
       <h3 id="roller-applications">Where do web cleaning rollers work best?</h3>
-      <p>Web contact cleaning rollers work best on smooth surfaces with loose dust and a face that can tolerate contact. If the coating must stay untouched, compare the <a href="#methods">non-contact options</a> first.</p>
+      <p>Web contact cleaning rollers suit smooth film, foil and coated paper with loose surface dust. If the coating must stay untouched, look at <a href="#methods">non-contact air and vacuum cleaning</a> first.</p>
       <ul>
         <li><strong>Film or foil before lamination.</strong> Keep an untreated strip. Compare it with the cleaned strip under the same light. Reject a setup that leaves a line or lifts the coating, even if it removes more dust.</li>
         <li><strong>Narrow lanes after slitting.</strong> Check both edges of the narrowest strip as it leaves the roller. If the strip follows the roller, check <a href="/blog/cleaning-roller-adhesive-roll-particle-transfer#tack-and-contamination">roller tack, film release and static attraction</a> separately.</li>
@@ -194,7 +195,8 @@ const structuredData = {
 </Layout>
 
 <style>
-  .category-info-block [id] { scroll-margin-top: 120px; }
+  /* The site header already sets scroll-padding on the root element. */
+  .category-info-block [id] { scroll-margin-top: 8px; }
   .guide-jumps { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 28px; }
   .category-info-block nav.guide-jumps a {
     display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -206,6 +208,6 @@ const structuredData = {
   @media (max-width: 600px) {
     .guide-jumps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .category-info-block nav.guide-jumps a { padding: 9px; }
-    .guide-jumps a:last-child { grid-column: 1 / -1; }
+    .guide-jumps a:last-child:nth-child(odd) { grid-column: 1 / -1; }
   }
 </style>

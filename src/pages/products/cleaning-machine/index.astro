@@ -82,7 +82,7 @@ const faqItems = [
 
   {
     question: 'How is the cleaning roller chosen?',
-    answer: 'Three roller materials are available: liquid silicone, solid silicone and rubber. Which one you need is decided from your sample, and it is the most important choice on the machine. Too little tack and fine particles stay on your material; too much and the roller pulls at the surface, which on thin film or a soft coating causes its own defects. We match the material and the grade to the sample you send rather than picking one from a datasheet.'
+    answer: 'We test a sample to choose between liquid silicone, solid silicone and rubber. A roller must pick up loose particles and let the material go cleanly. On thin film, check the leading edge for lift. On a soft coating, compare the finish with an untreated sample.'
   },
 
   {
@@ -318,10 +318,12 @@ const faqItems = [
         </div>
       </div>
       <aside class="owner-supplies" id="owner-supplies" aria-labelledby="owner-supplies-title">
-        <h3 id="owner-supplies-title">Already own a Shidike cleaning machine?</h3>
-        <p>We supply replacement cleaning rollers and adhesive paper rolls only to customers who bought a Shidike cleaner.
-          Send the machine model, your order or serial number and the part you need. For a double-sided machine, specify the upper or lower position.</p>
-        <a class="send-cta" href="/contact?type=support&amp;product=Cleaning%20machine%20consumables#ct-form">Contact after-sales support &rarr;</a>
+        <div>
+          <h3 id="owner-supplies-title">Already own a Shidike cleaning machine?</h3>
+          <p>Replacement cleaning rollers and adhesive paper rolls are available only to Shidike cleaning machine customers.
+            Send your model, order or serial number and the part you need. For a double-sided machine, specify upper or lower.</p>
+        </div>
+        <a href="/contact?type=support&amp;product=Cleaning%20machine%20consumables#ct-form">After-sales support &rarr;</a>
       </aside>
     </div>
   </section>
@@ -523,9 +525,19 @@ const faqItems = [
     .config-card ul { margin: 0 0 14px; padding-left: 20px; }
     .config-card li { margin-bottom: 8px; line-height: 1.6; }
     .config-note { margin: 0; font-size: 14px; color: var(--ink-muted); line-height: 1.65; }
-    .owner-supplies { margin-top: 20px; padding: 24px; background: var(--mist); border-radius: 10px; scroll-margin-top: 120px; }
+    .config-note a { color: var(--brand-ink); text-decoration: underline; text-underline-offset: .2em; }
+    .owner-supplies {
+      display: flex; gap: 16px 28px; flex-wrap: wrap; align-items: center; margin-top: 20px; padding: 22px 24px;
+      background: #fff; border: 1px solid var(--cat-line); border-left: 4px solid var(--cat-action); border-radius: 8px;
+    }
+    .owner-supplies div { flex: 1 1 420px; }
     .owner-supplies h3 { margin: 0 0 8px; font-size: 1.1rem; }
-    .owner-supplies p { margin: 0 0 16px; max-width: 78ch; line-height: 1.6; }
+    .owner-supplies p { margin: 0; max-width: 78ch; line-height: 1.6; font-size: 15px; color: var(--cat-muted); }
+    .owner-supplies a {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 16px;
+      color: white; background: var(--cat-ink); border-radius: 6px; font-weight: 600; font-size: 15px; text-decoration: none;
+    }
+    .owner-supplies a:hover, .owner-supplies a:focus-visible { background: var(--brand-ink); }
     @media (max-width: 720px) { .config-grid { grid-template-columns: 1fr; } }
 
     .related-categories-section { padding: 64px 0 !important; background: #f7f8fa !important; }

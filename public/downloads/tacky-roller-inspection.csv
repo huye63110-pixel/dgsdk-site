@@ -24,3 +24,6 @@ Expected pitch (mm),,,"For one mark per revolution with no slip, multiply diamet
 Band and sheet-edge positions (mm),,,Use one frame reference. Mark image IDs and lateral movement.
 Counter at refresh and removal (m),,,Check units and note any counter reset.
 Possible competing source,,,Several rolls may share one diameter. Compare inlet and exit images.
+Service action and position,,,"Record a fresh adhesive layer, a whole paper roll change or a cleaning roller inspection or change. Identify the side and station."
+Last passing and first failing sample,,,"Enter the meter reading or panel count for each sample. Use the same lane and limit. If all samples pass, leave the failure reading blank."
+Reason for the stop,,,"Note a planned stop, loss of pickup, end of roll or roller damage. Keep planned changes separate when estimating service life."
