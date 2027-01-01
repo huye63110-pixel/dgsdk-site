@@ -300,6 +300,18 @@
 
   <!-- ========== Blog / Tutorial Pages ========== -->
   <url>
+    <loc>https://www.dg-sdk.com/blog/film-wrinkling-causes-and-solutions</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/film-wrinkle-span.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/film-wavy-edge.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/static-eliminator/st-g2.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.dg-sdk.com/blog/flexo-printing-troubleshooting</loc>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/blog/flexo-repeat.jpg</image:loc>
