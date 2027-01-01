@@ -126,6 +126,15 @@ const lineQuestions = [
   legacyCss={false}
 >
   <link slot="head" rel="stylesheet" href="/css/home-v12.css" />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': base + '/#website',
+    url: base + '/',
+    name: 'Shidike',
+    alternateName: ['DGSDK', '史帝克', 'dg-sdk.com'],
+    publisher: { '@id': base + '/#organization' },
+  })} />
   <script slot="head" defer src="/js/hero-stats-countup.js"></script>
   <script slot="head" defer src="/js/certificate-carousel.js"></script>
   <script slot="head" defer src="/js/home-v12.js"></script>
