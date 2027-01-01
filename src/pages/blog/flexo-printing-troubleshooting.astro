@@ -1,0 +1,97 @@
+---
+import FieldArticle from '../../layouts/FieldArticle.astro';
+---
+
+<FieldArticle
+  seoTitle="Flexo Printing Troubleshooting Guide for Repeating Spots"
+  description="Why does a spot appear on every other label? Measure the gap, check the ink color and compare blank film. Includes a fillable PDF for the pressroom."
+  breadcrumb="Flexo Print Defects"
+  lead="If a spot keeps coming back on a flexo print, save the strip before anyone cuts out the bad labels. Measure the distance between three matching spots. If both gaps match one turn of the plate cylinder, start with the affected color and the same position on the plate."
+>
+  <picture class="post-figure">
+    <source media="(max-width: 600px)" srcset="/assets/img/blog/flexo-repeat-mobile.webp" type="image/webp" width="780" height="520" />
+    <source media="(max-width: 600px)" srcset="/assets/img/blog/flexo-repeat-mobile.jpg" type="image/jpeg" width="780" height="520" />
+    <source srcset="/assets/img/blog/flexo-repeat.webp" type="image/webp" />
+    <img src="/assets/img/blog/flexo-repeat.jpg" alt="A pale fleck appears just left of the orange sun on each of three blue labels beside a folding loupe." width="1440" height="960" fetchpriority="high" decoding="async" />
+  </picture>
+  <p><em>AI-generated illustration. Look just left of each orange sun. The mark stays in the same place on all three labels.</em></p>
+  <p><a href="/downloads/flexo-printing-troubleshooting-guide.pdf" download><strong>Download the flexo printing troubleshooting guide (fillable PDF, one page)</strong></a>. Record the distances and the result of your next check.</p>
+
+  <section class="py-0" id="symptoms">
+    <h2>Flexo printing problems and solutions by symptom</h2>
+    <p>Two press operators can call different faults “dirty print.” Look at the ink under a loupe. Does the mark add color, leave a gap in a solid or copy part of the design? Compare it with an approved print from the same job.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Flexo print symptoms and next checks">
+      <table>
+        <thead><tr><th scope="col">What you see</th><th scope="col">What to compare</th><th scope="col">Next step</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A spot at regular gaps</th><td data-column="What to compare">Which color carries it? Does it always sit beside the same detail?</td><td data-column="Next step">Match the gap to the job sheet. Flag the plate position for inspection.</td></tr>
+          <tr><th scope="row">Flecks that move</th><td data-column="What to compare">Look for fibers on blank stock from the same roll.</td><td data-column="Next step">If the stock looks clean, check for dried ink or debris in the affected unit.</td></tr>
+          <tr><th scope="row">Tiny holes in solid ink</th><td data-column="What to compare">Check whether the holes cover a wide area or just one patch.</td><td data-column="Next step">Review ink transfer and how well the ink wets the film.</td></tr>
+          <tr><th scope="row">A faint copy of a shape</th><td data-column="What to compare">Does the pale area match a logo or a large block of color elsewhere?</td><td data-column="Next step">Check for ghosting with the ink supplier. Keep a sample that shows both shapes.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Work at a bench with saved samples. Never reach into a running press. Leave machine checks and cleaning to trained staff following the plant’s guarding and energy isolation procedures.</p>
+  </section>
+
+  <section class="py-0" id="measure">
+    <h2>Why does the spot skip every other label?</h2>
+    <p>In flexographic printing, flexible printing plates transfer ink to a moving strip of paper or film called the web. One turn of the plate cylinder can print several copies of the same label in a row. A speck on one copy can leave the others clean.</p>
+    <p>Now take a different job with two copies around the cylinder. Call them A and B. Each label starts 120 mm after the last. The full plate repeat is 240 mm.</p>
+    <ol>
+      <li><strong>Keep six labels together.</strong> Mark the direction of travel and one side edge. Follow one lane in the order A, B, A, B, A, B.</li>
+      <li><strong>Measure from one cut end.</strong> In this example the spots fall at 35, 275 and 515 mm. Both gaps measure 240 mm. All three spots sit 18 mm from the same side edge.</li>
+      <li><strong>Check the clean labels too.</strong> Each B is clear. Ask the operator to look at copy A on the plate for that color. If both A and B show the mark, check the artwork they share.</li>
+    </ol>
+    <p>A matching interval gives you a place to look. Another roller can have a similar repeat. If the mark drifts away from the artwork, compare its spacing with the <a href="https://wolorin.com/blog/repeat-marks-web-materials/" target="_blank" rel="noopener noreferrer">circumference of rollers in the web path</a>. Allow for stretch or slip.</p>
+  </section>
+
+  <section class="py-0" id="ink">
+    <h2>Can a dirty anilox roller cause spots?</h2>
+    <p>A patch of clogged cells can leave a pale spot. The tiny cells on an anilox roller meter the amount of ink that reaches the plate. When ink dries inside them, it takes up part of the cell volume. A dark fleck with a fiber at its center calls for a closer look at the plate and the stock.</p>
+    <h3>One color looks weak across several labels</h3>
+    <p>Compare the solid color patch with the approved sample. If the entire blue area looks pale on A and B, check the inking system for that station. <a href="https://wikoff.com/water-based-flexo-troubleshooting-guide/" target="_blank" rel="noopener noreferrer">Wikoff’s water-based ink guide</a> lists several causes of low print density. A plugged roller is one of them.</p>
+    <p>Check the ink viscosity record against the approved run. If the shop uses a flow cup, look for the cup type, time in seconds and ink temperature. A note that says “22 seconds” leaves two of those facts out. <a href="https://www.flexography.org/industry-news/viscosity-standardization-printer-maasmondpapierindustrie-bv-oostvoorne-approach/" target="_blank" rel="noopener noreferrer">Temperature affects the reading</a> even when the ink formula stays the same.</p>
+    <h3>A streak runs the length of the print</h3>
+    <p>Hold the strip so you can see several blue panels at once. Does a thin line run through each panel at the same distance from the edge? The white gutters can make one long streak look like several short marks.</p>
+    <p>Mark its position for the team that inspects the doctor blade system and anilox roll. A particle caught under the blade can score the roll. <a href="https://harpercorporation.com/preventing-anilox-scoring-damage/" target="_blank" rel="noopener noreferrer">Harper’s photos of score lines</a> show why a streak can print light or dark. A light streak can also come from clogged cells. Check the surface before changing doctor blade pressure.</p>
+    <h3>Only the edges of fine dots look dirty</h3>
+    <p>Enlarge the lightest part of a gradient. Compare the screen dots with the same area on the approved sample. If many dots look wider, ask the printer to check dot gain. If only the edges look like blobs, save a close-up for the plate maker. The <a href="https://www.flexography.org/industry-news/plate-to-print-defects-create-complex-issues/" target="_blank" rel="noopener noreferrer">Flexographic Technical Association shows how fine plate dots can bend</a> and print a wider patch.</p>
+    <p>For scattered pinholes on film, check the print face and the ink supplier’s wetting requirements. A <a href="/blog/what-is-corona-treatment#film-tests">film surface test</a> answers a different question from a dust count.</p>
+  </section>
+
+  <section class="py-0" id="incoming-film">
+    <h2>Why do spots come back after the plate is clean?</h2>
+    <p>A loose fiber can ride in on the web and stick to the plate. The first speck may land anywhere. Once it sticks, it can print in one place on every turn. A fresh speck may land somewhere else after cleaning.</p>
+    <picture class="post-figure">
+      <source media="(max-width: 600px)" srcset="/assets/img/blog/flexo-lint-mobile.webp" type="image/webp" width="780" height="520" />
+      <source media="(max-width: 600px)" srcset="/assets/img/blog/flexo-lint-mobile.jpg" type="image/jpeg" width="780" height="520" />
+      <source srcset="/assets/img/blog/flexo-lint.webp" type="image/webp" />
+      <img src="/assets/img/blog/flexo-lint.jpg" alt="Side light reveals a pale curved fiber on a clear, unprinted film sample over a dark mat." width="1440" height="960" loading="lazy" decoding="async" />
+    </picture>
+    <p><em>AI-generated illustration. A dark backing makes a pale fiber easier to see. Shift the sample slightly to check whether the fiber moves with the film or stays on the mat.</em></p>
+    <p>Compare two saved pieces from the same lane and roll. Use one from the unwind and one from just before the first print unit. Keep the print face up. Look at equal areas under the same light.</p>
+    <ul>
+      <li><strong>Fibers on both pieces.</strong> Check the incoming roll and slit edges. Note whether the count changed at a roll splice.</li>
+      <li><strong>Fibers only near the press.</strong> Trace the guides between the two points. If charge readings rise after a roller, check whether the film <a href="/blog/what-is-electrostatic-attraction">attracts loose dust again</a>.</li>
+      <li><strong>Both pieces look clean.</strong> Keep the ink and plate checks open. A short sample can miss an occasional fiber.</li>
+    </ul>
+    <p>The <a href="https://www.flexography.org/industry-news/web-cleaning-static-control-preventing-waste-decreased-production-flow/" target="_blank" rel="noopener noreferrer">FTA review of contamination on moving webs</a> explains how debris reaches other surfaces. An ionizing bar can reduce static attraction. A web cleaner lifts loose particles from the film.</p>
+  </section>
+
+  <section class="py-0" id="trial">
+    <h2>Would cleaning the web prevent the next stop?</h2>
+    <p>Test only a face that the film supplier approves for contact. Keep rollers away from exposed adhesive and wet ink. For a sensitive coating, <a href="/guides/what-is-web-cleaning#methods">compare contact and non-contact cleaning</a> first.</p>
+    <p>Compare equal lengths from one roll with and without cleaning. Start each run with a clean plate. Keep the ink, speed and tension the same. Record the first new spot, its location and how far the web ran before it appeared.</p>
+    <p><strong>Count new spots separately from spoiled labels.</strong> One fiber that stays on the plate for 100 turns can spoil 100 labels. That is one pickup to investigate. Track both totals, check for new roller marks and reverse the trial order before drawing a conclusion.</p>
+  </section>
+
+  <div class="post-cta">
+    <h2>Found fibers on film before the first print unit?</h2>
+    <p>Send the web width, line speed and a photo of the affected face. Include the distance between spots so our team can help you decide where to try a web cleaner.</p>
+    <picture class="post-figure">
+      <img src="/assets/img/cleaning-machine/roll-chip-cleaner.webp" width="630" height="362" alt="Shidike web cleaning machine for a roll or sheet film trial." loading="lazy" decoding="async" />
+    </picture>
+    <p><a class="send-cta" href="/products/cleaning-machine/roll-chip-cleaner#film-trials">See the film trial steps &rarr;</a><a class="send-alt" href="/contact?type=selection&amp;product=Roll%20and%20Sheet%20Film%20Cleaning#ct-form">Discuss a print sample &rarr;</a></p>
+  </div>
+</FieldArticle>

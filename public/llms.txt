@@ -58,6 +58,7 @@ backlight panel, LCM module and roll material.
 - [Battery production](https://www.dg-sdk.com/blog/lithium-battery-ionizing-bar-guide): Compare electrode edges and measure separator film before winding.
 - [Photovoltaic glass](https://www.dg-sdk.com/blog/photovoltaic-ionizing-bar-guide): Compare matched images after washing and before layup.
 - [Optical film dust removal](https://www.dg-sdk.com/blog/optical-film-cleaner-tutorial): Nine steps to evaluate contact cleaning on coated sheets.
+- [Flexo Printing Troubleshooting Guide for Repeating Spots](https://www.dg-sdk.com/blog/flexo-printing-troubleshooting) — Match spot spacing to a plate repeat and compare unprinted stock with the finished label. Includes a fillable PDF.
 - [Silvering in Lamination — Is It Air or Trapped Dust?](https://www.dg-sdk.com/blog/silvering-in-lamination) — Photograph one patch twice to distinguish a fading haze from a persistent fiber under a pressure-sensitive overlaminate.
 - [Solder Paste Printing Defects — What Does the Pattern Tell You?](https://www.dg-sdk.com/blog/solder-paste-printing-defects) — Match bare PCB photos to solder paste inspection images and compare bridging at the same pads with and without pre-print cleaning.
 - [Why Do Chips Leave the Carrier Tape Before Pickup?](https://www.dg-sdk.com/blog/carrier-tape) — Distinguish chips lifted on the cover tape from parts that jump during peel. Compare two runs per 1,000 occupied pockets.

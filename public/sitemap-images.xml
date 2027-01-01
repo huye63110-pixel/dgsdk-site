@@ -300,6 +300,18 @@
 
   <!-- ========== Blog / Tutorial Pages ========== -->
   <url>
+    <loc>https://www.dg-sdk.com/blog/flexo-printing-troubleshooting</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/flexo-repeat.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/blog/flexo-lint.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/cleaning-machine/roll-chip-cleaner.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://www.dg-sdk.com/blog/silvering-in-lamination</loc>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/blog/silvering-inspection.jpg</image:loc>

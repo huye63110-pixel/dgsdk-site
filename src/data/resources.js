@@ -6,6 +6,17 @@
 // The first three guides represent our main equipment families in the menu.
 export const posts = [
   {
+    slug: 'flexo-printing-troubleshooting',
+    category: 'Surface Cleaning',
+    title: 'Flexo Printing Troubleshooting Guide for Repeating Spots',
+    excerpt: 'A spot appears on every other label. Measure the gap on a saved strip to decide whether to check the plate, the ink supply or the incoming roll.',
+    date: 'January 1, 2027',
+    datePublished: '2027-01-01',
+    tags: ['Flexo Printing', 'Labels', 'Web Cleaning'],
+    image: '/assets/img/blog/flexo-repeat',
+    readTime: '5 min read',
+  },
+  {
     slug: 'silvering-in-lamination',
     category: 'Surface Cleaning',
     title: 'Silvering in Lamination — Is It Air or Trapped Dust?',
