@@ -23,7 +23,7 @@ const description = 'Find where a molded housing picks up dust. Check the recess
     image: base + '/assets/img/blog/molded-plastic-inspection.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base + '/about' },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-12-19', dateModified: '2026-12-23', mainEntityOfPage: url
+    datePublished: '2026-12-19', dateModified: '2027-01-01', mainEntityOfPage: url
   })} />
 
   <article class="post">
@@ -33,7 +33,7 @@ const description = 'Find where a molded housing picks up dust. Check the recess
         <div class="post-tags"><span class="blog-tag">Injection Molding</span><span class="blog-tag">Static Control</span><span class="blog-tag">Inspection</span></div>
         <h1>{title}</h1>
         <p class="post-lead">To remove static electricity from plastic after molding, direct ionized air at the charged face once the part leaves the mold. For deep housings, turn the opening toward the airflow. Check again after the last tray lift to see whether charge builds up during separation.</p>
-        <div class="post-info"><span>December 19, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>5 min read</span></div>
+        <div class="post-info"><span>December 19, 2026</span><span>Updated <time datetime="2027-01-01">January 1, 2027</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>5 min read</span></div>
       </div>
     </header>
     <div class="container post-col post-body">
@@ -52,8 +52,14 @@ const description = 'Find where a molded housing picks up dust. Check the recess
       </section>
       <section class="py-0" id="expose-the-recess">
         <h2>How to remove static from plastic recesses</h2>
-        <p>Check the deepest recess first. The air may reach the back of a molded housing while the fixture shields its opening. Follow the path from the blower outlet to the corner where new fibers appear.</p>
-        <p>Suppose a housing spends two seconds at the bench. It faces the blower only during the last half-second, as the operator turns it. That gives the recess at most 0.5 seconds of exposure. <a href="/guides/what-is-an-ionizing-air-blower#timing">Compare that interval with both discharge readings</a>.</p>
+        <p>Check whether the fixture blocks the opening. Turning up the fan may move more air past the housing and still miss the recess.</p>
+        <p><strong>Does the dust follow the part or the tray?</strong> Mark the dusty corner on a photo. If the fixture allows it, turn the next set of parts 180 degrees in the tray. Keep fan speed and exposure time the same.</p>
+        <ul>
+          <li><strong>Same rib, different pocket position.</strong> Check that rib for fibers before the part enters the tray.</li>
+          <li><strong>Different rib, same divider.</strong> Check whether the divider sheds fibers or blocks airflow.</li>
+        </ul>
+        <p>If the part fits only one way, <a href="/applications/plastics">compare mold cavities and tray pockets</a> instead.</p>
+        <p>Time the exposure. A housing may spend two seconds at the bench but face the blower for only the last half-second. <a href="/guides/what-is-an-ionizing-air-blower#timing">Compare that interval with both discharge readings</a>.</p>
         <p>If a gripper holds the part clear of the fixture during transfer, check whether ionized air can reach the opening at that point. Record the orientation and timing for the next operator.</p>
         <picture class="post-figure">
           <source media="(max-width: 600px)" srcset="/assets/img/blog/plastic-fixture-check-mobile.webp" type="image/webp" width="800" height="1460" />
@@ -96,7 +102,12 @@ const description = 'Find where a molded housing picks up dust. Check the recess
             </tbody>
           </table>
         </div>
-        <p>If the outside improves while the same inner corner still collects fibers, check whether a rib blocks the air. Try changing the angle of the open housing while keeping the same grip. Repeat at line speed. A result that depends on pausing the part may be hard to reproduce in production.</p>
+        <p>Repeat at line speed. If you have to pause the part to get a clean recess, the trial has yet to prove the blower can keep up.</p>
+      </section>
+      <section class="py-0" id="installed-cost">
+        <h2>What affects the cost of removing static after molding?</h2>
+        <p>Count the places that need treatment. Four mold cavities can feed one bench. If each housing passes the same open spot and the trial works at full speed, ask for a price for one blower there.</p>
+        <p>For parts that arrive side by side, test the farthest pocket in a full tray. Ask for two quotes, one for an overhead blower and one for two smaller units. Use the same test for both. Include mounts, power, setup and the first performance check. List recurring costs such as cleaning separately.</p>
       </section>
       <div class="post-cta">
         <h2>Would an ionizing air blower fit this bench?</h2>

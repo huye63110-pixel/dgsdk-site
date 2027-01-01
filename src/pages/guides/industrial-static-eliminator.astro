@@ -9,18 +9,18 @@ const image = '/assets/img/guides/industrial-dust-removal.jpg';
 const faqs = [
   {
     question: 'What is the difference between an industrial static eliminator and an anti-static mat?',
-    answer: 'A grounded dissipative mat provides a path for charge to drain from a conductive object in contact with it. An ionizer supplies ions through the air to an exposed surface. A workstation handling metal tools and insulating trays may need both.'
+    answer: 'A grounded dissipative mat drains charge from conductive objects in contact with it. An ionizer treats exposed insulating surfaces. A bench with metal tools and plastic trays may need both.'
   },
   {
     question: 'How do I know if my static eliminator is working correctly?',
-    answer: 'Check offset voltage and both decay polarities with a charged plate monitor at the working positions. Then check the actual material at the next operation under normal production conditions. Compare each result with its own acceptance criterion.'
+    answer: 'Use a charged plate monitor at the working positions. Then verify the product at normal speed. A satisfactory plate test can still coincide with a charged part after a second peel.'
   },
   {
     question: 'How often do industrial static eliminators need maintenance?',
-    answer: 'Follow the maintenance instructions for the model. Record emitter condition, offset voltage and decay time at each inspection. If results drift as deposits build up, review the service interval and repeat the same measurements after maintenance.'
+    answer: 'Follow the model instructions. Record emitter deposits, offset and decay time at each inspection. Review the interval if performance drifts between services.'
   }
 ];
-const updated = '2026-12-27';
+const updated = '2027-01-01';
 ---
 
 <Layout title={`${headline} | Shidike`} description={description} image={image}>
@@ -44,7 +44,7 @@ const updated = '2026-12-27';
       <span class="products-hero-kicker" data-aos="fade-down" data-aos-duration="600">Equipment Selection Guide</span>
       <h1 data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">{headline}</h1>
       <p>
-        Check grounding on conductive fixtures first. For an insulating surface, consider an ionizing bar if the material follows a fixed path or a blower if the part moves around a workbench.
+        Check the ground path on metal fixtures first. For plastics, follow the charged surface. Try a bar across a moving web or a blower over a tray.
       </p>
     </div>
   </section>
@@ -53,12 +53,15 @@ const updated = '2026-12-27';
     <div class="container" style="max-width:900px;">
       <GuideCredit {updated} />
 
+      <h2 id="system">What does industrial static control involve?</h2>
       <p>
-        In electronics manufacturing, check a display panel at each transfer point. A metal nest needs a verified ground path. An insulating liner can charge the glass as it peels away. At the next station, a divider can block the blower from reaching one corner of the panel.
+        Industrial static control limits charge where it causes a defect or a risk of electrostatic discharge (ESD).
+        A grounded fixture can hold a plastic cover that still attracts dust. Identify which surface carries the charge before selecting equipment.
       </p>
       <p>
-        If you know where charge appears, <a href="#bar-or-blower">compare bars and blowers</a>.
-        If you work with film and the source is unclear, <a href="/guides/how-to-prevent-static#film-checks">trace the film from peel to lamination</a> before choosing equipment.
+        Take a display panel with dust in one corner. If the defect first appears after liner removal,
+        <a href="/guides/how-to-prevent-static#film-checks">check the exposed face after the peel</a>.
+        If it first appears in a tray, look for a divider blocking the blower.
       </p>
 
       <picture>
@@ -66,138 +69,46 @@ const updated = '2026-12-27';
         <img src={image} alt="Conveyor illustration showing ionizing bars on either side of a surface cleaning machine" style="width:100%;max-width:640px;border-radius:8px;margin:24px auto;display:block;" loading="lazy" />
       </picture>
 
-      <h2>Do you need grounding, ionization or particle removal?</h2>
+      <h2 id="control-method">Which types of static control fit your process?</h2>
+      <ul>
+        <li><strong>Grounding.</strong> Have your ESD team verify the ground path on conductive fixtures. Insulating feet can interrupt it. Maintain personnel and equipment grounding as described by the <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/">EOS/ESD Association</a>.</li>
+        <li><strong>Ionization.</strong> Ionizers and static eliminators deliver positive and negative ions to insulating surfaces. A negatively charged patch attracts positive ions. Negative ions neutralize charges on positive patches.</li>
+        <li><strong>Particle removal.</strong> Static elimination reduces attraction. To collect existing debris, test a <a href="/products/cleaning-machine">surface cleaner</a> and inspect the sample for marks.</li>
+      </ul>
+
+      <h2 id="bar-or-blower">Ionizing bar or blower?</h2>
       <p>
-        An <strong>industrial static eliminator</strong> supplies positive and negative ions.
-        A negatively charged film attracts positive ions. A positively charged patch attracts negative ions.
-        On the conveyor shown above, the bars control charge and the cleaner collects particles.
-        Start with the surface where the problem first appears.
-      </p>
-      <h3>Which types of static control fit the station?</h3>
-      <p>
-        Equipment lists often group <strong>ionizers and static eliminators</strong> together.
-        Ask what carries the charge. A metal nest and a plastic cover may touch the same grounded table
-        and still need different static control products. Test the nest’s connection to ground.
-        Then check the cover as it lifts clear. Charge on the newly exposed face can affect the next pick.
+        <strong>Moving web.</strong> Select a bar that covers both edges at their farthest positions.
+        Confirm coverage at the proposed mounting gap and maximum line speed.
       </p>
       <p>
-        <strong>A metal fixture carries charge.</strong> Ask your electrostatic discharge (ESD) team to verify the fixture’s path to ground
-        using the plant’s approved procedure. Even conductive materials can hold static charges if an insulating
-        support breaks the path to ground. Keep personnel and equipment grounding in place. The
-        <a href="https://www.esda.org/esd-overview/esd-fundamentals/part-3-basic-esd-control-procedures-and-materials/">EOS/ESD Association’s workstation guidance</a>
-        explains how grounding and ionization work together.
+        A panel moving at 30 m/min travels 500 mm per second. If a roller covers the face 100 mm after peeling,
+        the bar has at most <strong>0.20 seconds</strong> to neutralize static. An effective span of only 50 mm halves that time.
+        <a href="/downloads/liner-peel-retrofit.csv" download>Compare two mounting positions (CSV)</a>.
       </p>
       <p>
-        <strong>An insulating surface stays charged.</strong> A continuous web of polymer film can stay
-        charged as it passes over a grounded roller. Check the exposed face just after separation and again where the next
-        operation takes place. To neutralize static before the next roller, check how long
-        the exposed face stays in reach of the ionizer at production speed.
-      </p>
-      <p>
-        <strong>Dust remains on the part.</strong> Ionization can reduce electrostatic attraction.
-        Particles already on the surface may need a separate pickup step.
-        Compare <a href="/products/cleaning-machine">dry surface cleaning methods</a> on a sample
-        and inspect it for marks as well as remaining particles.
+        <strong>Inspection bench.</strong> Fan ionizers cover a work area. Time the interval between lid opening and pickup.
+        Check the slowest tray pocket with the normal load in place.
+        <a href="/products/static-eliminator/ionizing-air-blowers#compare">Compare blowers</a> for single benches, wider stations and enclosures at their stated test distances.
       </p>
 
-      <h2>Where to check static electricity on a production line</h2>
+      <h2 id="line-checks">Where to check static electricity on the line</h2>
       <p>
-        Mark three points on a layout. Use the last contact or separation that may create charge,
-        the proposed treatment position and the step where the problem matters. Check the same face
-        of the material at each accessible point. Record the instrument, gap and nearby metalwork
-        so you can tell whether the measurement geometry changed.
+        Record static levels after separation, after treatment and at the next operation.
+        Keep the face, meter distance and backing consistent.
       </p>
+      <ul>
+        <li><strong>Electronics manufacturing.</strong> Inspect the same circuit board at loading, at the cleaner exit and before printing. Fibers present at the exit suggest a pickup problem.</li>
+        <li><strong>Optical film.</strong> Check the bonding face after peeling and at the laminating nip. Record the travel time.</li>
+        <li><strong>Sheet feeders.</strong> If readings fall but double feeds persist, check paper condition and feeder settings.</li>
+        <li id="rubber-molding"><strong>Molded parts.</strong> Compare a seal groove at ejection and packing. For a housing, check <a href="/blog/how-to-remove-static-electricity-from-plastic#expose-the-recess">when air reaches the recess</a>.</li>
+        <li><strong>Cleanrooms.</strong> Verify ozone and particle data against site limits. Inspect coated parts with extraction running.</li>
+      </ul>
 
-      <h3>Electronics and PCB assembly</h3>
+      <h2>Compare Shidike ionizing bar specifications</h2>
       <p>
-        If a board arrives at the printer with loose fibers, inspect it at loading, at the cleaner exit
-        and at the printer infeed. Fibers still present at the exit suggest checking pickup first.
-        If a clean panel collects new particles in transit, check the transfer path and surface charge.
-        For bare boards, see the <a href="/products/cleaning-machine/smt-cleaner">SMT600 trial checks</a>.
-      </p>
-
-      <h3>Displays and optical film</h3>
-      <p>
-        When a release liner peels away, inspect the face that will enter the laminating nip.
-        Record how long the film takes to travel from the peel point to the nip.
-        Compare the readings on the same face at both stations, keeping the meter setup consistent.
-        If the supplier only gives a bulk material property, use this guide to
-        <a href="/blog/charge-relaxation-time-ionizer-decay#test-choice">charge relaxation time and film decay testing</a>
-        to specify the measurement you need.
-      </p>
-
-      <h3>Printing and converting</h3>
-      <p>
-        For sheets sticking at the feeder, compare the top sheet as it leaves the stack with the
-        same face near the feed point. Track misfeeds on the same stock at a steady speed.
-        If the field reading falls while misfeeds persist, check the feeder and sheet condition
-        before adding another bar.
-      </p>
-
-      <h3 id="rubber-molding">Static after demolding rubber and plastic parts</h3>
-      <p>
-        If rubber seals pick up dust after release, inspect a sample at ejection and again
-        before packing. Check both the flat face and the groove where particles collect.
-        For parts traveling in a single row, compare the ionizing bar’s active length with
-        the full width of the row. Check the outermost parts at production speed.
-      </p>
-      <p>
-        A molded housing may turn between ejection and inspection. Mark the face inside the fixture
-        as well as the exposed face. If the fixture blocks the path to a recess, evaluate the part
-        <a href="/blog/how-to-remove-static-electricity-from-plastic#expose-the-recess">when the recess first faces the airflow</a>.
-      </p>
-
-      <h3>Cleanrooms and coated components</h3>
-      <p>
-        Ask for particle and ozone data for the proposed model and test conditions. Have the facility
-        team check them against the room’s requirements. Evaluate airflow with extraction running,
-        then inspect a sample at the coating station under the agreed lighting and magnification.
-      </p>
-
-      <h2 id="bar-or-blower">When to use an ionizing bar or an air blower</h2>
-      <p>
-        <strong>Choose a static neutralizing bar for a repeatable path across a known width.</strong>
-        Mark the two farthest edges the web can reach. Use the
-        <a href="/products/static-eliminator/ionizing-bars#bar-coverage">bar coverage calculator</a> to compare a
-        fixed mount with one you can move sideways. Ask the supplier to confirm usable coverage
-        at the working distance. Include the available
-        gap, mounting clearance and maximum line speed on the drawing. The
-        <a href="/blog/ionizing-bar-retrofit-planning#handover-checklist">bar retrofit checklist</a> covers these dimensions.
-        For a liner peel, <a href="/downloads/liner-peel-retrofit.csv" download>compare two mounting positions (CSV)</a>
-        using the same film face and speed.
-      </p>
-      <p>
-        <strong>Choose a blower when the work occupies an area.</strong> For a single inspection
-        bench, start with the ST101A. For a wider bench, compare the ST104A and ST1200. Where space
-        inside a machine is tight, check the ST-S200 dimensions. The
-        <a href="/products/static-eliminator/ionizing-air-blowers#compare">four-model blower comparison</a>
-        pairs each decay figure with its test distance.
-      </p>
-      <h3>What if the same panel needs both checks?</h3>
-      <p>
-        <strong>At the peel station, check distance and speed.</strong> Suppose a panel moves at 30 m/min
-        (500 mm/s) and the next roller covers the exposed face after 100 mm. The panel takes
-        100 ÷ 500 = <strong>0.20 seconds</strong> to get there. If ions reach only part of that span,
-        the time available to neutralize static is shorter. Check the face again at the transfer.
-      </p>
-      <p>
-        <strong>At inspection, time the fixture.</strong> Start when the cover clears the part and stop
-        when the gripper lifts it. A panel that waits under a closed cover may get very little
-        exposure to the fan. Use the
-        <a href="/guides/what-is-an-ionizing-air-blower#timing">blower timing check</a>
-        to compare that interval with both discharge readings at the pickup position.
-      </p>
-      <p>
-        Ask for readings at the edges and at any position behind a fixture. The path from emitter
-        to part matters because ions can meet opposite charges in the air or land on nearby
-        hardware. An example of <a href="/blog/ion-transport-recombination-static-eliminators">ion transport
-        and recombination</a> shows why the center reading alone can miss a slower position.
-      </p>
-
-      <h2>Compare Shidike industrial static eliminator specifications</h2>
-      <p>
-        Use these catalogue ratings to shortlist <a href="/products/static-eliminator/ionizing-bars">ionizing bars</a> for a trial. Ion balance describes offset
-        voltage on a test plate. Measure the voltage remaining on the workpiece separately.
+        Shortlist <a href="/products/static-eliminator/ionizing-bars">ionizing bars</a> using these ratings.
+        Ion balance describes offset voltage on a test plate. Measure the workpiece separately.
       </p>
       <div class="guide-table" style="overflow-x:auto;margin:0 0 22px;" role="region" tabindex="0" aria-label="Shidike ionizing bar ratings">
         <table class="guide-comparison" style="width:100%;border-collapse:collapse;font-size:14.5px;">
@@ -236,50 +147,32 @@ const updated = '2026-12-27';
         </table>
       </div>
       <p>
-        The <a href="/guides/ionizing-bar-voltage-output">6.5 kV output</a> describes the emitter
-        voltage. The 30–1000 mm range gives possible working distances. For example, the ST-G lists
-        a 1 s decay time without specifying the gap or voltage endpoints. Ask for the conditions
-        before using that figure to evaluate a mounting position.
+        The 6.5 kV rating describes emitter output. The ST-G lists a 1 s decay time.
+        Request the test gap and voltage endpoints before comparing it with your exposure time.
       </p>
 
-      <h2>How to verify the selection before ordering</h2>
+      <h2 id="installation">What does installation involve?</h2>
       <p>
-        <a href="https://webstore.iec.ch/en/publication/68397">IEC 61340-4-7</a> describes ionizer
-        offset voltage and decay measurements. For your trial, mark the test positions and agree on
-        voltage endpoints, both polarities, airflow settings and the acceptance limits with the
-        process owner. Keep the plate results and material readings on separate lines in the test record.
-        Save the original setup and results as a baseline. After service, use an
-        <a href="/blog/ionizer-maintenance-records#maintenance-record">ionizer maintenance record</a>
-        to link the work order to the new verification report.
-      </p>
-      <p>
-        For example, suppose an ionizer reduces the field reading at a film cleaner exit,
-        but particle counts at lamination stay high. Check the same film area immediately after
-        cleaning and again at lamination. If particles return only between those points, inspect
-        the intervening rollers and air exposure. A lower field reading alone cannot confirm
-        that the surface meets its cleanliness requirement.
+        Mark the web width, mounting gap, service access and cable route on a drawing.
+        Ask your plant team to review guarding.
+        <a href="/static-eliminator-manufacturer#compare-bids">Compare installed costs</a> including brackets, power connections and startup tests.
       </p>
 
-      <h3 id="trial-acceptance">What should the supplier prove at handover?</h3>
-      <p>For an industrial static control system, put the ionizer test and the production result on the same drawing. Give each measurement a station and a face. That lets the next shift repeat the check when a fixture moves or a material changes.</p>
+      <h3 id="trial-acceptance">How do you verify performance?</h3>
+      <p>
+        Agree on limits before the trial. <a href="https://webstore.iec.ch/en/publication/68397">IEC 61340-4-7</a>
+        describes ionizer testing. Record three results against the same station drawing.
+      </p>
       <ul>
-        <li><strong>Equipment.</strong> Record the slowest decay time for each polarity and the offset voltage at the specified gap. Mark the position that set each limit.</li>
-        <li><strong>Material.</strong> Record the field reading on the exposed face at the next transfer. Include speed, meter distance and what supports the part.</li>
-        <li><strong>Production.</strong> Compare double picks per 1,000 lifts or particles in the same inspection area. Keep the same lot and compare equal runs.</li>
+        <li><strong>Equipment.</strong> Log offset voltage and decay times for both polarities at the center and edges. Include gap, endpoints and fan setting.</li>
+        <li><strong>Material.</strong> Recheck the exposed face after the next transfer. A second peel can generate fresh static charges.</li>
+        <li><strong>Production.</strong> Compare double picks per 1,000 lifts or particles in equal areas using the same material lot and speed.</li>
       </ul>
-      <p>For example, if the plate passes but the film charges again after a second peel, move the measurement to that peel. Check the <a href="/guides/how-to-prevent-static#film-checks">three positions before lamination</a> before specifying a second bar.</p>
 
-      <h3 id="service-comparison">How will you track performance over the long term?</h3>
+      <h3 id="service-comparison">What changes after maintenance?</h3>
       <p>
-        Mark the center and both edges of the working width on the installation drawing.
-        Compare three sets of readings at those positions. Use the original clean setup,
-        the last check before service and the first check after service. Keep the plate
-        distance, orientation and airflow settings the same each time.
-      </p>
-      <p>
-        Suppose decay time returns to its original value at the center but stays high at one edge.
-        Check the bracket position and look for a new guard between the bar and that edge.
-        An average across the width can hide the one position that still misses the limit.
+        Compare readings at startup, before service and after service at the same positions.
+        If only one edge still fails, check for a shifted bracket or a new obstruction.
       </p>
 
       <h2>Frequently asked questions</h2>
