@@ -62,7 +62,16 @@ body[data-design="company"] #main :is(.send-alt,.ab-ceo-link,.ab-cats a,.faq-sec
 body[data-design="company"] #main :is(.ab-btn,.faq-primary-btn,.faq-secondary-btn,.send-cta,.send-alt,.ct-submit,.ct-visit-cta,.ab-ceo-link,.ab-cats a):hover {
   background:#bcf0ff;border-color:#3cb7dc;
 }
-[data-design="company"] #main .ab-banner .ab-btn {margin-top:22px;}
+[data-design="company"] #main .ab-banner .ab-actions {
+  display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px;
+}
+body[data-design="company"] #main .ab-actions .ab-btn-story {
+  color:#fff!important;background:#1026329c;border-color:#d5e7f0;
+}
+body[data-design="company"] #main .ab-actions .ab-btn-story:hover {background:#1a415b;}
+@media (max-width:480px) {
+  body[data-design="company"] #main .ab-actions .ab-btn {padding-inline:12px;gap:8px;}
+}
 [data-design="company"] #main :is(.applications-also,.faq-answer,.mf-body,.privacy-body,.ct-hint,.ct-faq-item,.ct-direct-list) a:not(.send-cta,.send-alt) {
   text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;
 }
