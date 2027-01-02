@@ -24,7 +24,7 @@ const faqItems = [
   },
   {
     question: "How many replacement paper rolls does the STXS take?",
-    answer: "A full set contains four rolls, two upper and two lower. Each listed roll is 20 m long with a 3-inch core inside diameter. Confirm roll width and grade for the selected machine."
+    answer: "A full set contains four rolls, two upper and two lower. Each listed roll is 20 m long with a 3-inch core inside diameter. If only one position loads up, record its location and compare the particle counts on that face before changing all four rolls."
   },
 ];
 ---
@@ -128,7 +128,7 @@ const faqItems = [
             <tr><td>Cleaning speed</td><td>0–35 m/min, variable-frequency adjustment</td></tr>
             <tr><td>Cleaning method</td><td>Dual-side, dual-pass contact cleaning</td></tr>
             <tr><td>Roller configuration</td><td>8 adhesive rollers</td></tr>
-            <tr><td>Collection rolls</td><td>4 adhesive paper rolls (2 upper, 2 lower)</td></tr>
+            <tr id="collection-rolls"><td>Collection rolls</td><td>4 adhesive paper rolls (2 upper, 2 lower)</td></tr>
             <tr><td>Paper roll dimensions</td><td>3-inch core inside diameter, 20 m per roll</td></tr>
             <tr><td>Drive system</td><td>Magnetic levitation</td></tr>
             <tr><td>Static control</td><td>Integrated</td></tr>
@@ -137,6 +137,7 @@ const faqItems = [
           </table>
         </div>
         <p>These are catalogue ranges for the STXS series. Confirm the usable cleaning width, feed limits and roller specification for the quoted model. Test the actual material at the intended speed before accepting the configuration.</p>
+        <p>The <a href="/products/cleaning-machine/fpc-4-axis-cleaner#collection-rolls">four-axis STXT</a> lists the same core size and roll length. Those two dimensions do not establish interchangeability. <a href="/products/cleaning-machine#owner-supplies">Confirm width and grade for your STXS</a> before reordering.</p>
       </section>
 
       <section class="detail-block">

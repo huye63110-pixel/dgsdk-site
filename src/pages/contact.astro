@@ -246,7 +246,7 @@ const faqs = [
           </div>
 
           <label class="ct-field">
-            <span>Message <b aria-hidden="true">*</b></span>
+            <span><span data-message-label>Message</span> <b aria-hidden="true">*</b></span>
             <textarea name="message" rows="6" required></textarea>
           </label>
 
@@ -409,6 +409,7 @@ const faqs = [
     #ct-form { scroll-margin-top: 110px; }
     .ct-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
     .ct-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ct-row.ct-owner { align-items: end; }
     .ct-field { display: block; margin-bottom: 14px; }
     .ct-row .ct-field { margin-bottom: 0; }
     .ct-field > span { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 600; line-height: 1.4; color: #3b4a55; }
@@ -422,7 +423,7 @@ const faqs = [
     .ct-field input:focus, .ct-field textarea:focus, .ct-field select:focus { outline: 2px solid #03b1ee; outline-offset: 1px; border-color: #03b1ee; }
     .ct-field input:user-invalid, .ct-field textarea:user-invalid { border-color: #d0463b; }
 
-    .ct-panel[hidden], .ct-row[hidden], .ct-more[hidden] { display: none; }
+    .ct-panel[hidden], .ct-row[hidden], .ct-more[hidden], .ct-field[hidden], .ct-hint[hidden] { display: none; }
     .ct-more { margin-top: 14px; border: 1px solid #e3e8eb; border-radius: 4px; }
     .ct-more > summary { padding: 11px 14px; font-size: 12.5px; font-weight: 600; line-height: 1.4; color: #0a7ca6; cursor: pointer; }
     .ct-more[open] > summary { border-bottom: 1px solid #e3e8eb; }
@@ -442,7 +443,7 @@ const faqs = [
     .ct-submit:hover { background: #22bdf3; }
     .ct-submit:disabled { opacity: .6; cursor: default; }
 
-    /* Direct visits, support and unrecognized product names keep the full form. */
+    /* Direct visits, repair requests and unrecognized products keep the full form. */
     .ct-edit, .ct-extra { min-width: 0; }
     .ct-form summary[hidden] { display: none; }
     .ct-quick .ct-lead { margin-bottom: 16px; }
@@ -558,12 +559,15 @@ const faqs = [
       .ct-quick .ct-field input, .ct-quick .ct-field textarea { padding: 9px 11px; }
       .ct-quick .ct-more > .ct-row { margin-inline: 0; }
       .ct-row, .ct-row-3 { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .ct-quick .ct-row.ct-owner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .ct-row .ct-field { margin-bottom: 14px; }
       .ct-field input, .ct-field textarea, .ct-field select { font-size: 16px; }
       .ct-direct { padding: 26px 20px 28px; }
     }
 
     @media (max-width: 700px) and (max-height: 730px) {
+      .ct-quick #ct-form:has(.ct-owner) { scroll-margin-top: 100px; }
+      .ct-quick #ct-form:has(.ct-owner) summary { min-height: 44px; padding-block: 8px; }
       .ct-quick .ct-edit summary { margin-bottom: 9px; }
       .ct-quick .ct-row .ct-field, .ct-quick .ct-field { margin-bottom: 8px; }
       .ct-quick .ct-field textarea { padding-block: 6px; min-height: 80px; height: 80px; }
@@ -610,15 +614,31 @@ const faqs = [
       var productField = form.querySelector('input[name="product"]');
       var selection = form.querySelector('[data-panel="selection"]');
       var quote = form.querySelector('[data-panel="quote"]');
+      var support = form.querySelector('[data-panel="support"]');
+      var faultField = support.querySelector('[name="fault_conditions"]');
+      var supportRow = support.querySelector('.ct-row');
+      var messageLabel = form.querySelector('[data-message-label]');
       var details = form.querySelector('.ct-more');
       var summary = details.querySelector('summary');
       var defaultSummary = summary.textContent;
       var quickFamily;
       var refreshProductForm;
 
+      function requestingSupplies() {
+        return !support.hidden && productField.value.trim().toLowerCase() === 'cleaning machine consumables';
+      }
+
       // Keep family selection independent of consent and analytics. Drafts
       // survive a change of product, but only matching inputs can be sent.
       function updateSetup() {
+        // Keep the existing message field and omit fault details on a reorder.
+        var supplies = requestingSupplies();
+        faultField.disabled = support.hidden || supplies;
+        faultField.closest('label').hidden = supplies;
+        supportRow.classList.toggle('ct-row-3', !supplies);
+        supportRow.classList.toggle('ct-owner', supplies);
+        support.querySelector('.ct-hint').hidden = supplies;
+        messageLabel.textContent = supplies ? 'Part, position and quantity' : 'Message';
         var product = productField.value.trim().replace(/\s+/g, ' ').replace(/[‑–]/g, '-');
         var bar = /\b(?:ioni[zs](?:ing|er) bars?|static eliminator bars?|st-[gef])\b/i.test(product);
         var blower = /\b(?:(?:ioni[zs](?:ing|er)|anti[- ]?static|static eliminator) (?:air )?(?:blowers?|fans?)|st-?(?:s200|101a|104a|1200))\b/i.test(product);
@@ -698,7 +718,7 @@ const faqs = [
 
       // Keep a single set of live controls. A buyer can change the prefills or
       // add details without losing edits, even when switching inquiry types.
-      if (product && quickFamily && !details.hidden) {
+      if (product && ((quickFamily && !details.hidden) || requestingSupplies())) {
         var examples = {
           bar: 'Our film sticks to a roller after unwinding.',
           blower: 'Parts stick in the back row of our trays.',
@@ -723,17 +743,20 @@ const faqs = [
         // A deliberate calculator handoff always exposes the editable fields.
         details.open = quickFamily === 'bar' && !selection.hidden && ['coverage', 'manual'].includes(params.get('setup'));
         refreshProductForm = function () {
-          var quick = !!quickFamily && !details.hidden;
+          var supplies = requestingSupplies();
+          var quick = supplies || (!!quickFamily && !details.hidden);
           var pricing = !quote.hidden;
           if (column.classList.contains('ct-quick') !== quick) {
             column.classList.toggle('ct-quick', quick);
             editSummary.hidden = extraSummary.hidden = !quick;
             message.rows = quick ? 3 : messageRows;
             if (quick) {
+              if (supplies) extra.before(support);
               extra.before(messageField);
               submit.after(note);
             } else {
               editor.open = extra.open = true;
+              if (support.previousElementSibling !== details) details.after(support);
               submit.before(messageField, note);
               heading.textContent = defaultHeading;
               lead.textContent = defaultLead;
@@ -741,6 +764,14 @@ const faqs = [
             }
           }
           if (!quick) return;
+          if (supplies) {
+            heading.textContent = 'Reorder supplies';
+            lead.textContent = 'For Shidike cleaner owners. Include a model or order number if known.';
+            editSummary.querySelector('strong').textContent = 'Rollers and paper';
+            extraSummary.textContent = 'Contact details (optional)';
+            message.placeholder = 'For example, two adhesive paper rolls for the upper station.';
+            return;
+          }
           heading.textContent = pricing ? 'Request a quote' : 'Help me choose';
           lead.textContent = 'Measurements can come later.';
           editSummary.querySelector('strong').textContent = productField.value.trim() + (pricing ? ' ·\u00a0Quote' : ' ·\u00a0Selection');
@@ -750,6 +781,15 @@ const faqs = [
           var example = quickFamily === 'web' && /\bpaper\b/i.test(productField.value)
             ? 'Loose fibers collect on the paper before printing.'
             : examples[quickFamily];
+          if (!pricing && productField.value === 'Continuous Web Cleaning for Optical Film') {
+            heading.textContent = 'Plan a roll trial';
+            lead.textContent = 'Which face can touch a roller? Sizes can follow.';
+            example = 'Our film picks up dust after the liner peels off. Only the back face can touch a roller.';
+          } else if (!pricing && productField.value === 'Cut Sheet Cleaning for Optical Film') {
+            heading.textContent = 'Plan a sheet trial';
+            lead.textContent = 'Where do you see the first specks? Sizes can follow.';
+            example = 'We see dust along one cut edge. The top coating marks easily.';
+          }
           message.placeholder = pricing
             ? (quickFamily === 'bar' ? 'For example, I need a price and lead time for two bars.' : 'For example, please quote one unit with lead time.')
             : 'For example, ' + example.charAt(0).toLowerCase() + example.slice(1);

@@ -5,6 +5,7 @@ const base = 'https://www.dg-sdk.com';
 const url = base + '/blog/cleaning-roller-adhesive-roll-particle-transfer';
 const title = 'Why Does Dust Return After Tacky Rollers Pick It Up?';
 const seoTitle = 'Tacky Rollers and Recurring Dust on Film';
+const updated = '2027-01-02';
 const description = 'Trace recurring dust on film through tacky rollers, the adhesive roll and downstream guides. Use mark spacing to decide which contact to inspect.';
 const faqItems = [
   {
@@ -12,8 +13,8 @@ const faqItems = [
     a: 'In this design it touches only the cleaning roller. Check the contact path on your machine drawing.'
   },
   {
-    q: 'When should I refresh the adhesive sheet?',
-    a: 'Follow the machine instructions. Track inlet dust, collector condition and exit counts at set intervals. Record changes in film or speed.'
+    q: 'How can I tell if the cleaning roller needs replacing?',
+    a: 'A dusty strip alone does not prove wear. Does it persist after a paper refresh with a similar incoming dust load? Ask the service team to check for uneven contact or damage in that lane.'
   },
   {
     q: 'Will a tackier roller fix poor particle removal?',
@@ -50,7 +51,7 @@ const logFields = [
     image: base + '/assets/img/blog/line-scenes/cleaning-roller-adhesive-roll-particle-transfer.jpg',
     author: { '@type': 'Organization', name: 'Shidike', url: base + '/about' },
     publisher: { '@type': 'Organization', name: 'Shidike', legalName: 'Dongguan Shidike Intelligent Equipment Co., Ltd.', url: base },
-    datePublished: '2026-10-04', dateModified: '2026-12-23', mainEntityOfPage: url
+    datePublished: '2026-10-04', dateModified: updated, mainEntityOfPage: url
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -65,7 +66,7 @@ const logFields = [
         <div class="post-tags"><span class="blog-tag">Surface Cleaning</span><span class="blog-tag">Contact Cleaning</span><span class="blog-tag">Troubleshooting</span></div>
         <h1>{title}</h1>
         <p class="post-lead">Dust that returns every 157 mm may point to a 50 mm roller. A clean exit followed by contamination at the laminator suggests a different problem. Compare the defect spacing and the first location where particles reappear before replacing the tacky rollers.</p>
-        <div class="post-info"><span>October 4, 2026</span><span>Updated <time datetime="2026-12-23">December 23, 2026</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>8 min read</span></div>
+        <div class="post-info"><span>October 4, 2026</span><span>Updated <time datetime={updated}>January 2, 2027</time></span><span>By <a href="/about" rel="author">Shidike</a></span><span>8 min read</span></div>
       </div>
     </header>
 
@@ -78,8 +79,8 @@ const logFields = [
 
 
       <section id="two-separate-roles">
-        <h2>How do tacky rollers transfer dust to the adhesive roll?</h2>
-        <p>In a two-stage contact cleaner, the elastomer roller lifts loose particles from the film and transfers them to an adhesive collection roll. If that second transfer fails, the same spot on the roller can deposit contamination on the next revolution.</p>
+        <h2>What is a tacky roller and where does the dust go?</h2>
+        <p>A tacky roller is an elastomer cylinder with a slightly sticky surface. In a two-stage contact cleaner, it lifts loose dust from the film. A separate adhesive paper roll takes the dust off the roller. If that second transfer fails, the same spot can put dust back on the film one turn later.</p>
         <picture class="post-figure">
           <source media="(max-width: 600px)" srcset="/assets/img/blog/cleaning-roller-particle-transfer-v1-mobile.webp" type="image/webp" width="800" height="1200" />
           <source media="(max-width: 600px)" srcset="/assets/img/blog/cleaning-roller-particle-transfer-v1-mobile.jpg" type="image/jpeg" width="800" height="1200" />
@@ -149,10 +150,17 @@ const logFields = [
       </section>
 
       <section id="refresh-and-compatibility">
-        <h2>How much web passes between refreshes?</h2>
-        <p>A fresh layer goes on at 18,450 m. The team changes it at 21,250 m. It ran for 2,800 m. Record whether counts rose or the crew simply used a planned stop.</p>
+        <h2>How often should you change adhesive rolls?</h2>
+        <p>There is no fixed number of shifts. Check the same lane at regular intervals. Record the last sample that passed and the first one that failed. On the next run, inspect more often between those two meter readings. Follow the service procedure for your machine.</p>
+        <ul>
+          <li><strong>Refresh the exposed layer.</strong> Look for a loaded strip on the paper as exit counts rise. Compare counts before and after a fresh layer with similar dust levels at the inlet. Record any change in film or speed.</li>
+          <li><strong>Replace the whole roll.</strong> When the last usable layer is spent, fit the approved roll. Check its width, core and grade against the machine record. A matching core alone cannot confirm fit.</li>
+          <li><strong>Inspect the cleaning roller.</strong> If the same stripe persists, mark its distance from the film edge. Ask service to check that lane on the roller and collector before changing the tack grade.</li>
+        </ul>
+        <h3>How much web passes between refreshes?</h3>
+        <p>For example, a fresh layer goes on at 18,450 m. The crew changes it at a planned stop at 21,250 m. The layer ran for 2,800 m. If the last sample still passed, you have no evidence that the layer was spent. In the <a href="#inspection-log">inspection log</a>, record the reason for the stop alongside the meter readings.</p>
         <p>A five-minute refresh overlaps four minutes of scheduled maintenance. Only the additional minute belongs in the <a href="/products/cleaning-machine/contact-cleaning-machine#roll-planner">web cleaning downtime calculator</a>.</p>
-        <p>Verify the approved combination of roller grade and adhesive before substituting a consumable of identical dimensions.</p>
+        <p>Already running a Shidike cleaner? See <a href="/products/cleaning-machine#owner-supplies">what to send for a matched roller or paper roll</a>.</p>
       </section>
 
       <section id="tack-and-contamination">
@@ -170,7 +178,7 @@ const logFields = [
       <section id="inspection-log">
         <h2>A blank particle-transfer inspection log</h2>
         <p><a href="/downloads/tacky-roller-inspection.csv" download><strong>Download the particle-transfer log (CSV)</strong></a>. Keep the marks from one lane together. Use a new copy when you switch faces or grades.</p>
-        <p>Compare the starting configuration with one approved change. Match photographs to the point IDs and leave missing settings marked “unknown.”</p>
+        <p>Compare the starting configuration with one approved change. Match photos to the point IDs. The CSV also has space for the service action, the last passing and first failing samples, and the reason for the stop.</p>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Blank particle transfer inspection log">
           <table>
             <thead><tr><th scope="col">Record</th><th scope="col">Starting configuration</th><th scope="col">After the documented change</th></tr></thead>

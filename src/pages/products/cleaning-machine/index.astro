@@ -35,7 +35,7 @@ const groups: { id: string; label: string; heading: string; intro: string; machi
   },
   {
     id: 'web', label: 'Film & roll', heading: 'Web and sheet cleaners for film',
-    intro: 'For cut sheets, check support and surface marking on the thinnest sample. For a continuous roll, send the web path, width, tension and line speed.',
+    intro: 'Does the film reach the cleaner under tension or as a loose sheet? For a roll, check tracking at production speed. For a cut sheet, check support under the leading edge of the thinnest sample.',
     machines: webProducts
   }
 ];
@@ -82,12 +82,12 @@ const faqItems = [
 
   {
     question: 'How is the cleaning roller chosen?',
-    answer: 'Three roller materials are available: liquid silicone, solid silicone and rubber. Which one you need is decided from your sample, and it is the most important choice on the machine. Too little tack and fine particles stay on your material; too much and the roller pulls at the surface, which on thin film or a soft coating causes its own defects. We match the material and the grade to the sample you send rather than picking one from a datasheet.'
+    answer: 'We test a sample to choose between liquid silicone, solid silicone and rubber. A roller must pick up loose particles and let the material go cleanly. On thin film, check the leading edge for lift. On a soft coating, compare the finish with an untreated sample.'
   },
 
   {
-    question: 'What are the consumables and how often do they change?',
-    answer: 'The cleaning roller and adhesive paper are the main consumables on a roller machine. Inspect the paper for particle loading and the roller for wear or loss of pickup. Set the change interval from the point at which your sample checks show a drop in cleaning performance. Confirm the roll dimensions for your machine.'
+    question: 'How do I estimate adhesive paper use before buying a cleaner?',
+    answer: 'During a trial, record the meters of film or number of panels cleaned between fresh adhesive layers. Count the layers used over a typical job and confirm how many usable layers the specified roll provides. Track cleaning roller wear separately. A paper change does not mean you need a new roller.'
   },
   {
     question: 'What material thickness and width can be cleaned?',
@@ -162,7 +162,7 @@ const faqItems = [
       <div class="nav-top">
         <div class="headline">
           <h2 id="cleaner-types">Industrial cleaning machines</h2>
-          <p>Choose a dry PCB cleaning machine by the next operation. Before lamination, <a href="/products/cleaning-machine/pcb-cleaner#panel-trial">check both panel faces with the STKF</a>. Before solder paste printing, <a href="/products/cleaning-machine/smt-cleaner#board-trial">check board transfer with the SMT600</a>. For film or flexible circuits, choose a material below.</p>
+          <p>Choose PCB cleaning equipment by the next operation. Before lamination, <a href="/products/cleaning-machine/pcb-cleaner#panel-trial">check both panel faces with the STKF</a>. Before solder paste printing, <a href="/products/cleaning-machine/smt-cleaner#board-trial">check board transfer with the SMT600</a>. For film or flexible circuits, choose a material below.</p>
         </div>
       </div>
       <nav class="material-links" aria-label="Find machines by material">
@@ -279,6 +279,7 @@ const faqItems = [
         )}
         {id === 'web' && (
           <div class="cleaning-actions">
+            <a href="/products/cleaning-machine/roll-chip-cleaner#sample-trial">Prepare a film trial <CatalogIcon name="arrow" /></a>
             <a href="/guides/what-is-web-cleaning#integration">Web cleaning integration guide <CatalogIcon name="arrow" /></a>
             <a href="/guides/web-cleaning-machine-setup#width">Check the active width <CatalogIcon name="arrow" /></a>
             <span>For a roll-fed line, mark which rollers, controls and winding stations you need the quotation to include.</span>
@@ -313,10 +314,18 @@ const faqItems = [
             <li><strong>Solid silicone</strong></li>
             <li><strong>Rubber</strong></li>
           </ul>
-          <p class="config-note">Graded by tack. Too little and fine particles stay on the material;
-            too much and the roller pulls at the surface. Matched to your sample, not to a datasheet.</p>
+          <p class="config-note">Too little tack leaves particles behind. Too much can lift the coating.
+            See <a href="/products/cleaning-machine/contact-cleaning-machine#roller-selection">how we test roller grades</a> on your sample.</p>
         </div>
       </div>
+      <aside class="owner-supplies" id="owner-supplies" aria-labelledby="owner-supplies-title">
+        <div>
+          <h3 id="owner-supplies-title">Already own a Shidike cleaning machine?</h3>
+          <p>Replacement cleaning rollers and adhesive paper rolls are available only to Shidike cleaning machine customers.
+            Tell us whether you need the roller that touches the material or the paper that collects the dust. Include the model, order or serial number and the upper or lower position.</p>
+        </div>
+        <a href="/contact?type=support&amp;product=Cleaning%20machine%20consumables#ct-form">Request matching supplies &rarr;</a>
+      </aside>
     </div>
   </section>
 
@@ -517,6 +526,19 @@ const faqItems = [
     .config-card ul { margin: 0 0 14px; padding-left: 20px; }
     .config-card li { margin-bottom: 8px; line-height: 1.6; }
     .config-note { margin: 0; font-size: 14px; color: var(--ink-muted); line-height: 1.65; }
+    .config-note a { color: var(--brand-ink); text-decoration: underline; text-underline-offset: .2em; }
+    .owner-supplies {
+      display: flex; gap: 16px 28px; flex-wrap: wrap; align-items: center; margin-top: 20px; padding: 22px 24px;
+      background: #fff; border: 1px solid var(--cat-line); border-left: 4px solid var(--cat-action); border-radius: 8px;
+    }
+    .owner-supplies div { flex: 1 1 420px; }
+    .owner-supplies h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    .owner-supplies p { margin: 0; max-width: 78ch; line-height: 1.6; font-size: 15px; color: var(--cat-muted); }
+    .owner-supplies a {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 16px;
+      color: white; background: var(--cat-ink); border-radius: 6px; font-weight: 600; font-size: 15px; text-decoration: none;
+    }
+    .owner-supplies a:hover, .owner-supplies a:focus-visible { background: var(--brand-ink); }
     @media (max-width: 720px) { .config-grid { grid-template-columns: 1fr; } }
 
     .related-categories-section { padding: 64px 0 !important; background: #f7f8fa !important; }

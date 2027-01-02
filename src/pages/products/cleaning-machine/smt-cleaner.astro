@@ -20,7 +20,7 @@ const faqItems = [
   },
   {
     question: 'When should I change the adhesive paper or cleaning roller?',
-    answer: 'Inspect paper loading and roller condition alongside particle counts from the same board area. Record the number of panels processed and the results after each change to establish a service interval for your line.'
+    answer: 'Log how many panels pass between fresh paper layers. If counts rise on the same pads, compare boards before and after a paper refresh at the same speed. If the same lane still fails, check roller contact and wear before ordering a new roller.'
   }
 ];
 ---
@@ -125,12 +125,13 @@ const faqItems = [
       </section>
 
       <section class="detail-block">
-        <h2>How the SMT600 removes particles</h2>
+        <h2 id="particle-pickup">How the SMT600 removes particles</h2>
         <ul class="feature-list">
           <li>An antistatic brush loosens debris for vacuum collection.</li>
-          <li>Adhesive rollers lift particles from the board and transfer them to low-static adhesive paper.</li>
+          <li>The cleaning roller lifts loose particles from the bare board. A low-static adhesive paper roll collects them from the roller.</li>
           <li>Static eliminators at the inlet and outlet help reduce the charge that attracts dust.</li>
         </ul>
+        <p>For an installed SMT600, tell <a href="/products/cleaning-machine#owner-supplies">after-sales support</a> whether you need the roller that touches the board or the paper that collects the dust. Include the cleaning side and the model on the nameplate.</p>
       </section>
 
       <section class="detail-block">

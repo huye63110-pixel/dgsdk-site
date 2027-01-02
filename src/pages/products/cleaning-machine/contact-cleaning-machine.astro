@@ -10,8 +10,8 @@ const faqItems = [
     answer: 'For sheets and boards, check stiffness, thickness and back-face contact. We use elastic, roller or round belts. For film on a roll, send the web path and running tension.'
   },
   {
-    question: 'How is the cleaning roller chosen?',
-    answer: 'Try liquid silicone, solid silicone or rubber on your sample. Check which roller picks up dust without pulling at the coating. Inspect both faces.'
+    question: 'Does a tackier roller clean thin film better?',
+    answer: 'A higher tack can lift loose dust but also pull the film off its path. Compare the exit particle count and the way the film releases at the same speed and tension. Reject any grade that marks the coating or lifts an edge.'
   },
   {
     question: 'Is there a standard machine I can order?',
@@ -98,8 +98,8 @@ const faqItems = [
         <div class="product-summary">
           <h1>Contact Web Cleaners and Panel Cleaners</h1>
           <p class="product-short-desc">
-            A roller picks up loose dust and transfers it to adhesive paper.
-            Compare <a href="#web-cleaning-system">tensioned film</a> with <a href="#board-specifications">individual boards on a conveyor</a>.
+            A tacky roller lifts loose dust from the material. An adhesive paper roll collects it from the roller.
+            Check the fit for <a href="#web-cleaning-system">film under tension</a> or <a href="#board-specifications">boards on a conveyor</a>.
           </p>
 
           <CleaningActions product="Contact Web Cleaners and Panel Cleaning Machines" label="Help me choose a cleaner" />
@@ -129,7 +129,7 @@ const faqItems = [
         <p>Mark the faces the roller must avoid. Photograph a good sample with a scale in view. Note the angle of the light. What size speck or scratch would cause you to reject a part?</p>
         <p>When you <a href="/blog/surface-roughness-particle-adhesion">compare smooth and textured film</a>, match speed, tension and dust load. Check equal areas at both edges and the center. Look again after transfer for fresh dust or marks.</p>
         <h3 id="paper-and-film">Choosing a web cleaning system for paper and film</h3>
-        <p><strong>Paper.</strong> Count loose fibers in equal areas before and after cleaning. Log the length run since the last adhesive roll change.</p>
+        <p><strong>Paper.</strong> Count loose fibers in equal areas before and after cleaning. Log the length run since the last fresh adhesive layer.</p>
         <p>If a sample passes at 2,000 m and fails at 2,500 m, sample more often within that interval on the next run.</p>
         <p><strong>Film.</strong> Check for roller marks. Compare gloss, release and tracking with a strip from the same roll. Record tension on the <a href="/guides/what-is-web-cleaning#validation">film trial sheet</a>.</p>
         <p>If the roll fills quickly, <a href="#roll-planner">estimate time between stops</a>. For delicate coatings, <a href="/guides/what-is-web-cleaning#methods">compare other methods</a>.</p>
@@ -159,7 +159,8 @@ const faqItems = [
         </div>
         <p>Thickness, and whether the back face can take contact, are usually what decide it.</p>
 
-        <h3>Cleaning roller</h3>
+        <h3 id="roller-selection">Which web cleaning rollers suit thin or coated film?</h3>
+        <p>Send your thinnest material and the finish most likely to show a mark. Identify any face the roller must avoid. A suitable roller has to lift dust and let the film release cleanly at your operating tension.</p>
         <div class="spec-table-wrap">
           <table class="spec-table">
             <tr><th>Liquid silicone</th><td>Confirm the roller grade and tack on the sample for your configuration.</td></tr>
@@ -167,7 +168,7 @@ const faqItems = [
             <tr><th>Rubber</th><td>Specified where silicone is unsuitable for the material.</td></tr>
           </table>
         </div>
-        <p>We check roller tack on your sample before quoting. Too little tack leaves particles behind. Too much can pull the film out of line or lift a coating.</p>
+        <p>We check roller tack on your sample before quoting. Compare the cleaned sample with an untreated piece from the same batch. Ask us to record the roller grade, matching adhesive paper roll and trial speed on the machine proposal.</p>
       </section>
 
       <div class="pd-mid-cta">
@@ -212,6 +213,8 @@ const faqItems = [
             </tbody>
           </table>
         </div>
+        <p>The ST-DT1340 specifies a 3-inch core. The SMT600 calls for low-static paper.
+          Do not assume a roll fits both machines. For an installed unit, <a href="/products/cleaning-machine#owner-supplies">check the consumable against your machine record</a>.</p>
         <div class="pd-trust">
           <span>Built in our own Dongguan factory since 2013</span>
           <a href="/about">About Shidike &rarr;</a>
