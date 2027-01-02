@@ -53,6 +53,7 @@ backlight panel, LCM module and roll material.
 - [ESD Control Products for Electronics Assembly](https://www.dg-sdk.com/guides/esd-control-products): Match personnel grounding, work surfaces and ionizers to the parts and fixtures at each assembly step.
 - [How an Ionizing Air Blower Works](https://www.dg-sdk.com/guides/what-is-an-ionizing-air-blower): Check the time before pickup against discharge times for both polarities. Repeat the test at a position behind a fixture.
 - [Web Cleaning Machine Setup](https://www.dg-sdk.com/guides/web-cleaning-machine-setup): Trace the face to be cleaned, allow for sideways travel and check the usable width with the film running.
+- [Choosing Tacky Rollers for Web Cleaning](https://www.dg-sdk.com/guides/tacky-rollers-for-web-cleaning) compares two roller grades on film and includes a fillable trial sheet for checking release, finish and particle counts.
 - [Choosing a Web Cleaning System](https://www.dg-sdk.com/guides/what-is-web-cleaning): Compare contact and non-contact cleaning for paper and film. Track particles and surface marks through a trial.
 - [Technical Blog](https://www.dg-sdk.com/blog): Field checks for static control and dry surface cleaning.
 - [Battery production](https://www.dg-sdk.com/blog/lithium-battery-ionizing-bar-guide): Compare electrode edges and measure separator film before winding.

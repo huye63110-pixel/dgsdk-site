@@ -1018,6 +1018,16 @@
   </url>
 
   <url>
+    <loc>https://www.dg-sdk.com/guides/tacky-rollers-for-web-cleaning</loc>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/guides/tacky-roller-film-trial.jpg</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.dg-sdk.com/assets/img/cleaning-machine/contact-cleaning-machine.jpg</image:loc>
+    </image:image>
+  </url>
+
+  <url>
     <loc>https://www.dg-sdk.com/guides/web-cleaning-machine-setup</loc>
     <image:image>
       <image:loc>https://www.dg-sdk.com/assets/img/guides/web-cleaning-film-path.jpg</image:loc>
