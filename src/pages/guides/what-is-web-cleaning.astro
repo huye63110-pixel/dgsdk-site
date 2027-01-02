@@ -5,7 +5,7 @@ import WebCleaningCheck from '../../components/WebCleaningCheck.astro';
 
 const title = 'Web Cleaning Systems for Film & Corrugated Board | Shidike';
 const headline = 'Choosing a Web Cleaning System for Film, Paper or Corrugated Cardboard';
-const description = 'Choose a web cleaning system for film, foil or paper. On a corrugated line, trace where fibers appear to decide whether to clean the web or the cut sheet.';
+const description = 'Compare contact and non-contact web cleaning systems for paper and film. Trace dust on a corrugated line and use a trial sheet to check both edges and the center.';
 const canonical = 'https://www.dg-sdk.com/guides/what-is-web-cleaning';
 const updated = '2027-01-02';
 const structuredData = {
@@ -40,7 +40,7 @@ const structuredData = {
       <GuideCredit {updated} />
       <h2 id="definition">What is a web cleaning system?</h2>
       <p>A <strong>web</strong> is a continuous strip of material that travels through a line under tension. A dry web cleaning system lifts loose particles from that strip and collects them on an adhesive roll or in an extraction unit. Ionization can reduce the static attraction between the web and the particles.</p>
-      <p>On coated film, the first question is whether a roller can touch the bonding face without leaving marks. On paper, check how quickly loose fibers fill the collector. Both decisions affect how long the line can run between stops.</p>
+      <p>Can a roller touch the surface? On coated film, check a sample for marks and clean release. If the coating must stay untouched, compare air and vacuum systems. On paper, check how quickly loose fibers fill the collector between planned stops.</p>
       <nav class="guide-jumps" aria-label="Web cleaning guide sections">
         <a href="#methods">Compare web cleaners</a>
         <a href="#cut-position">Place the cleaner</a>
@@ -58,8 +58,8 @@ const structuredData = {
         <figcaption>From left to right, the unwind stand, <a href="/products/cleaning-machine/roll-chip-cleaner">web cleaner for optical and protective film</a> and rewind stand. Confirm which units the quotation includes.</figcaption>
       </figure>
 
-      <h2 id="methods">How do contact and non-contact web cleaners compare?</h2>
-      <p>Follow one face of the web through the machine. Check every roller, brush and support that can touch it. If a coating must stay untouched, check the clearance at full speed, including any flutter between supports.</p>
+      <h2 id="methods">How do contact and non-contact web cleaning systems compare?</h2>
+      <p>Follow the face that will be printed or bonded. A roller transfers particles by touch. A non-contact head uses airflow and extraction. Check the whole path, including brushes and supports that could touch the coating as the web moves.</p>
       <div class="spec-table-wrap table-responsive web-methods" style="margin:24px 0;" role="region" aria-label="Web cleaning method comparison" tabindex="0">
         <table class="spec-table">
           <caption>Choose a cleaning method by surface, particle load and permitted contact.</caption>
@@ -72,7 +72,8 @@ const structuredData = {
           </tbody>
         </table>
       </div>
-      <p>A vacuum port or a magnetic drive tells you little about surface contact. For example, the brushes on a <a href="/products/cleaning-machine/non-contact-cleaning-machine">brush and vacuum panel cleaner</a> touch the board. Check the web path separately when comparing roll-fed equipment.</p>
+      <p>A vacuum port alone tells you little about surface contact. The brushes on a <a href="/products/cleaning-machine/non-contact-cleaning-machine">brush and vacuum panel cleaner</a> touch the board. For an air gap, allow for web flutter at full speed.</p>
+      <p class="film-trial-link">If your film allows roller contact, <a href="/products/cleaning-machine/roll-chip-cleaner#sample-trial">plan a roll or cut-sheet trial <span aria-hidden="true">&rarr;</span></a></p>
       <h3>What can dry web cleaning remove?</h3>
       <p>Loose dust, fibers, and process debris need a different cleaning approach from oil, flux, cured coatings, or ionic residues. Identify the contaminant before specifying equipment. A dry roller cleaner is not an aqueous or solvent washing process.</p>
 
@@ -157,23 +158,25 @@ const structuredData = {
       <p>For a contact cleaner, record the approved roller grade and matching adhesive paper roll. Track <a href="/blog/cleaning-roller-adhesive-roll-particle-transfer#refresh-and-compatibility">fresh layers and whole roll changes</a> separately. For brush or extraction systems, include brush inspection and filter service. Follow the machine instructions and adjust inspection frequency to the dust load.</p>
       <p>Use the <a href="/products/cleaning-machine/contact-cleaning-machine#roll-planner">web cleaning downtime calculator</a> to compare two measured collection intervals on the same job. Include the actual time lost to a refresh, then compare roll consumption, filter service and utilities separately.</p>
 
-      <h2 id="equipment">Explore DGSDK cleaning equipment</h2>
-      <p>Choose the handling format first, then review the product configuration. For continuous roll-fed work, include the web path and tension requirements with your inquiry.</p>
-      <div class="advantage-grid" style="margin:28px 0;">
-        <div class="advantage-card blue">
-          <h3><a href="/products/cleaning-machine/contact-cleaning-machine" style="color:inherit;text-decoration:none;">Contact web cleaners</a></h3>
-          <p>Check roller contact, the active width and how often the collector needs attention.</p>
-        </div>
-        <div class="advantage-card yellow">
-          <h3><a href="/products/cleaning-machine/roll-chip-cleaner" style="color:inherit;text-decoration:none;">Roll &amp; Sheet Cleaner</a></h3>
-          <p>Review adhesive cleaning and static control, then discuss the transport arrangement for your material.</p>
-        </div>
-        <div class="advantage-card green">
-          <h3><a href="/products/cleaning-machine/pcb-cleaner" style="color:inherit;text-decoration:none;">PCB Cleaning</a></h3>
-          <p>Dry particle removal from accessible board surfaces, with board-handling and line-interface checks.</p>
-        </div>
-      </div>
-      <p>For optical materials, also see the <a href="/products/cleaning-machine/optical-film-cleaner">optical film cleaner</a> and <a href="/blog/optical-film-cleaner-tutorial">nine-step cleaning trial guide</a>. Browse the full <a href="/products/cleaning-machine">cleaning equipment range</a> to compare board, sheet, and film applications.</p>
+      <h2 id="equipment">Which cleaner fits your process?</h2>
+      <nav class="cleaner-paths" aria-labelledby="equipment">
+        <a href="/products/cleaning-machine/roll-chip-cleaner">
+          <strong>Film on a roll</strong>
+          <span>The web runs under tension. Check tracking and release before lamination.</span>
+          <b>View the film web cleaner <span aria-hidden="true">&rarr;</span></b>
+        </a>
+        <a href="/products/cleaning-machine/optical-film-cleaner">
+          <strong>Cut optical sheets</strong>
+          <span>A free leading edge enters first. Check sheet support and usable width.</span>
+          <b>Check STFK sheet sizes <span aria-hidden="true">&rarr;</span></b>
+        </a>
+        <a href="/products/cleaning-machine/contact-cleaning-machine">
+          <strong>Roller contact trial</strong>
+          <span>Compare the finish, active width and time between paper changes.</span>
+          <b>Review contact cleaners <span aria-hidden="true">&rarr;</span></b>
+        </a>
+      </nav>
+      <p>For a streak on optical film, use the <a href="/blog/optical-film-cleaner-tutorial">nine-step trial guide</a>. For rigid printed circuit boards, check <a href="/products/cleaning-machine/pcb-cleaner">two-sided PCB cleaning</a>.</p>
 
       <h2 id="sources">Technical sources</h2>
       <ul>
@@ -183,10 +186,10 @@ const structuredData = {
       </ul>
 
       <h2>What to send for a cleaning trial</h2>
-      <p>Send the substrate, contamination, width, speed, handling format, and a line drawing. Include a sample or inspection images where available.</p>
-      <div style="text-align:center;margin:32px 0;">
-        <a href="/products/cleaning-machine" style="display:inline-block;padding:13px 32px;background:#f5c400;color:#111;font-weight:700;border-radius:8px;text-decoration:none;font-size:16px;margin-right:12px;">View All Cleaning Equipment</a>
-        <a href="/contact?type=selection&amp;product=Web%20Cleaning%20Application#ct-form" style="display:inline-block;padding:13px 32px;background:#111827;color:#fff;font-weight:700;border-radius:8px;text-decoration:none;font-size:16px;">Discuss Your Application</a>
+      <p>Tell us the material, width and speed. Mark where the particles first appear and which face needs to be clean. If available, include a photo or a line drawing with the tension range and support rollers.</p>
+      <div class="trial-actions">
+        <a href="/contact?type=selection&amp;product=Web%20Cleaning%20Application#ct-form" data-cta="cleaner-selection">Discuss a web cleaning trial <span aria-hidden="true">&rarr;</span></a>
+        <a href="/products/cleaning-machine">Compare all cleaning machines</a>
       </div>
     </div>
   </section>
@@ -205,7 +208,27 @@ const structuredData = {
   }
   .guide-jumps a::after { content: '↓'; }
   .guide-jumps a:is(:hover, :focus-visible) { background: var(--ed-wash); }
+  .film-trial-link a { display: inline-block; padding-block: 10px; font-weight: 600; }
+  .cleaner-paths { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin: 20px 0; }
+  .category-info-block .cleaner-paths a {
+    display: flex; flex-direction: column; gap: 10px; padding: 18px; border: 1px solid #ccdce3;
+    border-radius: 6px; color: #304651; font-size: 15px; line-height: 1.55; text-decoration: none;
+  }
+  .cleaner-paths a:is(:hover,:focus-visible) { border-color: #0074a3; background: var(--ed-wash); }
+  .cleaner-paths strong { color: #12212b; font-size: 17px; }
+  .cleaner-paths b { margin-top: auto; color: #06628a; font-weight: 600; }
+  .trial-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 22px; margin-block: 20px; }
+  .trial-actions a { padding-block: 12px; font-weight: 600; }
+  .category-info-block .trial-actions a:first-child {
+    padding-inline: 18px; border-radius: 6px; background: #12212b; color: white; text-decoration: none;
+  }
+  .category-info-block .trial-actions a:first-child:is(:hover,:focus-visible) { background: #06628a; }
+  @media (max-width: 760px) {
+    .cleaner-paths { grid-template-columns: 1fr; }
+    .category-info-block .cleaner-paths a { gap: 5px; padding: 14px 16px; }
+  }
   @media (max-width: 600px) {
+    .trial-actions a { flex-basis: 100%; text-align: center; }
     .guide-jumps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .category-info-block nav.guide-jumps a { padding: 9px; }
     .guide-jumps a:last-child:nth-child(odd) { grid-column: 1 / -1; }

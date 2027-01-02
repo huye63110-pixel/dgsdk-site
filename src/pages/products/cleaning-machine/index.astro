@@ -35,7 +35,7 @@ const groups: { id: string; label: string; heading: string; intro: string; machi
   },
   {
     id: 'web', label: 'Film & roll', heading: 'Web and sheet cleaners for film',
-    intro: 'For cut sheets, check support and surface marking on the thinnest sample. For a continuous roll, send the web path, width, tension and line speed.',
+    intro: 'Does the film reach the cleaner under tension or as a loose sheet? For a roll, check tracking at production speed. For a cut sheet, check support under the leading edge of the thinnest sample.',
     machines: webProducts
   }
 ];
@@ -162,7 +162,7 @@ const faqItems = [
       <div class="nav-top">
         <div class="headline">
           <h2 id="cleaner-types">Industrial cleaning machines</h2>
-          <p>Choose a dry PCB cleaning machine by the next operation. Before lamination, <a href="/products/cleaning-machine/pcb-cleaner#panel-trial">check both panel faces with the STKF</a>. Before solder paste printing, <a href="/products/cleaning-machine/smt-cleaner#board-trial">check board transfer with the SMT600</a>. For film or flexible circuits, choose a material below.</p>
+          <p>Choose PCB cleaning equipment by the next operation. Before lamination, <a href="/products/cleaning-machine/pcb-cleaner#panel-trial">check both panel faces with the STKF</a>. Before solder paste printing, <a href="/products/cleaning-machine/smt-cleaner#board-trial">check board transfer with the SMT600</a>. For film or flexible circuits, choose a material below.</p>
         </div>
       </div>
       <nav class="material-links" aria-label="Find machines by material">
@@ -279,6 +279,7 @@ const faqItems = [
         )}
         {id === 'web' && (
           <div class="cleaning-actions">
+            <a href="/products/cleaning-machine/roll-chip-cleaner#sample-trial">Prepare a film trial <CatalogIcon name="arrow" /></a>
             <a href="/guides/what-is-web-cleaning#integration">Web cleaning integration guide <CatalogIcon name="arrow" /></a>
             <a href="/guides/web-cleaning-machine-setup#width">Check the active width <CatalogIcon name="arrow" /></a>
             <span>For a roll-fed line, mark which rollers, controls and winding stations you need the quotation to include.</span>
@@ -321,9 +322,9 @@ const faqItems = [
         <div>
           <h3 id="owner-supplies-title">Already own a Shidike cleaning machine?</h3>
           <p>Replacement cleaning rollers and adhesive paper rolls are available only to Shidike cleaning machine customers.
-            Send your model, order or serial number and the part you need. For a double-sided machine, specify upper or lower.</p>
+            Tell us whether you need the roller that touches the material or the paper that collects the dust. Include the model, order or serial number and the upper or lower position.</p>
         </div>
-        <a href="/contact?type=support&amp;product=Cleaning%20machine%20consumables#ct-form">After-sales support &rarr;</a>
+        <a href="/contact?type=support&amp;product=Cleaning%20machine%20consumables#ct-form">Request matching supplies &rarr;</a>
       </aside>
     </div>
   </section>

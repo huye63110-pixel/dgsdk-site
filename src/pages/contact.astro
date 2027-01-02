@@ -228,8 +228,10 @@ const faqs = [
               <label class="ct-field"><span>Model on nameplate</span><input type="text" name="equipment_model" /></label>
               <label class="ct-field"><span>Order or serial number</span><input type="text" name="order_number" /></label>
               <label class="ct-field"><span>When it happens</span><input type="text" name="fault_conditions" /></label>
+              <label class="ct-field" hidden><span>Part and position</span><input type="text" name="part_requested" placeholder="e.g. upper paper roll" disabled /></label>
             </div>
             <p class="ct-hint">If you do not have the model to hand, describe the machine in your message and we will identify it.</p>
+            <p class="ct-hint" data-supply-hint hidden>For an installed Shidike cleaner, include the model or order number if you know it. For a two-sided unit, specify upper, lower or both.</p>
           </div>
 
           <div class="ct-panel" data-panel="general" hidden>
@@ -422,7 +424,7 @@ const faqs = [
     .ct-field input:focus, .ct-field textarea:focus, .ct-field select:focus { outline: 2px solid #03b1ee; outline-offset: 1px; border-color: #03b1ee; }
     .ct-field input:user-invalid, .ct-field textarea:user-invalid { border-color: #d0463b; }
 
-    .ct-panel[hidden], .ct-row[hidden], .ct-more[hidden] { display: none; }
+    .ct-panel[hidden], .ct-row[hidden], .ct-more[hidden], .ct-field[hidden], .ct-hint[hidden] { display: none; }
     .ct-more { margin-top: 14px; border: 1px solid #e3e8eb; border-radius: 4px; }
     .ct-more > summary { padding: 11px 14px; font-size: 12.5px; font-weight: 600; line-height: 1.4; color: #0a7ca6; cursor: pointer; }
     .ct-more[open] > summary { border-bottom: 1px solid #e3e8eb; }
@@ -610,15 +612,30 @@ const faqs = [
       var productField = form.querySelector('input[name="product"]');
       var selection = form.querySelector('[data-panel="selection"]');
       var quote = form.querySelector('[data-panel="quote"]');
+      var support = form.querySelector('[data-panel="support"]');
+      var faultField = support.querySelector('[name="fault_conditions"]');
+      var partField = support.querySelector('[name="part_requested"]');
       var details = form.querySelector('.ct-more');
       var summary = details.querySelector('summary');
       var defaultSummary = summary.textContent;
       var quickFamily;
       var refreshProductForm;
 
+      function requestingSupplies() {
+        return !support.hidden && productField.value.trim().toLowerCase() === 'cleaning machine consumables';
+      }
+
       // Keep family selection independent of consent and analytics. Drafts
       // survive a change of product, but only matching inputs can be sent.
       function updateSetup() {
+        // Reorders and service faults have different details. Keep both drafts
+        // when the visitor edits the product, but submit only the active field.
+        var supplies = requestingSupplies();
+        faultField.disabled = support.hidden || supplies;
+        faultField.closest('label').hidden = supplies;
+        partField.disabled = partField.closest('label').hidden = !supplies;
+        support.querySelector('.ct-hint:not([data-supply-hint])').hidden = supplies;
+        support.querySelector('[data-supply-hint]').hidden = !supplies;
         var product = productField.value.trim().replace(/\s+/g, ' ').replace(/[‑–]/g, '-');
         var bar = /\b(?:ioni[zs](?:ing|er) bars?|static eliminator bars?|st-[gef])\b/i.test(product);
         var blower = /\b(?:(?:ioni[zs](?:ing|er)|anti[- ]?static|static eliminator) (?:air )?(?:blowers?|fans?)|st-?(?:s200|101a|104a|1200))\b/i.test(product);
@@ -698,7 +715,7 @@ const faqs = [
 
       // Keep a single set of live controls. A buyer can change the prefills or
       // add details without losing edits, even when switching inquiry types.
-      if (product && quickFamily && !details.hidden) {
+      if (product && ((quickFamily && !details.hidden) || requestingSupplies())) {
         var examples = {
           bar: 'Our film sticks to a roller after unwinding.',
           blower: 'Parts stick in the back row of our trays.',
@@ -723,17 +740,20 @@ const faqs = [
         // A deliberate calculator handoff always exposes the editable fields.
         details.open = quickFamily === 'bar' && !selection.hidden && ['coverage', 'manual'].includes(params.get('setup'));
         refreshProductForm = function () {
-          var quick = !!quickFamily && !details.hidden;
+          var supplies = requestingSupplies();
+          var quick = supplies || (!!quickFamily && !details.hidden);
           var pricing = !quote.hidden;
           if (column.classList.contains('ct-quick') !== quick) {
             column.classList.toggle('ct-quick', quick);
             editSummary.hidden = extraSummary.hidden = !quick;
             message.rows = quick ? 3 : messageRows;
             if (quick) {
+              if (supplies) extra.before(support);
               extra.before(messageField);
               submit.after(note);
             } else {
               editor.open = extra.open = true;
+              if (support.nextElementSibling === messageField) details.after(support);
               submit.before(messageField, note);
               heading.textContent = defaultHeading;
               lead.textContent = defaultLead;
@@ -741,6 +761,14 @@ const faqs = [
             }
           }
           if (!quick) return;
+          if (supplies) {
+            heading.textContent = 'Replacement rollers and adhesive paper';
+            lead.textContent = 'For existing Shidike cleaning machine customers.';
+            editSummary.querySelector('strong').textContent = 'Cleaning machine consumables · After-sales support';
+            extraSummary.textContent = 'Company and contact details (optional)';
+            message.placeholder = 'Tell us the quantity and any part code or width you have.';
+            return;
+          }
           heading.textContent = pricing ? 'Request a quote' : 'Help me choose';
           lead.textContent = 'Measurements can come later.';
           editSummary.querySelector('strong').textContent = productField.value.trim() + (pricing ? ' ·\u00a0Quote' : ' ·\u00a0Selection');
