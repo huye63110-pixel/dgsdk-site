@@ -228,10 +228,8 @@ const faqs = [
               <label class="ct-field"><span>Model on nameplate</span><input type="text" name="equipment_model" /></label>
               <label class="ct-field"><span>Order or serial number</span><input type="text" name="order_number" /></label>
               <label class="ct-field"><span>When it happens</span><input type="text" name="fault_conditions" /></label>
-              <label class="ct-field" hidden><span>Part and position</span><input type="text" name="part_requested" placeholder="e.g. upper paper roll" disabled /></label>
             </div>
             <p class="ct-hint">If you do not have the model to hand, describe the machine in your message and we will identify it.</p>
-            <p class="ct-hint" data-supply-hint hidden>For an installed Shidike cleaner, include the model or order number if you know it. For a two-sided unit, specify upper, lower or both.</p>
           </div>
 
           <div class="ct-panel" data-panel="general" hidden>
@@ -248,7 +246,7 @@ const faqs = [
           </div>
 
           <label class="ct-field">
-            <span>Message <b aria-hidden="true">*</b></span>
+            <span><span data-message-label>Message</span> <b aria-hidden="true">*</b></span>
             <textarea name="message" rows="6" required></textarea>
           </label>
 
@@ -411,6 +409,7 @@ const faqs = [
     #ct-form { scroll-margin-top: 110px; }
     .ct-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
     .ct-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ct-row.ct-owner { align-items: end; }
     .ct-field { display: block; margin-bottom: 14px; }
     .ct-row .ct-field { margin-bottom: 0; }
     .ct-field > span { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 600; line-height: 1.4; color: #3b4a55; }
@@ -565,6 +564,9 @@ const faqs = [
       .ct-direct { padding: 26px 20px 28px; }
     }
 
+    @media (min-width: 370px) and (max-width: 800px) {
+      .ct-quick .ct-row.ct-owner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    }
     @media (max-width: 700px) and (max-height: 730px) {
       .ct-quick .ct-edit summary { margin-bottom: 9px; }
       .ct-quick .ct-row .ct-field, .ct-quick .ct-field { margin-bottom: 8px; }
@@ -614,7 +616,8 @@ const faqs = [
       var quote = form.querySelector('[data-panel="quote"]');
       var support = form.querySelector('[data-panel="support"]');
       var faultField = support.querySelector('[name="fault_conditions"]');
-      var partField = support.querySelector('[name="part_requested"]');
+      var supportRow = support.querySelector('.ct-row');
+      var messageLabel = form.querySelector('[data-message-label]');
       var details = form.querySelector('.ct-more');
       var summary = details.querySelector('summary');
       var defaultSummary = summary.textContent;
@@ -628,14 +631,14 @@ const faqs = [
       // Keep family selection independent of consent and analytics. Drafts
       // survive a change of product, but only matching inputs can be sent.
       function updateSetup() {
-        // Reorders and service faults have different details. Keep both drafts
-        // when the visitor edits the product, but submit only the active field.
+        // Keep the existing message field and omit fault details on a reorder.
         var supplies = requestingSupplies();
         faultField.disabled = support.hidden || supplies;
         faultField.closest('label').hidden = supplies;
-        partField.disabled = partField.closest('label').hidden = !supplies;
-        support.querySelector('.ct-hint:not([data-supply-hint])').hidden = supplies;
-        support.querySelector('[data-supply-hint]').hidden = !supplies;
+        supportRow.classList.toggle('ct-row-3', !supplies);
+        supportRow.classList.toggle('ct-owner', supplies);
+        support.querySelector('.ct-hint').hidden = supplies;
+        messageLabel.textContent = supplies ? 'Part, position and quantity' : 'Message';
         var product = productField.value.trim().replace(/\s+/g, ' ').replace(/[‑–]/g, '-');
         var bar = /\b(?:ioni[zs](?:ing|er) bars?|static eliminator bars?|st-[gef])\b/i.test(product);
         var blower = /\b(?:(?:ioni[zs](?:ing|er)|anti[- ]?static|static eliminator) (?:air )?(?:blowers?|fans?)|st-?(?:s200|101a|104a|1200))\b/i.test(product);
@@ -753,7 +756,7 @@ const faqs = [
               submit.after(note);
             } else {
               editor.open = extra.open = true;
-              if (support.nextElementSibling === messageField) details.after(support);
+              if (support.previousElementSibling !== details) details.after(support);
               submit.before(messageField, note);
               heading.textContent = defaultHeading;
               lead.textContent = defaultLead;
@@ -762,11 +765,11 @@ const faqs = [
           }
           if (!quick) return;
           if (supplies) {
-            heading.textContent = 'Replacement rollers and adhesive paper';
-            lead.textContent = 'For existing Shidike cleaning machine customers.';
-            editSummary.querySelector('strong').textContent = 'Cleaning machine consumables · After-sales support';
+            heading.textContent = 'Replacement rollers and paper';
+            lead.textContent = 'For Shidike cleaner owners. A model or order number helps us check fit.';
+            editSummary.querySelector('strong').textContent = 'Cleaning machine · After-sales support';
             extraSummary.textContent = 'Company and contact details (optional)';
-            message.placeholder = 'Tell us the quantity and any part code or width you have.';
+            message.placeholder = 'For example, two adhesive paper rolls for the upper station. Include the width or part code if known.';
             return;
           }
           heading.textContent = pricing ? 'Request a quote' : 'Help me choose';
