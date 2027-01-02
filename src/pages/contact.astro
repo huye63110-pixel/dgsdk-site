@@ -443,7 +443,7 @@ const faqs = [
     .ct-submit:hover { background: #22bdf3; }
     .ct-submit:disabled { opacity: .6; cursor: default; }
 
-    /* Direct visits, support and unrecognized product names keep the full form. */
+    /* Direct visits, repair requests and unrecognized products keep the full form. */
     .ct-edit, .ct-extra { min-width: 0; }
     .ct-form summary[hidden] { display: none; }
     .ct-quick .ct-lead { margin-bottom: 16px; }
@@ -566,6 +566,8 @@ const faqs = [
     }
 
     @media (max-width: 700px) and (max-height: 730px) {
+      .ct-quick #ct-form:has(.ct-owner) { scroll-margin-top: 100px; }
+      .ct-quick #ct-form:has(.ct-owner) summary { min-height: 44px; padding-block: 8px; }
       .ct-quick .ct-edit summary { margin-bottom: 9px; }
       .ct-quick .ct-row .ct-field, .ct-quick .ct-field { margin-bottom: 8px; }
       .ct-quick .ct-field textarea { padding-block: 6px; min-height: 80px; height: 80px; }
@@ -765,8 +767,8 @@ const faqs = [
           if (supplies) {
             heading.textContent = 'Reorder supplies';
             lead.textContent = 'For Shidike cleaner owners. Include a model or order number if known.';
-            editSummary.querySelector('strong').textContent = 'Rollers and adhesive paper · Support';
-            extraSummary.textContent = 'Company and contact details (optional)';
+            editSummary.querySelector('strong').textContent = 'Rollers and paper';
+            extraSummary.textContent = 'Contact details (optional)';
             message.placeholder = 'For example, two adhesive paper rolls for the upper station.';
             return;
           }
