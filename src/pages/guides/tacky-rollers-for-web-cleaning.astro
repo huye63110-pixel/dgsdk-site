@@ -15,7 +15,7 @@ const worksheet = '/downloads/tacky-roller-trial.pdf';
   caption="Keep an untreated strip beside the two trial samples. A reflection across all three makes it easier to see a change in gloss."
   sections={[
     ['example', 'Compare the results'], ['release', 'Check film release'],
-    ['trial', 'Run a trial'], ['decision', 'Specify the pair'],
+    ['trial', 'Run a trial'], ['decision', 'Before you buy'],
   ]}
   nextTitle="Planning a trial on your own film?"
   next="Send the film grade, thickness, line speed and tension range. Mark which side can touch a roller and where you first see a speck or a streak."
@@ -24,12 +24,12 @@ const worksheet = '/downloads/tacky-roller-trial.pdf';
 >
   <h2 id="example">Which roller would you choose?</h2>
   <p>
-    Suppose a laminator accepts up to five visible specks in a fixed inspection area and rejects any new gloss line.
-    Two tacky rollers pass the particle check. Only one leaves the finish intact.
+    Imagine your customer allows five visible specks per 100 cm² and rejects any new gloss line.
+    You test two tacky rollers on the same lot. The film releases cleanly from both.
   </p>
   <div class="sample-results">
     <table>
-      <caption>Illustrative trial on clear film. These counts are examples only.</caption>
+      <caption>Example only. Set the limits with your customer before testing.</caption>
       <thead>
         <tr><th scope="col">Roller</th><th scope="col">Specks before bonding</th><th scope="col">Film under angled light</th></tr>
       </thead>
@@ -40,7 +40,7 @@ const worksheet = '/downloads/tacky-roller-trial.pdf';
     </table>
   </div>
   <p>
-    <strong>Take A into a longer trial.</strong> B left fewer specks, but the line would still cost you the laminate.
+    <strong>Take A into a longer trial.</strong> B left fewer specks, but the gloss line would still cause a rejection.
     If you find the same line on the untreated strip, check the incoming roll and sample handling before you blame either roller.
   </p>
 
@@ -50,6 +50,7 @@ const worksheet = '/downloads/tacky-roller-trial.pdf';
     permits contact. Check where the liner comes off on the
     <a href="/guides/web-cleaning-machine-setup#path">web path</a>.
     A trial on a protective liner tells you very little about the coating underneath.
+    For a process that restricts silicone, ask the supplier to document the material of every part that will touch that face.
   </p>
   <ul>
     <li><strong>Continuous film.</strong> At the intended speed and tension, look for an edge following the roller as the web leaves it. A loose sample on a bench cannot show how the web tracks under tension.</li>
@@ -69,7 +70,7 @@ const worksheet = '/downloads/tacky-roller-trial.pdf';
 
   <h2 id="trial">How do you compare two roller grades fairly?</h2>
   <p>
-    The tacky roller touches the film. A separate <strong>adhesive paper roll</strong> picks dust off that roller.
+    The tacky roller lifts loose particles from the film. A separate <strong>adhesive paper roll</strong>, also called the collector, picks them off the roller.
     If B starts with fresh paper while A starts with a loaded layer, you cannot tell which part made the difference.
     Ask the supplier to identify both parts for each run.
   </p>
@@ -79,7 +80,7 @@ const worksheet = '/downloads/tacky-roller-trial.pdf';
   </p>
   <ol>
     <li><strong>Set a pass limit.</strong> Name the inspection area, particle size range and point of use. Agree which surface changes would reject the film. Keep an untreated reference from the same lot.</li>
-    <li><strong>Match the starting conditions.</strong> Use the same face, lane, speed, tension and support. Start with equivalent collector conditions. If each grade needs different paper, compare the two complete pairs.</li>
+    <li><strong>Match the starting conditions.</strong> Keep the face, lane, speed, tension, support and contact setting the same. Start with a fresh collector layer for each run. If each grade needs different paper, compare the two complete pairs.</li>
     <li><strong>Run A then B.</strong> Use fresh, adjacent lengths. Running B on film that A has already cleaned gives B a different job. Keep the travel distance equal and record the inlet count for each run.</li>
     <li><strong>Repeat in reverse order.</strong> Run B then A on fresh sections. At the cleaner exit and just before bonding, count the same area under the same light. Record release and any new marks separately.</li>
   </ol>
@@ -89,6 +90,12 @@ const worksheet = '/downloads/tacky-roller-trial.pdf';
   </p>
 
   <h2 id="decision">What should go into the machine specification?</h2>
+  <h3>If neither grade passes</h3>
+  <p>
+    A clean strip that follows the roller fails the release check. Ask for a lower-tack trial on the same film.
+    If both grades leave a line in the same lane, check the common contact points and the untreated reference
+    before ordering another grade.
+  </p>
   <h3>If both grades pass</h3>
   <p>
     Run each candidate to a normal production stop. Record when the first unacceptable area appears and how much
@@ -105,9 +112,9 @@ const worksheet = '/downloads/tacky-roller-trial.pdf';
   <h3>Before you approve the quote</h3>
   <p>
     Record the tested roller grade, matching collector, film face, operating range and agreed inspection limit.
-    Keep a labeled sample of the accepted finish. For an installed Shidike machine, use the
-    <a href="/products/cleaning-machine#owner-supplies">owner support route for replacement rollers and paper</a>.
-    We supply these consumables to existing machine customers.
+    Keep a labeled sample of the accepted finish.
+    If you already own a Shidike cleaner, <a href="/products/cleaning-machine#owner-supplies">request matching rollers and paper</a>
+    with your machine model. We supply these parts only for installed Shidike cleaners.
   </p>
   <aside class="reading" aria-label="Technical references">
     <strong>Further reading</strong>
@@ -137,7 +144,7 @@ const worksheet = '/downloads/tacky-roller-trial.pdf';
   }
   .sheet-link a { display: inline-block; padding-block: 9px; font-weight: 650; }
   .sheet-link > span, .reading p { font-size: .94rem; color: #405869; }
-  .reading { padding-top: 18px; margin-top: 28px; border-top: 1px solid #cdddE6; }
+  .reading { padding-top: 18px; margin-top: 28px; border-top: 1px solid #cddde6; }
   .reading > strong { display: block; margin-bottom: 6px; }
   @media (max-width: 540px) {
     .sample-results th, .sample-results td { padding: 10px 7px; font-size: .91rem; }

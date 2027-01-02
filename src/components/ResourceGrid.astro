@@ -36,7 +36,7 @@ const { eyebrow, heading, lead, items, categories, kind } = Astro.props;
             <p class="rx-card-cat">{kind} &middot; {item.category}</p>
             <h3>{item.title}</h3>
             <p class="rx-card-desc">{item.excerpt}</p>
-            <span class="rx-textlink">Read the article <span aria-hidden="true">&#8594;</span></span>
+            <span class="rx-textlink">{kind === 'Guides' ? 'Read the guide' : 'Read the article'} <span aria-hidden="true">&#8594;</span></span>
           </div>
         </a>
       ))}
