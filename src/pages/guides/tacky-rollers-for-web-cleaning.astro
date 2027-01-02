@@ -1,0 +1,148 @@
+---
+import FieldGuide from '../../layouts/FieldGuide.astro';
+
+const worksheet = '/downloads/tacky-roller-trial.pdf';
+---
+
+<FieldGuide
+  title="How to Choose Tacky Rollers for Web Cleaning"
+  headline="How to Choose Tacky Rollers for Web Cleaning"
+  description="Compare two tacky rollers on the same film lot. Check release, surface marks and particle counts before lamination with a fillable one-page trial sheet."
+  published="2027-01-02"
+  focus="Film handling and contact cleaning"
+  lead="A roller can lift more dust and still leave a gloss line across a finished laminate. Choose a grade that lets the film release cleanly, preserves the finish and meets your particle limit just before bonding."
+  heroAlt="Three clear film samples laid out under angled light beside two elastomer rollers and a white paper roll"
+  caption="Keep an untreated strip beside the two trial samples. A reflection across all three makes it easier to see a change in gloss."
+  sections={[
+    ['example', 'Compare the results'], ['release', 'Check film release'],
+    ['trial', 'Run a trial'], ['decision', 'Specify the pair'],
+  ]}
+  nextTitle="Planning a trial on your own film?"
+  next="Send the film grade, thickness, line speed and tension range. Mark which side can touch a roller and where you first see a speck or a streak."
+  product={{ href: '/products/cleaning-machine/roll-chip-cleaner#sample-trial', label: 'Plan a film trial' }}
+  worksheet={{ href: worksheet, label: 'Comparison sheet (PDF)' }}
+>
+  <h2 id="example">Which roller would you choose?</h2>
+  <p>
+    Suppose a laminator accepts up to five visible specks in a fixed inspection area and rejects any new gloss line.
+    Two tacky rollers pass the particle check. Only one leaves the finish intact.
+  </p>
+  <div class="sample-results">
+    <table>
+      <caption>Illustrative trial on clear film. These counts are examples only.</caption>
+      <thead>
+        <tr><th scope="col">Roller</th><th scope="col">Specks before bonding</th><th scope="col">Film under angled light</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">A</th><td>4 on both runs</td><td>Matches the untreated strip</td></tr>
+        <tr><th scope="row">B</th><td>2 on both runs</td><td>New gloss line on both runs</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <strong>Take A into a longer trial.</strong> B left fewer specks, but the line would still cost you the laminate.
+    If you find the same line on the untreated strip, check the incoming roll and sample handling before you blame either roller.
+  </p>
+
+  <h2 id="release">Will the film release without a mark?</h2>
+  <p>
+    Start with the thinnest film and the finish most likely to show a mark. Ask the film supplier which face
+    permits contact. Check where the liner comes off on the
+    <a href="/guides/web-cleaning-machine-setup#path">web path</a>.
+    A trial on a protective liner tells you very little about the coating underneath.
+  </p>
+  <ul>
+    <li><strong>Continuous film.</strong> At the intended speed and tension, look for an edge following the roller as the web leaves it. A loose sample on a bench cannot show how the web tracks under tension.</li>
+    <li><strong>Cut sheets.</strong> Check whether the leading edge lifts as it leaves the roller. A <a href="https://www.teknek.com/media/1k0h1wea/coating.pdf">study of thin display sheets</a> explains how stiffness and adhesion affect release. Run a separate sheet trial if you clean after cutting.</li>
+    <li><strong>Exposed adhesive or a face that must stay untouched.</strong> Keep it clear of the roller. Review <a href="/guides/what-is-web-cleaning#methods">non-contact web cleaning</a> for that face.</li>
+  </ul>
+  <figure>
+    <picture class="post-figure">
+      <source srcset="/assets/img/cleaning-machine/contact-cleaning-machine.webp" type="image/webp" />
+      <img src="/assets/img/cleaning-machine/contact-cleaning-machine.jpg" width="1400" height="895" loading="lazy" decoding="async" alt="Shidike contact cleaning machine with a flat green conveyor extending beyond the cleaning head" />
+    </picture>
+    <figcaption>
+      The conveyor on a <a href="/products/cleaning-machine/contact-cleaning-machine#roller-selection">contact cleaning machine for sheets</a>
+      supports each piece as it exits. A roll-fed line carries a continuous length of film under tension.
+    </figcaption>
+  </figure>
+
+  <h2 id="trial">How do you compare two roller grades fairly?</h2>
+  <p>
+    The tacky roller touches the film. A separate <strong>adhesive paper roll</strong> picks dust off that roller.
+    If B starts with fresh paper while A starts with a loaded layer, you cannot tell which part made the difference.
+    Ask the supplier to identify both parts for each run.
+  </p>
+  <p class="sheet-link">
+    <a href={worksheet} download>Download the A/B trial sheet (PDF) <span aria-hidden="true">↓</span></a>
+    <span>One page. Fill it in locally or print it.</span>
+  </p>
+  <ol>
+    <li><strong>Set a pass limit.</strong> Name the inspection area, particle size range and point of use. Agree which surface changes would reject the film. Keep an untreated reference from the same lot.</li>
+    <li><strong>Match the starting conditions.</strong> Use the same face, lane, speed, tension and support. Start with equivalent collector conditions. If each grade needs different paper, compare the two complete pairs.</li>
+    <li><strong>Run A then B.</strong> Use fresh, adjacent lengths. Running B on film that A has already cleaned gives B a different job. Keep the travel distance equal and record the inlet count for each run.</li>
+    <li><strong>Repeat in reverse order.</strong> Run B then A on fresh sections. At the cleaner exit and just before bonding, count the same area under the same light. Record release and any new marks separately.</li>
+  </ol>
+  <p>
+    Compare the inlet counts before drawing a conclusion. If one section started much dirtier, repeat with a closer match.
+    Mark a missed count as <strong>NT</strong> (not tested). Reserve zero for an area you inspected and found clear.
+  </p>
+
+  <h2 id="decision">What should go into the machine specification?</h2>
+  <h3>If both grades pass</h3>
+  <p>
+    Run each candidate to a normal production stop. Record when the first unacceptable area appears and how much
+    film has passed since the last paper change. A grade that needs a fresh layer halfway through a batch
+    may add a stop to every roll. Compare <a href="/products/cleaning-machine/contact-cleaning-machine#roll-planner">time spent changing paper</a>
+    using your measured intervals.
+  </p>
+  <h3>If specks return after the cleaner</h3>
+  <p>
+    When both exit samples look clean, inspect the first guide or liner peel between the cleaner and the laminator.
+    <a href="/blog/cleaning-roller-adhesive-roll-particle-transfer#diagnostic-patterns">Trace where the dust returns</a>
+    before you test a stickier roller. For a heavy continuous load, compare extraction upstream.
+  </p>
+  <h3>Before you approve the quote</h3>
+  <p>
+    Record the tested roller grade, matching collector, film face, operating range and agreed inspection limit.
+    Keep a labeled sample of the accepted finish. For an installed Shidike machine, use the
+    <a href="/products/cleaning-machine#owner-supplies">owner support route for replacement rollers and paper</a>.
+    We supply these consumables to existing machine customers.
+  </p>
+  <aside class="reading" aria-label="Technical references">
+    <strong>Further reading</strong>
+    <p>
+      <a href="https://meech.com/faq/takclean/">Meech’s roller cleaning FAQ</a> discusses the effect of the incoming dust load on paper changes.
+      The <a href="https://www.flexography.org/industry-news/finding-right-web-cleaning-solution/">Flexographic Technical Association</a>
+      compares contact and non-contact methods. The trial sequence here is a suggested check for your line.
+    </p>
+  </aside>
+</FieldGuide>
+
+<style>
+  .sample-results { margin: 18px 0 20px; }
+  .sample-results table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+  .sample-results caption { text-align: left; color: #475e70; font-size: .91rem; line-height: 1.45; padding-bottom: 10px; }
+  .sample-results th, .sample-results td {
+    padding: 12px 14px; text-align: left; vertical-align: top; line-height: 1.45;
+    font-size: 1rem; overflow-wrap: anywhere; border-bottom: 1px solid #cfdee6;
+  }
+  .sample-results thead th { background: #eaf5f9; color: #143c54; font-weight: 650; }
+  .sample-results tr > :first-child { width: 17%; }
+  .sample-results tr > :nth-child(2) { width: 36%; }
+  .sample-results tbody th { color: #006488; }
+  .sheet-link {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px;
+    background: #eff8fb; border-left: 3px solid #008aba; padding: 10px 16px;
+  }
+  .sheet-link a { display: inline-block; padding-block: 9px; font-weight: 650; }
+  .sheet-link > span, .reading p { font-size: .94rem; color: #405869; }
+  .reading { padding-top: 18px; margin-top: 28px; border-top: 1px solid #cdddE6; }
+  .reading > strong { display: block; margin-bottom: 6px; }
+  @media (max-width: 540px) {
+    .sample-results th, .sample-results td { padding: 10px 7px; font-size: .91rem; }
+    .sample-results tr > :first-child { width: 22%; }
+    .sample-results tr > :nth-child(2) { width: 33%; }
+    .sheet-link { padding: 6px 11px 12px; }
+  }
+</style>

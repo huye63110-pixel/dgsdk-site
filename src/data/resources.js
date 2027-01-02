@@ -608,6 +608,13 @@ export const guides = [
     image: '/assets/img/guides/what-is-esd',
   },
   {
+    href: '/guides/tacky-rollers-for-web-cleaning',
+    category: 'Web Cleaning',
+    title: 'Choosing Tacky Rollers for Web Cleaning',
+    blurb: 'Two rollers lift dust, but one leaves a line on the film. Compare release, finish and particle counts with a printable trial sheet.',
+    image: '/assets/img/guides/tacky-roller-film-trial',
+  },
+  {
     href: '/guides/how-to-prevent-static',
     category: 'Static Control',
     title: 'Static Electricity Control at the Bench and on Film Lines',
