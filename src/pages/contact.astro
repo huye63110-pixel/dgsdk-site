@@ -559,14 +559,12 @@ const faqs = [
       .ct-quick .ct-field input, .ct-quick .ct-field textarea { padding: 9px 11px; }
       .ct-quick .ct-more > .ct-row { margin-inline: 0; }
       .ct-row, .ct-row-3 { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .ct-quick .ct-row.ct-owner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .ct-row .ct-field { margin-bottom: 14px; }
       .ct-field input, .ct-field textarea, .ct-field select { font-size: 16px; }
       .ct-direct { padding: 26px 20px 28px; }
     }
 
-    @media (min-width: 370px) and (max-width: 800px) {
-      .ct-quick .ct-row.ct-owner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    }
     @media (max-width: 700px) and (max-height: 730px) {
       .ct-quick .ct-edit summary { margin-bottom: 9px; }
       .ct-quick .ct-row .ct-field, .ct-quick .ct-field { margin-bottom: 8px; }
@@ -765,11 +763,11 @@ const faqs = [
           }
           if (!quick) return;
           if (supplies) {
-            heading.textContent = 'Replacement rollers and paper';
-            lead.textContent = 'For Shidike cleaner owners. A model or order number helps us check fit.';
-            editSummary.querySelector('strong').textContent = 'Cleaning machine · After-sales support';
+            heading.textContent = 'Reorder supplies';
+            lead.textContent = 'For Shidike cleaner owners. Include a model or order number if known.';
+            editSummary.querySelector('strong').textContent = 'Rollers and adhesive paper · Support';
             extraSummary.textContent = 'Company and contact details (optional)';
-            message.placeholder = 'For example, two adhesive paper rolls for the upper station. Include the width or part code if known.';
+            message.placeholder = 'For example, two adhesive paper rolls for the upper station.';
             return;
           }
           heading.textContent = pricing ? 'Request a quote' : 'Help me choose';
@@ -781,6 +779,15 @@ const faqs = [
           var example = quickFamily === 'web' && /\bpaper\b/i.test(productField.value)
             ? 'Loose fibers collect on the paper before printing.'
             : examples[quickFamily];
+          if (!pricing && productField.value === 'Continuous Web Cleaning for Optical Film') {
+            heading.textContent = 'Plan a roll trial';
+            lead.textContent = 'Which face can touch a roller? Sizes can follow.';
+            example = 'Our film picks up dust after the liner peels off. Only the back face can touch a roller.';
+          } else if (!pricing && productField.value === 'Cut Sheet Cleaning for Optical Film') {
+            heading.textContent = 'Plan a sheet trial';
+            lead.textContent = 'Where do you see the first specks? Sizes can follow.';
+            example = 'We see dust along one cut edge. The top coating marks easily.';
+          }
           message.placeholder = pricing
             ? (quickFamily === 'bar' ? 'For example, I need a price and lead time for two bars.' : 'For example, please quote one unit with lead time.')
             : 'For example, ' + example.charAt(0).toLowerCase() + example.slice(1);
